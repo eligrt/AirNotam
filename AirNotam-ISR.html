@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.09.086 · built by eligrt
+     AirNotam-ISR · v1.10.001 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2728,6 +2728,129 @@ html.pm-pill #mbox #fpWrap.op,html.pm-thr #mbox #fpWrap.op{right:100px !importan
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style id="one-mode-layout">
+/* ═══ v1.09.087 MOCKUP: one mode. No Plan / Fly switch, no docks. Left column = map tools, right column = in-flight tools, LIST and REVIEW inside the NOTAM popup, Route info at the bottom opening up, settings in the notch circle. ═══ */
+/* gone: mode controls, both docks, the dock handle, the mode wash, PREVIEW, AUTO, the old layers control */
+#pfSw,#app>#pfCtl,#app>#mbMode,#app>#pfLst,#pfPeek,#mbDock,#mbDockF,#dkHnd,#mdWash,#dkPrev,.leaflet-control.lyr-ctl,#lpBite,#cpOp{display:none !important;}
+#app>#mbMode{visibility:hidden !important;}
+/* the two button columns */
+.mkc{position:absolute;top:calc(12px + var(--al-sh2,0px));z-index:5;display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none;transition:top var(--glide,.32s ease);}
+.mkc>*{pointer-events:auto;}
+#mkL{left:10px;top:var(--col-top,12px);} #mkR{right:10px;top:var(--col-top,12px);}
+#mkB{left:10px;top:auto !important;bottom:calc(var(--dkb) + var(--ri-h,0px) + 17px);flex-direction:column;transition:bottom .32s cubic-bezier(.3,.8,.3,1);}
+#app #mbox .mkc .mk-b,#app #mbox .mkc #mbFull,html.full #app #mbox .mkc #mbFull{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;margin:0 !important;transform:none !important;translate:none !important;width:52px !important;height:52px !important;flex:none;}
+#app #mbox .mkc #mbFull{border-radius:50% !important;border:2.5px solid #1c3d6e !important;background:#fbf6e8 !important;color:#1c3d6e !important;box-shadow:0 1px 4px rgba(14,35,72,.25) !important;}
+#app #mbox .mkc #mbFull svg{width:22px !important;height:22px !important;transform:translateY(-3px);}
+#app #mbox .mkc #mbFull .mb-t{left:50% !important;bottom:-7px !important;transform:translateX(-50%);}
+/* chart buttons: the same round button, the chart name in the label */
+.mk-b.ch svg{width:24px;height:24px;}
+.mk-b.ch.emp{opacity:.55;}
+.mk-b.ch .mk-pl{position:absolute;top:-6px;left:-6px;width:20px;height:20px;border-radius:10px;background:#c8a04a;color:#3b2d0a;border:2px solid #fbf6e8;font:800 14px/16px var(--font-mono);text-align:center;box-sizing:border-box;display:none;}
+.mk-b.ch.emp .mk-pl{display:block;}
+
+/* in-flight tools: greyed out until there is a GPS fix (they stay in place) */
+.mk-b.nofix{opacity:.4;box-shadow:none;}
+.mk-b.nofix svg{stroke:#6b7485;}
+/* vertical opacity slider beside the chart buttons: shows for 6 s after a chart is picked or the slider is touched */
+#mkOp{position:absolute;left:74px;width:52px;box-sizing:border-box;border:2.5px solid #1c3d6e;border-radius:26px;background:var(--glass);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:0 1px 4px rgba(14,35,72,.25);z-index:6;opacity:0;pointer-events:none;transform:scale(.9);transform-origin:0 50%;transition:opacity .25s ease,transform .3s cubic-bezier(.3,.8,.3,1),top var(--glide,.32s ease);touch-action:none;}
+#mkOp.show{opacity:1;pointer-events:auto;transform:none;}
+/* v1.09.090: no bite, no circle: settings is the plain gear in the navy bar (no label). In full screen it joins the top of the left column. */
+#pfNotch,#pfPeek{display:none !important;}
+#app>#mbGear .mk-l,#mbGear .mk-l{display:none !important;}
+html.full #app #mbox>#mbGear{position:absolute !important;left:calc(50% - 84px) !important;right:auto !important;top:calc(env(safe-area-inset-top,0px) + 0px) !important;bottom:auto !important;width:40px !important;height:40px !important;margin:0 !important;transform:none !important;translate:none !important;z-index:1100;background:#fbf6e8 !important;border:2.5px solid #1c3d6e !important;color:#1c3d6e !important;box-shadow:0 1px 4px rgba(14,35,72,.25) !important;border-radius:50% !important;}
+html.full #app #mbox>#mbGear svg{width:24px !important;height:24px !important;stroke:#1c3d6e !important;transform:none !important;}
+/* NOTAM popup: LIST and REVIEW at the bottom */
+.mk-nrow{display:none;}
+.mb-pill.open .mk-nrow{display:flex;justify-content:space-around;align-items:flex-start;padding:12px 8px 20px;background:#fbf6e8;border-top:1.5px solid rgba(185,74,58,.35);border-radius:0 0 19px 19px;direction:ltr;}
+.mb-pill.open .mp-fb{border-radius:0 !important;}
+#mbox .mk-nrow .mk-b{position:relative !important;left:auto !important;top:auto !important;flex:none;}
+/* Route info at the bottom, full width, opens up; the NOTAM button and the bell ride on top of it */
+#app #mbox #fpWrap,#app #mbox #fpWrap.op{top:auto !important;bottom:var(--dkb) !important;left:10px !important;right:10px !important;translate:none !important;z-index:8;}
+#fpIn{-webkit-mask-position:0 0,50% 0 !important;mask-position:0 0,50% 0 !important;}
+#fpOpen{display:flex;flex-direction:column-reverse;transform-origin:50% 100% !important;}
+#fpWrap:not(.op) #fpOpen{transform:scale(.72) translateY(24px) !important;}
+#fpPill{top:auto !important;bottom:0 !important;}
+#fpPill svg{transform:rotate(180deg);}
+#fpHnd{margin:0 auto -2.5px !important;border-top:2.5px solid #1c3d6e !important;border-bottom:0 !important;border-radius:16px 16px 0 0 !important;}
+#fpHnd svg{transform:rotate(180deg);}
+#fpIn .rw .nm{font-size:17px !important;}
+#fpIn .st{font-size:17px !important;}
+#mbox #mbPill{bottom:calc(var(--dkb) + var(--ri-h,0px) + 14px) !important;transition:bottom .32s cubic-bezier(.3,.8,.3,1),transform .32s,border-radius .32s ease,background .25s !important;}
+#stage.v-map #mbox #mbBell{bottom:calc(var(--dkb) + var(--ri-h,0px) + 14px + 68px) !important;}
+.mbox:not(.rv) .mb-leg,.mbox.dk-c:not(.rv) .mb-leg{bottom:calc(var(--dkb) + var(--ri-h,0px) + 22px) !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;}
+#mbox #mbPill.open{z-index:9 !important;}
+body>.zoom-lbl{display:none !important;}
+/* v1.09.093: zoom level on the left of the second navy bar (the status line), never on the map */
+#mkZ{position:fixed;z-index:1200;transform:translateY(-50%);font:italic 700 11.5px/1 var(--font-mono);color:#f4ecdc;letter-spacing:.04em;pointer-events:none;direction:ltr;white-space:nowrap;}
+#meta{padding-left:52px !important;}
+/* the info pill at the top stays clear of the notch circle */
+#mbox .mb-info{left:72px !important;right:100px !important;}
+/* the alert card no longer pushes the columns through translate; the columns move with --al-sh2 */
+#mbox .mkc,#mbox #mkOp{translate:none !important;}
+
+/* the right column steps aside while the layers panel is open */
+#mkR{transition:opacity .25s ease,top var(--glide,.32s ease);}
+#mbox.pl-open #mkR{opacity:0;pointer-events:none;}
+
+/* v1.09.088: the status line in the navy bar ends left of the settings circle, in every state (loading, error, data age) */
+#meta{padding-right:14px !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}
+#meta .mb-txt{white-space:nowrap;}
+/* v1.09.088: the amber alert card runs across the whole width, just under the settings circle */
+#app #mbox #alCard{left:10px !important;right:10px !important;}
+/* v1.09.088: filled plane icon for LSA */
+.mk-b.ch svg.fl{fill:currentColor !important;stroke:none !important;}
+
+/* v1.09.090: full screen: the GPS pill sits at the very top, the alert card under it, then the two columns */
+html.full #app #mbox .gps-chip.gps-f{top:calc(env(safe-area-inset-top,0px) + 6px) !important;left:calc(50% + 24px) !important;transform:translateX(-50%) !important;width:68px !important;min-width:68px !important;max-width:68px !important;height:28px !important;font-size:12.5px !important;line-height:25px !important;border-radius:14px !important;}
+
+/* v1.09.091: chart and layers buttons use the same two looks as every round button: white when off, soft blue when on, navy label with white letters */
+#app #mbox .mkc .mk-b.ch.on,#app #mbox .mkc #mkLyr.on{background:#dfe8f6 !important;color:#1c3d6e !important;}
+#app #mbox .mkc .mk-b.ch .mk-l,#app #mbox .mkc #mkLyr .mk-l{background:#1c3d6e !important;color:#fff !important;}
+
+/* v1.09.092: the vertical opacity bar looks like the opacity bars in the layers panel: plain sand track, and a navy-ringed circle that fills as the chart gets stronger (empty = faint, full = solid) */
+#mkOp .tr{position:absolute;left:50%;top:38px;bottom:38px;width:8px;margin-left:-4px;border-radius:4px;background:#d8cba8;}
+#mkOp .th{position:absolute;left:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:2.5px solid #1c3d6e;box-sizing:border-box;background:rgba(28,61,110,var(--ta,1));}
+#mkOp .mko-n{position:absolute;left:0;right:0;text-align:center;font:800 9px/1 var(--font-mono);color:#8a7a52;letter-spacing:.04em;border:0;background:none;padding:0;}
+#mkOp .mko-n.t{top:8px;} #mkOp .mko-n.b{bottom:8px;}
+/* v1.09.092: the GPS pill is a little bigger and sits on the same middle line as the settings gear (the middle of the navy bar) */
+html .strip .gps-chip{top:var(--gy,34px) !important;transform:translate(50%,-50%) !important;width:68px !important;min-width:68px !important;max-width:68px !important;height:28px !important;font-size:12.5px !important;line-height:25px !important;border-radius:14px !important;}
+
+/* ── launch card: compact, sits on the live map, map stays visible ── */
+html .disc.lnch{background:rgba(14,35,72,.16) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;align-items:flex-end !important;padding:0 10px calc(env(safe-area-inset-bottom,0px) + 18px) !important;}
+html .disc.lnch .dcard{max-width:360px !important;border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.35);}
+html .disc.lnch .dbanner,html .disc.lnch .prom,html .disc.lnch .dbd .note{display:none !important;}
+html .disc.lnch .dbody{background-image:none;}
+html .disc.lnch .dbd{padding:12px 16px 0 !important;}
+html .disc.lnch .hook{margin:0 0 2px !important;flex-direction:row;justify-content:center;align-items:baseline;gap:10px;}
+html .disc.lnch .hook b{font-size:34px;}
+html .disc.lnch .hook .h1{font-size:13.5px;margin:0;}
+html .disc.lnch .lnch-load.top{margin:0 0 8px !important;font-size:11px;}
+html .disc.lnch .lnch-warn{padding:10px 12px;font-size:12.5px;line-height:1.5;}
+html .disc.lnch .dbtn{padding:10px 16px 14px !important;}
+
+/* ── groups: CHARTS (left) and TOOLS (right): a tab with a chevron on a frame; collapsed = the tab on a small frame ── */
+.mkgrp{display:flex;flex-direction:column;direction:ltr;position:relative;}
+#mkG{align-self:flex-start;align-items:flex-start;} #mkT{align-self:flex-end;align-items:flex-end;}
+.mkgrp .mkg-hd{display:flex;align-items:center;justify-content:center;gap:4px;background:#1c3d6e;color:#fff;font:800 10px/1 var(--font-mono);letter-spacing:.02em;height:46px;width:64px;box-sizing:border-box;padding:0 4px;margin-bottom:-2px;border-radius:11px 11px 0 0;cursor:pointer;position:relative;z-index:1;}
+#mkG .mkg-hd{margin-left:-6px;} #mkT .mkg-hd{margin-right:-6px;}
+.mkgrp .mkg-hd svg{width:17px;height:17px;transform:rotate(90deg);transition:transform .2s;} .mkgrp.col .mkg-hd svg{transform:rotate(-90deg);}
+.mkgrp .mkg-row{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:11px 0 14px;margin:0 -6px;padding-left:6px;padding-right:6px;}
+.mkgrp .mkg-row::before,.mkgrp .mkg-mini::before{content:"";position:absolute;inset:0 -6px 0 -6px;border:2.5px solid #1c3d6e;border-radius:0 0 30px 30px;background:rgba(251,246,232,.55);z-index:-1;}
+.mkgrp .mkg-mini{display:none;position:relative;height:50px;width:52px;align-items:center;justify-content:center;gap:2px;cursor:pointer;}
+.mkgrp .mkg-mini::before{border-radius:0 0 18px 18px;}
+.mkgrp.col .mkg-row{display:none;} .mkgrp.col .mkg-mini{display:flex;}
+.mkgrp .mkg-mini svg{width:30px;height:30px;}
+.mkgrp .mkg-mini svg:not(.fl){fill:none;stroke:#1c3d6e;stroke-width:1.7;stroke-linejoin:round;}
+#app #mbox .mkc .mk-b.ch svg{width:33px;height:33px;}
+#mkL{align-items:flex-start !important;} #mkR{align-items:flex-end !important;}
+#mkOp{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:#fbf6e8 !important;}
+.mk-b.soon{opacity:.45;box-shadow:none;} .mk-b.soon svg{stroke:#6b7485;}
+#fyRng .mk-l{font-size:8px !important;letter-spacing:0 !important;}
+.mkgrp .mkg-row::before{inset:0 !important;}
+.mkgrp .mkg-row{padding-bottom:24px !important;}
+
+#app #mbox .mkc #mkPat svg{width:34px;height:34px;}
+</style>
 </head>
 <body>
 <div id="rotateGuard" role="alertdialog" aria-modal="true" aria-label="נא לסובב את המכשיר למצב אנכי">
@@ -2764,7 +2887,7 @@ html.pm-pill #mbox #fpWrap.op,html.pm-thr #mbox #fpWrap.op{right:100px !importan
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.09.086 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.001 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2807,7 +2930,7 @@ html.pm-pill #mbox #fpWrap.op,html.pm-thr #mbox #fpWrap.op{right:100px !importan
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.09.086 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.001 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -5924,7 +6047,7 @@ function admCopy(){
 // start-up: was the previous session cut off (page killed / reloaded while open) or ended normally?
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.09.086 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.001 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7477,6 +7600,159 @@ function demoTick(){
   setInterval(measure,400); window.addEventListener("resize",measure); window.addEventListener("orientationchange",measure); measure();
   pfSwSync(true);
 })();
+</script>
+<script id="one-mode-layout-js">
+// ═══ v1.10.001: one mode, grouped chart and tool buttons. The real buttons are moved into the new places; their own code still runs. ═══
+(function mockInit(){
+  const $=id=>document.getElementById(id);
+  const mb=$("mbox");
+  if(!mb||typeof MAP==="undefined"||!MAP||!$("lsaBtn")||!$("dkDraw")){ setTimeout(mockInit,300); return; }
+  if(mb.getAttribute("data-mock")) return; mb.setAttribute("data-mock","1");
+
+  // one mode: the app always runs with the flight tools on (GPS starts, Route info works); the mode switch is gone
+  try{ const w=$("mdWash"); if(w) w.style.display="none"; modeSet(true); }catch(_){}
+
+  const mk=(id,lbl,svg,extra)=>{ const b=document.createElement("button"); b.type="button"; b.className="mk-b"+(extra?" "+extra:""); b.id=id; b.innerHTML=svg+'<span class="mk-l">'+lbl+'</span>'; return b; };
+  const SV=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+  const IC_LYR=SV('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/>');
+  // LSA = the sport plane of the NOTAM button, CVFR = a high-wing Cessna from the side, HEL = the helicopter of the NOTAM button
+  const MAPCH='<path d="M2.5 5.5l6.5-2 6 2 6.5-2v15l-6.5 2-6-2-6.5 2z"/><path d="M9 3.5v15M15 5.5v15"/>';
+  const mkIc=(k,i,c)=>'<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><g style="fill:none;stroke:#1c3d6e;stroke-opacity:.3;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round">'+MAPCH+'</g><g style="fill:'+c+';stroke:none" transform="translate(2.4 2.6) scale(.8)">'+i+'</g></svg>';
+  const IC={
+    lsa:mkIc('lsa','<g transform="rotate(-35 12 12)"><rect x="10.5" y="3.5" width="3" height="17.5" rx="1.5"/><rect x="2" y="9" width="20" height="3.6" rx="1.4"/><rect x="7.5" y="18" width="9" height="2.6" rx="1.2"/><rect x="8.5" y="1.6" width="7" height="1.4" rx=".7"/></g>','#8a5a2b'),
+    cvfr:mkIc('cvfr','<rect x="1" y="7.2" width="22" height="1.5" rx=".75"/><rect x="9.4" y="8.4" width="5.2" height="6.2" rx="2.1"/><rect x="11.4" y="3.6" width="1.2" height="4.2" rx=".6"/><path d="M4.4 8.6l.9-.1 4.6 4.6-.6.6z"/><path d="M19.6 8.6l-.9-.1-4.6 4.6.6.6z"/><rect x="7.5" y="11.3" width="9" height=".8" rx=".4"/><path d="M9.6 14.2l.7.5-2.4 2.3-.7-.5z"/><path d="M14.4 14.2l-.7.5 2.4 2.3.7-.5z"/><circle cx="7" cy="17.6" r="1.3"/><circle cx="17" cy="17.6" r="1.3"/><rect x="11.6" y="14.6" width=".8" height="2.4"/><circle cx="12" cy="18" r="1.1"/>','#1f7a3f'),
+    hel:mkIc('hel','<path fill-rule="evenodd" d="M4.5 12.2c0-2.6 2.1-4.3 5-4.3h1.6c2.9 0 5 2 5 4.6v.6c0 1-.8 1.7-1.7 1.7H6.2c-.9 0-1.7-.8-1.7-1.7zM6.3 11.6c.3-1.5 1.4-2.3 2.9-2.3h.6v2.8H6.3z"/><rect x="15.4" y="10.6" width="6.3" height="1.4" rx=".7"/><rect x="20.9" y="7.6" width="1.2" height="4.8" rx=".6"/><rect x="1.5" y="5.2" width="19" height="1.1" rx=".55"/><rect x="9.6" y="5.8" width="1.2" height="2.4"/><rect x="3.5" y="17.6" width="13" height="1.1" rx=".55"/><rect x="6.4" y="14.2" width=".9" height="3.6"/><rect x="13" y="14.2" width=".9" height="3.6"/>','#2a6fc0')
+  };
+
+  // left column: LAYERS, LSA, CVFR, HEL, DRAW, CENTER, NORTH
+  const L=document.createElement("div"); L.id="mkL"; L.className="mkc mb-m";
+  const lyr=mk("mkLyr","LAYERS",IC_LYR); lyr.setAttribute("aria-label","שכבות"); lyr.onclick=()=>gisPanelToggle();
+  L.appendChild(lyr);
+  const CHB={lsa:"lsaBtn",cvfr:"cpCvfr",hel:"cpHel"}, NM={lsa:"LSA",cvfr:"CVFR",hel:"HEL"};
+  const grp=(id,title,key)=>{ const g=document.createElement("div"); g.id=id; g.className="mkgrp";
+    const h=document.createElement("div"); h.className="mkg-hd"; h.innerHTML=title+'<svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="M9 2.5L4.5 7 9 11.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const r=document.createElement("div"); r.className="mkg-row"; const m=document.createElement("div"); m.className="mkg-mini";
+    g.append(h,r,m);
+    const set=c=>{ g.classList.toggle("col",c); try{ localStorage.setItem(key,c?"1":"0"); }catch(_){} if(c) opHide(); };
+    try{ if(localStorage.getItem(key)==="1") g.classList.add("col"); }catch(_){}
+    h.onclick=()=>set(!g.classList.contains("col")); m.onclick=()=>set(false); r.addEventListener("click",e=>{ if(e.target===r) set(true); });
+    return {g,r,m}; };
+  const CG=grp("mkG","CHARTS","mkgc"), G=CG.g, GR=CG.r, GM=CG.m;
+  Object.keys(CHB).forEach(k=>{
+    const b=mk("mkCh_"+k,NM[k],IC[k],"ch"); b.setAttribute("aria-label","מפת "+NM[k]); b.insertAdjacentHTML("beforeend",'<i class="mk-pl">+</i>');
+    b.onclick=()=>{ const o=$(CHB[k]); if(o) o.click(); setTimeout(()=>{ chSync(); if(LSA.k===k) opShow(); else opHide(); },60); };
+    GR.appendChild(b);
+  });
+  L.appendChild(G);
+  // lower left, from the bottom: CENTER level with NOTAM, NORTH, DRAW
+  const B=document.createElement("div"); B.id="mkB"; B.className="mkc mb-m";
+  ["dkDraw","fyNor","fyCen"].forEach(id=>{ const e=$(id); if(e) B.appendChild(e); });
+  mb.appendChild(B);
+  // zoom level under HEL
+  const zl=document.createElement("div"); zl.id="mkZ"; document.body.appendChild(zl);
+  const zf=()=>{ zl.textContent="Z"+String(Math.round(MAP.getZoom())).padStart(2,"0"); }; zf(); MAP.on("zoom zoomend",zf);
+  mb.appendChild(L);
+
+  // right column: COMPASS, DIRECT, RINGS, FULL
+  const R=document.createElement("div"); R.id="mkR"; R.className="mkc mb-m";
+  const TG=grp("mkT","TOOLS","mktc"); R.appendChild($("mbFull")); R.appendChild(TG.g);
+  ["fyCmp","fyRng","fyDir","fyAut"].forEach(id=>{ const e=$(id); if(e) TG.r.appendChild(e); });
+  const PAT=mk("mkPat","PATTERN",SV('<path d="M6.5 6.5h11a4.5 4.5 0 0 1 0 9h-11a4.5 4.5 0 0 1 0-9z" stroke-dasharray="2.2 2"/><path d="M8 11h8" stroke-width="3.4"/><path d="M13 6.5l-2.6-2.4M13 6.5l-2.6 2.4"/>'),"soon"); PAT.setAttribute("aria-label","מעגל תעבורה"); PAT.onclick=()=>gpsNote("Airfield patterns: coming soon."); TG.r.appendChild(PAT);
+  TG.m.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
+  mb.appendChild(R);
+  // without a GPS fix the three flight tools stay in place, greyed out; a tap only says why
+  R.addEventListener("click",e=>{
+    const b=e.target.closest&&e.target.closest(".mk-b"); if(!b||!b.classList.contains("nofix")) return;
+    e.stopPropagation(); e.preventDefault(); gpsNote("Waiting for a GPS fix.");
+  },true);
+
+  // NOTAM popup: LIST and REVIEW sit at its bottom
+  const pill=$("mbPill"), op=$("mpOp");
+  if(op){ const row=document.createElement("div"); row.className="mk-nrow"; row.id="mkNrow"; ["dkList","dkRv"].forEach(id=>{ const e=$(id); if(e) row.appendChild(e); }); op.appendChild(row);
+    row.addEventListener("click",()=>{ setTimeout(()=>{ try{ mbPillClose(); }catch(_){} },10); }); }
+  const fitO=window.mbPillFit;
+  window.mbPillFit=function(){ const p=$("mbPill"), r=$("mkNrow"); if(!p||!r||!p.classList.contains("open")){ return fitO(); }
+    const need=Math.ceil(r.getBoundingClientRect().bottom-p.getBoundingClientRect().top+3); p.style.setProperty("height",need+"px","important"); };
+
+  // the DRAW popup opens beside the button (it used to open above the dock)
+  const ppO=window.ppPlace;
+  window.ppPlace=function(id,btn){
+    if(btn!=="dkDraw") return ppO(id,btn);
+    const p=$(id), b=$(btn), w=$("ppw"); if(!p||!b||!w) return;
+    const wr=w.getBoundingClientRect(), br=b.getBoundingClientRect(); if(!wr.height) return;
+    const ar0=p.querySelector(".pp-arr"); if(ar0){ ar0.style.left=""; ar0.style.transform=""; }
+    const cy=br.top+br.height/2-wr.top, h=p.offsetHeight; let top=Math.max(8,Math.min(cy-30,wr.height-h-8));
+    p.style.top=Math.round(top)+"px"; p.style.left=Math.round(br.right-wr.left+14)+"px";
+    p.style.transformOrigin=(-Math.round(br.width/2+14))+"px "+Math.round(cy-top)+"px";
+    if(ar0) ar0.style.top=(Math.max(30,Math.min(h-30,Math.round(cy-top)))-13)+"px";
+  };
+
+  // the layers panel opens beside the new LAYERS button
+  const lpO=window.lpPlace;
+  window.lpPlace=function(){
+    lpO();
+    const h=$("mbox"), c=$("lpL"), b=$("mkLyr"); if(!h||!c||!b) return;
+    const hr=h.getBoundingClientRect(), r=b.getBoundingClientRect(), top=Math.max(8,Math.round(r.top-hr.top-6));
+    c.style.top=top+"px"; c.style.maxHeight=Math.max(150,Math.min(580,Math.round(hr.height-top-150)))+"px";
+    const ar=$("lpArr"); if(ar) ar.style.top=Math.round(r.top-hr.top+r.height/2-10)+"px";
+  };
+
+  // Route info: full width now, so the numbers may grow larger
+  window.fpFit=function(){ const fp=$("fpIn"); if(!fp||!fp.offsetWidth) return; const rows=[...fp.querySelectorAll(".rw")]; if(!rows.length) return;
+    let f=20; for(;f>11;f-=0.25){ fp.style.setProperty("--vf",f+"px"); const ok=rows.every(r=>{ const v=r.querySelector(".vl"); if(!v) return true; return v.getBoundingClientRect().right<=r.getBoundingClientRect().right+0.5; }); if(ok) break; } };
+  // Route info sits at the bottom: it no longer pushes the columns down
+  window.fpEx=function(){ FP_EX=0; exApply(); };
+  FP_EX=0; exApply();
+
+  // vertical opacity slider
+  const O=document.createElement("div"); O.id="mkOp"; O.className="mb-m";
+  O.innerHTML='<i class="mko-n t">100</i><div class="tr"></div><div class="th"></div><i class="mko-n b">0</i>';
+  mb.appendChild(O);
+  let opT=null;
+  function opPlace(){ const a=document.querySelector("#mkG .mkg-row .mk-b:first-child"), c=document.querySelector("#mkG .mkg-row .mk-b:last-child"); if(!a||!c) return; const hr=mb.getBoundingClientRect(), ar=a.getBoundingClientRect(), cr=c.getBoundingClientRect(); O.style.top=Math.round(ar.top-hr.top)+"px"; O.style.height=Math.round(cr.bottom-ar.top)+"px"; O.style.left=Math.round(ar.right-hr.left+16)+"px"; }
+  function opDraw(){ const s=$("lsaOp"); if(!s) return; const v=+s.value, tr=O.querySelector(".tr"), th=O.querySelector(".th"); const H=tr.offsetHeight; th.style.top=(38+H*(1-v/100))+"px"; th.style.setProperty("--ta",Math.max(.12,v/100).toFixed(2)); }
+  function opShow(){ opPlace(); opDraw(); O.classList.add("show"); clearTimeout(opT); opT=setTimeout(opHide,4000); }
+  function opHide(){ clearTimeout(opT); O.classList.remove("show"); }
+  function opSet(y){ const tr=O.querySelector(".tr").getBoundingClientRect(), v=Math.round(Math.max(0,Math.min(100,(1-(y-tr.top)/tr.height)*100))), s=$("lsaOp"); if(!s) return; s.value=v; s.dispatchEvent(new Event("input",{bubbles:true})); opDraw(); }
+  let drag=false;
+  O.addEventListener("pointerdown",e=>{ drag=true; clearTimeout(opT); try{ O.setPointerCapture(e.pointerId); }catch(_){} opSet(e.clientY); e.preventDefault(); });
+  O.addEventListener("pointermove",e=>{ if(drag) opSet(e.clientY); });
+  const up=()=>{ if(!drag) return; drag=false; clearTimeout(opT); opT=setTimeout(opHide,4000); };
+  O.addEventListener("pointerup",up); O.addEventListener("pointercancel",up);
+  // a touch anywhere else (map, other buttons) closes the slider at once
+  document.addEventListener("pointerdown",e=>{ if(!O.classList.contains("show")) return; const t=e.target; if(t&&t.closest&&(t.closest("#mkOp")||t.closest(".mk-b.ch"))) return; opHide(); },true);
+
+  // keep the new buttons in step with the app
+  function chSync(){
+    Object.keys(CHB).forEach(k=>{ const o=$(CHB[k]), b=$("mkCh_"+k); if(!o||!b) return; b.classList.toggle("on",o.classList.contains("on")); b.classList.toggle("emp",o.classList.contains("emp")); });
+    { const sel=Object.keys(CHB).find(k=>{const o=$(CHB[k]); return o&&o.classList.contains("on");})||"none"; if(GM.dataset.k!==sel){ GM.dataset.k=sel; GM.innerHTML=sel==="none"?SV(MAPCH):IC[sel]; } }
+  }
+  function tick(){
+    chSync();
+    const fix=gpsState()==="fix";
+    ["fyCmp","fyDir","fyRng"].forEach(id=>{ const e=$(id); if(e){ e.classList.toggle("nofix",!fix);  } });
+    lyr.classList.toggle("on",LP_OPEN==="layers");
+    { const sc=document.querySelector("#lpL .lp-sec"); if(sc&&sc.textContent==="CHARTS") sc.textContent="BASE MAP"; }
+    const w=$("fpWrap"); let h=0;
+    if(w&&w.style.display!=="none"&&!w.classList.contains("gone")) h= FPO.open? w.offsetHeight : 32;
+    mb.style.setProperty("--ri-h",h+"px");
+    { const full=document.documentElement.classList.contains("full"), hr=mb.getBoundingClientRect(), g=$("mbGear"), ac=$("alCard"), ch=$("gpsChipF");
+      // settings: in the navy bar normally; in full screen it sits beside the GPS pill at the top, so both columns stay four and four
+      if(g){ if(full&&g.parentNode!==mb) mb.appendChild(g); else if(!full&&g.parentNode===mb) $("app").appendChild(g); }
+      let top0=10;
+      if(full&&ch&&ch.offsetHeight) top0=Math.round(ch.getBoundingClientRect().bottom-hr.top+10);
+      else if(full) top0=Math.round(10+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat"))||0));
+      let col=top0+2;
+      if(ac){ ac.style.setProperty("top",top0+"px","important"); if(AL&&AL.k) col=top0+ac.offsetHeight+14; }
+      mb.style.setProperty("--col-top",col+"px"); }
+    if(O.classList.contains("show")) opPlace();
+    { const m=$("meta"); if(m&&m.offsetHeight){ const r=m.getBoundingClientRect(); zl.style.display="block"; zl.style.left=Math.round(r.left+14)+"px"; zl.style.top=Math.round(r.top+r.height/2)+"px"; } else zl.style.display="none"; }
+  }
+  window.mkOpShow=opShow;
+  setInterval(tick,250); tick();
+  try{ mbSync(); }catch(_){}
+})();
+// the version line says it is a mockup
 </script>
 </body>
 </html>
