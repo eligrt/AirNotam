@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.002 · built by eligrt
+     AirNotam-ISR · v1.10.003 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2860,6 +2860,14 @@ html .disc.lnch .dbtn{padding:10px 16px 14px !important;}
 .mkgrp .mkg-mini svg.fl{width:42px;height:42px;}
 #mkG .mkg-mini svg:not(.fl){width:34px;height:34px;}
 .mkgrp.col .mkg-mini{max-height:58px;}
+
+.mkgrp.col .mkg-row{padding-top:0 !important;padding-bottom:0 !important;}
+html .disc.lnch{background:rgba(14,35,72,.38) !important;align-items:center !important;padding:0 !important;}
+html .disc.lnch .dcard{max-width:290px !important;}
+html .disc.lnch .hook b{font-size:32px !important;}
+html .disc.lnch .lnch-warn{font-size:12px !important;padding:9px 11px !important;line-height:1.45 !important;}
+#mkL,#mkR{transition:opacity .25s ease;}
+body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR{opacity:.25;}
 </style>
 </head>
 <body>
@@ -2897,7 +2905,7 @@ html .disc.lnch .dbtn{padding:10px 16px 14px !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.002 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.003 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2940,7 +2948,7 @@ html .disc.lnch .dbtn{padding:10px 16px 14px !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.002 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.003 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3036,9 +3044,9 @@ html .disc.lnch .dbtn{padding:10px 16px 14px !important;}
         <button type="button" class="mk-b" id="fyCen" style="left:8px" aria-label="מרכז" onclick="flyCenter()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg><span class="mk-l">CENTER</span></button>
         <button type="button" class="mk-b" id="fyNor" style="left:63px" aria-label="צפון" onclick="flyNorth()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 21.5V11l8.8 10.5V11" style="stroke-width:2.3"/><path d="M12 1.6L9 8.2h6z" style="fill:#d23a2a;stroke:#d23a2a;stroke-width:1;stroke-linejoin:round"/></svg><span class="mk-l">NORTH</span></button>
         <i class="mk-sep" style="left:123.75px"></i>
-        <button type="button" class="mk-b" id="fyCmp" style="left:134px" aria-label="מצפן" onclick="flyCompass()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="mk-l">COMPASS</span></button>
+        <button type="button" class="mk-b" id="fyCmp" style="left:134px" aria-label="מצפן" onclick="flyCompass()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2" stroke-width="1.5"/><path d="M12 6.5l2.3 5.5h-4.6z" style="fill:#c8372d;stroke:#c8372d;stroke-width:1"/><path d="M12 17.5l2.3-5.5h-4.6z"/></svg><span class="mk-l">COMPASS</span></button>
         <button type="button" class="mk-b" id="fyDir" style="left:189px" aria-label="ישר ליעד" onclick="flyDirect()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13"/><path d="M12.5 6.5L18 12l-5.5 5.5"/><path d="M20.5 5v14"/></svg><span class="mk-l">DIRECT</span></button>
-        <button type="button" class="mk-b" id="fyRng" style="left:244px" aria-label="טבעות" onclick="flyRings()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="9.5"/></svg><span class="mk-l">RINGS</span></button>
+        <button type="button" class="mk-b" id="fyRng" style="left:244px" aria-label="טבעות" onclick="flyRings()"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M12 8.4l2.5 6.4-2.5-1.4-2.5 1.4z" style="fill:#1c3d6e;stroke:none"/></g><circle cx="12" cy="12" r="5.6" stroke-dasharray="2.2 1.8"/><circle cx="12" cy="12" r="10" stroke-dasharray="2.2 1.8"/></svg><span class="mk-l">RINGS</span></button>
         <i class="mk-sep" style="left:304.75px"></i>
         <button type="button" class="mk-b" id="fyAut" style="left:315px" aria-label="זום אוטומטי" onclick="flyAuto()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg><span class="mk-l">AUTO</span></button>
       </div>
@@ -6056,7 +6064,7 @@ function admCopy(){
 // start-up: was the previous session cut off (page killed / reloaded while open) or ended normally?
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.002 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.003 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7611,7 +7619,7 @@ function demoTick(){
 })();
 </script>
 <script id="one-mode-layout-js">
-// ═══ v1.10.002: one mode, grouped chart and tool buttons. The real buttons are moved into the new places; their own code still runs. ═══
+// ═══ v1.10.003: one mode, grouped chart and tool buttons. The real buttons are moved into the new places; their own code still runs. ═══
 (function mockInit(){
   const $=id=>document.getElementById(id);
   const mb=$("mbox");
