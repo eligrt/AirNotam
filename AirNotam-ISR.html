@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.003 · built by eligrt
+     AirNotam-ISR · v1.10.004 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2861,6 +2861,10 @@ html .disc.lnch .dbtn{padding:10px 16px 14px !important;}
 #mkG .mkg-mini svg:not(.fl){width:34px;height:34px;}
 .mkgrp.col .mkg-mini{max-height:58px;}
 
+.mkgrp .mkg-mini{height:54px;}
+.mkgrp .mkg-mini::before{background:#fbf6e8 !important;}
+#mkT .mkg-mini svg{width:42px;height:42px;stroke-width:1.9;}
+#mkG .mkg-mini svg:not(.fl){width:40px;height:40px;stroke-width:1.9;}
 .mkgrp.col .mkg-row{padding-top:0 !important;padding-bottom:0 !important;}
 html .disc.lnch{background:rgba(14,35,72,.38) !important;align-items:center !important;padding:0 !important;}
 html .disc.lnch .dcard{max-width:290px !important;}
@@ -2905,7 +2909,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR{opacity:.25;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.003 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.004 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2948,7 +2952,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR{opacity:.25;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.003 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.004 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6064,7 +6068,7 @@ function admCopy(){
 // start-up: was the previous session cut off (page killed / reloaded while open) or ended normally?
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.003 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.004 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7619,7 +7623,7 @@ function demoTick(){
 })();
 </script>
 <script id="one-mode-layout-js">
-// ═══ v1.10.003: one mode, grouped chart and tool buttons. The real buttons are moved into the new places; their own code still runs. ═══
+// ═══ v1.10.004: one mode, grouped chart and tool buttons. The real buttons are moved into the new places; their own code still runs. ═══
 (function mockInit(){
   const $=id=>document.getElementById(id);
   const mb=$("mbox");
