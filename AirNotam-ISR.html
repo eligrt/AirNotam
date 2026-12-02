@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.020 · built by eligrt
+     AirNotam-ISR · v1.10.021 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2776,10 +2776,18 @@ html .disc.lnch .dbtn{padding:10px 16px 14px !important;}
 
 .src-st{display:none;margin:2px 4px 4px;font:700 13px var(--font-ui);color:#1c3d6e;}
 .src-st.on{display:block;} .src-st.err{color:#b3261e;}
-#srcBox{display:flex;flex-direction:column;gap:6px;}
+#srcBox{display:flex;flex-direction:column;gap:6px;margin-bottom:6px;}
+#srcPatX{display:none;}#srcPatX.on{display:block;}
+.src-ex{width:100%;height:40px;margin-top:4px;border:1.5px solid #1c3d6e;border-radius:12px;background:#fcf6e8;color:#1c3d6e;font:700 14px var(--font-ui);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;}
+.src-ex svg{width:20px;height:12px;fill:none;stroke:#1c3d6e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;}
+.src-ex.open svg{transform:rotate(180deg);}
+.src-pl{display:none;margin-top:4px;border:1.5px solid #d9cfb8;border-radius:12px;background:#fcf6e8;}
+.src-pl.on{display:block;}
+.src-pl div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;font:600 14px var(--font-ui);color:#1c3d6e;border-top:1px solid #e6ddc6;}
+.src-pl div:first-child{border-top:0;}
+.src-pl b{direction:ltr;unicode-bidi:isolate;} .src-pl span{opacity:.75;direction:ltr;}
 .src-row{min-height:64px;}
 .src-row small.no{color:#a05a2c;}
-.src-soon{opacity:.55;margin-top:6px;}
 .src-bt{display:flex;gap:8px;flex:none;direction:ltr;}
 .src-b{width:44px;height:44px;border-radius:50%;border:1.8px solid #1c3d6e;background:#fcf6e8;display:grid;place-items:center;padding:0;cursor:pointer;}
 .src-b svg{width:24px;height:24px;fill:none;stroke:#1c3d6e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
@@ -2856,7 +2864,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.020 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.021 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2882,7 +2890,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
     <button type="button" class="sp-grip" id="spGrip" aria-label="סגור"><i></i><em class="cg-x"><b>×</b>סגור</em></button>
     <div class="sp-body"><div class="sp-ttl" id="setTtl">הגדרות</div>
       <div class="sp-grp g1">נתונים</div>
-      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">נבדק לאחרונה: <span class="rtime" id="refreshTime">--:--</span> · נתוני הבסיס מ-<span class="rtime" id="dataTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div id="srcBox"></div><div class="sp-row sp-irow sp-static src-soon" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה (Pattern)</b><small>יתווסף בקרוב</small></span></div>
+      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">נבדק לאחרונה: <span class="rtime" id="refreshTime">--:--</span> · נתוני הבסיס מ-<span class="rtime" id="dataTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div id="srcBox"></div><div class="sp-row sp-irow sp-static src-row" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה (Pattern)</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div>
       <div class="sp-grp">המטוס שלי</div>
       <div class="sp-two">
       <div class="sp-row sp-irow sp-static" id="rteSpdBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sp-tx"><b>מהירות שיוט</b><small id="spdSm" data-ok="לחישוב זמן הטיסה">לחישוב זמן הטיסה</small></span><div class="sp-num"><input type="text" inputmode="decimal" id="spdIn" aria-label="מהירות שיוט" placeholder="--"><div class="sl" id="uSpd" role="switch" aria-checked="false" tabindex="0" aria-label="יחידת מהירות: קשר או מייל לשעה"><em class="e0">KT</em><i></i><em class="e1">MPH</em></div></div></div>
@@ -2899,7 +2907,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.020 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.021 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -5785,7 +5793,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.020 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.021 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7258,7 +7266,7 @@ function demoTick(){
   const R=document.createElement("div"); R.id="mkR"; R.className="mkc mb-m";
   const TG=grp("mkT","TOOLS","mktc"); R.appendChild($("mbFull")); R.appendChild(TG.g);
   ["fyCmp","fyRng","fyDir","fyAut"].forEach(id=>{ const e=$(id); if(e) TG.r.appendChild(e); });
-  const PAT=mk("mkPat","PATTERN",SV('<g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:#1c3d6e;stroke:none"/><path d="M4.2 18.5H19.8" style="stroke:#fbf6e8;stroke-width:.8;stroke-dasharray:1.5 1.3;stroke-linecap:butt"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/></g>'),"soon"); PAT.setAttribute("aria-label","מעגל תעבורה"); PAT.onclick=()=>gpsNote("Airfield patterns: coming soon."); TG.r.appendChild(PAT);
+  const PAT=mk("mkPat","PATTERN",SV('<g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:#1c3d6e;stroke:none"/><path d="M4.2 18.5H19.8" style="stroke:#fbf6e8;stroke-width:.8;stroke-dasharray:1.5 1.3;stroke-linecap:butt"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/></g>')); PAT.setAttribute("aria-label","מעגל תעבורה"); TG.r.appendChild(PAT);
   TG.m.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
   mb.appendChild(R);
   R.addEventListener("click",e=>{
@@ -7388,6 +7396,97 @@ function demoTick(){
   });
   const old=window.lsaStatus; window.lsaStatus=function(t,err,ms){ old(t,err,ms); const s=$("srcSt"); if(!s) return; s.textContent=t||""; s.classList.toggle("on",!!t); s.classList.toggle("err",!!err); clearTimeout(s._t); if(t&&ms) s._t=setTimeout(()=>{ s.classList.remove("on"); },ms); };
   setInterval(sync,300); sync();
+})();
+
+(function(){
+  const $=id=>document.getElementById(id); if(!$("srcPat")||!$("mkPat")) return;
+  const DBN="airnotam_pattern", ST="p", INFO="airnotam_pattern_info", ONK="airnotam_pattern_on", MINZ=11;
+  const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg>';
+  const ADD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M13 3l5 5v3"/><circle cx="17" cy="17" r="4.5"/><path d="M17 14.8v4.4M14.8 17h4.4"/></svg>';
+  const DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+  const CHV='<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M5 2l7 7 7-7"/></svg>';
+  let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.open(DBN,1); r.onupgradeneeded=()=>r.result.createObjectStore(ST); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }));
+  const dbop=(mode,f)=>db().then(d=>new Promise((res,rej)=>{ const t=d.transaction(ST,mode); const q=f(t.objectStore(ST)); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }));
+  const getInfo=()=>{ try{ const i=JSON.parse(localStorage.getItem(INFO)); return i&&i.fields&&i.fields.length?i:null; }catch(_){ return null; } };
+  const fmt=d=>{ const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||""); return m?m[3]+"."+m[2]+"."+m[1]:(d||""); };
+  let on=false; try{ on=localStorage.getItem(ONK)==="1"; }catch(_){}
+  let layers=[], urls=[];
+  if(!MAP.getPane("pat_pane")){ const pn=MAP.createPane("pat_pane"); pn.style.zIndex=345; pn.style.pointerEvents="none"; }
+  function clearLayers(){ layers.forEach(l=>MAP.removeLayer(l)); layers=[]; urls.forEach(u=>URL.revokeObjectURL(u)); urls=[]; }
+  let tok=0;
+  async function draw(){
+    const my=++tok, info=getInfo(), want=on&&info&&MAP.getZoom()>=MINZ;
+    if(!want){ clearLayers(); return; }
+    if(layers.length) return;
+    for(const f of info.fields){
+      let rec=null; try{ rec=await dbop("readonly",s=>s.get(f.icao)); }catch(_){}
+      if(my!==tok) return; if(!rec||!rec.blob) continue;
+      const u=URL.createObjectURL(rec.blob); urls.push(u);
+      layers.push(L.imageOverlay(u,f.bounds,{pane:"pat_pane",opacity:.92,interactive:false}).addTo(MAP));
+    }
+  }
+  function paint(){ $("mkPat").classList.toggle("on",on); }
+  paint(); draw(); MAP.on("zoomend",draw);
+  $("mkPat").onclick=()=>{
+    const info=getInfo();
+    if(!info){ gpsNote("No Pattern pages yet. Load them in Settings, under Source data."); return; }
+    on=!on; try{ localStorage.setItem(ONK,on?"1":"0"); }catch(_){} paint(); draw();
+    if(on&&MAP.getZoom()<MINZ) gpsNote("Zoom in close to an airfield to see its Pattern page.");
+  };
+  const row=$("srcPat"), X=$("srcPatX"), sm=row.querySelector("small"), bt=row.querySelector(".src-bt");
+  X.innerHTML='<button type="button" class="src-ex"></button><div class="src-pl"></div>';
+  const ex=X.querySelector(".src-ex"), pl=X.querySelector(".src-pl"); let open=false, busy=false, sig="";
+  function sync(force){
+    const info=getInfo(), s=JSON.stringify(info)+open+busy; if(s===sig&&!force) return; sig=s;
+    const n=info?info.fields.length:0;
+    sm.className=n?"":"no"; sm.textContent=n?(n+" שדות, עודכן ל-AIP "+fmt(info.fields.map(f=>f.date).sort().slice(-1)[0])):"לא נטען";
+    row.classList.toggle("busy",busy);
+    bt.innerHTML=n?'<button type="button" class="src-b" data-a="rep" aria-label="החלף תרשימי הקפה">'+UP+'</button><button type="button" class="src-b del" data-a="del" aria-label="מחק תרשימי הקפה">'+DEL+'</button>'
+                  :'<button type="button" class="src-b go" data-a="load">'+ADD+'<span>טען</span></button>';
+    X.classList.toggle("on",n>0);
+    ex.classList.toggle("open",open); ex.innerHTML=CHV+'<span>'+(open?"הסתר רשימה":"הצג "+n+" שדות")+'</span>';
+    pl.classList.toggle("on",open&&n>0);
+    pl.innerHTML=n?info.fields.slice().sort((a,b)=>a.icao<b.icao?-1:1).map(f=>'<div><b>'+f.icao+' '+f.name+'</b><span>AIP '+fmt(f.date)+(f.ver?' ('+f.ver+')':'')+'</span></div>').join(""):"";
+  }
+  ex.onclick=()=>{ open=!open; sync(); };
+  const fi=document.createElement("input"); fi.type="file"; fi.accept=".zip,application/zip,application/x-zip-compressed"; fi.style.display="none"; document.body.appendChild(fi);
+  async function load(f){
+    busy=true; sync(); lsaStatus("קורא את הקובץ...");
+    try{
+      const ents=await lsaReadZip(f);
+      if(ents.some(e=>e.method!==0)) throw new Error("compressed zip");
+      const ie=ents.find(e=>/(^|\/)pattern-info\.json$/i.test(e.name)); if(!ie) throw new Error("not pattern");
+      const man=JSON.parse(new TextDecoder().decode(await lsaReadEntry(f,ie))); const fl=(man.fields||[]).filter(x=>x&&x.icao&&x.file&&x.bounds);
+      if(!fl.length) throw new Error("not pattern");
+      const recs=[]; let i=0;
+      for(const x of fl){
+        const e=ents.find(q=>q.name.split("/").pop()===x.file); if(!e) continue;
+        recs.push([x.icao,{blob:new Blob([await lsaReadEntry(f,e)],{type:"image/webp"})}]);
+        lsaStatus("טוען "+Math.round(++i/fl.length*100)+"%...");
+      }
+      if(!recs.length) throw new Error("not pattern");
+      const keep=new Set(recs.map(r=>r[0]));
+      await dbop("readwrite",s=>{ s.clear(); recs.forEach(r=>s.put(r[1],r[0])); });
+      localStorage.setItem(INFO,JSON.stringify({v:String(man.zip_version||"1"),fields:fl.filter(x=>keep.has(x.icao)).map(x=>({icao:x.icao,name:String(x.name||x.icao),date:String(x.date||""),ver:x.amendment?String(x.amendment):"",bounds:x.bounds}))}));
+      alog("pattern zip imported: "+recs.length+" airfields");
+      clearLayers(); busy=false; on=true; try{ localStorage.setItem(ONK,"1"); }catch(_){} paint(); draw(); sync(true); lsaStatus("מוכן, נשמר רק במכשיר שלך",false,2500);
+    }catch(e){
+      busy=false; alog("pattern zip import FAILED "+(e&&e.message)); sync(true);
+      lsaStatus(e&&e.message==="compressed zip"?"הקובץ דחוס, שמור אותו בלי דחיסה":(e&&e.message==="not pattern"?"זה לא קובץ תרשימי הקפה":"לא נטען, נסה שוב"),true);
+    }
+  }
+  fi.addEventListener("change",()=>{ const f=fi.files&&fi.files[0]; if(f) load(f); fi.value=""; });
+  row.addEventListener("click",async e=>{
+    const b=e.target.closest&&e.target.closest(".src-b"); if(!b||busy||LSA.busy) return;
+    if(b.dataset.a==="load"||b.dataset.a==="rep"){ lsaStatus("בחר את קובץ ה-zip של תרשימי ההקפה"); fi.value=""; fi.click(); }
+    else if(b.dataset.a==="del"){
+      const ok=await appConfirm({title:"למחוק את תרשימי ההקפה?",text:"הקבצים יימחקו מהמכשיר. אפשר לטעון אותם שוב בכל עת.",ok:"מחק"}); if(!ok) return;
+      try{ await dbop("readwrite",s=>s.clear()); }catch(_){}
+      try{ localStorage.removeItem(INFO); }catch(_){}
+      on=false; try{ localStorage.setItem(ONK,"0"); }catch(_){} paint(); clearLayers(); open=false; alog("pattern deleted from device"); sync(true);
+    }
+  });
+  setInterval(()=>{ const sp=$("setp"); if(sp&&sp.classList.contains("show")) sync(); },300); sync(true);
 })();
 </script>
 </body>
