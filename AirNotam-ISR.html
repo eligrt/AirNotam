@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.023 · built by eligrt
+     AirNotam-ISR · v1.10.024 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2786,9 +2786,10 @@ img.pat-img{box-sizing:border-box;border:2.5px solid #1c3d6e;border-radius:10px;
 .src-ex{flex:none;width:100%;height:42px;border:0;border-top:1px solid #e9dfc6;background:#f7efdc;color:#1c3d6e;font:700 14px var(--font-ui);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;}
 .src-ex svg{width:20px;height:12px;fill:none;stroke:#1c3d6e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;}
 .src-ex.open svg{transform:rotate(180deg);}
-.src-pl div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px;border-top:1px solid #efe6cf;font:600 14px var(--font-ui);color:#1c3d6e;}
-.src-pl b{direction:ltr;unicode-bidi:isolate;display:flex;gap:8px;align-items:center;font-weight:700;} .src-pl em{font-style:normal;opacity:.75;direction:ltr;font-weight:500;}
-.src-pl i{font-style:normal;background:#1c3d6e;color:#fff;border-radius:6px;padding:2px 7px;font:700 12px var(--font-ui);letter-spacing:.5px;}
+.src-pl div{display:flex;align-items:center;padding:12px 16px;border-top:1px solid #e9dfc6;color:#1c3d6e;}
+.src-pl .n{flex:1;font:700 16px var(--font-ui);}
+.src-pl .c{width:58px;text-align:center;direction:ltr;font:600 13px ui-monospace,Menlo,monospace;color:#8a7a52;letter-spacing:1px;}
+.src-pl .d{width:92px;text-align:left;direction:ltr;font:500 14px var(--font-ui);color:#5b6577;}
 .src-row{min-height:64px;}
 .src-row small.no{color:#a05a2c;}
 .src-bt{display:flex;gap:8px;flex:none;direction:ltr;}
@@ -2867,7 +2868,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.023 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.024 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2910,7 +2911,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.023 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.024 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -5796,7 +5797,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.023 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.024 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7452,9 +7453,9 @@ function demoTick(){
     bt.innerHTML=n?'<button type="button" class="src-b" data-a="rep" aria-label="החלף תרשימי הקפה">'+UP+'</button><button type="button" class="src-b del" data-a="del" aria-label="מחק תרשימי הקפה">'+DEL+'</button>'
                   :'<button type="button" class="src-b go" data-a="load">'+ADD+'<span>טען</span></button>';
     X.classList.toggle("on",n>0);
-    const all=n?info.fields.slice().sort((a,b)=>a.icao<b.icao?-1:1):[], shown=open?all:all.slice(0,4);
-    ex.style.display=n>4?"flex":"none"; ex.classList.toggle("open",open); ex.innerHTML=CHV+'<span>'+(open?"הסתר רשימה":"הצג עוד "+(n-4)+" שדות")+'</span>';
-    pl.innerHTML=shown.map(f=>'<div><b><i>'+f.icao+'</i>'+f.name+'</b><em>'+fmt(f.date)+'</em></div>').join("");
+    const nm=f=>f.he||f.name, all=n?info.fields.slice().sort((a,b)=>nm(a).localeCompare(nm(b),"he")):[], shown=open?all:[];
+    ex.style.display=n?"flex":"none"; ex.classList.toggle("open",open); ex.innerHTML=CHV+'<span>'+(open?"הסתר רשימה":"הצג "+n+" שדות")+'</span>';
+    pl.innerHTML=shown.map(f=>'<div><span class="n">'+nm(f)+'</span><span class="c">'+f.icao+'</span><span class="d">'+fmt(f.date)+'</span></div>').join("");
   }
   ex.onclick=()=>{ open=!open; sync(); };
   const fi=document.createElement("input"); fi.type="file"; fi.accept=".zip,application/zip,application/x-zip-compressed"; fi.style.display="none"; document.body.appendChild(fi);
@@ -7475,7 +7476,7 @@ function demoTick(){
       if(!recs.length) throw new Error("not pattern");
       const keep=new Set(recs.map(r=>r[0]));
       await dbop("readwrite",s=>{ s.clear(); recs.forEach(r=>s.put(r[1],r[0])); });
-      localStorage.setItem(INFO,JSON.stringify({v:String(man.zip_version||"1"),fields:fl.filter(x=>keep.has(x.icao)).map(x=>({icao:x.icao,name:String(x.name||x.icao),date:String(x.date||""),ver:x.amendment?String(x.amendment):"",bounds:x.bounds,rot:Number(x.rot)||0}))}));
+      localStorage.setItem(INFO,JSON.stringify({v:String(man.zip_version||"1"),fields:fl.filter(x=>keep.has(x.icao)).map(x=>({icao:x.icao,name:String(x.name||x.icao),he:String(x.name_he||""),date:String(x.date||""),ver:x.amendment?String(x.amendment):"",bounds:x.bounds,rot:Number(x.rot)||0}))}));
       alog("pattern zip imported: "+recs.length+" airfields");
       clearLayers(); busy=false; on=true; try{ localStorage.setItem(ONK,"1"); }catch(_){} paint(); draw(); sync(true); lsaStatus("מוכן, נשמר רק במכשיר שלך",false,2500);
     }catch(e){
