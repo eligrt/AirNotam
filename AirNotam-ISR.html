@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.018 · built by eligrt
+     AirNotam-ISR · v1.10.019 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1583,14 +1583,14 @@ body.lv #list{padding-top:62px;}
 .lp-bo.on{background:var(--gold-lite);color:var(--ink-dark);}
 .lp-bo .lp-bsw{width:100%;height:54px;border-radius:10px;border-width:1px;margin-bottom:3px;}
 .lp-bo.on .lp-bsw{border:3px solid #44505c;}
-.lp-lks{width:216px;display:flex;justify-content:center;gap:8px;align-items:center;font-size:12.5px;color:var(--ink);direction:rtl;flex:none;}
-.lp-lk{background:rgba(251,246,232,.96) !important;border-radius:14px;font-size:12.5px;color:var(--ink);text-decoration:underline dashed;text-underline-offset:3px;padding:0 12px !important;min-height:36px;display:flex;align-items:center;box-shadow:0 1px 4px rgba(14,35,72,.25);}
+
+
 .lp-st{display:none;width:216px;box-sizing:border-box;background:rgba(251,246,232,.96);border:1px solid var(--ink);border-radius:14px;padding:5px 11px;font-size:12px;color:var(--ink);text-align:center;direction:rtl;flex:none;box-shadow:0 1px 4px rgba(14,35,72,.25);}
 .lp-st.er,.lp-st.lsa-err{color:#b00020;font-weight:700;}
 
 
 
-#lpC,#lpC .lp-row,#lpC .lp-pill,#lpC .lp-st,#lpC .lp-lks{width:236px;}
+#lpC,#lpC .lp-row,#lpC .lp-pill,#lpC .lp-st{width:236px;}
 .lp-pill{box-sizing:border-box;height:44px;display:flex;align-items:center;gap:3px;padding:0 10px 0 3px;background:rgba(251,246,232,.96);border:3px solid #1c3d6e;border-radius:24px;box-shadow:0 1px 5px rgba(14,35,72,.3);color:var(--ink);flex:none;--pc:#1c3d6e;}
 .lp-pill.dim .lp-rs{opacity:.45;}
 .lp-pill .lp-rs{margin:0 0 0 4px;}
@@ -2147,7 +2147,7 @@ body.lv #list{padding-bottom:86px;}
 
 .lcur .lp-sec{font:700 10px var(--font-mono);letter-spacing:.12em;color:#8a7a52;direction:ltr;text-align:left;margin:2px 0 6px;}
 .lcur .lp-chw{display:flex;flex-direction:column;gap:8px;margin-bottom:2px;}
-.lcur .lp-chw .lp-row,.lcur .lp-chw .lp-pill,.lcur .lp-chw .lp-st,.lcur .lp-chw .lp-lks{width:100% !important;}
+.lcur .lp-chw .lp-row,.lcur .lp-chw .lp-pill,.lcur .lp-chw .lp-st{width:100% !important;}
 .lcur .lp-chw .lp-st{margin:0;}
 .lcur .lp-chw .lp-bp{height:auto !important;min-height:50px;flex-wrap:wrap;padding:10px 14px !important;border:2px solid #1c3d6e;border-radius:25px;background:#fff;box-shadow:none;position:relative;}
 .lcur .lp-chw .lp-bp.open{background:#dfe8f6;}
@@ -2774,6 +2774,20 @@ html .disc.lnch .dbtn{padding:10px 16px 14px !important;}
 
 
 
+.src-st{display:none;margin:2px 4px 4px;font:700 13px var(--font-ui);color:#1c3d6e;}
+.src-st.on{display:block;} .src-st.err{color:#b3261e;}
+#srcBox{display:flex;flex-direction:column;gap:6px;}
+.src-row{min-height:64px;}
+.src-row small.no{color:#a05a2c;}
+.src-soon{opacity:.55;margin-top:6px;}
+.src-bt{display:flex;gap:8px;flex:none;direction:ltr;}
+.src-b{width:44px;height:44px;border-radius:50%;border:1.8px solid #1c3d6e;background:#fcf6e8;display:grid;place-items:center;padding:0;cursor:pointer;}
+.src-b svg{width:24px;height:24px;fill:none;stroke:#1c3d6e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.src-b.del{border-color:#b3382c;} .src-b.del svg{stroke:#b3382c;}
+.src-b.go{width:auto;border-radius:22px;padding:0 14px;gap:7px;background:#1c3d6e;border-color:#1c3d6e;color:#fff;font:700 15px var(--font-ui);display:flex;align-items:center;height:44px;}
+.src-b.go svg{stroke:#fff;width:22px;height:22px;}
+.src-row.busy .src-b{opacity:.4;pointer-events:none;}
+
 
 .mkgrp .mkg-mini::before{background:#fbf6e8 !important;}
 
@@ -2842,7 +2856,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.018 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.019 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2868,7 +2882,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
     <button type="button" class="sp-grip" id="spGrip" aria-label="סגור"><i></i><em class="cg-x"><b>×</b>סגור</em></button>
     <div class="sp-body"><div class="sp-ttl" id="setTtl">הגדרות</div>
       <div class="sp-grp g1">נתונים</div>
-      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">נבדק לאחרונה: <span class="rtime" id="refreshTime">--:--</span> · נתוני הבסיס מ-<span class="rtime" id="dataTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button>
+      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">נבדק לאחרונה: <span class="rtime" id="refreshTime">--:--</span> · נתוני הבסיס מ-<span class="rtime" id="dataTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div id="srcBox"></div><div class="sp-row sp-irow sp-static src-soon" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה (Pattern)</b><small>יתווסף בקרוב</small></span></div>
       <div class="sp-grp">המטוס שלי</div>
       <div class="sp-two">
       <div class="sp-row sp-irow sp-static" id="rteSpdBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sp-tx"><b>מהירות שיוט</b><small id="spdSm" data-ok="לחישוב זמן הטיסה">לחישוב זמן הטיסה</small></span><div class="sp-num"><input type="text" inputmode="decimal" id="spdIn" aria-label="מהירות שיוט" placeholder="--"><div class="sl" id="uSpd" role="switch" aria-checked="false" tabindex="0" aria-label="יחידת מהירות: קשר או מייל לשעה"><em class="e0">KT</em><i></i><em class="e1">MPH</em></div></div></div>
@@ -2885,7 +2899,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.018 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.019 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -5043,6 +5057,8 @@ async function lsaImport(file,k){
   const tiles=entries.filter(e=>/(^|\/)(\d+)\/(\d+)\/(\d+)\.webp$/i.test(e.name));
   if(!tiles.length) throw new Error("no tiles");
   if(tiles.some(e=>e.method!==0)) throw new Error("compressed zip");
+  let chInfo=null; const ie=entries.find(e=>/(^|\/)chart-info\.json$/i.test(e.name)&&e.method===0);
+  if(ie){ try{ chInfo=JSON.parse(new TextDecoder().decode(await lsaReadEntry(file,ie))); }catch(_){} }
   if(LSA.replacing) await lsaClear(k);   // the new file is checked: now the old copy can go
   for(let i=0;i<tiles.length;i+=60){
     const part=tiles.slice(i,i+60);
@@ -5050,6 +5066,7 @@ async function lsaImport(file,k){
     await lsaPutMany(items);
     lsaStatus("טוען "+Math.min(100,Math.round((i+60)/tiles.length*100))+"%...");
   }
+  try{ if(chInfo&&chInfo.date) localStorage.setItem("airnotam_chart_info_"+k,JSON.stringify({date:String(chInfo.date),ver:chInfo.ver?String(chInfo.ver):""})); else localStorage.removeItem("airnotam_chart_info_"+k); }catch(_){}
   return tiles.length;
 }
 function lsaStatus(t,err,ms){
@@ -5336,7 +5353,7 @@ function gisPanel(){
       +'<svg class="lp-bi" viewBox="0 0 24 24" aria-hidden="true"><g class="a"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></g><g class="b"><path d="M6 6l12 12M18 6L6 18"/></g></svg><div class="lp-bpop" id="cpPop">'+bo+'</div></div>'
     +'<div class="lp-pill" id="cpOp"><button type="button" class="lp-ck emp" id="lsaBtn">LSA</button><button type="button" class="lp-ck emp" id="cpCvfr">CVFR</button><button type="button" class="lp-ck emp" id="cpHel">HEL</button>'
       +'<input type="range" class="lp-rs" id="lsaOp" min="0" max="100" value="100" data-rgb="28,61,110" aria-label="שקיפות המפה"><span id="lsaOpv" hidden></span>'+icMap+'</div>'
-    +'<div class="lp-lks" id="cpLinks"><button type="button" class="lp-lk" id="lsaRe">החלף LSA</button><button type="button" class="lp-lk" id="lsaDel">מחק LSA</button></div>'
+    
     +'<div class="lp-st" id="lsaSt"></div><div class="lp-st" id="lpSt"></div></div>';
   host.insertAdjacentHTML("beforeend",lay+cha);
   RT_IDS.forEach(id=>{ const o=lpEl("lp_o_"+id);
@@ -5768,7 +5785,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.018 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.019 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7333,6 +7350,45 @@ function demoTick(){
     if(open&&!t.classList.contains("col")&&!was){ was=true; t.classList.add("col"); }
     else if(!open&&was){ was=false; t.classList.remove("col"); } }
   setInterval(chk,150); })();
+
+(function(){
+  const $=id=>document.getElementById(id), box=$("srcBox"); if(!box) return;
+  const MAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>';
+  const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg>';
+  const ADD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M13 3l5 5v3"/><circle cx="17" cy="17" r="4.5"/><path d="M17 14.8v4.4M14.8 17h4.4"/></svg>';
+  const DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+  const NAMES={lsa:"מפת LSA",cvfr:"מפת CVFR",hel:"מפת HEL"};
+  const info=k=>{ try{ return JSON.parse(localStorage.getItem("airnotam_chart_info_"+k)); }catch(_){ return null; } };
+  ["lsa","cvfr","hel"].forEach(k=>{
+    const r=document.createElement("div"); r.className="sp-row sp-irow sp-static src-row"; r.id="srcR_"+k;
+    r.innerHTML='<span class="sp-ic">'+MAP+'</span><span class="sp-tx"><b>'+NAMES[k]+'</b><small></small></span><span class="src-bt"></span>';
+    box.appendChild(r);
+  });
+  let sig="";
+  function sync(){
+    const sp=$("setp"); if(!sp||!sp.classList.contains("show")) return;
+    const busy=!!LSA.busy; const s=["lsa","cvfr","hel"].map(k=>CH[k].stored>0?(info(k)?JSON.stringify(info(k)):"1"):"0").join("|")+busy; if(s===sig) return; sig=s;
+    ["lsa","cvfr","hel"].forEach(k=>{
+      const r=$("srcR_"+k), sm=r.querySelector("small"), bt=r.querySelector(".src-bt"), loaded=CH[k].stored>0, i=info(k);
+      sm.className=loaded?"":"no"; sm.textContent=loaded?(i&&i.date?"עודכנה ל-AIP "+i.date:"נטענה"):"לא נטען";
+      r.classList.toggle("busy",busy);
+      bt.innerHTML=loaded?'<button type="button" class="src-b" data-a="rep" aria-label="החלף '+NAMES[k]+'">'+UP+'</button><button type="button" class="src-b del" data-a="del" aria-label="מחק '+NAMES[k]+'">'+DEL+'</button>'
+                         :'<button type="button" class="src-b go" data-a="load">'+ADD+'<span>טען</span></button>';
+    });
+  }
+  box.addEventListener("click",async e=>{
+    const b=e.target.closest&&e.target.closest(".src-b"); if(!b||LSA.busy) return;
+    const k=b.closest(".src-row").id.slice(5), a=b.dataset.a;
+    if(a==="load") lsaPick(k,false);
+    else if(a==="rep") lsaPick(k,true);
+    else if(a==="del"){
+      const ok=await appConfirm({title:"למחוק את "+NAMES[k]+"?",text:"הקובץ יימחק מהמכשיר. אפשר לטעון אותו שוב בכל עת.",ok:"מחק"}); if(!ok) return;
+      await lsaClear(k); CH[k].stored=0; try{ localStorage.removeItem("airnotam_chart_info_"+k); }catch(_){} chApply(k); lsaAfterDelete(k); alog("chart "+k+" deleted from device"); sig="";
+    }
+  });
+  const old=window.lsaStatus; window.lsaStatus=function(t,err,ms){ old(t,err,ms); const s=$("srcSt"); if(!s) return; s.textContent=t||""; s.classList.toggle("on",!!t); s.classList.toggle("err",!!err); clearTimeout(s._t); if(t&&ms) s._t=setTimeout(()=>{ s.classList.remove("on"); },ms); };
+  setInterval(sync,300); sync();
+})();
 </script>
 </body>
 </html>
