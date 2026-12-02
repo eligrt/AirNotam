@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.024 · built by eligrt
+     AirNotam-ISR · v1.10.026 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2868,7 +2868,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.024 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.026 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2911,7 +2911,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.024 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.026 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3008,7 +3008,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
         <button type="button" class="mk-b" id="fyDir" style="left:189px" aria-label="ישר ליעד" onclick="flyDirect()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13"/><path d="M12.5 6.5L18 12l-5.5 5.5"/><path d="M20.5 5v14"/></svg><span class="mk-l">DIRECT</span></button>
         <button type="button" class="mk-b" id="fyRng" style="left:244px" aria-label="טבעות" onclick="flyRings()"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M12 8.4l2.5 6.4-2.5-1.4-2.5 1.4z" style="fill:#1c3d6e;stroke:none"/></g><circle cx="12" cy="12" r="5.6" stroke-dasharray="2.2 1.8"/><circle cx="12" cy="12" r="10" stroke-dasharray="2.2 1.8"/></svg><span class="mk-l">RINGS</span></button>
         <i class="mk-sep" style="left:304.75px"></i>
-        <button type="button" class="mk-b" id="fyAut" style="left:315px" aria-label="זום אוטומטי" onclick="flyAuto()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg><span class="mk-l">AUTO</span></button>
+        <button type="button" class="mk-b" id="fyAut" style="left:315px;opacity:.35" aria-label="זום אוטומטי" aria-disabled="true" tabindex="-1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg><span class="mk-l">AUTO</span></button>
       </div>
       <button type="button" class="gps-chip gps-f" id="gpsChipF" onclick="gpsTap()"><i></i><span>GPS</span></button>
       <i id="mbProbe" style="position:absolute;left:0;bottom:var(--dkb);width:1px;height:0;pointer-events:none"></i>
@@ -5797,7 +5797,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.024 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.026 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -6922,44 +6922,6 @@ function symSet(k){
   symSet(SYMK);
 })();
 
-const AZ={on:false,zv:null,ri:-1,t:0,own:false};
-try{ AZ.on=localStorage.getItem("fy_az")==="1"; }catch(_){}
-const AZ_ROWS=[{f:8.5,w:16},{f:4.7,w:10},{f:3,w:6},{f:0,w:4}];   // from this distance (NM) to the point, the screen shows this many NM across
-function azUi(){ const b=document.getElementById("fyAut"); if(!b) return; b.classList.toggle("on",AZ.on); b.removeAttribute("aria-disabled"); b.removeAttribute("tabindex"); }
-function azSnap(on){ try{ MAP.options.zoomSnap= on? 0 : 1; }catch(_){} }
-function flyAuto(){
-  AZ.on=!AZ.on; try{ localStorage.setItem("fy_az",AZ.on?"1":"0"); }catch(_){}
-  AZ.zv=null; AZ.ri=-1; azSnap(AZ.on); azUi();
-  if(AZ.on){ if(!FLW){ FLW=true; flyRefresh(); } }
-}
-function azPoint(){   // what AUTO zoom follows: the DIRECT point if there is one, otherwise the next waypoint of the route
-  if(DIR.on&&DIR.tgt) return {lat:DIR.tgt.lat,lon:DIR.tgt.lon};
-  if(typeof ROUTE!=="undefined"&&ROUTE.length>=2&&NXT.i!=null&&NXT.i<ROUTE.length) return {lat:ROUTE[NXT.i][0],lon:ROUTE[NXT.i][1]};
-  return null;
-}
-function azTarget(){
-  const P=GP.pos, T=azPoint(), d=Math.hypot((T.lat-P.lat)*60,(T.lon-P.lon)*60*Math.cos(P.lat*Math.PI/180));
-  if(AZ.ri<0){ AZ.ri=0; while(AZ.ri<3&&d<AZ_ROWS[AZ.ri].f) AZ.ri++; }
-  while(AZ.ri<3&&d<AZ_ROWS[AZ.ri].f*0.93) AZ.ri++;
-  while(AZ.ri>0&&d>=AZ_ROWS[AZ.ri-1].f*1.07) AZ.ri--;
-  const W=Math.max(AZ_ROWS[AZ.ri].w, d/0.42), VWd=document.getElementById("mbox").clientWidth||390;
-  const k=Math.cos(P.lat*Math.PI/180)*40075016.686/(256*1852), z=Math.log2(VWd/W*k);
-  return Math.max(MAP.getMinZoom(),Math.min(Math.min(MAP.getMaxZoom(),14),z));
-}
-function azTick(){
-  const now=performance.now(), dt=Math.min(0.2,(now-AZ.t)/1000||0.05); AZ.t=now;
-  if(!AZ.on||!modeIsFly()||!FLW||!GP.pos||Date.now()-GP.pos.t>12000||!azPoint()||typeof MAP==="undefined"||!MAP){ AZ.zv=null; AZ.ri=-1; return; }
-  const zc=MAP.getZoom(); if(AZ.zv===null||Math.abs(AZ.zv-zc)>0.3) AZ.zv=zc;
-  const zt=azTarget(), st=(zt-AZ.zv)*(1-Math.exp(-dt/1.2)), mx=0.5*dt; AZ.zv+=Math.max(-mx,Math.min(mx,st));
-  if(Math.abs(AZ.zv-zc)<0.003) return;
-  AZ.own=true; try{ azSnap(true); flyFollow(AZ.zv); }finally{ AZ.own=false; }
-}
-setInterval(azTick,50);
-(function azInit(){
-  if(typeof MAP==="undefined"||!MAP){ setTimeout(azInit,400); return; }
-  MAP.on("zoomstart",()=>{ if(AZ.on&&!AZ.own&&modeIsFly()&&azPoint()){ AZ.on=false; try{ localStorage.setItem("fy_az","0"); }catch(_){} azSnap(false); azUi(); } });   // the pilot zooms by hand: AUTO steps aside until tapped again
-  azUi(); if(AZ.on) azSnap(true);
-})();
 const NXT={i:null,sig:"",pc:0,lastT:0};
 const rtGood=()=>typeof ROUTE!=="undefined"&&ROUTE.length>=2;
 function nxtNear(){   // the route leg nearest to the aircraft: how far off, which side, and which leg
@@ -7116,7 +7078,7 @@ if(DEMO_K&&DEMO_K!=="update"){
   try{ if(window.visualViewport){ visualViewport.addEventListener("scroll",later); visualViewport.addEventListener("resize",later); } }catch(_){}
   setInterval(fix,1500);
 })();
-const PVW={on:false,d:0,tm:null,last:0,hadGps:false,az:false,endN:0};
+const PVW={on:false,d:0,tm:null,last:0,hadGps:false,endN:0};
 const PVW_SP=[1,3,10,30,60]; let PVW_I=2;   // the demo flies this many times faster than real time (changed on the preview bar, starts at 10x)
 const PVW_X=()=>PVW_SP[PVW_I];
 function demoLegs(){ const a=[]; let t=0; for(let i=0;i<ROUTE.length-1;i++){ const l=gpsDist(ROUTE[i][0],ROUTE[i][1],ROUTE[i+1][0],ROUTE[i+1][1])/1852; a.push(l); t+=l; } return {a,t}; }
@@ -7124,11 +7086,10 @@ function demoUi(){ document.body.classList.toggle("demo",PVW.on); }
 function demoStart(){
   if(PVW.on) return;
   if(!rtGood()) return;
-  PVW.on=true; PVW.d=0; PVW.endN=0; PVW.paused=false; PVW_I=2; try{ pvUi(); }catch(_){} PVW.last=performance.now(); PVW.hadGps=GP.on; PVW.az=AZ.on;
+  PVW.on=true; PVW.d=0; PVW.endN=0; PVW.paused=false; PVW_I=2; try{ pvUi(); }catch(_){} PVW.last=performance.now(); PVW.hadGps=GP.on;
   GP.on=true; GP.denied=false; GP.nogps=false; GP.hist=[];
   try{ if(typeof DIR!=="undefined"){ DIR.tgt=null; } }catch(_){}
   modeSet(true); FLW=true; try{ flyRefresh(); }catch(_){}
-  if(!AZ.on) try{ flyAuto(); }catch(_){}
   demoUi(); demoTick(); PVW.tm=setInterval(demoTick,250);
 }
 function demoStop(noMode){
@@ -7136,7 +7097,6 @@ function demoStop(noMode){
   clearInterval(PVW.tm); PVW.tm=null; PVW.on=false; demoUi();
   GP.pos=null; GP.trk=null; GP.gs=null; GP.hist=[];
   if(!PVW.hadGps){ GP.on=false; try{ if(GP.mk){ MAP.removeLayer(GP.mk); GP.mk=null; } }catch(_){} }
-  try{ if(!PVW.az&&AZ.on) flyAuto(); }catch(_){}
   try{ gpsChip(); cmpDraw(); flyPills(); }catch(_){}
   if(!noMode) try{ modeSet(false); }catch(_){}
 }
