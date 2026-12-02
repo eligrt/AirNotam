@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.021 · built by eligrt
+     AirNotam-ISR · v1.10.022 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2777,6 +2777,7 @@ html .disc.lnch .dbtn{padding:10px 16px 14px !important;}
 .src-st{display:none;margin:2px 4px 4px;font:700 13px var(--font-ui);color:#1c3d6e;}
 .src-st.on{display:block;} .src-st.err{color:#b3261e;}
 #srcBox{display:flex;flex-direction:column;gap:6px;margin-bottom:6px;}
+img.pat-img{box-sizing:border-box;border:2.5px solid #1c3d6e;border-radius:10px;box-shadow:0 3px 10px rgba(14,35,72,.38);background:#fff;}
 #srcPatX{display:none;}#srcPatX.on{display:block;}
 .src-ex{width:100%;height:40px;margin-top:4px;border:1.5px solid #1c3d6e;border-radius:12px;background:#fcf6e8;color:#1c3d6e;font:700 14px var(--font-ui);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;}
 .src-ex svg{width:20px;height:12px;fill:none;stroke:#1c3d6e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;}
@@ -2864,7 +2865,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.021 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.022 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2907,7 +2908,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.021 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.022 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -5793,7 +5794,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.021 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.022 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7412,6 +7413,11 @@ function demoTick(){
   let on=false; try{ on=localStorage.getItem(ONK)==="1"; }catch(_){}
   let layers=[], urls=[];
   if(!MAP.getPane("pat_pane")){ const pn=MAP.createPane("pat_pane"); pn.style.zIndex=345; pn.style.pointerEvents="none"; }
+  const PI=L.ImageOverlay.extend({
+    _reset(){ L.ImageOverlay.prototype._reset.call(this); this._turn(); },
+    _animateZoom(e){ L.ImageOverlay.prototype._animateZoom.call(this,e); this._turn(); },
+    _turn(){ const i=this._image, r=this.options.rot; if(!i||!r) return; const w=i.offsetWidth/2, h=i.offsetHeight/2; i.style.transform+=" translate("+w+"px,"+h+"px) rotate("+r+"deg) translate("+(-w)+"px,"+(-h)+"px)"; }
+  });
   function clearLayers(){ layers.forEach(l=>MAP.removeLayer(l)); layers=[]; urls.forEach(u=>URL.revokeObjectURL(u)); urls=[]; }
   let tok=0;
   async function draw(){
@@ -7422,7 +7428,7 @@ function demoTick(){
       let rec=null; try{ rec=await dbop("readonly",s=>s.get(f.icao)); }catch(_){}
       if(my!==tok) return; if(!rec||!rec.blob) continue;
       const u=URL.createObjectURL(rec.blob); urls.push(u);
-      layers.push(L.imageOverlay(u,f.bounds,{pane:"pat_pane",opacity:.92,interactive:false}).addTo(MAP));
+      layers.push(new PI(u,f.bounds,{pane:"pat_pane",opacity:.95,interactive:false,className:"pat-img",rot:f.rot||0}).addTo(MAP));
     }
   }
   function paint(){ $("mkPat").classList.toggle("on",on); }
@@ -7446,7 +7452,7 @@ function demoTick(){
     X.classList.toggle("on",n>0);
     ex.classList.toggle("open",open); ex.innerHTML=CHV+'<span>'+(open?"הסתר רשימה":"הצג "+n+" שדות")+'</span>';
     pl.classList.toggle("on",open&&n>0);
-    pl.innerHTML=n?info.fields.slice().sort((a,b)=>a.icao<b.icao?-1:1).map(f=>'<div><b>'+f.icao+' '+f.name+'</b><span>AIP '+fmt(f.date)+(f.ver?' ('+f.ver+')':'')+'</span></div>').join(""):"";
+    pl.innerHTML=n?info.fields.slice().sort((a,b)=>a.icao<b.icao?-1:1).map(f=>'<div><b>'+f.icao+' '+f.name+'</b><span>AIP '+fmt(f.date)+'</span></div>').join(""):"";
   }
   ex.onclick=()=>{ open=!open; sync(); };
   const fi=document.createElement("input"); fi.type="file"; fi.accept=".zip,application/zip,application/x-zip-compressed"; fi.style.display="none"; document.body.appendChild(fi);
@@ -7467,7 +7473,7 @@ function demoTick(){
       if(!recs.length) throw new Error("not pattern");
       const keep=new Set(recs.map(r=>r[0]));
       await dbop("readwrite",s=>{ s.clear(); recs.forEach(r=>s.put(r[1],r[0])); });
-      localStorage.setItem(INFO,JSON.stringify({v:String(man.zip_version||"1"),fields:fl.filter(x=>keep.has(x.icao)).map(x=>({icao:x.icao,name:String(x.name||x.icao),date:String(x.date||""),ver:x.amendment?String(x.amendment):"",bounds:x.bounds}))}));
+      localStorage.setItem(INFO,JSON.stringify({v:String(man.zip_version||"1"),fields:fl.filter(x=>keep.has(x.icao)).map(x=>({icao:x.icao,name:String(x.name||x.icao),date:String(x.date||""),ver:x.amendment?String(x.amendment):"",bounds:x.bounds,rot:Number(x.rot)||0}))}));
       alog("pattern zip imported: "+recs.length+" airfields");
       clearLayers(); busy=false; on=true; try{ localStorage.setItem(ONK,"1"); }catch(_){} paint(); draw(); sync(true); lsaStatus("מוכן, נשמר רק במכשיר שלך",false,2500);
     }catch(e){
