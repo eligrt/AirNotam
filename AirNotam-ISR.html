@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.017 · built by eligrt
+     AirNotam-ISR · v1.10.018 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2842,7 +2842,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.017 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.018 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2885,7 +2885,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.017 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.018 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -5768,7 +5768,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.017 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.018 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7300,7 +7300,7 @@ function demoTick(){
 
   function chSync(){
     Object.keys(CHB).forEach(k=>{ const o=$(CHB[k]), b=$("mkCh_"+k); if(!o||!b) return; b.classList.toggle("on",o.classList.contains("on")); b.classList.toggle("emp",o.classList.contains("emp")); });
-    { const sel=Object.keys(CHB).find(k=>{const o=$(CHB[k]); return o&&o.classList.contains("on");})||"none"; if(GM.dataset.k!==sel){ GM.dataset.k=sel; GM.innerHTML=sel==="none"?SV(MAPCH):IC[sel]; } }
+    { let sel=Object.keys(CHB).find(k=>{const o=$(CHB[k]); return o&&o.classList.contains("on");})||"none"; { const op=$("lsaOp"); if(sel!=="none"&&op&&+op.value<=0) sel="none"; } if(GM.dataset.k!==sel){ GM.dataset.k=sel; GM.innerHTML=sel==="none"?SV(MAPCH):IC[sel]; } }
   }
   function tick(){
     chSync();
