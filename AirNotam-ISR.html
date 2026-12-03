@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.043 · built by eligrt
+     AirNotam-ISR · v1.10.044 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2892,7 +2892,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.043 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.044 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2937,7 +2937,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.043 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.044 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -5831,7 +5831,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.043 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.044 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7144,7 +7144,7 @@ function flyPills(){
       for(let k=i;k<n-1;k++) dE+=gpsDist(ROUTE[k][0],ROUTE[k][1],ROUTE[k+1][0],ROUTE[k+1][1])/1852;
       const e=ROUTE[n-1], hN=fpHours(dN), hE=fpHours(dE);
       if(i<n-1) h+='<div class="rw nx"><span class="cn">'+i+'</span><span class="nm">Next</span>'+vl(fpBrg(P.lat,P.lon,wp[0],wp[1]),dN,hN,"")+'</div>';
-      h+='<div class="rw'+(i<n-1?' en':' nx')+'">'+FP_FLAG+'<span class="nm">End</span>'+vl(fpBrg(P.lat,P.lon,e[0],e[1]),dE,hE,fpFuel(hE))+'</div>';
+      h+='<div class="rw'+(i<n-1?' en':' nx')+'">'+FP_FLAG+'<span class="nm">WP-'+n+'</span>'+vl(fpBrg(P.lat,P.lon,e[0],e[1]),dE,hE,fpFuel(hE))+'</div>';
     }
   }
   if(showD){
