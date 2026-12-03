@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.045 · built by eligrt
+     AirNotam-ISR · v1.10.046 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2471,7 +2471,7 @@ body.demo #pvBar{display:flex;}
 
 #symBox,#lookBox,#sizeBox,#rteCorrBox,#driftBox{min-height:66px;padding-top:12px;padding-bottom:12px;}
 #symBox .sp-ic,#lookBox .sp-ic,#sizeBox .sp-ic,#rteCorrBox .sp-ic,#driftBox .sp-ic{display:none;}
-#lookSeg button,#sizeSeg button{background:#b7cddd;border:2px solid #9db4c6;width:56px;} #lookSeg button.on,#sizeSeg button.on{background:#b7cddd;border:3px solid var(--ink);}   /* v1.10.042: previews sit on a map-like color so the ring and the amber show up */
+#symSeg button,#lookSeg button,#sizeSeg button{background:#b7cddd;border:2px solid #9db4c6;width:56px;} #symSeg button.on,#lookSeg button.on,#sizeSeg button.on{background:#b7cddd;border:3px solid var(--ink);}   /* v1.10.042: previews sit on a map-like color so the ring and the amber show up */
 #symSeg button,#lookSeg button,#sizeSeg button{height:48px;}
 #corrSeg button{height:44px;padding:0 13px;font-size:14px;}
 
@@ -2479,7 +2479,8 @@ body.demo #pvBar{display:flex;}
 #alCard{position:absolute;left:10px;right:10px;top:10px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;direction:rtl;align-items:center;gap:10px;background:var(--glass-amber);border:1px solid #e3b75a;border-inline-start:5px solid #d9981f;border-radius:12px;padding:8px 12px;box-shadow:0 1px 5px rgba(14,35,72,.25);z-index:1012;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s .3s;}
 html.full #alCard{top:var(--pill-top,calc(24px + env(safe-area-inset-top,0px)));}
 #alCard.show{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s;}
-#alCard.cmp.show{pointer-events:auto;cursor:pointer;}
+#alCard.show{pointer-events:auto;cursor:pointer;}   /* v1.10.046: tap the card to dismiss it */
+#alCard .al-x{flex:none;font:700 12px/1 var(--font-ui);color:#7a4a05;border:1px solid #d9981f;border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.55);}
 #alCard svg{flex:none;animation:alPl 1.6s ease-in-out infinite;transform-origin:center;}
 @keyframes alPl{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 #alCard .al-t{font:700 15px/1.2 var(--font-ui);color:#7a4a05;}
@@ -2599,10 +2600,10 @@ html.pm-pill #mbox #fpWrap.op,html.pm-thr #mbox #fpWrap.op{right:100px !importan
 #fpIn .rw .vl{gap:.34em !important;font-size:var(--vf) !important;flex:none;}
 #fpIn .v{gap:.15em !important;justify-content:flex-end;}
 #fpIn .v svg{width:.78em !important;height:.78em !important;}
-#fpIn .rw .vl .v:nth-child(1){min-width:3.3em;}
-#fpIn .rw .vl .v:nth-child(2){min-width:4.4em;}
-#fpIn .rw .vl .v:nth-child(3){min-width:3.2em;}
-#fpIn .rw .vl .v:nth-child(4){min-width:2.8em;}
+#fpIn .rw .vl .v:nth-child(1){min-width:var(--c1,3.3em);}
+#fpIn .rw .vl .v:nth-child(2){min-width:var(--c2,4.4em);}
+#fpIn .rw .vl .v:nth-child(3){min-width:var(--c3,3.2em);}
+#fpIn .rw .vl .v:nth-child(4){min-width:var(--c4,2.8em);}
 
 
 
@@ -2692,7 +2693,7 @@ html.full #app #mbox>#mbGear svg{width:24px !important;height:24px !important;st
 #fpHnd svg{transform:rotate(180deg);}
 #fpIn .rw .nm{font-size:17px !important;}
 #fpIn .st{font-size:17px !important;}
-#mbox #mbPill{bottom:calc(var(--dkb) + var(--ri-h,0px) + 14px) !important;transition:bottom .32s cubic-bezier(.3,.8,.3,1),transform .32s,border-radius .32s ease,background .25s !important;}
+#mbox #mbPill{bottom:calc(var(--dkb) + var(--ri-h,0px) + 14px) !important;transition:bottom .32s cubic-bezier(.3,.8,.3,1),transform .4s cubic-bezier(.22,1,.36,1),opacity .24s ease,border-radius .32s ease,background .25s;}   /* v1.10.046: no "important" on the transition, so the open and close motion set by the script works (it was ignored before: the popup popped) */
 #stage.v-map #mbox #mbBell{bottom:calc(var(--dkb) + var(--ri-h,0px) + 14px + 68px) !important;}
 .mbox:not(.rv) .mb-leg,.mbox.dk-c:not(.rv) .mb-leg{bottom:calc(var(--dkb) + var(--ri-h,0px) + 22px) !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;}
 #mbox #mbPill.open{z-index:9 !important;}
@@ -2768,8 +2769,8 @@ html .disc.lnch .dbtn{padding:10px 16px 14px !important;}
 
 
  
-.mkgrp .mkg-row{max-height:var(--mh);overflow:hidden;transition:max-height .32s cubic-bezier(.3,.8,.3,1),padding .32s cubic-bezier(.3,.8,.3,1),opacity .24s ease .06s;}
-.mkgrp.col .mkg-row{display:flex !important;max-height:0;opacity:0;pointer-events:none;transition:max-height .32s cubic-bezier(.3,.8,.3,1),padding .32s cubic-bezier(.3,.8,.3,1),opacity .16s ease;}
+.mkgrp .mkg-row{max-height:var(--mh);overflow:hidden;transition:max-height .34s cubic-bezier(.3,.8,.3,1),padding .34s cubic-bezier(.3,.8,.3,1);}
+.mkgrp.col .mkg-row{display:flex !important;max-height:58px;pointer-events:none;transition:max-height .34s cubic-bezier(.3,.8,.3,1),padding .34s cubic-bezier(.3,.8,.3,1);}   /* v1.10.046: the frame stays and shrinks to the closed size, one shape */
 .mkgrp.col .mkg-mini{opacity:1;pointer-events:auto;transition:max-height .32s cubic-bezier(.3,.8,.3,1),opacity .24s ease .08s;}
 .mkgrp .mkg-mini::before{inset:0 !important;}
 
@@ -2838,7 +2839,15 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
 #mkT .mkg-mini svg{width:26px;height:26px;stroke-width:1.9;}
 </style>
 <style id="azCss">
-.yld{opacity:0 !important;visibility:hidden !important;pointer-events:none !important;transition:opacity .18s ease,visibility 0s linear .18s !important;}   /* v1.10.045: panel priority rule - an open popup hides what it would cover */
+.yld{opacity:0 !important;visibility:hidden !important;pointer-events:none !important;transition:opacity .24s ease,visibility 0s linear .24s !important;}   /* v1.10.045: panel priority rule - an open popup hides what it would cover */
+#mkT{transition:opacity .24s ease;}   /* v1.10.046: TOOLS fades in and out with the popups */
+.mkgrp .mkg-row>*{transition:opacity .22s ease .12s;} .mkgrp.col .mkg-row>*{opacity:0;transition:opacity .12s ease;}   /* v1.10.046: group open and close as one shape: the frame stays, the buttons fade, the closed icon fades in inside the same frame */
+.mkgrp .mkg-row::before{transition:border-radius .34s ease,background-color .3s ease;} .mkgrp.col .mkg-row::before{border-radius:0 0 18px 18px;background:#fbf6e8;}
+.mkgrp .mkg-row::after{transition:opacity .12s ease;} .mkgrp.col .mkg-row::after{opacity:0;}
+.mkgrp .mkg-mini{max-height:none !important;height:58px;margin:-58px -6px 0 -6px;opacity:0;pointer-events:none;z-index:1;transition:opacity .16s ease;}
+.mkgrp.col .mkg-mini{opacity:1;pointer-events:auto;transition:opacity .22s ease .12s;}
+.mkgrp .mkg-mini::before{display:none !important;}
+
 #pvPanel{position:absolute;z-index:1300;width:58px;box-sizing:border-box;padding:8px 0;border-radius:29px;border:2.5px solid #d9922b;background:rgba(255,243,214,.95);display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(14,35,72,.3);direction:ltr;--s:1;transform-origin:top right;transform:scale(calc(var(--s)*.9)) translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s;}
 #pvPanel.show{transform:scale(var(--s));opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s;}
 @keyframes pvIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
@@ -2893,7 +2902,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.045 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.046 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2938,7 +2947,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.045 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.046 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -5832,7 +5841,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.045 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.046 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -6288,11 +6297,11 @@ function mbPillFit(){   // v1.09.012: the open popup is exactly as tall as its r
 }
 function mbPillTime(){ mbPillClose(); toggleFlightDlg(); }
 function mbPillOnly(){ mbPillArm(); mbOnlyGo(); }
-function mbPillOpen(){ if(seqOpen("pill",mbPillOpen)) return; try{gisPanelToggle(false);}catch(_){} const p=document.getElementById("mbPill"); clearTimeout(p._ct); p._closing=false; p.style.opacity=""; p.style.transition="none"; p.style.transform=""; p.classList.remove("open"); const cw=p.offsetWidth, ch=p.offsetHeight; p.classList.add("open"); document.getElementById("mbox").classList.add("pill-o"); { const fcx=document.querySelector(".fam-ctl"); if(fcx) fcx.classList.add("lp-hid"); } try{ mbPillFit(); }catch(_){} const fw=p.offsetWidth, fh=p.offsetHeight; if(cw&&ch&&fw&&fh){ p.style.transformOrigin="100% 100%"; p.style.transform="scale("+(cw/fw).toFixed(4)+","+(ch/fh).toFixed(4)+")"; void p.offsetWidth; p.style.transition=""; requestAnimationFrame(()=>{ p.style.transform="none"; }); } requestAnimationFrame(()=>{ try{lpCueUpd();}catch(_){} }); document.getElementById("mpCl").setAttribute("aria-expanded","true"); mbPillArm(); }
+function mbPillOpen(){ if(seqOpen("pill",mbPillOpen)) return; try{gisPanelToggle(false);}catch(_){} const p=document.getElementById("mbPill"); clearTimeout(p._ct); p._closing=false; p.style.opacity=""; p.style.transition="none"; p.style.transform=""; p.classList.remove("open"); const cw=p.offsetWidth, ch=p.offsetHeight; p.classList.add("open"); document.getElementById("mbox").classList.add("pill-o"); { const fcx=document.querySelector(".fam-ctl"); if(fcx) fcx.classList.add("lp-hid"); } try{ mbPillFit(); }catch(_){} try{ prioTick(); }catch(_){} const fw=p.offsetWidth, fh=p.offsetHeight; if(cw&&ch&&fw&&fh){ p.style.transformOrigin="100% 100%"; p._cs=[cw/fw,ch/fh]; p.style.transform="scale("+(cw/fw).toFixed(4)+","+(ch/fh).toFixed(4)+")"; p.style.opacity="0"; void p.offsetWidth; p.style.transition=""; requestAnimationFrame(()=>{ p.style.transform="none"; p.style.opacity=""; }); } requestAnimationFrame(()=>{ try{lpCueUpd();}catch(_){} }); document.getElementById("mpCl").setAttribute("aria-expanded","true"); mbPillArm(); }
 function mbPillClose(){ clearTimeout(MP_T); const p=document.getElementById("mbPill"); if(!p) return; if(p._closing) return;
-  const fin=()=>{ p._closing=false; p.style.transition="none"; p.style.opacity=""; p.style.transform=""; if(p.classList.contains("open")) popNote(); p.classList.remove("open"); document.getElementById("mbox").classList.remove("pill-o"); p.style.removeProperty("height"); document.getElementById("mpCl").setAttribute("aria-expanded","false"); try{ if(FAM_CTL) famPlace(); }catch(_){} try{lpCueUpd();}catch(_){} requestAnimationFrame(()=>{ p.style.transition=""; }); };
+  const fin=()=>{ p._closing=false; p.style.transition="none"; p.style.opacity="0"; p.style.transform=""; if(p.classList.contains("open")) popNote(); p.classList.remove("open"); document.getElementById("mbox").classList.remove("pill-o"); p.style.removeProperty("height"); document.getElementById("mpCl").setAttribute("aria-expanded","false"); try{ if(FAM_CTL) famPlace(); }catch(_){} try{lpCueUpd();}catch(_){} void p.offsetWidth; p.style.transition="opacity .2s ease"; p.style.opacity=""; clearTimeout(p._ft); p._ft=setTimeout(()=>{ p.style.transition=""; },230); };   // v1.10.046: the closed button fades back in instead of popping
   if(!p.classList.contains("open")){ fin(); return; }
-  p._closing=true; p.style.transition="opacity .2s ease,transform .2s ease"; p.style.transformOrigin="100% 100%"; p.style.transform="scale(.92)"; p.style.opacity="0"; clearTimeout(p._ct); p._ct=setTimeout(fin,210); }
+  p._closing=true; try{ prioTick(); }catch(_){} p.style.transition="opacity .22s ease,transform .3s cubic-bezier(.4,0,.2,1)"; p.style.transformOrigin="100% 100%"; const cs=p._cs||[.92,.92]; p.style.transform="scale("+cs[0].toFixed(4)+","+cs[1].toFixed(4)+")"; p.style.opacity="0"; clearTimeout(p._ct); p._ct=setTimeout(fin,310); }   // v1.10.046: closes back into its button
 document.addEventListener("click",e=>{ const p=document.getElementById("mbPill"); if(p&&p.classList.contains("open")&&!p.contains(e.target)) mbPillClose(); },true);
 function famSave(){ try{ const o=JSON.parse(localStorage.getItem(FAM_KEY)||"null")||{}; o.cvfr=FAMC.cvfr; o.apt=FAMC.apt; o.hel=FAMC.hel; o.ins=FAMC.ins; o.hz=FAMC.hz; o.view=FAM_VIEW; if(!o.ok) o.ok=discToday(); localStorage.setItem(FAM_KEY,JSON.stringify(o)); }catch(_){} }
 function mbFam(k){   // v1.09.086: one tap = group on or off; on uses the current MAP VIEW (faded or solid)
@@ -7160,6 +7169,12 @@ function flyPills(){
   if(LP_OPEN&&FP_EX>0){ /* v1.09.068: layers opened over an open Route info: the buttons stay where they are */ } else fpEx((FPO.open&&!LP_OPEN)? Math.max(0,Math.round(B.offsetHeight+34-colOff(fullM)+opSh)) : 0);   // how far the open pill pushes the button columns down
 }
 let FPF_KEY="", FPF_V=14;
+function fpCols(fp){   // v1.10.046: every row gets the same four column widths (the widest in any row), so bearing, distance, time and fuel line up exactly
+  const vls=[...fp.querySelectorAll(".rw .vl")]; if(!vls.length) return;
+  for(let c=1;c<=4;c++) fp.style.setProperty("--c"+c,"0px");
+  const mx=[0,0,0,0]; vls.forEach(vl=>{ [...vl.children].slice(0,4).forEach((v,i)=>{ const w=v.getBoundingClientRect().width; if(w>mx[i]) mx[i]=w; }); });
+  mx.forEach((w,i)=>fp.style.setProperty("--c"+(i+1),Math.ceil(w)+"px"));
+}
 function fpFit(){   // v1.09.069: the Route info numbers get the largest size that still fits on every row
   const fp=document.getElementById("fpIn"); if(!fp||!fp.offsetWidth) return;
   const key=fp.innerHTML+"|"+fp.offsetWidth;
@@ -7167,7 +7182,7 @@ function fpFit(){   // v1.09.069: the Route info numbers get the largest size th
   const rows=[...fp.querySelectorAll(".rw")]; if(!rows.length) return;
   let f=15.5;
   for(;f>11;f-=0.25){
-    fp.style.setProperty("--vf",f+"px");
+    fp.style.setProperty("--vf",f+"px"); fpCols(fp);
     const ok=rows.every(r=>{ const v=r.querySelector(".vl"); if(!v) return true; return v.getBoundingClientRect().right<=r.getBoundingClientRect().right+0.5; });
     if(ok) break;
   }
@@ -7185,9 +7200,13 @@ setInterval(()=>{ try{ flyPills(); }catch(_){} },1000);
    Route info is not hidden by the NOTAM popup (that popup is built to sit above it), only by the route popups. */
 const PRIO_POP=[["#mbPill.open",true],["#rte.show",false],["#fdlg.show",false],["#lpL.open",true],["#lpC.open",true]];   // [selector, true = Route info stays]
 const PRIO_YIELD=[["#mkT",false],["#pvPanel",false],["#pvBtn",false],["#fpWrap",true]];   // [selector, true = this is Route info]
+function prioFinalRect(e){   // where the popup ends up (its layout box), not where it is in the middle of growing
+  const op=e.offsetParent, pr=op? op.getBoundingClientRect() : {left:0,top:0}, l=pr.left+(op?op.clientLeft:0)+e.offsetLeft, t=pr.top+(op?op.clientTop:0)+e.offsetTop;
+  return {left:l,top:t,right:l+e.offsetWidth,bottom:t+e.offsetHeight,width:e.offsetWidth,height:e.offsetHeight};
+}
 function prioTick(){
   if(document.hidden) return;
-  const pops=[]; PRIO_POP.forEach(([sel,keepRI])=>{ const e=document.querySelector(sel); if(e&&e.offsetWidth){ const r=e.getBoundingClientRect(); if(r.width>20&&r.height>20) pops.push({r,keepRI}); } });
+  const pops=[]; PRIO_POP.forEach(([sel,keepRI])=>{ const e=document.querySelector(sel); if(e&&e.offsetWidth&&!e._closing){ const r=prioFinalRect(e); if(r.width>20&&r.height>20) pops.push({r,keepRI}); } });
   PRIO_YIELD.forEach(([sel,isRI])=>{
     const e=document.querySelector(sel); if(!e) return;
     let hit=false;
@@ -7195,7 +7214,7 @@ function prioTick(){
     if(e.classList.contains("yld")!==hit) e.classList.toggle("yld",hit);
   });
 }
-setInterval(()=>{ try{ prioTick(); }catch(_){} },100);
+setInterval(()=>{ try{ prioTick(); }catch(_){} },100);   // v1.10.046: the popups also call it themselves at the first moment of opening and closing
 
 const AL={k:null,t0:0,cmp:0,cmpHide:false,chk:0,cmpT:0,demo:""};
 const AL_TXT={lost:["אין אות GPS","מיקום המטוס על המפה אינו מתעדכן"],blocked:["גישה למיקום - חסומה","יש לאפשר לאפליקציה הגדרות \"מיקום\"."],compass:["אין נתוני מצפן","כיוון המטוס על המפה אינו מתעדכן"]};
@@ -7203,13 +7222,16 @@ function cmpFail(){ AL.cmp=1; AL.cmpHide=false; clearTimeout(AL.cmpT); if(!AL.de
 function alWant(){
   if(AL.demo) return AL.demo==="gpslost"? "lost" : AL.demo;
   if(!modeIsFly()){ AL.t0=0; return null; }
-  if(GP.denied) return "blocked";
-  if(GP.nogps) return "lost";
-  if(GP.on){
+  let g=null;
+  if(GP.denied) g="blocked";
+  else if(GP.nogps) g="lost";
+  else if(GP.on){
     if(GP.pos&&Date.now()-GP.pos.t<=12000) AL.t0=0;
-    else if(GP.pos) return "lost";
-    else { if(!AL.t0) AL.t0=Date.now(); if(Date.now()-AL.t0>=12000) return "lost"; }
+    else if(GP.pos) g="lost";
+    else { if(!AL.t0) AL.t0=Date.now(); if(Date.now()-AL.t0>=12000) g="lost"; }
   }
+  if(!g) AL.gHide=false;   /* v1.10.046: GPS is fine again, so the next loss shows the card again */
+  else if(!AL.gHide) return g;
   if(AL.cmp&&!AL.cmpHide) return "compass";
   return null;
 }
@@ -7217,9 +7239,9 @@ function alTick(){
   const mb=document.getElementById("mbox"); if(!mb) return;
   let el=document.getElementById("alCard");
   if(!el){ el=document.createElement("div"); el.id="alCard"; el.setAttribute("role","alert"); mb.appendChild(el);
-    el.addEventListener("click",()=>{ if(AL.k==="compass"){ AL.cmp=0; AL.cmpHide=true; alTick(); } }); }
+    el.addEventListener("click",()=>{ if(AL.k==="compass"){ AL.cmp=0; AL.cmpHide=true; alTick(); } else if(AL.k){ AL.gHide=true; alTick(); } }); }
   const k=alWant(); if(k===AL.k) return; AL.k=k;
-  if(k){ el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z" fill="#fff3d6"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg><div style="flex:1"><div class="al-t">'+AL_TXT[k][0]+'</div><div class="al-l">'+AL_TXT[k][1]+'</div></div>'; }
+  if(k){ el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z" fill="#fff3d6"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg><div style="flex:1"><div class="al-t">'+AL_TXT[k][0]+'</div><div class="al-l">'+AL_TXT[k][1]+'</div></div><span class="al-x">הסתר</span>'; }
   el.classList.toggle("cmp",k==="compass"); el.classList.toggle("show",!!k);
   AL_SH=alShNow(); mb.style.setProperty("--al-sh",AL_SH+"px"); exApply(); try{ lpFit(); }catch(_){}
 }
@@ -7445,7 +7467,7 @@ function demoTick(){
   };
 
   window.fpFit=function(){ const fp=$("fpIn"); if(!fp||!fp.offsetWidth) return; const rows=[...fp.querySelectorAll(".rw")]; if(!rows.length) return;
-    let f=20; for(;f>11;f-=0.25){ fp.style.setProperty("--vf",f+"px"); const ok=rows.every(r=>{ const v=r.querySelector(".vl"); if(!v) return true; return v.getBoundingClientRect().right<=r.getBoundingClientRect().right+0.5; }); if(ok) break; } };
+    let f=20; for(;f>11;f-=0.25){ fp.style.setProperty("--vf",f+"px"); try{ fpCols(fp); }catch(_){} const ok=rows.every(r=>{ const v=r.querySelector(".vl"); if(!v) return true; return v.getBoundingClientRect().right<=r.getBoundingClientRect().right+0.5; }); if(ok) break; } };
   window.fpEx=function(){ FP_EX=0; exApply(); };
   FP_EX=0; exApply();
 
