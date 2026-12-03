@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.033 · built by eligrt
+     AirNotam-ISR · v1.10.036 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1737,7 +1737,7 @@ body.lv #list{padding-top:62px;}
 #drawBar.draw-bar{inset:0;left:0;right:0;top:0;bottom:0;width:auto;max-width:none;transform:none;background:none;border-radius:0;padding:0;box-shadow:none;gap:0;pointer-events:none;display:none;}
 #drawBar.draw-bar.show{display:block;}
 #mapside>#drawBar.draw-bar{left:0;right:0;width:auto;transform:none;}
-#drawBar .dr-pill{transition:opacity .2s ease;} body.lyr-open #drawBar .dr-pill{opacity:0;}   /* v1.10.033: the route summary steps aside while the layers popup is open */
+#drawBar .dr-pill{transition:opacity .2s ease;} body.lyr-open #drawBar .dr-pill{opacity:0;}   /* v1.10.036: the route summary steps aside while the layers popup is open */
 #drawBar .dr-pill{position:absolute;left:58px;right:58px;top:12px;display:flex;justify-content:center;pointer-events:none;}
 #drawBar .dr-pill span{background:#fbf6e8;border:1.5px solid #1c3d6e;border-radius:14px;padding:3px 12px;font-size:13px;font-weight:700;color:#0e2348;direction:rtl;text-align:center;box-shadow:0 1px 5px rgba(14,35,72,.3);}
 #drawBar .dr-col{position:absolute;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;}
@@ -2382,6 +2382,7 @@ html.full.gps-vis #fpWrap{top:var(--pill-top,calc(52px + env(safe-area-inset-top
 
 
 #fpIn .v{display:inline-flex;align-items:center;}
+#fpIn .trg{display:inline-flex;align-items:center;gap:1.1em;} #fpIn .tg{display:inline-flex;align-items:center;gap:.28em;} #fpIn .tg svg{width:.8em;height:.8em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75;}   /* v1.10.036: TRK and GS are two clear items, each with a small icon */
 #fpIn .v svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.7;}
 #fpIn .rw.dr .pl{font-size:10.5px;padding:1px 0;width:60px;box-sizing:border-box;text-align:center;letter-spacing:.02em;}   
 
@@ -2813,7 +2814,7 @@ html .disc.lnch .lnch-warn{font-size:12px !important;padding:9px 11px !important
 #mbox.off{display:block !important;}
 #mbox.off > *{display:none !important;}
 #mbox.off > #mkL,#mbox.off > #mkOp{display:flex !important;}
-#mbox.off > #lpL.open,#mbox.off > #lpC.open{display:block !important;} #mbox.off > #lpArr.open{display:block !important;}   /* v1.10.033: the layers popup stays usable while drawing a route */
+#mbox.off > #lpL.open,#mbox.off > #lpC.open{display:block !important;} #mbox.off > #lpArr.open{display:block !important;}   /* v1.10.036: the layers popup stays usable while drawing a route */
 #mkL,#mkR,#mkB{transition:opacity .25s ease;}
 #app:has(#stage:not(.v-map)) #fpWrap{display:none !important;}
 body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnch.show) #mkB{opacity:.25;}
@@ -2887,7 +2888,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.033 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.036 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2931,7 +2932,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.033 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.036 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3373,7 +3374,7 @@ function renderRte(){
   const SV=d=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
   const bt=(cls,on,ico,txt)=>'<button type="button" class="pp-row'+(cls?" "+cls:"")+'" onclick="'+on+'">'+SV(ico)+txt+'</button>';
   if(rr) rr.innerHTML=
-    (hasR? bt("","closeCurtain('rte');newRoute()",'<path d="M12 5v14M5 12h14"/>',"מסלול חדש") : "")+   // v1.10.033: order = new, edit, reverse, GPX load and export, delete, close
+    (hasR? bt("","closeCurtain('rte');newRoute()",'<path d="M12 5v14M5 12h14"/>',"מסלול חדש") : "")+   // v1.10.036: order = new, edit, reverse, GPX load and export, delete, close
     bt("","startDraw()",'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',hasR?"ערוך מסלול":"סמן מסלול על המפה")+
     (hasR? bt("","closeCurtain('rte');reverseRoute()",'<path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/>',"הפוך מסלול") : "")+
     bt("","closeCurtain('rte');pickGpx()",'<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>',"טען קובץ GPX")+
@@ -3819,7 +3820,7 @@ async function newRoute(){   // v1.08.042: a new route removes the current one a
   }
   startDraw();
 }
-function reverseRoute(){   // v1.10.033: fly the same route the other way round (the review stays: same corridor)
+function reverseRoute(){   // v1.10.036: fly the same route the other way round (the review stays: same corridor)
   if(ROUTE.length<2) return;
   ROUTE=ROUTE.slice().reverse(); saveRoute();
   try{ NXT.sig=""; NXT.i=null; }catch(_){}
@@ -5825,7 +5826,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.033 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.036 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -6532,9 +6533,13 @@ function flyFollow(zo){
   const z=MAP.getZoom();
   const zz= zo!=null? zo : GP.zoomed? z : Math.max(z,10); let ll=L.latLng(GP.pos.lat,GP.pos.lon);
   if(typeof FY!=="undefined"&&FY.on){ const g=fyGeo(), pt=MAP.project(ll,zz); ll=MAP.unproject(pt.subtract([g.Qx-g.D/2,g.Qy-g.D/2]),zz); }
-  if(Math.abs(zz-z)<1e-6){   // v1.10.033: same zoom = slide the map by the pixel difference, no full redraw (the old full reset made the map flicker at every GPS fix)
+  if(Math.abs(zz-z)<1e-6){   // v1.10.036: same zoom = slide the map by the pixel difference, no full redraw (the old full reset made the map flicker at every GPS fix)
     const off=MAP.latLngToContainerPoint(ll).subtract(MAP.getSize().divideBy(2));
     if(Math.abs(off.x)>=0.5||Math.abs(off.y)>=0.5) MAP.panBy(off,{animate:false});
+  } else if(zo!=null&&Math.abs(zz-z)<1.5&&typeof MAP._move==="function"&&typeof MAP._moveEnd==="function"){   // v1.10.036: a zoom glide scales the chart tiles like a pinch does, instead of throwing them away and reloading (that was the flicker)
+    try{ MAP._move(ll,zz,{pinch:true}); const n=performance.now(); clearTimeout(flyFollow.et);
+      if(!flyFollow.le||n-flyFollow.le>700){ flyFollow.le=n; MAP._moveEnd(true); } else flyFollow.et=setTimeout(()=>{ flyFollow.le=performance.now(); const o=AZ.own; AZ.own=true; try{ MAP._moveEnd(true); }catch(_){} AZ.own=o; },300);
+    }catch(_){ MAP.setView(ll, zz, {animate:false}); }
   } else MAP.setView(ll, zz, {animate:false});
   GP.zoomed=true;
 }
@@ -6775,7 +6780,7 @@ function cmpBlocks(){   // every button and panel on the map: a label never sits
     out.push({x1:r.left-mr.left-6,x2:r.right-mr.left+6,y1:r.top-mr.top-6,y2:r.bottom-mr.top+6}); });
   return out;
 }
-const AC_R=26;   // v1.09.044: half size of the area around the aircraft that stays free of labels
+const AC_R=36;   // v1.09.044: half size of the area around the aircraft that stays free of labels
 function cmpHit(a,b){ return a.x1<b.x2&&a.x2>b.x1&&a.y1<b.y2&&a.y2>b.y1; }
 function cmpPlace(P,ang,d0,dMin,dMax,txt,tag,col,BL,W,H){   // slide the label along its line until it is clear of every button and of the other label
   const a=ang*RADc, w=Math.round(txt.length*7.1+tag.length*4.6+4+20); let r=ang-90; r=((r+180)%360+360)%360-180; if(r>90) r-=180; if(r<-90) r+=180;
@@ -6838,7 +6843,7 @@ function cmpDraw(){
   const P=cmpScreen(), L0=Math.max(W,H)*2, rot=FY.on? FY.rot : 0, BL=cmpBlocks();
   BL.push({x1:P.x-AC_R,x2:P.x+AC_R,y1:P.y-AC_R,y2:P.y+AC_R});   // v1.09.044: the aircraft symbol is protected space, no label may sit on it
   let o="", pills="";
-  const ray=(a)=>[P.x+L0*Math.sin(a*RADc),P.y-L0*Math.cos(a*RADc)], st=(a)=>[P.x+20*Math.sin(a*RADc),P.y-20*Math.cos(a*RADc)];   // lines start just outside the aircraft
+  const ray=(a)=>[P.x+L0*Math.sin(a*RADc),P.y-L0*Math.cos(a*RADc)], R0=(LOOKK==="ring"?36:LOOKK==="std"?20:31), st=(a)=>[P.x+R0*Math.sin(a*RADc),P.y-R0*Math.cos(a*RADc)];   // v1.10.036: lines start just outside the aircraft symbol (outside the ring when the ring is on)
   if(CMP.on&&CMP.hdg!=null){
     const a=n360(CMP.hdg-rot), e=ray(a), s=st(a);
     o+='<line x1="'+s[0].toFixed(1)+'" y1="'+s[1].toFixed(1)+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="#fff" stroke-width="7" stroke-opacity=".9" stroke-linecap="round"/><line x1="'+s[0].toFixed(1)+'" y1="'+s[1].toFixed(1)+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="#111" stroke-width="3.2" stroke-dasharray="8 6" stroke-linecap="round"/>';
@@ -6972,7 +6977,7 @@ function symSet(k){
   symSet(SYMK);
 })();
 
-// ═══ v1.10.033: AUTO zoom, rebuilt. One rule: the map keeps you and the next waypoint in view. Far from it the map is wide (ZOOM OUT AT, nm across); inside ZOOM IN AT (nm to the waypoint) it glides tighter, and glides wide again once the waypoint is passed. One place moves the map, slowly, with a dead band. ═══
+// ═══ v1.10.036: AUTO zoom, rebuilt. One rule: the map keeps you and the next waypoint in view. Far from it the map is wide (ZOOM OUT AT, nm across); inside ZOOM IN AT (nm to the waypoint) it glides tighter, and glides wide again once the waypoint is passed. One place moves the map, slowly, with a dead band. ═══
 const AZ={on:false,zv:null,t:0,own:false,W:10,C:3,TIGHT:2};
 try{ localStorage.removeItem("fy_az"); const w=+localStorage.getItem("fy_azw"), c=+localStorage.getItem("fy_azc"); if(w>=2&&w<=30) AZ.W=w; if(c>=0.5&&c<=10) AZ.C=c; }catch(_){}
 function azSet(on){
@@ -7111,10 +7116,11 @@ function flyPills(){
   let h="";
   if(showR){
     const n=ROUTE.length, i=NXT.i==null? 1 : NXT.i, b=nxtNear(), gs=(GP.gs!=null&&GP.gs>=1)? Math.round(GP.gs) : "--";
+    const trkRot=(()=>{ try{ return gpsMoving()? Math.round(GP.trk) : 0; }catch(_){ return 0; } })();
     const trkTxt=(()=>{ try{ return gpsMoving()? String(Math.round(GP.trk)%360).padStart(3,"0")+"\u00b0" : "---"; }catch(_){ return "---"; } })();
     let dot="#2fa65f", txt="On route";
     if(b){ const t=b.d/CORR_NM; dot= t<=0.3? "#2fa65f" : t<=1? "#f0a51e" : "#e24646"; txt= b.d<0.1? "On route" : (b.d<10? b.d.toFixed(1) : String(Math.round(b.d)))+" NM "+(b.side>0?"right":"left")+" of route"; }
-    h+='<div class="st"><span><b style="color:'+dot+'">●</b>'+txt+'</span><span><small>TRK</small> '+trkTxt+' &nbsp;GS '+(gs=="--"?gs:Math.round(spdU(gs)))+' <small>'+spdUnit()+'</small></span></div><div class="dv"></div>';
+    h+='<div class="st"><span><b style="color:'+dot+'">●</b>'+txt+'</span><span class="trg"><span class="tg"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate('+trkRot+'deg)"><path d="M12 4v16M6 10l6-6 6 6"/></svg><small>TRK</small> '+trkTxt+'</span><span class="tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg>GS '+(gs=="--"?gs:Math.round(spdU(gs)))+' <small>'+spdUnit()+'</small></span></span></div><div class="dv"></div>';
     if(i>=n) h+='<div class="dn">Route complete</div>';
     else {
       const wp=ROUTE[i], dN=gpsDist(P.lat,P.lon,wp[0],wp[1])/1852; let dE=dN;
