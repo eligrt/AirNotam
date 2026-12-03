@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.038 · built by eligrt
+     AirNotam-ISR · v1.10.041 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1737,7 +1737,7 @@ body.lv #list{padding-top:62px;}
 #drawBar.draw-bar{inset:0;left:0;right:0;top:0;bottom:0;width:auto;max-width:none;transform:none;background:none;border-radius:0;padding:0;box-shadow:none;gap:0;pointer-events:none;display:none;}
 #drawBar.draw-bar.show{display:block;}
 #mapside>#drawBar.draw-bar{left:0;right:0;width:auto;transform:none;}
-#drawBar .dr-pill{transition:opacity .2s ease;} body.lyr-open #drawBar .dr-pill{opacity:0;}   /* v1.10.038: the route summary steps aside while the layers popup is open */
+#drawBar .dr-pill{transition:opacity .2s ease;} body.lyr-open #drawBar .dr-pill{opacity:0;}   /* v1.10.041: the route summary steps aside while the layers popup is open */
 #drawBar .dr-pill{position:absolute;left:58px;right:58px;top:12px;display:flex;justify-content:center;pointer-events:none;}
 #drawBar .dr-pill span{background:#fbf6e8;border:1.5px solid #1c3d6e;border-radius:14px;padding:3px 12px;font-size:13px;font-weight:700;color:#0e2348;direction:rtl;text-align:center;box-shadow:0 1px 5px rgba(14,35,72,.3);}
 #drawBar .dr-col{position:absolute;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;}
@@ -2293,7 +2293,7 @@ html.full.gps-vis .mb-info{top:var(--pill-top,calc(52px + env(safe-area-inset-to
 #fyRng.rg-nm .mk-l{background:#d9622b;} #fyRng.rg-min .mk-l{background:#a3207a;}
 #fyDir.dr-on{border-color:#7d1c33;background:#dfe8f6;} #fyDir.dr-on .mk-l{background:#7d1c33;}
 #symSeg button,#lookSeg button{padding:0;display:flex;align-items:center;justify-content:center;}
-#symSeg button svg{overflow:visible;}
+#symSeg button svg,#lookSeg button svg{overflow:visible;}
 #symSeg button.on,#lookSeg button.on{background:#e6ebf4;border:2px solid var(--ink);}
 
 #fpWrap{position:absolute;z-index:1010;display:none;flex-direction:column;pointer-events:none;}
@@ -2382,7 +2382,7 @@ html.full.gps-vis #fpWrap{top:var(--pill-top,calc(52px + env(safe-area-inset-top
 
 
 #fpIn .v{display:inline-flex;align-items:center;}
-#fpIn .trg{display:inline-flex;align-items:center;gap:1.1em;} #fpIn .tg{display:inline-flex;align-items:center;gap:.28em;} #fpIn .tg svg{width:.8em;height:.8em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75;}   /* v1.10.038: TRK and GS are two clear items, each with a small icon */
+#fpIn .trg{display:inline-flex;align-items:center;gap:1.1em;} #fpIn .tg{display:inline-flex;align-items:center;gap:.28em;} #fpIn .tg svg{width:.8em;height:.8em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75;}   /* v1.10.041: TRK and GS are two clear items, each with a small icon */
 #fpIn .v svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.7;}
 #fpIn .rw.dr .pl{font-size:10.5px;padding:1px 0;width:60px;box-sizing:border-box;text-align:center;letter-spacing:.02em;}   
 
@@ -2421,7 +2421,7 @@ html.full.gps-vis #fpWrap{top:var(--pill-top,calc(52px + env(safe-area-inset-top
 .sp-two .sp-tx b{font-size:13.5px;}
 .sp-two .sp-num{justify-content:flex-start;}
 
- #symSeg button svg{width:38px;height:38px;}
+ #symSeg button svg,#lookSeg button svg{width:38px;height:38px;}
 
 
 #mbox #mbGear{left:19px !important;right:auto !important;}
@@ -2468,8 +2468,9 @@ body.demo #pvBar{display:flex;}
 #mbTime,#mbOnly,.mbox:not(.rv) .mb-leg{transition:bottom var(--glide);}
 #mbPill{transition:transform .32s cubic-bezier(.3,.8,.3,1),border-radius .32s ease,background .25s,bottom var(--glide);}
 
-#symBox,#rteCorrBox,#driftBox{min-height:66px;padding-top:12px;padding-bottom:12px;}
-#symBox .sp-ic,#rteCorrBox .sp-ic,#driftBox .sp-ic{display:none;}
+#symBox,#lookBox,#rteCorrBox,#driftBox{min-height:66px;padding-top:12px;padding-bottom:12px;}
+#symBox .sp-ic,#lookBox .sp-ic,#rteCorrBox .sp-ic,#driftBox .sp-ic{display:none;}
+#lookSeg button{background:#b7cddd;border:2px solid #9db4c6;width:56px;} #lookSeg button.on{background:#b7cddd;border:3px solid var(--ink);}   /* v1.10.041: previews sit on a map-like color so the ring and the amber show up */
 #symSeg button,#lookSeg button{height:48px;}
 #corrSeg button{height:44px;padding:0 13px;font-size:14px;}
 
@@ -2814,7 +2815,7 @@ html .disc.lnch .lnch-warn{font-size:12px !important;padding:9px 11px !important
 #mbox.off{display:block !important;}
 #mbox.off > *{display:none !important;}
 #mbox.off > #mkL,#mbox.off > #mkOp{display:flex !important;}
-#mbox.off > #lpL.open,#mbox.off > #lpC.open{display:block !important;} #mbox.off > #lpArr.open{display:block !important;}   /* v1.10.038: the layers popup stays usable while drawing a route */
+#mbox.off > #lpL.open,#mbox.off > #lpC.open{display:block !important;} #mbox.off > #lpArr.open{display:block !important;}   /* v1.10.041: the layers popup stays usable while drawing a route */
 #mkL,#mkR,#mkB{transition:opacity .25s ease;}
 #app:has(#stage:not(.v-map)) #fpWrap{display:none !important;}
 body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnch.show) #mkB{opacity:.25;}
@@ -2838,8 +2839,8 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
 <style id="azCss">
 #pvPanel{position:absolute;z-index:1300;width:58px;box-sizing:border-box;padding:8px 0;border-radius:29px;border:2.5px solid #d9922b;background:rgba(255,243,214,.95);display:none;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(14,35,72,.3);direction:ltr;}
 #pvPanel.show{display:flex;animation:pvIn .3s cubic-bezier(.22,1,.36,1);}
-@keyframes pvIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-#pvPanel .pvb,#pvPanel .pvs{width:38px;height:38px;border-radius:50%;border:2px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;padding:0;display:flex;align-items:center;justify-content:center;}
+@keyframes pvIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+#pvPanel .pvb,#pvPanel .pvs{width:34px;height:34px;border-radius:50%;border:2px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;padding:0;display:flex;align-items:center;justify-content:center;}
 #pvPanel .pvb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
 #pvPanel .pvs{font:800 12px ui-monospace,Menlo,monospace;}
 #pvPanel .pvb:active,#pvPanel .pvs:active,#pvPanel .pvq:active{transform:scale(.93);}
@@ -2847,9 +2848,11 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
 #pvPanel .pvl{font:800 9px/1.15 ui-monospace,Menlo,monospace;color:#1c3d6e;text-align:center;letter-spacing:.03em;}
 #pvPanel .pvv{width:100%;display:flex;justify-content:center;align-items:baseline;gap:2px;font:800 15px ui-monospace,Menlo,monospace;color:#1c3d6e;line-height:1;}
 #pvPanel .pvv small{font-size:9px;font-weight:700;}
-#pvPanel .pvq{width:34px;height:30px;border-radius:15px;border:2px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;font:800 20px/1 system-ui;padding:0;display:flex;align-items:center;justify-content:center;}
+#pvPanel .pvq{width:34px;height:26px;border-radius:15px;border:2px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;font:800 20px/1 system-ui;padding:0;display:flex;align-items:center;justify-content:center;}
 #pvPanel .pvh{font:800 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#fff;background:#1c3d6e;border-radius:9px;padding:3px 7px;margin-bottom:1px;}
-#pvPanel .pvtip{position:absolute;right:-17px;width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:15px solid #1c3d6e;pointer-events:none;}
+#pvPanel .pvc{width:34px;height:22px;border:0;background:none;color:#1c3d6e;padding:0;display:flex;align-items:center;justify-content:center;} #pvPanel .pvc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
+#pvBtn{position:absolute;z-index:1300;display:none;align-items:center;justify-content:center;border-radius:50%;border:2.5px solid #d9922b;background:rgba(255,243,214,.97);color:#1c3d6e;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#pvBtn.show{display:flex;animation:pvIn .3s cubic-bezier(.22,1,.36,1);} #pvBtn:active{transform:scale(.94);}
 body.demo #pvBar,body.demo #dmStop{display:none !important;}
 </style>
 </head>
@@ -2888,7 +2891,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.038 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.041 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2932,7 +2935,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.038 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.041 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3374,7 +3377,7 @@ function renderRte(){
   const SV=d=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
   const bt=(cls,on,ico,txt)=>'<button type="button" class="pp-row'+(cls?" "+cls:"")+'" onclick="'+on+'">'+SV(ico)+txt+'</button>';
   if(rr) rr.innerHTML=
-    (hasR? bt("","closeCurtain('rte');newRoute()",'<path d="M12 5v14M5 12h14"/>',"מסלול חדש") : "")+   // v1.10.038: order = new, edit, reverse, GPX load and export, delete, close
+    (hasR? bt("","closeCurtain('rte');newRoute()",'<path d="M12 5v14M5 12h14"/>',"מסלול חדש") : "")+   // v1.10.041: order = new, edit, reverse, GPX load and export, delete, close
     bt("","startDraw()",'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',hasR?"ערוך מסלול":"סמן מסלול על המפה")+
     (hasR? bt("","closeCurtain('rte');reverseRoute()",'<path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/>',"הפוך מסלול") : "")+
     bt("","closeCurtain('rte');pickGpx()",'<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>',"טען קובץ GPX")+
@@ -3820,7 +3823,7 @@ async function newRoute(){   // v1.08.042: a new route removes the current one a
   }
   startDraw();
 }
-function reverseRoute(){   // v1.10.038: fly the same route the other way round (the review stays: same corridor)
+function reverseRoute(){   // v1.10.041: fly the same route the other way round (the review stays: same corridor)
   if(ROUTE.length<2) return;
   ROUTE=ROUTE.slice().reverse(); saveRoute();
   try{ NXT.sig=""; NXT.i=null; }catch(_){}
@@ -5826,7 +5829,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.038 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.041 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -6533,10 +6536,10 @@ function flyFollow(zo){
   const z=MAP.getZoom();
   const zz= zo!=null? zo : GP.zoomed? z : Math.max(z,10); let ll=L.latLng(GP.pos.lat,GP.pos.lon);
   if(typeof FY!=="undefined"&&FY.on){ const g=fyGeo(), pt=MAP.project(ll,zz); ll=MAP.unproject(pt.subtract([g.Qx-g.D/2,g.Qy-g.D/2]),zz); }
-  if(Math.abs(zz-z)<1e-6){   // v1.10.038: same zoom = slide the map by the pixel difference, no full redraw (the old full reset made the map flicker at every GPS fix)
+  if(Math.abs(zz-z)<1e-6){   // v1.10.041: same zoom = slide the map by the pixel difference, no full redraw (the old full reset made the map flicker at every GPS fix)
     const off=MAP.latLngToContainerPoint(ll).subtract(MAP.getSize().divideBy(2));
     if(Math.abs(off.x)>=0.5||Math.abs(off.y)>=0.5) MAP.panBy(off,{animate:false});
-  } else if(zo!=null&&Math.abs(zz-z)<1.5&&typeof MAP._move==="function"&&typeof MAP._moveEnd==="function"){   // v1.10.038: a zoom glide scales the chart tiles like a pinch does, instead of throwing them away and reloading (that was the flicker)
+  } else if(zo!=null&&Math.abs(zz-z)<1.5&&typeof MAP._move==="function"&&typeof MAP._moveEnd==="function"){   // v1.10.041: a zoom glide scales the chart tiles like a pinch does, instead of throwing them away and reloading (that was the flicker)
     try{ MAP._move(ll,zz,{pinch:true}); const n=performance.now(); clearTimeout(flyFollow.et);
       if(!flyFollow.le||n-flyFollow.le>700){ flyFollow.le=n; MAP._moveEnd(true); } else flyFollow.et=setTimeout(()=>{ flyFollow.le=performance.now(); const o=AZ.own; AZ.own=true; try{ MAP._moveEnd(true); }catch(_){} AZ.own=o; },300);
     }catch(_){ MAP.setView(ll, zz, {animate:false}); }
@@ -6843,7 +6846,7 @@ function cmpDraw(){
   const P=cmpScreen(), L0=Math.max(W,H)*2, rot=FY.on? FY.rot : 0, BL=cmpBlocks();
   BL.push({x1:P.x-AC_R,x2:P.x+AC_R,y1:P.y-AC_R,y2:P.y+AC_R});   // v1.09.044: the aircraft symbol is protected space, no label may sit on it
   let o="", pills="";
-  const ray=(a)=>[P.x+L0*Math.sin(a*RADc),P.y-L0*Math.cos(a*RADc)], R0=(LOOKK==="ring"?36:LOOKK==="std"?20:31), st=(a)=>[P.x+R0*Math.sin(a*RADc),P.y-R0*Math.cos(a*RADc)];   // v1.10.038: lines start just outside the aircraft symbol (outside the ring when the ring is on)
+  const ray=(a)=>[P.x+L0*Math.sin(a*RADc),P.y-L0*Math.cos(a*RADc)], R0=(LOOKK==="ring"?36:LOOKK==="std"?20:31), st=(a)=>[P.x+R0*Math.sin(a*RADc),P.y-R0*Math.cos(a*RADc)];   // v1.10.041: lines start just outside the aircraft symbol (outside the ring when the ring is on)
   if(CMP.on&&CMP.hdg!=null){
     const a=n360(CMP.hdg-rot), e=ray(a), s=st(a);
     o+='<line x1="'+s[0].toFixed(1)+'" y1="'+s[1].toFixed(1)+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="#fff" stroke-width="7" stroke-opacity=".9" stroke-linecap="round"/><line x1="'+s[0].toFixed(1)+'" y1="'+s[1].toFixed(1)+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="#111" stroke-width="3.2" stroke-dasharray="8 6" stroke-linecap="round"/>';
@@ -6977,7 +6980,7 @@ function symSet(k){
   symSet(SYMK);
 })();
 
-// ═══ v1.10.038: AUTO zoom, rebuilt. One rule: the map keeps you and the next waypoint in view. Far from it the map is wide (ZOOM OUT AT, nm across); inside ZOOM IN AT (nm to the waypoint) it glides tighter, and glides wide again once the waypoint is passed. One place moves the map, slowly, with a dead band. ═══
+// ═══ v1.10.041: AUTO zoom, rebuilt. One rule: the map keeps you and the next waypoint in view. Far from it the map is wide (ZOOM OUT AT, nm across); inside ZOOM IN AT (nm to the waypoint) it glides tighter, and glides wide again once the waypoint is passed. One place moves the map, slowly, with a dead band. ═══
 const AZ={on:false,zv:null,t:0,own:false,W:10,C:3,Z:13.5};
 try{ localStorage.removeItem("fy_az"); const w=+localStorage.getItem("fy_azw"), c=+localStorage.getItem("fy_azc"); if(w>=2&&w<=30) AZ.W=w; if(c>=1&&c<=10) AZ.C=c; const zz=+localStorage.getItem("fy_azz"); if(zz>=11&&zz<=16) AZ.Z=zz; }catch(_){}
 function azSet(on){
@@ -6994,7 +6997,7 @@ function azPoint(){   // what AUTO zoom follows: the DIRECT point if there is on
 }
 function azTarget(){
   const P=GP.pos, T=azPoint(), d=Math.hypot((T.lat-P.lat)*60,(T.lon-P.lon)*60*Math.cos(P.lat*Math.PI/180));
-  const kk=Math.cos(P.lat*Math.PI/180)*40075016.686/(256*1852), tight=Math.min((document.getElementById("mbox").clientWidth||390)*kk/Math.pow(2,AZ.Z),AZ.W), A=0.5, w= tight+(AZ.W-tight)*Math.max(0,Math.min(1,(d-A)/(AZ.C-A)));   // v1.10.038: the map is fully zoomed in to the chosen zoom level 0.5 NM before the waypoint, so every setting ends at the same closest view; AZ.C only decides when it starts
+  const kk=Math.cos(P.lat*Math.PI/180)*40075016.686/(256*1852), tight=Math.min((document.getElementById("mbox").clientWidth||390)*kk/Math.pow(2,AZ.Z),AZ.W), A=0.5, w= tight+(AZ.W-tight)*Math.max(0,Math.min(1,(d-A)/(AZ.C-A)));   // v1.10.041: the map is fully zoomed in to the chosen zoom level 0.5 NM before the waypoint, so every setting ends at the same closest view; AZ.C only decides when it starts
   const VWd=document.getElementById("mbox").clientWidth||390, k=Math.cos(P.lat*Math.PI/180)*40075016.686/(256*1852), z=Math.log2(VWd/w*k);
   return Math.max(MAP.getMinZoom(),Math.min(Math.min(MAP.getMaxZoom(),16),z));
 }
@@ -7014,14 +7017,14 @@ setInterval(azTick,100);
   azUi();
 })();
 // the tuning panel (for now only for Eli): opens beside AUTO, closes with TOOLS
-function pvPlace(){
-  const p=document.getElementById("pvPanel"), a=document.getElementById("fyAut"), mb=document.getElementById("mbox"), g=document.getElementById("mkT"); if(!p||!a||!mb) return;
-  const open=AZ.on&&!(g&&g.classList.contains("col"))&&!!a.offsetParent;
-  p.classList.toggle("show",open); if(!open) return;
-  const r=a.getBoundingClientRect(), m=mb.getBoundingClientRect(), h=p.offsetHeight||440;
-  p.style.right=(m.right-r.left+20)+"px";
-  const top=Math.max(8,Math.min(m.height-h-8,r.top-m.top+r.height/2-h/2)); p.style.top=top+"px";
-  const tip=p.querySelector(".pvtip"); if(tip) tip.style.top=Math.max(14,Math.min(h-14,(r.top-m.top+r.height/2)-top))-11-2.5+"px";
+let PVFOLD=false;
+function pvPlace(){   // the tuning panel sits at the top, level with LAYERS and FULL, and folds into a round amber button
+  const p=document.getElementById("pvPanel"), bt=document.getElementById("pvBtn"), a=document.getElementById("fyAut"), mb=document.getElementById("mbox"), ly=document.getElementById("mkLyr"); if(!p||!bt||!a||!mb) return;
+  const on=AZ.on&&!!a.offsetParent;
+  p.classList.toggle("show",on&&!PVFOLD); bt.classList.toggle("show",on&&PVFOLD); if(!on) return;
+  const m=mb.getBoundingClientRect(), lr=ly?ly.getBoundingClientRect():null, top=lr&&lr.height? Math.max(4,lr.top-m.top) : 12, sz=lr&&lr.height? Math.round(lr.height) : 58;
+  p.style.top=top+"px"; p.style.left=Math.round((m.width-58)/2)+"px"; p.style.transform=""; { const hh=p.offsetHeight, av=m.height-top-78; if(hh>av&&av>200){ p.style.transformOrigin="top center"; p.style.transform="scale("+(av/hh).toFixed(3)+")"; } }   // always fits above ROUTE INFO, so the fold chevron stays reachable
+  bt.style.top=top+"px"; bt.style.width=bt.style.height=sz+"px"; bt.style.left=Math.round((m.width-sz)/2)+"px";
 }
 function pvSync(){ const b=document.getElementById("pvPl"); if(!b) return; const run=PVW.on&&!PVW.paused; b.innerHTML= run? PV_ICO.pause : PV_ICO.play; b.setAttribute("aria-label", run? "Pause" : "Play"); const sp=document.getElementById("pvSp"); if(sp) sp.textContent=PVW_SP[PVW_I]+"x"; }
 const PV_ICO={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14"/><path d="M16 5v14"/></svg>'};
@@ -7039,8 +7042,11 @@ const PV_ICO={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v
    +'<div class="pvt"><div class="pvl">ZOOM<br>OUT AT</div><button type="button" class="pvq" data-k="W" data-d="1" aria-label="Zoom out at, more">+</button><div class="pvv"><span id="pvW"></span><small>nm</small></div><button type="button" class="pvq" data-k="W" data-d="-1" aria-label="Zoom out at, less">\u2212</button></div>'
    +'<div class="pvt"><div class="pvl">ZOOM<br>IN AT</div><button type="button" class="pvq" data-k="C" data-d="1" aria-label="Zoom in at, more">+</button><div class="pvv"><span id="pvC"></span><small>nm</small></div><button type="button" class="pvq" data-k="C" data-d="-1" aria-label="Zoom in at, less">\u2212</button></div>'
    +'<div class="pvt"><div class="pvl">ZOOM<br>LEVEL</div><button type="button" class="pvq" data-k="Z" data-d="1" aria-label="Zoom level, more">+</button><div class="pvv"><span id="pvZ"></span></div><button type="button" class="pvq" data-k="Z" data-d="-1" aria-label="Zoom level, less">\u2212</button></div>'
-   +'<i class="pvtip"></i>';
+   +'<button type="button" class="pvc" id="pvCol" aria-label="Fold the tuning panel">'+I('<path d="M6 15l6-6 6 6"/>')+'</button>';
   mb.appendChild(p);
+  const bt=document.createElement("button"); bt.id="pvBtn"; bt.type="button"; bt.textContent="TUNE"; bt.setAttribute("aria-label","Open the tuning panel"); mb.appendChild(bt);
+  bt.addEventListener("click",()=>{ PVFOLD=false; pvPlace(); });
+  document.getElementById("pvCol").addEventListener("click",()=>{ PVFOLD=true; pvPlace(); });
   const val=()=>{ document.getElementById("pvW").textContent=Math.round(AZ.W*10)/10; document.getElementById("pvC").textContent=Math.round(AZ.C*10)/10; document.getElementById("pvZ").textContent=(Math.round(AZ.Z*10)/10).toFixed(1); };
   val(); pvSync();
   p.querySelectorAll(".pvq").forEach(b=>b.addEventListener("click",()=>{
