@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.041 · built by eligrt
+     AirNotam-ISR · v1.10.042 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1737,7 +1737,7 @@ body.lv #list{padding-top:62px;}
 #drawBar.draw-bar{inset:0;left:0;right:0;top:0;bottom:0;width:auto;max-width:none;transform:none;background:none;border-radius:0;padding:0;box-shadow:none;gap:0;pointer-events:none;display:none;}
 #drawBar.draw-bar.show{display:block;}
 #mapside>#drawBar.draw-bar{left:0;right:0;width:auto;transform:none;}
-#drawBar .dr-pill{transition:opacity .2s ease;} body.lyr-open #drawBar .dr-pill{opacity:0;}   /* v1.10.041: the route summary steps aside while the layers popup is open */
+#drawBar .dr-pill{transition:opacity .2s ease;} body.lyr-open #drawBar .dr-pill{opacity:0;}   /* v1.10.042: the route summary steps aside while the layers popup is open */
 #drawBar .dr-pill{position:absolute;left:58px;right:58px;top:12px;display:flex;justify-content:center;pointer-events:none;}
 #drawBar .dr-pill span{background:#fbf6e8;border:1.5px solid #1c3d6e;border-radius:14px;padding:3px 12px;font-size:13px;font-weight:700;color:#0e2348;direction:rtl;text-align:center;box-shadow:0 1px 5px rgba(14,35,72,.3);}
 #drawBar .dr-col{position:absolute;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;}
@@ -2292,9 +2292,9 @@ html.full.gps-vis .mb-info{top:var(--pill-top,calc(52px + env(safe-area-inset-to
 #fyRng.rg-nm::before,#fyRng.rg-min::before{content:"";position:absolute;inset:-2.5px;border-radius:50%;background:repeating-conic-gradient(var(--rgc) 0 9deg,transparent 9deg 15deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2.5px));pointer-events:none;}
 #fyRng.rg-nm .mk-l{background:#d9622b;} #fyRng.rg-min .mk-l{background:#a3207a;}
 #fyDir.dr-on{border-color:#7d1c33;background:#dfe8f6;} #fyDir.dr-on .mk-l{background:#7d1c33;}
-#symSeg button,#lookSeg button{padding:0;display:flex;align-items:center;justify-content:center;}
-#symSeg button svg,#lookSeg button svg{overflow:visible;}
-#symSeg button.on,#lookSeg button.on{background:#e6ebf4;border:2px solid var(--ink);}
+#symSeg button,#lookSeg button,#sizeSeg button{padding:0;display:flex;align-items:center;justify-content:center;}
+#symSeg button svg,#lookSeg button svg,#sizeSeg button svg{overflow:visible;}
+#symSeg button.on,#lookSeg button.on,#sizeSeg button.on{background:#e6ebf4;border:2px solid var(--ink);}
 
 #fpWrap{position:absolute;z-index:1010;display:none;flex-direction:column;pointer-events:none;}
 #mbox.fly #fpWrap{display:flex;}
@@ -2382,7 +2382,7 @@ html.full.gps-vis #fpWrap{top:var(--pill-top,calc(52px + env(safe-area-inset-top
 
 
 #fpIn .v{display:inline-flex;align-items:center;}
-#fpIn .trg{display:inline-flex;align-items:center;gap:1.1em;} #fpIn .tg{display:inline-flex;align-items:center;gap:.28em;} #fpIn .tg svg{width:.8em;height:.8em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75;}   /* v1.10.041: TRK and GS are two clear items, each with a small icon */
+#fpIn .trg{display:inline-flex;align-items:center;gap:1.1em;} #fpIn .tg{display:inline-flex;align-items:center;gap:.28em;} #fpIn .tg svg{width:.8em;height:.8em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75;}   /* v1.10.042: TRK and GS are two clear items, each with a small icon */
 #fpIn .v svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.7;}
 #fpIn .rw.dr .pl{font-size:10.5px;padding:1px 0;width:60px;box-sizing:border-box;text-align:center;letter-spacing:.02em;}   
 
@@ -2421,7 +2421,7 @@ html.full.gps-vis #fpWrap{top:var(--pill-top,calc(52px + env(safe-area-inset-top
 .sp-two .sp-tx b{font-size:13.5px;}
 .sp-two .sp-num{justify-content:flex-start;}
 
- #symSeg button svg,#lookSeg button svg{width:38px;height:38px;}
+ #symSeg button svg,#lookSeg button svg,#sizeSeg button svg{width:38px;height:38px;}
 
 
 #mbox #mbGear{left:19px !important;right:auto !important;}
@@ -2468,10 +2468,10 @@ body.demo #pvBar{display:flex;}
 #mbTime,#mbOnly,.mbox:not(.rv) .mb-leg{transition:bottom var(--glide);}
 #mbPill{transition:transform .32s cubic-bezier(.3,.8,.3,1),border-radius .32s ease,background .25s,bottom var(--glide);}
 
-#symBox,#lookBox,#rteCorrBox,#driftBox{min-height:66px;padding-top:12px;padding-bottom:12px;}
-#symBox .sp-ic,#lookBox .sp-ic,#rteCorrBox .sp-ic,#driftBox .sp-ic{display:none;}
-#lookSeg button{background:#b7cddd;border:2px solid #9db4c6;width:56px;} #lookSeg button.on{background:#b7cddd;border:3px solid var(--ink);}   /* v1.10.041: previews sit on a map-like color so the ring and the amber show up */
-#symSeg button,#lookSeg button{height:48px;}
+#symBox,#lookBox,#sizeBox,#rteCorrBox,#driftBox{min-height:66px;padding-top:12px;padding-bottom:12px;}
+#symBox .sp-ic,#lookBox .sp-ic,#sizeBox .sp-ic,#rteCorrBox .sp-ic,#driftBox .sp-ic{display:none;}
+#lookSeg button,#sizeSeg button{background:#b7cddd;border:2px solid #9db4c6;width:56px;} #lookSeg button.on,#sizeSeg button.on{background:#b7cddd;border:3px solid var(--ink);}   /* v1.10.042: previews sit on a map-like color so the ring and the amber show up */
+#symSeg button,#lookSeg button,#sizeSeg button{height:48px;}
 #corrSeg button{height:44px;padding:0 13px;font-size:14px;}
 
 
@@ -2815,7 +2815,7 @@ html .disc.lnch .lnch-warn{font-size:12px !important;padding:9px 11px !important
 #mbox.off{display:block !important;}
 #mbox.off > *{display:none !important;}
 #mbox.off > #mkL,#mbox.off > #mkOp{display:flex !important;}
-#mbox.off > #lpL.open,#mbox.off > #lpC.open{display:block !important;} #mbox.off > #lpArr.open{display:block !important;}   /* v1.10.041: the layers popup stays usable while drawing a route */
+#mbox.off > #lpL.open,#mbox.off > #lpC.open{display:block !important;} #mbox.off > #lpArr.open{display:block !important;}   /* v1.10.042: the layers popup stays usable while drawing a route */
 #mkL,#mkR,#mkB{transition:opacity .25s ease;}
 #app:has(#stage:not(.v-map)) #fpWrap{display:none !important;}
 body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnch.show) #mkB{opacity:.25;}
@@ -2837,8 +2837,8 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
 #mkT .mkg-mini svg{width:26px;height:26px;stroke-width:1.9;}
 </style>
 <style id="azCss">
-#pvPanel{position:absolute;z-index:1300;width:58px;box-sizing:border-box;padding:8px 0;border-radius:29px;border:2.5px solid #d9922b;background:rgba(255,243,214,.95);display:none;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(14,35,72,.3);direction:ltr;}
-#pvPanel.show{display:flex;animation:pvIn .3s cubic-bezier(.22,1,.36,1);}
+#pvPanel{position:absolute;z-index:1300;width:58px;box-sizing:border-box;padding:8px 0;border-radius:29px;border:2.5px solid #d9922b;background:rgba(255,243,214,.95);display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(14,35,72,.3);direction:ltr;--s:1;transform-origin:top right;transform:scale(calc(var(--s)*.9)) translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s;}
+#pvPanel.show{transform:scale(var(--s));opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s;}
 @keyframes pvIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 #pvPanel .pvb,#pvPanel .pvs{width:34px;height:34px;border-radius:50%;border:2px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;padding:0;display:flex;align-items:center;justify-content:center;}
 #pvPanel .pvb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
@@ -2851,8 +2851,8 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
 #pvPanel .pvq{width:34px;height:26px;border-radius:15px;border:2px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;font:800 20px/1 system-ui;padding:0;display:flex;align-items:center;justify-content:center;}
 #pvPanel .pvh{font:800 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#fff;background:#1c3d6e;border-radius:9px;padding:3px 7px;margin-bottom:1px;}
 #pvPanel .pvc{width:34px;height:22px;border:0;background:none;color:#1c3d6e;padding:0;display:flex;align-items:center;justify-content:center;} #pvPanel .pvc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
-#pvBtn{position:absolute;z-index:1300;display:none;align-items:center;justify-content:center;border-radius:50%;border:2.5px solid #d9922b;background:rgba(255,243,214,.97);color:#1c3d6e;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25);}
-#pvBtn.show{display:flex;animation:pvIn .3s cubic-bezier(.22,1,.36,1);} #pvBtn:active{transform:scale(.94);}
+#pvBtn{position:absolute;z-index:1300;display:flex;align-items:center;justify-content:center;transform-origin:top right;transform:scale(.7);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s;border-radius:50%;border:2.5px solid #d9922b;background:rgba(255,243,214,.97);color:#1c3d6e;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#pvBtn.show{transform:scale(1);opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease .08s,transform .32s cubic-bezier(.22,1,.36,1) .08s,visibility 0s;} #pvBtn.show:active{transform:scale(.94);}
 body.demo #pvBar,body.demo #dmStop{display:none !important;}
 </style>
 </head>
@@ -2891,7 +2891,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.041 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.042 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2924,6 +2924,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
       <div class="sp-row sp-irow sp-static" id="rteBurnBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M4 21h12"/><path d="M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7.5 8h5"/></svg></span><span class="sp-tx"><b>צריכת דלק</b><small id="burnSm" data-ok="לחישוב כמות הדלק. הערכה בלבד, ללא רוח">לחישוב כמות הדלק. הערכה בלבד, ללא רוח</small></span><div class="sp-num"><input type="text" inputmode="decimal" id="burnIn" aria-label="צריכת דלק לשעה" placeholder="--"><div class="sl" id="uFuel" role="switch" aria-checked="false" tabindex="0" aria-label="יחידת דלק: ליטר או גלון לשעה"><em class="e0">L/H</em><i></i><em class="e1">GAL/H</em></div></div></div>
       </div>
       <div class="sp-row sp-irow sp-static" id="symBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 17-6-4-6 4z"/></svg></span><span class="sp-tx"><b>סמל מיקום</b></span><div class="fgrace sp-corr" id="symSeg"></div></div>
+      <div class="sp-row sp-irow sp-static" id="sizeBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></span><span class="sp-tx"><b>גודל הסמל</b></span><div class="fgrace sp-corr" id="sizeSeg"></div></div>
       <div class="sp-row sp-irow sp-static" id="lookBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7l3 9-3-2-3 2z"/></svg></span><span class="sp-tx"><b>מראה הסמל</b></span><div class="fgrace sp-corr" id="lookSeg"></div></div>
       <div class="sp-grp">מסלול</div>
       <div class="sp-row sp-irow sp-static" id="rteCorrBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/><path d="M7 8l-4 4 4 4"/><path d="M17 8l4 4-4 4"/></svg></span><span class="sp-tx"><b>רוחב המסלול</b><small>רוחב המסלול מכל צד. קובע אילו NOTAMים יוצגו לאורך המסלול.</small></span><div class="fgrace sp-corr" id="corrSeg"><button type="button" data-c="2">2NM</button><button type="button" data-c="3">3NM</button><button type="button" data-c="5">5NM</button></div></div>
@@ -2935,7 +2936,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.041 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.042 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3377,7 +3378,7 @@ function renderRte(){
   const SV=d=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
   const bt=(cls,on,ico,txt)=>'<button type="button" class="pp-row'+(cls?" "+cls:"")+'" onclick="'+on+'">'+SV(ico)+txt+'</button>';
   if(rr) rr.innerHTML=
-    (hasR? bt("","closeCurtain('rte');newRoute()",'<path d="M12 5v14M5 12h14"/>',"מסלול חדש") : "")+   // v1.10.041: order = new, edit, reverse, GPX load and export, delete, close
+    (hasR? bt("","closeCurtain('rte');newRoute()",'<path d="M12 5v14M5 12h14"/>',"מסלול חדש") : "")+   // v1.10.042: order = new, edit, reverse, GPX load and export, delete, close
     bt("","startDraw()",'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',hasR?"ערוך מסלול":"סמן מסלול על המפה")+
     (hasR? bt("","closeCurtain('rte');reverseRoute()",'<path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/>',"הפוך מסלול") : "")+
     bt("","closeCurtain('rte');pickGpx()",'<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>',"טען קובץ GPX")+
@@ -3823,7 +3824,7 @@ async function newRoute(){   // v1.08.042: a new route removes the current one a
   }
   startDraw();
 }
-function reverseRoute(){   // v1.10.041: fly the same route the other way round (the review stays: same corridor)
+function reverseRoute(){   // v1.10.042: fly the same route the other way round (the review stays: same corridor)
   if(ROUTE.length<2) return;
   ROUTE=ROUTE.slice().reverse(); saveRoute();
   try{ NXT.sig=""; NXT.i=null; }catch(_){}
@@ -5829,7 +5830,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.041 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.042 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -6536,10 +6537,10 @@ function flyFollow(zo){
   const z=MAP.getZoom();
   const zz= zo!=null? zo : GP.zoomed? z : Math.max(z,10); let ll=L.latLng(GP.pos.lat,GP.pos.lon);
   if(typeof FY!=="undefined"&&FY.on){ const g=fyGeo(), pt=MAP.project(ll,zz); ll=MAP.unproject(pt.subtract([g.Qx-g.D/2,g.Qy-g.D/2]),zz); }
-  if(Math.abs(zz-z)<1e-6){   // v1.10.041: same zoom = slide the map by the pixel difference, no full redraw (the old full reset made the map flicker at every GPS fix)
+  if(Math.abs(zz-z)<1e-6){   // v1.10.042: same zoom = slide the map by the pixel difference, no full redraw (the old full reset made the map flicker at every GPS fix)
     const off=MAP.latLngToContainerPoint(ll).subtract(MAP.getSize().divideBy(2));
     if(Math.abs(off.x)>=0.5||Math.abs(off.y)>=0.5) MAP.panBy(off,{animate:false});
-  } else if(zo!=null&&Math.abs(zz-z)<1.5&&typeof MAP._move==="function"&&typeof MAP._moveEnd==="function"){   // v1.10.041: a zoom glide scales the chart tiles like a pinch does, instead of throwing them away and reloading (that was the flicker)
+  } else if(zo!=null&&Math.abs(zz-z)<1.5&&typeof MAP._move==="function"&&typeof MAP._moveEnd==="function"){   // v1.10.042: a zoom glide scales the chart tiles like a pinch does, instead of throwing them away and reloading (that was the flicker)
     try{ MAP._move(ll,zz,{pinch:true}); const n=performance.now(); clearTimeout(flyFollow.et);
       if(!flyFollow.le||n-flyFollow.le>700){ flyFollow.le=n; MAP._moveEnd(true); } else flyFollow.et=setTimeout(()=>{ flyFollow.le=performance.now(); const o=AZ.own; AZ.own=true; try{ MAP._moveEnd(true); }catch(_){} AZ.own=o; },300);
     }catch(_){ MAP.setView(ll, zz, {animate:false}); }
@@ -6846,7 +6847,7 @@ function cmpDraw(){
   const P=cmpScreen(), L0=Math.max(W,H)*2, rot=FY.on? FY.rot : 0, BL=cmpBlocks();
   BL.push({x1:P.x-AC_R,x2:P.x+AC_R,y1:P.y-AC_R,y2:P.y+AC_R});   // v1.09.044: the aircraft symbol is protected space, no label may sit on it
   let o="", pills="";
-  const ray=(a)=>[P.x+L0*Math.sin(a*RADc),P.y-L0*Math.cos(a*RADc)], R0=(LOOKK==="ring"?36:LOOKK==="std"?20:31), st=(a)=>[P.x+R0*Math.sin(a*RADc),P.y-R0*Math.cos(a*RADc)];   // v1.10.041: lines start just outside the aircraft symbol (outside the ring when the ring is on)
+  const ray=(a)=>[P.x+L0*Math.sin(a*RADc),P.y-L0*Math.cos(a*RADc)], R0=(LOOKK==="ring"? Math.round(SZPX[SIZEK]*0.585)+2 : Math.round(SZPX[SIZEK]*0.52)), st=(a)=>[P.x+R0*Math.sin(a*RADc),P.y-R0*Math.cos(a*RADc)];   // v1.10.042: lines start just outside the aircraft symbol (outside the ring when the ring is on)
   if(CMP.on&&CMP.hdg!=null){
     const a=n360(CMP.hdg-rot), e=ray(a), s=st(a);
     o+='<line x1="'+s[0].toFixed(1)+'" y1="'+s[1].toFixed(1)+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="#fff" stroke-width="7" stroke-opacity=".9" stroke-linecap="round"/><line x1="'+s[0].toFixed(1)+'" y1="'+s[1].toFixed(1)+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="#111" stroke-width="3.2" stroke-dasharray="8 6" stroke-linecap="round"/>';
@@ -6954,19 +6955,25 @@ function directTap(ll){   // in Fly, with DIRECT on: a tap on a reporting point 
   dirUi(); cmpDraw(); return true;
 }
 const SYM={
-  paper:{vb:"-20 -20 40 40",pv:"-24 -24 48 48",c:"0 0",body:'<path d="M0 -19 L14 15 L3 10 L0 18 L-3 10 L-14 15Z" fill="#1c3d6e" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M0 -15 L0 9" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',al:"מטוס נייר"},
-  plane:{vb:"0 0 24 24",pv:"-2 -2 28 28",c:"12 12",body:'<g fill="#1c3d6e" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" paint-order="stroke"><path d="M12 2.5c.7 0 1.2.8 1.2 1.8v4.3H21a1 1 0 0 1 1 1v1.8a1 1 0 0 1-1 1h-7.8v5H16a1 1 0 0 1 1 1v.8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-.8a1 1 0 0 1 1-1h2.8v-5H3a1 1 0 0 1-1-1V9.6a1 1 0 0 1 1-1h7.8V4.3c0-1 .5-1.8 1.2-1.8z"/></g>',al:"מטוס"},
-  dot:{vb:"-20 -20 40 40",pv:"-30 -47 60 64",c:"0 -15",body:'<path d="M0 0 L-13 -34 Q0 -40 13 -34Z" fill="#1c3d6e" opacity=".3"/><circle r="9" fill="#1c3d6e" stroke="#fff" stroke-width="3"/>',al:"נקודה עם קונוס"}
+  paper:{vb:"-20 -20 40 40",pv:"-24 -24 48 48",pv2:"-24 -24 48 48",m:"0 0",ps:1,c:"0 0",body:'<path d="M0 -19 L14 15 L3 10 L0 18 L-3 10 L-14 15Z" fill="#1c3d6e" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M0 -15 L0 9" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',al:"מטוס נייר"},
+  plane:{vb:"0 0 24 24",pv:"-2 -2 28 28",pv2:"-2 -2 28 28",m:"12 12",ps:1,c:"12 12",body:'<g fill="#1c3d6e" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" paint-order="stroke"><path d="M12 2.5c.7 0 1.2.8 1.2 1.8v4.3H21a1 1 0 0 1 1 1v1.8a1 1 0 0 1-1 1h-7.8v5H16a1 1 0 0 1 1 1v.8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-.8a1 1 0 0 1 1-1h2.8v-5H3a1 1 0 0 1-1-1V9.6a1 1 0 0 1 1-1h7.8V4.3c0-1 .5-1.8 1.2-1.8z"/></g>',al:"מטוס"},
+  dot:{vb:"-20 -20 40 40",pv:"-30 -47 60 64",pv2:"-30 -30 60 60",m:"0 0",ps:.72,c:"0 -15",body:'<path d="M0 0 L-13 -34 Q0 -40 13 -34Z" fill="#1c3d6e" opacity=".3"/><circle r="9" fill="#1c3d6e" stroke="#fff" stroke-width="3"/>',al:"נקודה עם קונוס"}
 };
 let SYMK="paper"; try{ const v=localStorage.getItem("fy_sym"); if(v&&SYM[v]) SYMK=v; }catch(_){}
-let LOOKK="ring"; try{ const v=localStorage.getItem("fy_look"); if(v&&["std","big","ring","amber"].indexOf(v)>=0) LOOKK=v; }catch(_){}
+let SIZEK="l", LOOKK="ring"; try{ const v=localStorage.getItem("fy_look"), z=localStorage.getItem("fy_size");
+  if(z==="s"||z==="m"||z==="l") SIZEK=z; else if(v==="std") SIZEK="s";
+  if(v==="ring"||v==="amber"||v==="plain") LOOKK=v; else if(v==="std"||v==="big") LOOKK="plain"; }catch(_){}
+const SZPX={s:40,m:48,l:58};
 function symAmber(b){ const u=b.replace(/fill="[^"]*"/g,'fill="#fff"').replace(/stroke="[^"]*"/g,'stroke="#fff"').replace(/stroke-width="([\d.]+)"/g,(m,w)=>'stroke-width="'+(+w+4)+'"'); const m=b.replace(/fill="#1c3d6e"/g,'fill="#ffb300"').replace(/stroke="#fff"/g,'stroke="#0e2348"'); return u+m; }
-function symIcon(){ const s=SYM[SYMK], big=LOOKK!=="std", sz=big?58:40, body=LOOKK==="amber"?symAmber(s.body):s.body; return L.divIcon({className:"gp-ac"+(big?" gp-big":""),iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],html:(LOOKK==="ring"?'<i class="gp-halo"></i>':'')+'<svg viewBox="'+s.vb+'" aria-hidden="true">'+body+'</svg>'}); }
-function lookSet(k){ if(["std","big","ring","amber"].indexOf(k)<0) return; LOOKK=k; try{ localStorage.setItem("fy_look",k); }catch(_){} document.querySelectorAll("#lookSeg button").forEach(b=>b.classList.toggle("on",b.dataset.l===k)); if(GP.mk){ GP.mk.setIcon(symIcon()); symTurn(); } }
-function lookPrev(){ const seg=document.getElementById("lookSeg"); if(!seg) return; const s=SYM[SYMK], pv=s.pv.split(" ").map(Number), w=pv[2]/2, c=s.c.split(" ").map(Number);
-  seg.innerHTML=[["std",.68,0],["big",1,0],["ring",.72,1],["amber",1,0]].map(a=>{ const body=a[0]==="amber"?symAmber(s.body):s.body; return '<button type="button" data-l="'+a[0]+'" aria-label="'+({std:"רגיל",big:"גדול",ring:"גדול עם טבעת",amber:"גדול בכתום"})[a[0]]+'"><svg viewBox="'+s.pv+'" aria-hidden="true">'+(a[2]?'<circle cx="0" cy="'+(SYMK==="dot"?0:c[1])+'" r="'+(w*.95)+'" fill="#fff" fill-opacity=".85" stroke="#1c3d6e" stroke-width="2"/>':'')+'<g transform="translate('+c[0]+' '+c[1]+') scale('+a[1]+') translate('+(-c[0])+' '+(-c[1])+') rotate(35 '+s.c+')">'+body+'</g></svg></button>'; }).join("");
-  seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.l===LOOKK)); }
-(function lookInit(){ const seg=document.getElementById("lookSeg"); if(!seg) return; seg.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) lookSet(b.dataset.l); }); lookPrev(); })();
+function symIcon(){ const s=SYM[SYMK], sz=SZPX[SIZEK], hp=Math.round(sz*1.17), body=LOOKK==="amber"?symAmber(s.body):s.body;
+  return L.divIcon({className:"gp-ac",iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],html:(LOOKK==="ring"?'<i class="gp-halo" style="width:'+hp+'px;height:'+hp+'px;margin:'+(-hp/2)+'px 0 0 '+(-hp/2)+'px"></i>':'')+'<svg viewBox="'+s.vb+'" style="width:'+sz+'px;height:'+sz+'px" aria-hidden="true">'+body+'</svg>'}); }
+function lookSet(kind,k){ if(kind==="size"&&SZPX[k]){ SIZEK=k; try{ localStorage.setItem("fy_size",k); }catch(_){} } else if(kind==="look"&&(k==="plain"||k==="ring"||k==="amber")){ LOOKK=k; try{ localStorage.setItem("fy_look",k); }catch(_){} } else return; lookPrev(); if(GP.mk){ GP.mk.setIcon(symIcon()); symTurn(); } }
+function lookPrev(){ const s=SYM[SYMK], pv=s.pv2.split(" ").map(Number), hw=pv[2]/2, m=s.m.split(" ").map(Number);
+  const one=(kind,k,label,look,sc,halo)=>{ const body=look==="amber"?symAmber(s.body):s.body; return '<button type="button" data-kind="'+kind+'" data-k="'+k+'" aria-label="'+label+'" class="'+((kind==="size"?SIZEK:LOOKK)===k?"on":"")+'"><svg viewBox="'+s.pv2+'" aria-hidden="true">'+(halo?'<circle cx="'+m[0]+'" cy="'+m[1]+'" r="'+(hw*.95)+'" fill="#fff" fill-opacity=".85" stroke="#1c3d6e" stroke-width="2"/>':'')+'<g transform="translate('+m[0]+' '+m[1]+') scale('+(sc*s.ps)+') rotate(35) translate('+(-m[0])+' '+(-m[1])+')">'+body+'</g></svg></button>'; };
+  const sz=document.getElementById("sizeSeg"), lk=document.getElementById("lookSeg");
+  if(sz) sz.innerHTML=one("size","s","קטן","plain",.6)+one("size","m","בינוני","plain",.8)+one("size","l","גדול","plain",1);
+  if(lk) lk.innerHTML=one("look","plain","רגיל","plain",.8)+one("look","ring","עם טבעת","ring",.62,1)+one("look","amber","כתום","amber",.8); }
+(function lookInit(){ ["sizeSeg","lookSeg"].forEach(id=>{ const seg=document.getElementById(id); if(seg) seg.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) lookSet(b.dataset.kind,b.dataset.k); }); }); lookPrev(); })();
 function symSet(k){
   if(!SYM[k]) return; SYMK=k; try{ localStorage.setItem("fy_sym",k); }catch(_){}
   document.querySelectorAll("#symSeg button").forEach(b=>b.classList.toggle("on",b.dataset.s===k));
@@ -6980,7 +6987,7 @@ function symSet(k){
   symSet(SYMK);
 })();
 
-// ═══ v1.10.041: AUTO zoom, rebuilt. One rule: the map keeps you and the next waypoint in view. Far from it the map is wide (ZOOM OUT AT, nm across); inside ZOOM IN AT (nm to the waypoint) it glides tighter, and glides wide again once the waypoint is passed. One place moves the map, slowly, with a dead band. ═══
+// ═══ v1.10.042: AUTO zoom, rebuilt. One rule: the map keeps you and the next waypoint in view. Far from it the map is wide (ZOOM OUT AT, nm across); inside ZOOM IN AT (nm to the waypoint) it glides tighter, and glides wide again once the waypoint is passed. One place moves the map, slowly, with a dead band. ═══
 const AZ={on:false,zv:null,t:0,own:false,W:10,C:3,Z:13.5};
 try{ localStorage.removeItem("fy_az"); const w=+localStorage.getItem("fy_azw"), c=+localStorage.getItem("fy_azc"); if(w>=2&&w<=30) AZ.W=w; if(c>=1&&c<=10) AZ.C=c; const zz=+localStorage.getItem("fy_azz"); if(zz>=11&&zz<=16) AZ.Z=zz; }catch(_){}
 function azSet(on){
@@ -6997,7 +7004,7 @@ function azPoint(){   // what AUTO zoom follows: the DIRECT point if there is on
 }
 function azTarget(){
   const P=GP.pos, T=azPoint(), d=Math.hypot((T.lat-P.lat)*60,(T.lon-P.lon)*60*Math.cos(P.lat*Math.PI/180));
-  const kk=Math.cos(P.lat*Math.PI/180)*40075016.686/(256*1852), tight=Math.min((document.getElementById("mbox").clientWidth||390)*kk/Math.pow(2,AZ.Z),AZ.W), A=0.5, w= tight+(AZ.W-tight)*Math.max(0,Math.min(1,(d-A)/(AZ.C-A)));   // v1.10.041: the map is fully zoomed in to the chosen zoom level 0.5 NM before the waypoint, so every setting ends at the same closest view; AZ.C only decides when it starts
+  const kk=Math.cos(P.lat*Math.PI/180)*40075016.686/(256*1852), tight=Math.min((document.getElementById("mbox").clientWidth||390)*kk/Math.pow(2,AZ.Z),AZ.W), A=0.5, w= tight+(AZ.W-tight)*Math.max(0,Math.min(1,(d-A)/(AZ.C-A)));   // v1.10.042: the map is fully zoomed in to the chosen zoom level 0.5 NM before the waypoint, so every setting ends at the same closest view; AZ.C only decides when it starts
   const VWd=document.getElementById("mbox").clientWidth||390, k=Math.cos(P.lat*Math.PI/180)*40075016.686/(256*1852), z=Math.log2(VWd/w*k);
   return Math.max(MAP.getMinZoom(),Math.min(Math.min(MAP.getMaxZoom(),16),z));
 }
@@ -7018,13 +7025,15 @@ setInterval(azTick,100);
 })();
 // the tuning panel (for now only for Eli): opens beside AUTO, closes with TOOLS
 let PVFOLD=false;
-function pvPlace(){   // the tuning panel sits at the top, level with LAYERS and FULL, and folds into a round amber button
-  const p=document.getElementById("pvPanel"), bt=document.getElementById("pvBtn"), a=document.getElementById("fyAut"), mb=document.getElementById("mbox"), ly=document.getElementById("mkLyr"); if(!p||!bt||!a||!mb) return;
+function pvPlace(){   // the tuning panel sits at the top right, just left of the TOOLS group and level with FULL; it folds into a round amber button
+  const p=document.getElementById("pvPanel"), bt=document.getElementById("pvBtn"), a=document.getElementById("fyAut"), mb=document.getElementById("mbox"), fu=document.getElementById("mbFull"), tl=document.getElementById("mkT"); if(!p||!bt||!a||!mb) return;
   const on=AZ.on&&!!a.offsetParent;
-  p.classList.toggle("show",on&&!PVFOLD); bt.classList.toggle("show",on&&PVFOLD); if(!on) return;
-  const m=mb.getBoundingClientRect(), lr=ly?ly.getBoundingClientRect():null, top=lr&&lr.height? Math.max(4,lr.top-m.top) : 12, sz=lr&&lr.height? Math.round(lr.height) : 58;
-  p.style.top=top+"px"; p.style.left=Math.round((m.width-58)/2)+"px"; p.style.transform=""; { const hh=p.offsetHeight, av=m.height-top-78; if(hh>av&&av>200){ p.style.transformOrigin="top center"; p.style.transform="scale("+(av/hh).toFixed(3)+")"; } }   // always fits above ROUTE INFO, so the fold chevron stays reachable
-  bt.style.top=top+"px"; bt.style.width=bt.style.height=sz+"px"; bt.style.left=Math.round((m.width-sz)/2)+"px";
+  p.classList.toggle("show",on&&!PVFOLD); bt.classList.toggle("show",on&&PVFOLD);
+  const m=mb.getBoundingClientRect(), fr=fu?fu.getBoundingClientRect():null, tr=tl?tl.getBoundingClientRect():null;
+  const top=fr&&fr.height? Math.max(4,fr.top-m.top) : 12, sz=fr&&fr.height? Math.round(fr.height) : 58, right=tr&&tr.width? Math.round(m.right-tr.left+8) : 100;
+  p.style.top=top+"px"; p.style.right=right+"px"; p.style.left="auto";
+  bt.style.top=top+"px"; bt.style.right=right+"px"; bt.style.left="auto"; bt.style.width=bt.style.height=sz+"px";
+  const hh=p.offsetHeight, av=m.height-top-78; p.style.setProperty("--s", (hh>av&&av>200)? (av/hh).toFixed(3) : "1");   // always fits above ROUTE INFO, so the fold chevron stays reachable
 }
 function pvSync(){ const b=document.getElementById("pvPl"); if(!b) return; const run=PVW.on&&!PVW.paused; b.innerHTML= run? PV_ICO.pause : PV_ICO.play; b.setAttribute("aria-label", run? "Pause" : "Play"); const sp=document.getElementById("pvSp"); if(sp) sp.textContent=PVW_SP[PVW_I]+"x"; }
 const PV_ICO={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14"/><path d="M16 5v14"/></svg>'};
