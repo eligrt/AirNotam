@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.027 · built by eligrt
+     AirNotam-ISR · v1.10.028 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2832,6 +2832,22 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
 #mkG .mkg-mini svg.fl{width:35px;height:35px;}
 #mkT .mkg-mini svg{width:26px;height:26px;stroke-width:1.9;}
 </style>
+<style id="azCss">
+#pvPanel{position:absolute;z-index:1300;width:58px;box-sizing:border-box;padding:8px 0;border-radius:29px;border:2.5px solid #d9922b;background:rgba(255,243,214,.95);display:none;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(14,35,72,.3);direction:ltr;}
+#pvPanel.show{display:flex;animation:pvIn .3s cubic-bezier(.22,1,.36,1);}
+@keyframes pvIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+#pvPanel .pvb,#pvPanel .pvs{width:38px;height:38px;border-radius:50%;border:2px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;padding:0;display:flex;align-items:center;justify-content:center;}
+#pvPanel .pvb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+#pvPanel .pvs{font:800 12px ui-monospace,Menlo,monospace;}
+#pvPanel .pvb:active,#pvPanel .pvs:active,#pvPanel .pvq:active{transform:scale(.93);}
+#pvPanel .pvt{display:flex;flex-direction:column;align-items:center;gap:3px;border-top:1.5px solid rgba(28,61,110,.35);padding-top:5px;width:44px;}
+#pvPanel .pvl{font:800 9px/1.15 ui-monospace,Menlo,monospace;color:#1c3d6e;text-align:center;letter-spacing:.03em;}
+#pvPanel .pvv{width:100%;display:flex;justify-content:center;align-items:baseline;gap:2px;font:800 15px ui-monospace,Menlo,monospace;color:#1c3d6e;line-height:1;}
+#pvPanel .pvv small{font-size:9px;font-weight:700;}
+#pvPanel .pvq{width:34px;height:30px;border-radius:15px;border:2px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;font:800 20px/1 system-ui;padding:0;display:flex;align-items:center;justify-content:center;}
+#pvPanel .pvtip{position:absolute;right:-17px;width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:15px solid #1c3d6e;pointer-events:none;}
+body.demo #pvBar,body.demo #dmStop{display:none !important;}
+</style>
 </head>
 <body>
 <div id="rotateGuard" role="alertdialog" aria-modal="true" aria-label="נא לסובב את המכשיר למצב אנכי">
@@ -2868,7 +2884,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.027 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.028 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2911,7 +2927,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.027 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.028 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3008,7 +3024,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
         <button type="button" class="mk-b" id="fyDir" style="left:189px" aria-label="ישר ליעד" onclick="flyDirect()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13"/><path d="M12.5 6.5L18 12l-5.5 5.5"/><path d="M20.5 5v14"/></svg><span class="mk-l">DIRECT</span></button>
         <button type="button" class="mk-b" id="fyRng" style="left:244px" aria-label="טבעות" onclick="flyRings()"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M12 8.4l2.5 6.4-2.5-1.4-2.5 1.4z" style="fill:#1c3d6e;stroke:none"/></g><circle cx="12" cy="12" r="5.6" stroke-dasharray="2.2 1.8"/><circle cx="12" cy="12" r="10" stroke-dasharray="2.2 1.8"/></svg><span class="mk-l">RINGS</span></button>
         <i class="mk-sep" style="left:304.75px"></i>
-        <button type="button" class="mk-b" id="fyAut" style="left:315px;opacity:.35" aria-label="זום אוטומטי" aria-disabled="true" tabindex="-1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg><span class="mk-l">AUTO</span></button>
+        <button type="button" class="mk-b" id="fyAut" style="left:315px" aria-label="זום אוטומטי" onclick="flyAuto()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg><span class="mk-l">AUTO</span></button>
       </div>
       <button type="button" class="gps-chip gps-f" id="gpsChipF" onclick="gpsTap()"><i></i><span>GPS</span></button>
       <i id="mbProbe" style="position:absolute;left:0;bottom:var(--dkb);width:1px;height:0;pointer-events:none"></i>
@@ -5797,7 +5813,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.027 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.028 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -6932,6 +6948,91 @@ function symSet(k){
   symSet(SYMK);
 })();
 
+// ═══ v1.10.028: AUTO zoom, rebuilt. One rule: the map keeps you and the next waypoint in view. Far from it the map is wide (ZOOM OUT AT, nm across); inside ZOOM IN AT (nm to the waypoint) it glides tighter, and glides wide again once the waypoint is passed. One place moves the map, slowly, with a dead band. ═══
+const AZ={on:false,zv:null,t:0,own:false,W:10,C:3,TIGHT:2};
+try{ localStorage.removeItem("fy_az"); const w=+localStorage.getItem("fy_azw"), c=+localStorage.getItem("fy_azc"); if(w>=2&&w<=30) AZ.W=w; if(c>=0.5&&c<=10) AZ.C=c; }catch(_){}
+function azSet(on){
+  AZ.on=!!on; AZ.zv=null; try{ MAP.options.zoomSnap= AZ.on? 0 : 1; }catch(_){}
+  if(AZ.on&&!FLW){ FLW=true; try{ flyRefresh(); }catch(_){} }
+  azUi();
+}
+function flyAuto(){ azSet(!AZ.on); }
+function azUi(){ const b=document.getElementById("fyAut"); if(b){ b.classList.toggle("on",AZ.on); b.removeAttribute("aria-disabled"); b.removeAttribute("tabindex"); } pvPlace(); }
+function azPoint(){   // what AUTO zoom follows: the DIRECT point if there is one, otherwise the next waypoint of the route
+  if(DIR.on&&DIR.tgt) return {lat:DIR.tgt.lat,lon:DIR.tgt.lon};
+  if(typeof ROUTE!=="undefined"&&ROUTE.length>=2&&NXT.i!=null&&NXT.i<ROUTE.length) return {lat:ROUTE[NXT.i][0],lon:ROUTE[NXT.i][1]};
+  return null;
+}
+function azTarget(){
+  const P=GP.pos, T=azPoint(), d=Math.hypot((T.lat-P.lat)*60,(T.lon-P.lon)*60*Math.cos(P.lat*Math.PI/180));
+  const tight=Math.min(AZ.TIGHT,AZ.W), w= d>=AZ.C? AZ.W : tight+(AZ.W-tight)*(d/AZ.C);
+  const VWd=document.getElementById("mbox").clientWidth||390, k=Math.cos(P.lat*Math.PI/180)*40075016.686/(256*1852), z=Math.log2(VWd/w*k);
+  return Math.max(MAP.getMinZoom(),Math.min(Math.min(MAP.getMaxZoom(),14),z));
+}
+function azTick(){
+  const now=performance.now(), dtr=Math.min(0.5,(now-AZ.t)/1000||0.1); AZ.t=now;
+  if(!AZ.on||typeof MAP==="undefined"||!MAP||!modeIsFly()||!FLW||!GP.pos||Date.now()-GP.pos.t>12000||!azPoint()){ AZ.zv=null; return; }
+  const dt=dtr*((typeof PVW!=="undefined"&&PVW.on)? PVW_X()/10 : 1);   // the demo flies faster, so the glide is sped up the same way
+  const zc=MAP.getZoom(); if(AZ.zv===null||Math.abs(AZ.zv-zc)>0.3) AZ.zv=zc;
+  const zt=azTarget(); if(Math.abs(zt-AZ.zv)<0.02) return;   // dead band: small wobble never moves the map
+  const st=(zt-AZ.zv)*(1-Math.exp(-dt/1.6)), mx=0.3*dt; AZ.zv+=Math.max(-mx,Math.min(mx,st));
+  AZ.own=true; try{ MAP.options.zoomSnap=0; flyFollow(AZ.zv); }finally{ AZ.own=false; }
+}
+setInterval(azTick,100);
+(function azInit(){
+  if(typeof MAP==="undefined"||!MAP){ setTimeout(azInit,400); return; }
+  MAP.on("zoomstart",()=>{ if(AZ.on&&!AZ.own&&modeIsFly()&&azPoint()) azSet(false); });   // the pilot zooms by hand: AUTO steps aside until tapped again
+  azUi();
+})();
+// the tuning panel (for now only for Eli): opens beside AUTO, closes with TOOLS
+function pvPlace(){
+  const p=document.getElementById("pvPanel"), a=document.getElementById("fyAut"), mb=document.getElementById("mbox"), g=document.getElementById("mkT"); if(!p||!a||!mb) return;
+  const open=AZ.on&&!(g&&g.classList.contains("col"))&&!!a.offsetParent;
+  p.classList.toggle("show",open); if(!open) return;
+  const r=a.getBoundingClientRect(), m=mb.getBoundingClientRect(), h=p.offsetHeight||440;
+  p.style.right=(m.right-r.left+20)+"px";
+  const top=Math.max(8,Math.min(m.height-h-8,r.top-m.top+r.height/2-h/2)); p.style.top=top+"px";
+  const tip=p.querySelector(".pvtip"); if(tip) tip.style.top=Math.max(14,Math.min(h-14,(r.top-m.top+r.height/2)-top))-11-2.5+"px";
+}
+function pvSync(){ const b=document.getElementById("pvPl"); if(!b) return; const run=PVW.on&&!PVW.paused; b.innerHTML= run? PV_ICO.pause : PV_ICO.play; b.setAttribute("aria-label", run? "Pause" : "Play"); const sp=document.getElementById("pvSp"); if(sp) sp.textContent=PVW_SP[PVW_I]+"x"; }
+const PV_ICO={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14"/><path d="M16 5v14"/></svg>'};
+(function pvInit(){
+  const mb=document.getElementById("mbox"), a=document.getElementById("fyAut");
+  if(!mb||!a||!document.getElementById("mkT")){ setTimeout(pvInit,400); return; }
+  if(document.getElementById("pvPanel")) return;
+  const p=document.createElement("div"); p.id="pvPanel"; p.setAttribute("role","group"); p.setAttribute("aria-label","Auto zoom preview");
+  const I=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
+  p.innerHTML='<button type="button" class="pvb" id="pvBk" aria-label="Previous waypoint">'+I('<path d="M6 5v14"/><path d="M19 5L9 12l10 7z"/>')+'</button>'
+   +'<button type="button" class="pvb" id="pvPl" aria-label="Play"></button>'
+   +'<button type="button" class="pvb" id="pvFw" aria-label="Next waypoint">'+I('<path d="M18 5v14"/><path d="M5 5l10 7-10 7z"/>')+'</button>'
+   +'<button type="button" class="pvs" id="pvSp" aria-label="Speed"></button>'
+   +'<button type="button" class="pvb" id="pvSt" aria-label="Stop">'+I('<rect x="6" y="6" width="12" height="12" rx="1.5"/>')+'</button>'
+   +'<div class="pvt"><div class="pvl">ZOOM<br>OUT AT</div><button type="button" class="pvq" data-k="W" data-d="1" aria-label="Zoom out at, more">+</button><div class="pvv"><span id="pvW"></span><small>nm</small></div><button type="button" class="pvq" data-k="W" data-d="-1" aria-label="Zoom out at, less">\u2212</button></div>'
+   +'<div class="pvt"><div class="pvl">ZOOM<br>IN AT</div><button type="button" class="pvq" data-k="C" data-d="1" aria-label="Zoom in at, more">+</button><div class="pvv"><span id="pvC"></span><small>nm</small></div><button type="button" class="pvq" data-k="C" data-d="-1" aria-label="Zoom in at, less">\u2212</button></div>'
+   +'<i class="pvtip"></i>';
+  mb.appendChild(p);
+  const val=()=>{ document.getElementById("pvW").textContent=Math.round(AZ.W*10)/10; document.getElementById("pvC").textContent=Math.round(AZ.C*10)/10; };
+  val(); pvSync();
+  p.querySelectorAll(".pvq").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.k, d=+b.dataset.d;
+    AZ[k]=k==="W"? Math.max(2,Math.min(30,AZ.W+d)) : Math.max(0.5,Math.min(10,AZ.C+d*0.5));
+    try{ localStorage.setItem(k==="W"?"fy_azw":"fy_azc",String(AZ[k])); }catch(_){}
+    val();
+  }));
+  document.getElementById("pvPl").addEventListener("click",()=>{
+    if(!PVW.on){ if(!rtGood()){ gpsNote("Draw a route first, then press play."); return; } demoStart(); }
+    else pvPause();
+    pvSync();
+  });
+  document.getElementById("pvSt").addEventListener("click",()=>{ if(PVW.on) demoStop(true); pvSync(); });
+  document.getElementById("pvSp").addEventListener("click",()=>{ PVW_I=(PVW_I+1)%PVW_SP.length; pvSync(); });
+  document.getElementById("pvBk").addEventListener("click",()=>{ pvSkip(-1); pvSync(); });
+  document.getElementById("pvFw").addEventListener("click",()=>{ pvSkip(1); pvSync(); });
+  const g=document.getElementById("mkT"); new MutationObserver(pvPlace).observe(g,{attributes:true,attributeFilter:["class"]});
+  window.addEventListener("resize",pvPlace);
+  setInterval(()=>{ pvSync(); pvPlace(); },400);
+  pvPlace();
+})();
 const NXT={i:null,sig:"",pc:0,lastT:0};
 const rtGood=()=>typeof ROUTE!=="undefined"&&ROUTE.length>=2;
 function nxtNear(){   // the route leg nearest to the aircraft: how far off, which side, and which leg
@@ -7089,14 +7190,14 @@ if(DEMO_K&&DEMO_K!=="update"){
   setInterval(fix,1500);
 })();
 const PVW={on:false,d:0,tm:null,last:0,hadGps:false,endN:0};
-const PVW_SP=[1,3,10,30,60]; let PVW_I=2;   // the demo flies this many times faster than real time (changed on the preview bar, starts at 10x)
+const PVW_SP=[10,30,50,80]; let PVW_I=0;   // the demo flies this many times faster than real time (changed on the preview bar, starts at 10x)
 const PVW_X=()=>PVW_SP[PVW_I];
 function demoLegs(){ const a=[]; let t=0; for(let i=0;i<ROUTE.length-1;i++){ const l=gpsDist(ROUTE[i][0],ROUTE[i][1],ROUTE[i+1][0],ROUTE[i+1][1])/1852; a.push(l); t+=l; } return {a,t}; }
 function demoUi(){ document.body.classList.toggle("demo",PVW.on); }
 function demoStart(){
   if(PVW.on) return;
   if(!rtGood()) return;
-  PVW.on=true; PVW.d=0; PVW.endN=0; PVW.paused=false; PVW_I=2; try{ pvUi(); }catch(_){} PVW.last=performance.now(); PVW.hadGps=GP.on;
+  PVW.on=true; PVW.d=0; PVW.endN=0; PVW.paused=false; try{ pvUi(); }catch(_){} PVW.last=performance.now(); PVW.hadGps=GP.on;
   GP.on=true; GP.denied=false; GP.nogps=false; GP.hist=[];
   try{ if(typeof DIR!=="undefined"){ DIR.tgt=null; } }catch(_){}
   modeSet(true); FLW=true; try{ flyRefresh(); }catch(_){}
@@ -7138,7 +7239,7 @@ function demoTick(){
   const f=L.a[i]>0? Math.min(1,rem/L.a[i]) : 1, a=ROUTE[i], b=ROUTE[i+1];
   const lat=a[0]+(b[0]-a[0])*f, lon=a[1]+(b[1]-a[1])*f;
   gpsPos({coords:{latitude:lat,longitude:lon,accuracy:5,speed:CRZ_KT/1.94384,heading:gpsBrg(a[0],a[1],b[0],b[1])},_demo:true});
-  if(PVW.d>=L.t&&!PVW.paused){ PVW.endN++; if(PVW.endN>=12){ demoStop(); } }
+  if(PVW.d>=L.t&&!PVW.paused){ PVW.endN++; if(PVW.endN>=12){ demoStop(true); } }
 }
 (function demoInit(){
   const b=document.getElementById("dkPrev");
