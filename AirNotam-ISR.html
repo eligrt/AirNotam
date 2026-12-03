@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.046 · built by eligrt
+     AirNotam-ISR · v1.10.047 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2902,7 +2902,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.046 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.047 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2947,7 +2947,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.046 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.047 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -5841,7 +5841,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.046 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.047 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7035,11 +7035,11 @@ setInterval(azTick,100);
   azUi();
 })();
 // the tuning panel (for now only for Eli): opens beside AUTO, closes with TOOLS
-let PVFOLD=false;
+let PVFOLD=false, PVAUTO=false;   // v1.10.047: PVAUTO = folded by a popup, not by the pilot
 function pvPlace(){   // the tuning panel sits at the top right, just left of the TOOLS group and level with FULL; it folds into a round amber button
   const p=document.getElementById("pvPanel"), bt=document.getElementById("pvBtn"), a=document.getElementById("fyAut"), mb=document.getElementById("mbox"), fu=document.getElementById("mbFull"), tl=document.getElementById("mkT"); if(!p||!bt||!a||!mb) return;
   const on=AZ.on&&!!a.offsetParent;
-  p.classList.toggle("show",on&&!PVFOLD); bt.classList.toggle("show",on&&PVFOLD);
+  p.classList.toggle("show",on&&!PVFOLD&&!PVAUTO); bt.classList.toggle("show",on&&(PVFOLD||PVAUTO));
   const m=mb.getBoundingClientRect(), fr=fu?fu.getBoundingClientRect():null, tr=tl?tl.getBoundingClientRect():null;
   const top=fr&&fr.height? Math.max(4,fr.top-m.top) : 12, sz=fr&&fr.height? Math.round(fr.height) : 58, right=tr&&tr.width? Math.round(m.right-tr.left+8) : 100;
   p.style.top=top+"px"; p.style.right=right+"px"; p.style.left="auto";
@@ -7199,7 +7199,7 @@ setInterval(()=>{ try{ flyPills(); }catch(_){} },1000);
    To add a popup: put its element in PRIO_POP. To add something that may have to step aside: put it in PRIO_YIELD.
    Route info is not hidden by the NOTAM popup (that popup is built to sit above it), only by the route popups. */
 const PRIO_POP=[["#mbPill.open",true],["#rte.show",false],["#fdlg.show",false],["#lpL.open",true],["#lpC.open",true]];   // [selector, true = Route info stays]
-const PRIO_YIELD=[["#mkT",false],["#pvPanel",false],["#pvBtn",false],["#fpWrap",true]];   // [selector, true = this is Route info]
+const PRIO_YIELD=[["#fpWrap",true]];   // v1.10.047: TOOLS and TUNE have their own rule below: they fold down first, and hide only if even the folded button would be covered   // [selector, true = this is Route info]
 function prioFinalRect(e){   // where the popup ends up (its layout box), not where it is in the middle of growing
   const op=e.offsetParent, pr=op? op.getBoundingClientRect() : {left:0,top:0}, l=pr.left+(op?op.clientLeft:0)+e.offsetLeft, t=pr.top+(op?op.clientTop:0)+e.offsetTop;
   return {left:l,top:t,right:l+e.offsetWidth,bottom:t+e.offsetHeight,width:e.offsetWidth,height:e.offsetHeight};
@@ -7213,6 +7213,32 @@ function prioTick(){
     if(pops.length){ const r=e.getBoundingClientRect(); if(r.width>0&&r.height>0) hit=pops.some(p=>!(isRI&&p.keepRI)&&!(p.r.right<=r.left+2||p.r.left>=r.right-2||p.r.bottom<=r.top+2||p.r.top>=r.bottom-2)); }
     if(e.classList.contains("yld")!==hit) e.classList.toggle("yld",hit);
   });
+  const ov=(q,r)=>!(r.right<=q.left+2||r.left>=q.right-2||r.bottom<=q.top+2||r.top>=q.bottom-2);
+  const cover=q=>pops.some(p=>ov(q,p.r));
+  // TOOLS: folds to its small button when the popup would cover it open; hides only if the small button would be covered too
+  const T=document.getElementById("mkT");
+  if(T){
+    const r=T.getBoundingClientRect(), isCol=T.classList.contains("col");
+    if(r.width>0){
+      if(!isCol&&!T._auto) T._oh=r.height;
+      const openQ={left:r.left,right:r.right,top:r.top,bottom:r.top+(T._oh||r.height)}, closedQ={left:r.left,right:r.right,top:r.top,bottom:r.top+90};
+      const hitC=cover(closedQ), hitO=cover(openQ), manual=isCol&&!T._auto;
+      let yl=false;
+      if(hitC) yl=true;
+      else if(!manual&&hitO){ if(!isCol){ T._auto=true; T.classList.add("col"); } }
+      else if(T._auto){ T._auto=false; T.classList.remove("col"); }
+      if(T.classList.contains("yld")!==yl) T.classList.toggle("yld",yl);
+    }
+  }
+  // TUNE: never disappears; folds to its round button when the popup would cover the panel, hides only if the button would be covered too
+  const P=document.getElementById("pvPanel"), B=document.getElementById("pvBtn");
+  if(P&&B&&typeof AZ!=="undefined"&&AZ.on){
+    const pr=prioFinalRect(P), br=prioFinalRect(B), hitP=pops.length&&!PVFOLD&&cover(pr), hitB=pops.length&&cover(br);
+    if(PVAUTO!==!!hitP){ PVAUTO=!!hitP; try{ pvPlace(); }catch(_){} }
+    const yl=!!hitB&&(PVFOLD||PVAUTO);
+    if(B.classList.contains("yld")!==yl) B.classList.toggle("yld",yl);
+    if(P.classList.contains("yld")) P.classList.remove("yld");
+  }
 }
 setInterval(()=>{ try{ prioTick(); }catch(_){} },100);   // v1.10.046: the popups also call it themselves at the first moment of opening and closing
 
