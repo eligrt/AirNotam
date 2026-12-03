@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.042 · built by eligrt
+     AirNotam-ISR · v1.10.043 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1739,6 +1739,7 @@ body.lv #list{padding-top:62px;}
 #mapside>#drawBar.draw-bar{left:0;right:0;width:auto;transform:none;}
 #drawBar .dr-pill{transition:opacity .2s ease;} body.lyr-open #drawBar .dr-pill{opacity:0;}   /* v1.10.042: the route summary steps aside while the layers popup is open */
 #drawBar .dr-pill{position:absolute;left:58px;right:58px;top:12px;display:flex;justify-content:center;pointer-events:none;}
+html.full #drawBar .dr-pill{top:calc(var(--pill-top,60px) + var(--al-sh,0px));}   /* v1.10.043: in full screen the route summary sits below the phone status bar and the GPS chip, like the other top pills */
 #drawBar .dr-pill span{background:#fbf6e8;border:1.5px solid #1c3d6e;border-radius:14px;padding:3px 12px;font-size:13px;font-weight:700;color:#0e2348;direction:rtl;text-align:center;box-shadow:0 1px 5px rgba(14,35,72,.3);}
 #drawBar .dr-col{position:absolute;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;}
 #drawBar .dr-col.l{left:10px;} #drawBar .dr-col.r{right:10px;}
@@ -2697,7 +2698,7 @@ html.full #app #mbox>#mbGear svg{width:24px !important;height:24px !important;st
 #mbox #mbPill.open{z-index:9 !important;}
 body>.zoom-lbl{display:none !important;}
 
-#mkZ{position:fixed;z-index:1200;transform:translateY(-50%);font:italic 700 11.5px/1 var(--font-mono);color:#f4ecdc;letter-spacing:.04em;pointer-events:none;direction:ltr;white-space:nowrap;}
+#mkZ{position:fixed;z-index:1200;transform:translate(-50%,-50%);font:italic 700 11.5px/1 var(--font-mono);color:#f4ecdc;letter-spacing:.04em;pointer-events:none;direction:ltr;white-space:nowrap;}
 #meta{padding-left:52px !important;}
 
 #mbox .mb-info{left:72px !important;right:100px !important;}
@@ -2891,7 +2892,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.042 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.043 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2936,7 +2937,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.042 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.043 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -5830,7 +5831,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.042 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.043 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7382,7 +7383,7 @@ function demoTick(){
   ["dkDraw","fyNor","fyCen"].forEach(id=>{ const e=$(id); if(e) B.appendChild(e); });
   mb.appendChild(B);
   const zl=document.createElement("div"); zl.id="mkZ"; document.body.appendChild(zl);
-  const zf=()=>{ zl.textContent="Z"+String(Math.round(MAP.getZoom())).padStart(2,"0"); }; zf(); MAP.on("zoom zoomend",zf);
+  const zf=()=>{ const q=Math.round(MAP.getZoom()*2)/2; zl.textContent="Z"+(q%1?q.toFixed(1):String(q).padStart(2,"0")); }; zf(); MAP.on("zoom zoomend",zf);   // v1.10.043: shows half steps like Z12.5
   mb.appendChild(L);
 
   const R=document.createElement("div"); R.id="mkR"; R.className="mkc mb-m";
@@ -7467,7 +7468,7 @@ function demoTick(){
       if(ac){ ac.style.setProperty("top",top0+"px","important"); if(AL&&AL.k) col=top0+ac.offsetHeight+14; }
       mb.style.setProperty("--col-top",col+"px"); }
     if(O.classList.contains("show")) opPlace();
-    { const m=$("meta"); if(m&&m.offsetHeight){ const r=m.getBoundingClientRect(); zl.style.display="block"; zl.style.left=Math.round(r.left+14)+"px"; zl.style.top=Math.round(r.top+r.height/2)+"px"; } else zl.style.display="none"; }
+    { const m=$("meta"); if(m&&m.offsetHeight){ const r=m.getBoundingClientRect(); zl.style.display="block"; { const lc=$("mkL"), lr=lc&&lc.offsetWidth? lc.getBoundingClientRect() : null; zl.style.left=Math.round(lr? lr.left+lr.width/2 : r.left+34)+"px"; } zl.style.top=Math.round(r.top+r.height/2)+"px"; } else zl.style.display="none"; }
   }
   window.mkOpShow=opShow;
   setInterval(tick,250); tick();
