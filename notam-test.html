@@ -19,7 +19,7 @@
 </head>
 <body>
 <h1>AirNotam test page</h1>
-<div class="ver">Temporary tool, v1.00.002. Delete after testing.</div>
+<div class="ver">Temporary tool, v1.00.003. Delete after testing.</div>
 
 <div class="box">
   <div>1. Login status: <span id="status">checking...</span></div>
@@ -30,6 +30,7 @@
 <div class="box">
   <div>2. Get NOTAMs</div>
   <button id="fetchBtn">Fetch Israel NOTAMs</button>
+  <div style="font-size:12px;color:#666">Asks for the FIR plus 36 Israeli airfields, all pages.</div>
   <div id="result"></div>
 </div>
 
@@ -88,27 +89,48 @@ document.getElementById("forgetBtn").onclick = function () {
   showStatus();
 };
 
+var PLACES = ["LLLL","LLAH","LLAR","LLBG","LLBI","LLBO","LLBS","LLDM","LLEK","LLER","LLES","LLEV","LLEY","LLFK","LLGV","LLHA","LLHB","LLHS","LLHZ","LLIB","LLKD","LLKS","LLKZ","LLLV","LLMG","LLMZ","LLNN","LLNV","LLOV","LLPL","LLRD","LLRM","LLRS","LLSD","LLSO","LLTN","LLTS"];
+
 document.getElementById("fetchBtn").onclick = async function () {
   var token = "";
   try { token = localStorage.getItem(KEY) || ""; } catch (e) {}
   if (!token) { resultEl.innerHTML = '<span class="bad">Log in first.</span>'; return; }
   resultEl.textContent = "Asking autorouter...";
-  var url = "https://airnotam-login.eligrt.workers.dev/notams?itemas=" +
-    encodeURIComponent(JSON.stringify(["LLLL"])) + "&offset=0&limit=3";
+  var rows = [], total = 0, offset = 0;
   try {
-    var r = await fetch(url, { headers: { "Authorization": "Bearer " + token } });
-    if (r.status === 403) {
-      resultEl.innerHTML = '<span class="bad">Autorouter answered, but refused the pass (403). Try logging in again.</span>';
-      return;
+    while (true) {
+      var url = "https://airnotam-login.eligrt.workers.dev/notams?itemas=" +
+        encodeURIComponent(JSON.stringify(PLACES)) + "&offset=" + offset + "&limit=100";
+      var r = await fetch(url, { headers: { "Authorization": "Bearer " + token } });
+      if (r.status === 403) {
+        resultEl.innerHTML = '<span class="bad">Autorouter refused the pass (403). Try logging in again.</span>';
+        return;
+      }
+      if (!r.ok) {
+        resultEl.innerHTML = '<span class="bad">Autorouter answered with an error (' + r.status + ').</span>';
+        return;
+      }
+      var data = await r.json();
+      total = data.total;
+      rows = rows.concat(data.rows || []);
+      offset += 100;
+      if (!data.rows || !data.rows.length || rows.length >= total || offset > 1000) { break; }
     }
-    var data = await r.json();
-    var n = (data.rows || []).length;
-    var out = '<div class="ok">Worked. NOTAMs came through the helper.</div>' +
-      '<div>Total NOTAMs for LLLL: ' + data.total + '. Showing ' + n + ' sample(s).</div>';
-    var first = (data.rows || [])[0];
-    out += "<pre></pre>";
-    resultEl.innerHTML = out;
-    resultEl.querySelector("pre").textContent = first ? JSON.stringify(first, null, 2) : "(no NOTAM in the answer)";
+    var now = Math.floor(Date.now() / 1000);
+    var active = 0, future = 0, expired = 0, noPos = 0, perPlace = {};
+    rows.forEach(function (x) {
+      if (x.endvalidity < now) { expired++; }
+      else if (x.startvalidity > now) { future++; }
+      else { active++; }
+      if (x.lat === null || x.lat === undefined) { noPos++; }
+      (x.itema || []).forEach(function (p) { perPlace[p] = (perPlace[p] || 0) + 1; });
+    });
+    var lines = Object.keys(perPlace).sort().map(function (p) { return p + ": " + perPlace[p]; });
+    resultEl.innerHTML = '<div class="ok">Worked.</div>' +
+      '<div>Autorouter says total: ' + total + '. Received: ' + rows.length + '.</div>' +
+      '<div>Active now: ' + active + '. Starting later: ' + future + '. Already expired: ' + expired + '. Without a position: ' + noPos + '.</div>' +
+      '<div style="margin-top:8px">Per place:</div><pre></pre>';
+    resultEl.querySelector("pre").textContent = lines.join("   ");
   } catch (e) {
     resultEl.innerHTML = '<span class="bad">Blocked. The page could not reach the helper (' + e.name + ').</span>';
   }
