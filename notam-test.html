@@ -19,7 +19,7 @@
 </head>
 <body>
 <h1>AirNotam test page</h1>
-<div class="ver">Temporary tool, v1.00.001. Delete after testing.</div>
+<div class="ver">Temporary tool, v1.00.002. Delete after testing.</div>
 
 <div class="box">
   <div>1. Login status: <span id="status">checking...</span></div>
@@ -93,7 +93,7 @@ document.getElementById("fetchBtn").onclick = async function () {
   try { token = localStorage.getItem(KEY) || ""; } catch (e) {}
   if (!token) { resultEl.innerHTML = '<span class="bad">Log in first.</span>'; return; }
   resultEl.textContent = "Asking autorouter...";
-  var url = "https://api.autorouter.aero/v1.0/notam?itemas=" +
+  var url = "https://airnotam-login.eligrt.workers.dev/notams?itemas=" +
     encodeURIComponent(JSON.stringify(["LLLL"])) + "&offset=0&limit=3";
   try {
     var r = await fetch(url, { headers: { "Authorization": "Bearer " + token } });
@@ -103,14 +103,14 @@ document.getElementById("fetchBtn").onclick = async function () {
     }
     var data = await r.json();
     var n = (data.rows || []).length;
-    var out = '<div class="ok">Worked. The browser was allowed to ask.</div>' +
+    var out = '<div class="ok">Worked. NOTAMs came through the helper.</div>' +
       '<div>Total NOTAMs for LLLL: ' + data.total + '. Showing ' + n + ' sample(s).</div>';
     var first = (data.rows || [])[0];
     out += "<pre></pre>";
     resultEl.innerHTML = out;
     resultEl.querySelector("pre").textContent = first ? JSON.stringify(first, null, 2) : "(no NOTAM in the answer)";
   } catch (e) {
-    resultEl.innerHTML = '<span class="bad">Blocked. The browser could not ask autorouter directly (' + e.name + ').</span>';
+    resultEl.innerHTML = '<span class="bad">Blocked. The page could not reach the helper (' + e.name + ').</span>';
   }
 };
 
