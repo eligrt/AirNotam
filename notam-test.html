@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AirNotam test page</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; color: #1b2a41; }
+  h1 { font-size: 20px; }
+  .ver { color: #777; font-size: 12px; }
+  button { font-size: 16px; padding: 12px 18px; margin: 6px 6px 6px 0; border-radius: 8px; border: 1px solid #1b2a41; background: #1b2a41; color: #fff; }
+  button.light { background: #fff; color: #1b2a41; }
+  .box { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin-top: 14px; background: #fafafa; }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; }
+  .ok { color: #1a7f37; font-weight: bold; }
+  .bad { color: #b42318; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>AirNotam test page</h1>
+<div class="ver">Temporary tool, v1.00.001. Delete after testing.</div>
+
+<div class="box">
+  <div>1. Login status: <span id="status">checking...</span></div>
+  <button id="loginBtn">Log in with autorouter</button>
+  <button id="forgetBtn" class="light">Forget this device</button>
+</div>
+
+<div class="box">
+  <div>2. Get NOTAMs</div>
+  <button id="fetchBtn">Fetch Israel NOTAMs</button>
+  <div id="result"></div>
+</div>
+
+<script>
+var KEY = "airnotamTestPass";
+var STATE_KEY = "airnotamTestState";
+var CALLBACK = "https://airnotam-login.eligrt.workers.dev/callback";
+var statusEl = document.getElementById("status");
+var resultEl = document.getElementById("result");
+
+function randomState() {
+  var a = new Uint8Array(12);
+  crypto.getRandomValues(a);
+  return "test" + Array.from(a).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+}
+
+function showStatus() {
+  var has = false;
+  try { has = !!localStorage.getItem(KEY); } catch (e) {}
+  statusEl.innerHTML = has ? '<span class="ok">logged in</span>' : '<span class="bad">not logged in</span>';
+}
+
+function readReturn() {
+  var h = location.hash.replace(/^#/, "");
+  if (!h) { return; }
+  var p = new URLSearchParams(h);
+  // clear the address bar at once
+  history.replaceState(null, "", location.pathname + location.search);
+  var saved = "";
+  try { saved = sessionStorage.getItem(STATE_KEY) || ""; } catch (e) {}
+  if (!saved || p.get("state") !== saved) {
+    statusEl.innerHTML = '<span class="bad">login refused: the return did not match this device</span>';
+    return;
+  }
+  try { sessionStorage.removeItem(STATE_KEY); } catch (e) {}
+  if (p.get("error")) {
+    statusEl.innerHTML = '<span class="bad">login did not finish (' + p.get("error") + ')</span>';
+    return;
+  }
+  if (p.get("token")) {
+    try { localStorage.setItem(KEY, p.get("token")); } catch (e) {}
+  }
+}
+
+document.getElementById("loginBtn").onclick = function () {
+  var st = randomState();
+  try { sessionStorage.setItem(STATE_KEY, st); } catch (e) {}
+  location.href = "https://www.autorouter.aero/authorize?client_id=airnotam" +
+    "&redirect_uri=" + encodeURIComponent(CALLBACK) +
+    "&response_type=code&state=" + encodeURIComponent(st);
+};
+
+document.getElementById("forgetBtn").onclick = function () {
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  resultEl.textContent = "";
+  showStatus();
+};
+
+document.getElementById("fetchBtn").onclick = async function () {
+  var token = "";
+  try { token = localStorage.getItem(KEY) || ""; } catch (e) {}
+  if (!token) { resultEl.innerHTML = '<span class="bad">Log in first.</span>'; return; }
+  resultEl.textContent = "Asking autorouter...";
+  var url = "https://api.autorouter.aero/v1.0/notam?itemas=" +
+    encodeURIComponent(JSON.stringify(["LLLL"])) + "&offset=0&limit=3";
+  try {
+    var r = await fetch(url, { headers: { "Authorization": "Bearer " + token } });
+    if (r.status === 403) {
+      resultEl.innerHTML = '<span class="bad">Autorouter answered, but refused the pass (403). Try logging in again.</span>';
+      return;
+    }
+    var data = await r.json();
+    var n = (data.rows || []).length;
+    var out = '<div class="ok">Worked. The browser was allowed to ask.</div>' +
+      '<div>Total NOTAMs for LLLL: ' + data.total + '. Showing ' + n + ' sample(s).</div>';
+    var first = (data.rows || [])[0];
+    out += "<pre></pre>";
+    resultEl.innerHTML = out;
+    resultEl.querySelector("pre").textContent = first ? JSON.stringify(first, null, 2) : "(no NOTAM in the answer)";
+  } catch (e) {
+    resultEl.innerHTML = '<span class="bad">Blocked. The browser could not ask autorouter directly (' + e.name + ').</span>';
+  }
+};
+
+readReturn();
+showStatus();
+</script>
+</body>
+</html>
