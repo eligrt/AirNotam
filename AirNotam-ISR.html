@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.048 · built by eligrt
+     AirNotam-ISR · v1.10.049 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2866,16 +2866,15 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
 #pvBtn.show{transform:scale(1);opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease .08s,transform .32s cubic-bezier(.22,1,.36,1) .08s,visibility 0s;} #pvBtn.show:active{transform:scale(.94);}
 body.demo #pvBar,body.demo #dmStop{display:none !important;}
 
-/* v1.10.048: autorouter login - pill, screens, settings row */
-.ar-chip{display:flex;align-items:center;padding-top:1px !important;gap:4px;height:20px;box-sizing:border-box;padding:0 6px;border-radius:12px;border:1.5px solid #8a8a8a;background:#dcd9d2;color:#55585c;font:700 9px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.01em;white-space:nowrap;cursor:pointer;flex:none;direction:ltr;margin:0;}
-#mbox .ar-chip{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:1090;transition:opacity .2s ease;box-shadow:0 1px 3px rgba(0,0,0,.18);}   /* top centre of the map, like the floating GPS chip */
-html.full #mbox .ar-chip{top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(50% + 66px);transform:none;}   /* full screen: just right of the floating GPS chip */
-#mbox:has(#alCard.show) .ar-chip{opacity:0;pointer-events:none;}   /* the GPS warning card takes the spot while it shows */
-.ar-chip i{display:block;width:7px;height:7px;border-radius:50%;background:#8a8a8a;flex:none;}
-.ar-chip.ok{background:#fbf6e8;border-color:#2d8a52;color:#1f6b3f;} .ar-chip.ok i{background:#2d8a52;box-shadow:0 0 0 2.5px rgba(45,138,82,.25);}
-.ar-chip.bad{background:#fbf6e8;border-color:#b3261e;color:#8f1d17;} .ar-chip.bad i{background:#b3261e;}
+/* v1.10.048: autorouter login screens, settings row. v1.10.049: status row in the NOTAM popup */
 #arLg .ar-sign{padding:0 22px 18px;text-align:center;font-size:12.5px;} #arLg .ar-sign a{color:var(--gold-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
 #arLg .dhd{padding-top:18px;} #arLg .dbd{text-align:center;} #arLg .dbd .lead{margin-bottom:2px;}
+#mpAr .ar-dot{flex:none;display:block;width:12px;height:12px;margin:0 4px;border-radius:50%;background:#d49a1a;box-shadow:0 0 0 3px rgba(212,154,26,.28);animation:arpulse 1.1s ease-in-out infinite;}
+#mpAr.ok .ar-dot{background:#2d8a52;box-shadow:0 0 0 3px rgba(45,138,82,.25);animation:none;}
+#mpAr.bad .ar-dot{background:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.22);animation:none;} #mpAr.bad small{color:#b3261e;}
+@keyframes arpulse{50%{opacity:.35}}
+#spUpd.wait{opacity:.72;cursor:default;}
+#arRow{flex:none;}
 #arRow .ar-out{flex:none;background:none;border:0;padding:8px 4px;font:700 12.5px var(--font-ui);color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 </style>
 </head>
@@ -2914,7 +2913,7 @@ html.full #mbox .ar-chip{top:calc(env(safe-area-inset-top,0px) + 10px);left:calc
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.048 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.049 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2947,7 +2946,7 @@ html.full #mbox .ar-chip{top:calc(env(safe-area-inset-top,0px) + 10px);left:calc
     <button type="button" class="sp-grip" id="spGrip" aria-label="סגור"><i></i><em class="cg-x"><b>×</b>סגור</em></button>
     <div class="sp-body"><div class="sp-ttl" id="setTtl">הגדרות</div>
       <div class="sp-grp g1">נתונים</div>
-      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">נבדק לאחרונה: <span class="rtime" id="refreshTime">--:--</span> · נתוני הבסיס מ-<span class="rtime" id="dataTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div class="src-cap">מפות</div><div id="srcBox" class="src-card"></div><div class="src-cap">תרשימי הקפה (Pattern)</div><div class="src-card" id="srcPatCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div>
+      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">autorouter נשאל לאחרונה: <span class="rtime" id="refreshTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b>autorouter: מחובר</b><small>מקור ה-NOTAMים</small></span><button type="button" class="ar-out" onclick="arLogoutAsk()">התנתקות</button></div><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div class="src-cap">מפות</div><div id="srcBox" class="src-card"></div><div class="src-cap">תרשימי הקפה (Pattern)</div><div class="src-card" id="srcPatCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div>
       <div class="sp-grp">המטוס שלי</div>
       <div class="sp-two">
       <div class="sp-row sp-irow sp-static" id="rteSpdBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sp-tx"><b>מהירות שיוט</b><small id="spdSm" data-ok="לחישוב זמן הטיסה">לחישוב זמן הטיסה</small></span><div class="sp-num"><input type="text" inputmode="decimal" id="spdIn" aria-label="מהירות שיוט" placeholder="--"><div class="sl" id="uSpd" role="switch" aria-checked="false" tabindex="0" aria-label="יחידת מהירות: קשר או מייל לשעה"><em class="e0">KT</em><i></i><em class="e1">MPH</em></div></div></div>
@@ -2962,12 +2961,11 @@ html.full #mbox .ar-chip{top:calc(env(safe-area-inset-top,0px) + 10px);left:calc
       <div class="sp-grp">עזרה</div>
       <a class="sp-row sp-irow" href="mailto:eligrt@gmail.com?subject=AirNotam%20-%20משוב"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg></span><span class="sp-tx"><b>יש תקלה או רעיון? כתוב לי</b></span></a>
       <button type="button" class="sp-row sp-irow sp-red" onclick="setFullReset()"><span class="sp-ic r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg></span><span class="sp-tx"><b>איפוס מלא של האפליקציה</b></span></button>
-      <div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b>autorouter: מחובר</b></span><button type="button" class="ar-out" onclick="arLogoutAsk()">התנתקות</button></div>
     </div>
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.048 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.049 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3043,7 +3041,7 @@ html.full #mbox .ar-chip{top:calc(env(safe-area-inset-top,0px) + 10px);left:calc
       <button type="button" id="mbDraw" class="mb-b mb-n mb-m" style="left:10px;bottom:218px" aria-label="מסלול" onclick="mbDrawGo()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M13 12l.8-3 6.7-7 2.5 2.5-7 6.7z"/><circle cx="3.5" cy="21" r="1.8"/><path d="M4.6 19.4L7 13.5L10 19.5L13 12"/></svg><span class="mb-t mb-t-r" id="mbDrawT">DRAW</span></button>
       <button type="button" id="mbOnly" class="mb-b mb-n mb-m" style="left:10px;bottom:160px" aria-label="רק מסלול" onclick="mbOnlyGo()" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path d="M8 15.5l3-4.2 2.2 2.2 3-4"/></svg><span class="mb-t mb-t-r" id="mbOnlyT">ALL</span></button>
       <button type="button" id="mbTime" class="mb-b mb-n mb-m" style="left:10px;bottom:102px" aria-label="זמן" onclick="mbTimeGo()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="mb-t mb-t-r" id="mbTimeT">24 HR</span></button>
-      <div id="mbPill" class="mb-pill mb-m" role="group" aria-label="סינון NOTAM לפי סוג" style="right:10px;bottom:116px"><div class="mp-clip"><button type="button" class="mp-cl" id="mpCl" aria-label="סינון NOTAM לפי סוג" aria-expanded="false" onclick="mbPillOpen()"><div class="mp-face"><span id="mpf_cvfr"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="10.5" y="3.5" width="3" height="17.5" rx="1.5"/><rect x="2" y="9" width="20" height="3.6" rx="1.4"/><rect x="7.5" y="18" width="9" height="2.6" rx="1.2"/><rect x="8.5" y="1.6" width="7" height="1.4" rx=".7"/></g></svg></span><span id="mpf_apt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M6.4 17.4L4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></span><span id="mpf_hel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M12 5v3"/><path d="M7 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1H7z"/><path d="M7 13H3M8 19h9"/></svg></span><span id="mpf_ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="1.5"/><path d="M8 13a5.5 5.5 0 0 1 8 0M5 9.5a10 10 0 0 1 14 0"/></svg></span></div></button><div class="mp-op" id="mpOp"><button type="button" class="mp-hd" aria-label="סגור" onclick="mbPillClose()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mv-cap">MAP VIEW</div><button type="button" class="mv-seg" id="mpView" aria-label="FADED / SOLID" onclick="mbView()"><i class="mv-pin"></i><span id="mvF">FADED</span><span id="mvS">SOLID</span></button><button type="button" id="mbF_hz" class="mp-cell" aria-label="אזהרות" onclick="mbFam('hz')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>ALERT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg></button><button type="button" id="mbF_cvfr" class="mp-cell" aria-label="CVFR וספורט" onclick="mbFam('cvfr')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>CVFR/LSA</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="10.5" y="3.5" width="3" height="17.5" rx="1.5"/><rect x="2" y="9" width="20" height="3.6" rx="1.4"/><rect x="7.5" y="18" width="9" height="2.6" rx="1.2"/><rect x="8.5" y="1.6" width="7" height="1.4" rx=".7"/></g></svg></button><button type="button" id="mbF_apt" class="mp-cell" aria-label="שדות גדולים" onclick="mbFam('apt')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>AIRPORT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M6.4 17.4L4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></button><button type="button" id="mbF_hel" class="mp-cell" aria-label="מסוקים" onclick="mbFam('hel')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>HELI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M12 5v3"/><path d="M7 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1H7z"/><path d="M7 13H3M8 19h9"/></svg></button><button type="button" id="mbF_ins" class="mp-cell" aria-label="IFR" onclick="mbFam('ins')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>IFR</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="1.5"/><path d="M8 13a5.5 5.5 0 0 1 8 0M5 9.5a10 10 0 0 1 14 0"/></svg></button><div class="mp-fb"><button type="button" class="mp-fr" id="mpTime" aria-label="זמן" onclick="mbPillTime()"><span><b id="mpTimeT">24 HR</b><small>TIME</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><button type="button" class="mp-fr" id="mpOnly" aria-label="רק על המסלול" aria-pressed="false" onclick="mbPillOnly()"><span>ON ROUTE<small>only</small></span><i class="rsw"></i></button></div></div></div><span class="mb-t mb-t-l" id="mbPillT">NOTAM</span></div>
+      <div id="mbPill" class="mb-pill mb-m" role="group" aria-label="סינון NOTAM לפי סוג" style="right:10px;bottom:116px"><div class="mp-clip"><button type="button" class="mp-cl" id="mpCl" aria-label="סינון NOTAM לפי סוג" aria-expanded="false" onclick="mbPillOpen()"><div class="mp-face"><span id="mpf_cvfr"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="10.5" y="3.5" width="3" height="17.5" rx="1.5"/><rect x="2" y="9" width="20" height="3.6" rx="1.4"/><rect x="7.5" y="18" width="9" height="2.6" rx="1.2"/><rect x="8.5" y="1.6" width="7" height="1.4" rx=".7"/></g></svg></span><span id="mpf_apt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M6.4 17.4L4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></span><span id="mpf_hel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M12 5v3"/><path d="M7 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1H7z"/><path d="M7 13H3M8 19h9"/></svg></span><span id="mpf_ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="1.5"/><path d="M8 13a5.5 5.5 0 0 1 8 0M5 9.5a10 10 0 0 1 14 0"/></svg></span></div></button><div class="mp-op" id="mpOp"><button type="button" class="mp-hd" aria-label="סגור" onclick="mbPillClose()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mv-cap">MAP VIEW</div><button type="button" class="mv-seg" id="mpView" aria-label="FADED / SOLID" onclick="mbView()"><i class="mv-pin"></i><span id="mvF">FADED</span><span id="mvS">SOLID</span></button><button type="button" id="mbF_hz" class="mp-cell" aria-label="אזהרות" onclick="mbFam('hz')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>ALERT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg></button><button type="button" id="mbF_cvfr" class="mp-cell" aria-label="CVFR וספורט" onclick="mbFam('cvfr')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>CVFR/LSA</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="10.5" y="3.5" width="3" height="17.5" rx="1.5"/><rect x="2" y="9" width="20" height="3.6" rx="1.4"/><rect x="7.5" y="18" width="9" height="2.6" rx="1.2"/><rect x="8.5" y="1.6" width="7" height="1.4" rx=".7"/></g></svg></button><button type="button" id="mbF_apt" class="mp-cell" aria-label="שדות גדולים" onclick="mbFam('apt')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>AIRPORT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M6.4 17.4L4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></button><button type="button" id="mbF_hel" class="mp-cell" aria-label="מסוקים" onclick="mbFam('hel')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>HELI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M12 5v3"/><path d="M7 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1H7z"/><path d="M7 13H3M8 19h9"/></svg></button><button type="button" id="mbF_ins" class="mp-cell" aria-label="IFR" onclick="mbFam('ins')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>IFR</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="1.5"/><path d="M8 13a5.5 5.5 0 0 1 8 0M5 9.5a10 10 0 0 1 14 0"/></svg></button><div class="mp-fb"><button type="button" class="mp-fr" id="mpTime" aria-label="זמן" onclick="mbPillTime()"><span><b id="mpTimeT">24 HR</b><small>TIME</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><button type="button" class="mp-fr" id="mpOnly" aria-label="רק על המסלול" aria-pressed="false" onclick="mbPillOnly()"><span>ON ROUTE<small>only</small></span><i class="rsw"></i></button><button type="button" class="mp-fr chk" id="mpAr" aria-label="autorouter" onclick="arRowTap()"><span><b>AUTOROUTER</b><small id="mpArT">checking...</small></span><i class="ar-dot"></i></button></div></div></div><span class="mb-t mb-t-l" id="mbPillT">NOTAM</span></div>
       <button type="button" id="mbChart" class="mb-b mb-c mb-m" style="left:10px;bottom:44px" aria-label="מפות" onclick="lyrPanel('charts')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="mb-t mb-t-r" id="mbChartT">CHARTS</span></button>
       <button type="button" id="mbRv" class="mb-rv mb-m" aria-label="סקירה" onclick="slotReview()"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2L6.8 17"/></svg><span class="mb-t mb-t-l" id="mbRvT">REVIEW</span><span class="mb-bd" id="mbRvN"></span></button>
       <button type="button" class="mk-b" id="mbGear" aria-label="הגדרות" onclick="toggleSettings()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="mk-l">SETTINGS</span></button>
@@ -3066,7 +3064,6 @@ html.full #mbox .ar-chip{top:calc(env(safe-area-inset-top,0px) + 10px);left:calc
         <i class="mk-sep" style="left:304.75px"></i>
         <button type="button" class="mk-b" id="fyAut" style="left:315px" aria-label="זום אוטומטי" onclick="flyAuto()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg><span class="mk-l">AUTO</span></button>
       </div>
-      <button type="button" class="ar-chip" id="arChip" onclick="arChipTap()"><i></i><span>autorouter</span></button>
       <button type="button" class="gps-chip gps-f" id="gpsChipF" onclick="gpsTap()"><i></i><span>GPS</span></button>
       <i id="mbProbe" style="position:absolute;left:0;bottom:var(--dkb);width:1px;height:0;pointer-events:none"></i>
       <div class="lp-cue mb-m hide" id="lpCue"><button type="button" class="scroll-btn" id="lpCueBtn" aria-label="גלול למטה"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button></div>
@@ -3113,7 +3110,7 @@ if(DEMO){
   Storage.prototype.getItem=function(k){ return k in mem? mem[k] : null; };
   Storage.prototype.removeItem=function(k){ delete mem[k]; };
 }
-const FEED="https://raw.githubusercontent.com/eligrt/AirNotam-ISR/main/notams.json";
+// v1.10.049: the old GitHub feed (notams.json) is no longer used
 const CATS=[
   ["airspace","מרחב אווירי",["QAC","QAE","QAT","QAF","QAZ","QAD","QAL","QR"]], // ICAO: CTR/CTA/TMA/FIR/ATZ/ADIZ + restricted/danger (QR*) - incl. IAA training areas, UL bubbles, border strips
   ["route","נתיבים (כולל CVFR)",["QAR","QAN","QAP","QAX"]],      // ICAO: ATS/RNAV routes, reporting points, intersections - IAA uses QAR for CVFR routes
@@ -4661,8 +4658,7 @@ function applyData(data,save,savedAt,later){
   document.getElementById("meta").className="metabar hdr-meta";
   document.getElementById("meta").innerHTML=staleLine(gen,SNAP.count); try{ metaFit(); }catch(_){}
   tlsBanner(SNAP.tlsVerified);
-  const rt=document.getElementById("refreshTime"); if(rt) rt.textContent=fmtLocalHM(new Date(SNAP.savedAt));
-  const dt=document.getElementById("dataTime"); if(dt) dt.textContent= gen? fmtLocalHM(gen) : "--:--";
+  const rt=document.getElementById("refreshTime"); if(rt){ let la=0; try{ la=+localStorage.getItem(AR_LAST_KEY)||0; }catch(_){} rt.textContent=fmtLocalHM(new Date(la||SNAP.savedAt)); }
   setTimeout(()=>welcomeUi(),0);
   if(later) setTimeout(render,later); else render();
 }
@@ -4670,14 +4666,10 @@ async function load(manual){ try{ await load0(manual); } finally{ WEL_FETCHED=tr
 async function load0(manual){
   const meta=document.getElementById("meta");
   if(!SNAP){meta.textContent="טוען…";meta.className="metabar";}
-  try{
-    const res=await fetch(FEED,{cache:"no-store"});if(!res.ok)throw new Error("HTTP "+res.status);
-    const data=await res.json();
-    const stale=!SNAP || (Date.now()-(SNAP.savedAt||0))>SNAP_MAX_AGE;
-    if(manual||stale||data.generatedAt!==SNAP.generatedAt){ applyData(data,true); }   // v1.08.045: a new feed is taken in at once, the bell shows what is new
-  }catch(e){
-    if(!SNAP){meta.className="metabar err";meta.textContent="LOAD ERROR: "+e.message;}
-    WEL_ERR=true;   // v1.06.027
+  const ok=await arPull();   // v1.10.049: the NOTAMs come from autorouter (a new list is taken in at once, the bell shows what is new)
+  if(!ok){
+    if(!SNAP){meta.className="metabar err";meta.textContent="LOAD ERROR: no answer from autorouter";}
+    WEL_ERR=true;
   }
 }
 
@@ -4894,37 +4886,1156 @@ function arShowLogin(){
   arUi(); alog("autorouter: login screen "+(bad?"2 (login problem)":"1 (first launch)"));
 }
 function arUi(){
-  const on=arHasLogin(), c=document.getElementById("arChip"), r=document.getElementById("arRow");
-  if(c){ c.className="ar-chip "+(on?"ok":"bad"); c.setAttribute("aria-label", on? "autorouter מחובר" : "autorouter לא מחובר"); }
+  const on=arHasLogin(), r=document.getElementById("arRow"), m=document.getElementById("mpAr"), t=document.getElementById("mpArT");
   if(r) r.style.display= on? "" : "none";
+  const st= on? AR_ST : "bad";
+  if(m){ m.className="mp-fr "+st; m.setAttribute("aria-label","autorouter "+(st==="ok"?"connected":st==="chk"?"checking":"not connected")); }
+  if(t) t.textContent= st==="ok"? "connected" : st==="chk"? "checking..." : on? "no answer" : "not connected";
 }
-function arChipTap(){
-  if(!arHasLogin()){ arShowLogin(); return; }
-  openSettings(); try{ setTimeout(()=>document.getElementById("arRow").scrollIntoView({block:"center",behavior:"smooth"}),380); }catch(_){}
+function arExpired(){ AR_ST="bad"; arSetBad(); alog("autorouter: pass expired (403)"); arUi(); arShowLogin(); }
+// ═══ v1.10.049: autorouter is now the NOTAM source. Its rows become the app's records, the old shape code (v1.00.032) draws them ═══
+const NG_FILES={};   // a virtual folder for the shape code: path -> text of the map files, filled once by arGisLoad()
+const NG=(function(){
+  const readFileSync=p=>{ if(Object.prototype.hasOwnProperty.call(NG_FILES,p)) return NG_FILES[p]; throw new Error("no file "+p); };
+  const readdirSync=d=>Object.keys(NG_FILES).filter(k=>k.startsWith(d+"/")&&k.indexOf("/",d.length+1)<0).map(k=>k.slice(d.length+1));
+
+const FIR = { latMin: 29.0, latMax: 34.0, lonMin: 33.5, lonMax: 36.5 };
+const Q_SLACK_NM = 1.5;   // Q centre is given in whole minutes (up to ~1.3 NM off) and the radius is rounded
+const ROUTE_Q_SLACK_NM = 3; // route legs: published GIS lines may bend a little outside the IAA's circle (C2028 AFULA-EITAN)
+
+// ── coordinates ──────────────────────────────────────────────────────────────
+// style A: 314945N0345822E  |  315941.27N0345429.55E  |  3149N03458E   (trailing E may be missing)
+// style B: N314945E0345822
+const RX_A = /(?<![\dA-Z])(\d{4}|\d{6})(\.\d+)?N\s?(\d{5}|\d{7})(\.\d+)?E?(?![\d.])/g;
+const RX_B = /(?<![\dA-Z])N(\d{4}|\d{6})(\.\d+)?E(\d{5}|\d{7})(\.\d+)?(?![\d.])/g;
+// v1.00.017: a latitude typed with E instead of N ("315832E0344954E") is NEVER guessed; see TYPO_HINT and gis/manual/text-corrections.json
+const RX_TYPO = /(?<![\dA-Z])(3[1-3]\d{2}(?:\d{2})?)(\.\d+)?E\s?(03[4-6]\d{2}(?:\d{2})?)(\.\d+)?E(?![\d.A-Z])/;
+// anything that looks like a coordinate: used to catch typos that the strict patterns skip
+const RX_LOOSE = /\d{4,}(\.\d+)?N\s?\d{5,}|N\d{4,}E\d{5,}/g;
+
+function dms(deg, rest, frac) {
+  // rest = "MM" or "MMSS"; frac = ".ss" on the last field
+  const m = parseInt(rest.slice(0, 2), 10);
+  let s = rest.length === 4 ? parseInt(rest.slice(2, 4), 10) : 0;
+  let mm = m;
+  if (frac) { if (rest.length === 4) s += parseFloat(frac); else mm += parseFloat(frac); }
+  if (mm >= 60 || s >= 60) return NaN;
+  return deg + mm / 60 + s / 3600;
 }
-function arExpired(){ arSetBad(); alog("autorouter: pass expired (403)"); arUi(); arShowLogin(); }
-async function arFetchCount(){   // step 1 only counts what autorouter sends; the map and list still use the old feed. Runs when the app opens and on refresh tap.
-  const t=arTok(); if(!t||AR_BUSY) return; AR_BUSY=true;
+function parseLat(d, frac) { return dms(parseInt(d.slice(0, 2), 10), d.slice(2), frac); }
+function parseLon(d, frac) { return dms(parseInt(d.slice(0, 3), 10), d.slice(3), frac); }
+
+function findCoords(text) {
+  const out = [];
+  for (const rx of [RX_A, RX_B]) {
+    rx.lastIndex = 0; let m;
+    while ((m = rx.exec(text))) {
+      const lat = parseLat(m[1], m[2]), lon = parseLon(m[3], m[4]);
+      out.push({ at: m.index, end: m.index + m[0].length, lat, lon });
+    }
+  }
+  return out.sort((a, b) => a.at - b.at);
+}
+
+// ── geometry helpers (flat-earth NM around a reference, fine at these sizes) ──
+function nmVec(ref, p) {
+  const k = Math.cos(ref[0] * Math.PI / 180);
+  return [(p[1] - ref[1]) * 60 * k, (p[0] - ref[0]) * 60];
+}
+function distNm(a, b) { const [x, y] = nmVec(a, b); return Math.hypot(x, y); }
+function segCross(p1, p2, p3, p4) {
+  const d = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const d1 = d(p3, p4, p1), d2 = d(p3, p4, p2), d3 = d(p1, p2, p3), d4 = d(p1, p2, p4);
+  return ((d1 > 0) !== (d2 > 0)) && ((d3 > 0) !== (d4 > 0)) && d1 && d2 && d3 && d4;
+}
+function selfCrossing(pts) {
+  const n = pts.length;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    if (j === i + 1 || (i === 0 && j === n - 1)) continue;          // neighbours share a vertex
+    if (segCross(pts[i], pts[(i + 1) % n], pts[j], pts[(j + 1) % n])) return true;
+  }
+  return false;
+}
+function areaNm2(pts) {
+  const ref = pts[0], v = pts.map(p => nmVec(ref, p)); let a = 0;
+  for (let i = 0; i < v.length; i++) { const [x1, y1] = v[i], [x2, y2] = v[(i + 1) % v.length]; a += x1 * y2 - x2 * y1; }
+  return Math.abs(a) / 2;
+}
+function inside(pt, poly) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [yi, xi] = poly[i], [yj, xj] = poly[j];
+    if ((yi > pt[0]) !== (yj > pt[0]) && pt[1] < (xj - xi) * (pt[0] - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+// a point guaranteed inside the polygon: vertex average if inside, else middle of the widest
+// horizontal chord through that latitude
+function polyAnchor(poly) {
+  const c = [poly.reduce((s, p) => s + p[0], 0) / poly.length, poly.reduce((s, p) => s + p[1], 0) / poly.length];
+  if (inside(c, poly)) return c;
+  const xs = [];
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [yi, xi] = poly[i], [yj, xj] = poly[j];
+    if ((yi > c[0]) !== (yj > c[0])) xs.push(xi + (c[0] - yi) * (xj - xi) / (yj - yi));
+  }
+  xs.sort((a, b) => a - b); let best = null, w = -1;
+  for (let i = 0; i + 1 < xs.length; i += 2) if (xs[i + 1] - xs[i] > w) { w = xs[i + 1] - xs[i]; best = [c[0], (xs[i] + xs[i + 1]) / 2]; }
+  return best || poly[0];
+}
+const r6 = x => Math.round(x * 1e6) / 1e6;
+const RP = p => [r6(p[0]), r6(p[1])];
+
+// ── field E → parts ─────────────────────────────────────────────────────────
+const RX_RADIUS = /(?:(\d+(?:\.\d+)?)\s?(NM|KM|M)\s+RADIUS|RADIUS\s+(?:OF\s+)?(\d+(?:\.\d+)?)\s?(NM|KM|M))\b/g;
+const TO_NM = { NM: 1, KM: 1 / 1.852, M: 1 / 1852 };
+
+function parseE(eText) {
+  // drop the F) / G) tail; split into sentences (a period followed by space / end / ")")
+  const text = String(eText || "").toUpperCase().replace(/\s+F\)\s.*$/s, "");
+  const sentences = text.split(/\.(?=\s|$|\))/);
+  const parts = []; let semi = false;
+  for (const s of sentences) {
+    const coords = findCoords(s);
+    const loose = (s.match(RX_LOOSE) || []).length;
+    if (!coords.length && !loose) continue;
+    if (loose !== coords.length) return { reject: "unreadable coordinate (typo?)" };
+    if (coords.some(c => !Number.isFinite(c.lat) || !Number.isFinite(c.lon))) return { reject: "coordinate out of range (minutes/seconds >= 60)" };
+    const radii = [...s.matchAll(RX_RADIUS)].map(m => parseFloat(m[1] || m[3]) * TO_NM[m[2] || m[4]]);
+    const uniq = [...new Set(radii.map(r => r.toFixed(4)))];
+    let half = null;
+    if (/SEMI-?CIRCLE/.test(s)) {
+      const d = s.match(/SEMI-?CIRCLE\s+(?:TO\s+(?:THE\s+)?)?(NORTH|EAST|SOUTH|WEST)\b/);
+      if (d) half = d[1][0]; else semi = true;
+    }
+    if (uniq.length > 1) return { reject: "several different radii in one sentence" };
+    if (radii.length) {
+      coords.forEach(c => parts.push(Object.assign({ type: "circle", center: [c.lat, c.lon], radiusNm: radii[0] }, half ? { half } : {})));
+    } else if (coords.length >= 3) {
+      let pts = coords.map(c => [c.lat, c.lon]);
+      const same = (a, b) => Math.abs(a[0] - b[0]) < 1e-7 && Math.abs(a[1] - b[1]) < 1e-7;
+      if (same(pts[0], pts[pts.length - 1])) pts = pts.slice(0, -1);          // closing point repeated
+      pts = pts.filter((p, i) => i === 0 || !same(p, pts[i - 1]));
+      parts.push({ type: "polygon", coords: pts });
+    } else if (coords.length === 1) {
+      parts.push({ type: "point", coord: [coords[0].lat, coords[0].lon] });
+    } else {
+      return { reject: "two points without a radius (line?)" };
+    }
+  }
+  return { parts, semi };
+}
+
+function allPoints(part) {
+  if (part.type === "polygon") return part.coords;
+  if (part.type === "point") return [part.coord];
+  // circle: centre plus 4 edge points
+  const [la, lo] = part.center, dLat = part.radiusNm / 60, dLon = part.radiusNm / 60 / Math.cos(la * Math.PI / 180);
+  return [part.center, [la + dLat, lo], [la - dLat, lo], [la, lo + dLon], [la, lo - dLon]];
+}
+
+// ── border strips ────────────────────────────────────────────────────────────
+// a point well inside Israel near each border: tells which side of the line is ours
+const BORDER_REF = { lebanon: [33.03, 35.25], syria: [33.00, 35.70], jordan: [30.50, 35.05], egypt: [30.50, 34.60], gaza: [31.42, 34.56] };
+const DIR_VEC = { NB: [0, 1], SB: [0, -1], EB: [1, 0], WB: [-1, 0] };            // [east, north]
+const STRIP_MARGIN_KM = 1;
+const RX_BORDER = /\bFM\s+(LEBANON|SYRIA|JORDAN|EGYPT)\s+BO?UND[AR]{2,3}Y\s+TO\s+(\d+(?:\.\d+)?)\s?(KM|NM)\b\s*(NB|SB|EB|WB)?/;
+let BORDERS = null;                                                               // id -> [[lat,lon],...]
+function loadBorders(path) {
+  const fc = JSON.parse(readFileSync(path, "utf8")); BORDERS = {};
+  for (const f of fc.features) BORDERS[f.properties.id] = f.geometry.coordinates.map(([lon, lat]) => [lat, lon]);
+}
+const KX = lat => 111.32 * Math.cos(lat * Math.PI / 180), KY = 110.574;          // km per degree
+function kmVec(a, b) { const m = (a[0] + b[0]) / 2; return [(b[1] - a[1]) * KX(m), (b[0] - a[0]) * KY]; }
+function segDistKm(p, a, b) {
+  const [x1, y1] = kmVec(p, a), [x2, y2] = kmVec(p, b), dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy;
+  const t = L2 ? Math.max(0, Math.min(1, -(x1 * dx + y1 * dy) / L2)) : 0;
+  return Math.hypot(x1 + t * dx, y1 + t * dy);
+}
+function lineDistKm(p, line) { let d = Infinity; for (let i = 0; i < line.length - 1; i++) d = Math.min(d, segDistKm(p, line[i], line[i + 1])); return d; }
+function densify(line, stepKm) {
+  const out = [line[0]];
+  for (let i = 0; i < line.length - 1; i++) {
+    const [dx, dy] = kmVec(line[i], line[i + 1]), n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / stepKm));
+    for (let k = 1; k <= n; k++) out.push([line[i][0] + (line[i + 1][0] - line[i][0]) * k / n, line[i][1] + (line[i + 1][1] - line[i][1]) * k / n]);
+  }
+  return out;
+}
+function rdp(pts, tolKm) {                                                        // Douglas-Peucker simplification
+  if (pts.length < 3) return pts;
+  let idx = -1, dmax = 0;
+  for (let i = 1; i < pts.length - 1; i++) { const d = segDistKm(pts[i], pts[0], pts[pts.length - 1]); if (d > dmax) { dmax = d; idx = i; } }
+  if (dmax <= tolKm) return [pts[0], pts[pts.length - 1]];
+  return rdp(pts.slice(0, idx + 1), tolKm).slice(0, -1).concat(rdp(pts.slice(idx), tolKm));
+}
+function borderStrip(text) {
+  const m = String(text || "").toUpperCase().match(RX_BORDER);
+  if (!m) return null;
+  const g = buildStrip(m[1].toLowerCase(), parseFloat(m[2]) * (m[3] === "NM" ? 1.852 : 1), m[4] || null);
+  if (g && g.geometry && g.geometry.note && m[4]) g.geometry.mismatch = { kind: "e-dir", border: m[1].toLowerCase(), width: m[2] + m[3], dir: m[4] };   // v1.00.012
+  return g;
+}
+// one border strip: along the border line "id", on the Israeli side, km deep + the safety margin (also used for Gaza)
+function buildStrip(id, km, dirWord) {
+  if (!BORDERS || !BORDERS[id]) return { reject: `border line "${id}" not available` };
+  if (!(km >= 0.5 && km <= 30)) return { reject: "implausible strip width" };
+  const W = km + STRIP_MARGIN_KM, line = densify(BORDERS[id], 0.25);
+  // which side is Israel: sign of the cross product at the segment nearest the reference point
+  const ref = BORDER_REF[id]; let best = Infinity, bi = 0;
+  for (let i = 0; i < line.length - 1; i++) { const d = segDistKm(ref, line[i], line[i + 1]); if (d < best) { best = d; bi = i; } }
+  const [ax, ay] = kmVec(line[bi], line[bi + 1]), [rx, ry] = kmVec(line[bi], ref);
+  const side = (ax * ry - ay * rx) > 0 ? 1 : -1;                                  // +1: Israel on the left of the line's direction
+  const offs = [], sum = [0, 0];
+  for (let i = 0; i < line.length; i++) {
+    const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)];
+    const [tx, ty] = kmVec(a, b), L = Math.hypot(tx, ty) || 1, nx = -ty / L * side, ny = tx / L * side;
+    sum[0] += nx; sum[1] += ny;
+    const p = line[i], q = [p[0] + ny * W / KY, p[1] + nx * W / KX(p[0])];
+    if (lineDistKm(q, line) >= W * 0.98) offs.push(q);                            // drop points folded back inside a bend
+  }
+  const inner = rdp(offs, 0.06), edge = rdp(line, 0.06);
+  const coords = edge.concat(inner.reverse());
+  const mid = line[Math.floor(line.length / 2)], a = line[Math.floor(line.length / 2) - 1], b = line[Math.floor(line.length / 2) + 1];
+  const [tx, ty] = kmVec(a, b), L = Math.hypot(tx, ty) || 1;
+  const anchor = [mid[0] + (tx / L * side) * (W / 2) / KY, mid[1] + (-ty / L * side) * (W / 2) / KX(mid[0])];
+  const g = { source: "border", border: id, km: Math.round(km * 100) / 100, marginKm: STRIP_MARGIN_KM,
+    parts: [{ type: "polygon", coords: coords.map(RP), fill: "nonzero" }], anchor: RP(anchor) };
+  if (dirWord && (sum[0] * DIR_VEC[dirWord][0] + sum[1] * DIR_VEC[dirWord][1]) < 0)
+    g.note = `text says ${dirWord}, which points away from Israel; drawn on the Israeli side`;
+  for (const q of coords) if (q[0] < FIR.latMin || q[0] > FIR.latMax || q[1] < FIR.lonMin || q[1] > FIR.lonMax) return { reject: "strip outside the FIR" };
+  return { geometry: g };
+}
+
+// ── closed route legs ────────────────────────────────────────────────────────
+// ROUTES[layer] = { seg: Map "A|B" -> [[lat,lon],...] from A to B, adj: Map A -> Set(B) }
+let ROUTES = null;
+let IFR_PTS = null;                                                                // v1.00.014: IFR point positions only (no airways)
+let CORRECTIONS = [];                                                              // v1.00.017: hand corrections (gis/manual/text-corrections.json)
+let IFR_ALIAS = {};                                                                // v1.00.017: other names of an extra point (LLLV -> LVTAN)
+// v1.00.017 (Eli): spellings the NOTAM writers use that mean a published point. Whole words, applied inside RTE CLSD NOTAMs only.
+//   YREHO / UREHO = YRIHO (Mitzpe Yericho), ENGDE = ENGDI (Ein Gedi), DUMIN = DUMIM, BGN = LLBG (Ben Gurion; this one spelling only)
+const SPELL = { YREHO: "YRIHO", UREHO: "YRIHO", ENGDE: "ENGDI", DUMIN: "DUMIM", BGN: "LLBG" };
+const RX_SPELL = new RegExp(String.raw`\b(?:${Object.keys(SPELL).join("|")})\b`, "g");
+const ROUTE_LAYERS = ["cvfr", "sport"];
+const PATCH_ERRORS = [];                                                   // refused patch legs, reported as flags
+// ── GIS patch (gis/<layer>-patch-*.json laid over gis/<layer>.json) ──
+// Keep this function IDENTICAL in notam-geometry.mjs, AirNotam-ISR.html and AirNotam-ISR-test.html.
+// d = {r: route lines, p: points} as in gis/sport.json / cvfr.json (coordinates [lon,lat]); P = the patch file.
+// keepWithdrawn: the NOTAM parser keeps withdrawn points / legs (marked w:1) so an older NOTAM still resolves;
+// the app drops them, so no pilot plans along a route that is no longer on the chart.
+// Returns the patched copy; d._alias = the patch's aliases, d._patchErrors = legs refused by the distance check.
+function gisApplyPatch(d, P, keepWithdrawn){
+  d = JSON.parse(JSON.stringify(d)); d._alias = {}; d._patchErrors = [];
+  if(!P) return d;
+  const dms = s => { const m = String(s).match(/(\d+)\D+(\d+)\D+(\d+(?:\.\d+)?)/); if(!m) throw new Error("bad coordinate " + s); return +m[1] + m[2] / 60 + m[3] / 3600; };
+  const pt = {}; d.p.features.forEach(f => { pt[f.properties.c] = f; });
+  const ends = f => String(f.properties.c || "").split(" - ").map(s => s.trim());
+  const nmLen = line => { let s = 0; for(let i = 0; i < line.length - 1; i++){ const [x1, y1] = line[i], [x2, y2] = line[i + 1];
+    s += Math.hypot((x2 - x1) * 60 * Math.cos((y1 + y2) / 2 * Math.PI / 180), (y2 - y1) * 60); } return s; };
+  const drop = (arr, f) => { if(keepWithdrawn) f.properties.w = 1; else arr.splice(arr.indexOf(f), 1); };
+  const pp = P.points || {}, lg = P.legs || {};
+  (pp.add || []).forEach(a => {
+    const f = { type: "Feature", geometry: { type: "Point", coordinates: [dms(a.E), dms(a.N)] }, properties: { n: a.name, c: a.code, t: a.type } };
+    if(pt[a.code]) Object.assign(pt[a.code], f); else { d.p.features.push(f); pt[a.code] = f; } });
+  (pp.move || []).forEach(m => {
+    const f = pt[m.code]; if(!f) return;
+    const old = f.geometry.coordinates.slice(), nw = [dms(m.E), dms(m.N)];
+    f.geometry.coordinates = nw; if(m.type) f.properties.t = m.type; if(m.name) f.properties.n = m.name;
+    d.r.features.forEach(r => { if(!ends(r).includes(m.code)) return;          // the leg's end on the old spot moves with the point
+      r.geometry.coordinates.forEach(part => { const a = part[0], b = part[part.length - 1];
+        const da = Math.hypot(a[0] - old[0], a[1] - old[1]), db = Math.hypot(b[0] - old[0], b[1] - old[1]);
+        if(da <= db) part[0] = nw.slice(); else part[part.length - 1] = nw.slice(); }); }); });
+  (pp.rename || []).forEach(n => {
+    const f = pt[n.from]; if(!f) return;
+    f.properties.c = n.to; if(n.name) f.properties.n = n.name; pt[n.to] = f; delete pt[n.from];
+    d.r.features.forEach(r => { const e = ends(r); if(e.includes(n.from)) r.properties.c = e.map(c => c === n.from ? n.to : c).join(" - "); });
+    d._alias[n.from] = n.to; });
+  (pp.type || []).forEach(t => { if(pt[t.code]) pt[t.code].properties.t = t.type; });
+  (pp.name || []).forEach(t => { if(pt[t.code]) pt[t.code].properties.n = t.name; });
+  Object.assign(d._alias, P.aliases || {});
+  (lg.add || []).forEach(l => {
+    const [a, b] = l.leg.split("-"), A = pt[a], B = pt[b];
+    const line = l.coords ? l.coords.map(([la, lo]) => [lo, la]) : (A && B ? [A.geometry.coordinates.slice(), B.geometry.coordinates.slice()] : null);
+    if(!line){ d._patchErrors.push(`${l.leg}: point not found`); return; }
+    const len = nmLen(line);
+    if(l.nm != null && Math.abs(len - l.nm) > 0.3){ d._patchErrors.push(`${l.leg}: ${len.toFixed(2)} NM from the coordinates, chart says ${l.nm} NM`); return; }
+    d.r.features.push({ type: "Feature", geometry: { type: "MultiLineString", coordinates: [line] },
+      properties: { n: `${A ? A.properties.n : a}-${B ? B.properties.n : b}`, c: `${a} - ${b}`, t: l.status || "", patch: 1 } }); });
+  (lg.status || []).forEach(l => {   // v1.08.107 / v1.00.032: change the status of a leg the GIS already has (e.g. BR -> OPEN) where the chart disagrees
+    const [a, b] = l.leg.split("-");
+    d.r.features.filter(r => { const e = ends(r); return (e[0] === a && e[1] === b) || (e[0] === b && e[1] === a); })
+      .forEach(r => { r.properties.t = l.status; }); });
+  (lg.withdraw || []).forEach(l => {
+    const [a, b] = l.leg.split("-");
+    d.r.features.filter(r => { const e = ends(r); return (e[0] === a && e[1] === b) || (e[0] === b && e[1] === a); })
+      .forEach(r => drop(d.r.features, r)); });
+  (pp.withdraw || []).forEach(w => { const f = pt[w.code]; if(f) drop(d.p.features, f); });
+  return d;
+}
+
+// v1.00.016: dir = the official Rata files (gis/rata-official), patchDir = our chart patches (gis/manual)
+function loadRoutes(dir, patchDir = dir) {
+  ROUTES = {};
+  for (const id of ROUTE_LAYERS) {
+    let d = JSON.parse(readFileSync(`${dir}/${id}.json`, "utf8"));
+    for (const pf of readdirSync(patchDir).filter(f => f.startsWith(`${id}-patch-`) && f.endsWith(".json")).sort()) {
+      try { d = gisApplyPatch(d, JSON.parse(readFileSync(`${patchDir}/${pf}`, "utf8")), true);
+            d._patchErrors.forEach(e => PATCH_ERRORS.push(`${pf}: ${e}`)); }
+      catch (e) { PATCH_ERRORS.push(`${pf}: could not be applied (${e.message}); the layer is used without it`); }
+    }
+    const seg = new Map(), adj = new Map(), pts = new Map(), names = new Map(), segT = new Map(), wSeg = new Set(), wPts = new Set();
+    for (const f of d.p.features) { const [lon, lat] = f.geometry.coordinates; pts.set(f.properties.c, [lat, lon]); names.set(f.properties.c, String(f.properties.n || "").replace(/\*/g, "").trim()); if (f.properties.w) wPts.add(f.properties.c); }
+    const link = (a, b) => { if (!adj.has(a)) adj.set(a, new Set()); adj.get(a).add(b); };
+    const off = (p, q) => Math.hypot(...kmVec(p, q));
+    for (const f of d.r.features) {
+      const ends = String(f.properties.c || "").split(" - ").map(s => s.trim());
+      if (ends.length !== 2 || !ends[0] || !ends[1]) continue;
+      let line = f.geometry.coordinates.flat().map(([lon, lat]) => [lat, lon]);    // MultiLineString with one part
+      if (line.length < 2) continue;
+      const [a, b] = ends, pa = pts.get(a), pb = pts.get(b), s = line[0], e = line[line.length - 1];
+      // the GIS stores about a quarter of the segments end-to-start: turn them round by the named points
+      const fwd = (pa ? off(s, pa) : 0) + (pb ? off(e, pb) : 0), rev = (pa ? off(e, pa) : 0) + (pb ? off(s, pb) : 0);
+      if (rev < fwd) line = line.slice().reverse();
+      if (Math.min(fwd, rev) > 0.5 * ((pa ? 1 : 0) + (pb ? 1 : 0))) continue;   // ends not on the named points: GIS error, never used
+      if (!seg.has(`${a}|${b}`)) seg.set(`${a}|${b}`, line);
+      if (!seg.has(`${b}|${a}`)) seg.set(`${b}|${a}`, line.slice().reverse());
+      if (!segT.has(`${a}|${b}`)) { segT.set(`${a}|${b}`, f.properties.t || ""); segT.set(`${b}|${a}`, f.properties.t || ""); }
+      if (f.properties.w) { wSeg.add(`${a}|${b}`); wSeg.add(`${b}|${a}`); }
+      link(a, b); link(b, a);
+    }
+    ROUTES[id] = { seg, adj, pts, names, segT, wSeg, wPts, alias: d._alias || {} };
+  }
+  IFR_PTS = new Map();
+  try { for (const f of JSON.parse(readFileSync(`${dir}/ifr.json`, "utf8")).p.features) { const [lon, lat] = f.geometry.coordinates; IFR_PTS.set(f.properties.c, [lat, lon]); } }
+  catch (e) { IFR_PTS = new Map(); }
+  // v1.00.017: gis/manual/extra-points.json = points missing from the official files, read from a chart (INBAR, FOMMA, LVTAN, MARIB)
+  IFR_ALIAS = {};
+  try {
+    const x = JSON.parse(readFileSync(`${patchDir}/extra-points.json`, "utf8"));
+    for (const q of x.points || []) if (q.c && Number.isFinite(q.lat) && Number.isFinite(q.lon) && !IFR_PTS.has(q.c)) IFR_PTS.set(q.c, [q.lat, q.lon]);
+    IFR_ALIAS = x.aliases || {};
+    // v1.00.018 (Eli, issue #21 C2269): published straight legs read from the HEL chart (SDTYM-LVTAN 7.3 NM, FRDIS-LVTAN 7.1, FOMMA-LVTAN 8.0,
+    // HOTRM-FOMMA 3.7). Each joins two named points with a straight line and goes into the CVFR layer (HEL routes use it) as an ordinary published
+    // leg, so a NOTAM leg that skips a point (HOTRM-LLLV = HOTRM-FOMMA-LVTAN) is filled in, and an exact leg is not limited by the Q circle.
+    // The chart prints each leg's length: a leg whose computed length differs by more than 5 percent (min 0.3 NM) is refused and flagged.
+    const R = ROUTES.cvfr;
+    for (const [k, v] of Object.entries(x.aliases || {})) if (!R.alias[k]) R.alias[k] = v;
+    for (const l of x.legs || []) {
+      const pa = R.pts.get(l.a) || IFR_PTS.get(l.a), pb = R.pts.get(l.b) || IFR_PTS.get(l.b);   // only the ends of a leg become route points (INBAR stays a straight IFR leg)
+      if (!pa || !pb) { PATCH_ERRORS.push(`extra-points.json: leg ${l.a}-${l.b}: a point is unknown`); continue; }
+      const len = Math.hypot(...kmVec(pa, pb)) / 1.852;
+      if (Math.abs(len - l.nm) > Math.max(0.3, 0.05 * l.nm)) { PATCH_ERRORS.push(`extra-points.json: leg ${l.a}-${l.b}: ${len.toFixed(1)} NM computed, ${l.nm} NM printed on the chart; not used`); continue; }
+      if (R.seg.has(`${l.a}|${l.b}`)) continue;                                  // the official file already has it
+      if (!R.pts.has(l.a)) R.pts.set(l.a, pa); if (!R.pts.has(l.b)) R.pts.set(l.b, pb);
+      R.seg.set(`${l.a}|${l.b}`, [pa, pb]); R.seg.set(`${l.b}|${l.a}`, [pb, pa]);
+      R.segT.set(`${l.a}|${l.b}`, ""); R.segT.set(`${l.b}|${l.a}`, "");
+      if (!R.adj.has(l.a)) R.adj.set(l.a, new Set()); if (!R.adj.has(l.b)) R.adj.set(l.b, new Set());
+      R.adj.get(l.a).add(l.b); R.adj.get(l.b).add(l.a);
+    }
+  } catch (e) { if (e.code !== "ENOENT") PATCH_ERRORS.push(`extra-points.json: could not be read (${e.message})`); }
+}
+const al = (layer, c) => ROUTES[layer].alias[c] || c;                           // chart patch aliases (per layer)
+function lineKm(line) { let d = 0; for (let i = 0; i < line.length - 1; i++) d += Math.hypot(...kmVec(line[i], line[i + 1])); return d; }
+// one leg A-B in one layer: the published segment, or the single short path through skipped points
+function findLeg(layer, a, b) {
+  const { seg, adj } = ROUTES[layer]; a = al(layer, a); b = al(layer, b);
+  if (seg.has(`${a}|${b}`)) return { coords: seg.get(`${a}|${b}`) };
+  if (!adj.has(a) || !adj.has(b)) return null;
+  const paths = [], walk = p => {
+    const last = p[p.length - 1];
+    if (last === b) { paths.push(p); return; }
+    if (p.length > 3) return;                                                     // at most 3 segments
+    for (const n of adj.get(last)) if (!p.includes(n)) walk(p.concat(n));
+  };
+  walk([a]);
+  // v1.00.017 (Eli, issues #16 / #17 / #18): paths longer than 1.3 x the straight distance are thrown out FIRST,
+  // then the leg is drawn only if exactly one path is left (a long second chain no longer hides the short one)
+  const build = p => { let c = []; for (let i = 0; i < p.length - 1; i++) c = c.concat(i ? seg.get(`${p[i]}|${p[i + 1]}`).slice(1) : seg.get(`${p[i]}|${p[i + 1]}`)); return c; };
+  const ok = paths.filter(p => { const c = build(p), st = Math.hypot(...kmVec(c[0], c[c.length - 1])); return st > 0 && lineKm(c) <= 1.3 * st; });
+  if (ok.length !== 1) return null;                                              // none, or still ambiguous
+  const p = ok[0], coords = build(p);
+  return { coords, via: p.slice(1, -1) };
+}
+const RX_CHAIN = /\b[A-Z][A-Z0-9]{3,4}(?:-[A-Z][A-Z0-9]{3,4})+\b/g;
+function chainLegs(chains, layers, legs, seen) {
+  for (const ch of chains) {
+    const names = ch.split("-");
+    for (let i = 0; i < names.length - 1; i++) {
+      const a = names[i], b = names[i + 1], key = [a, b].sort().join("|");
+      if (seen.has(key)) continue; seen.add(key);
+      legs.push({ a, b, layers });
+    }
+  }
+}
+function isChainList(s) { return !!(s.match(RX_CHAIN) || []).length && !s.replace(RX_CHAIN, "").replace(/[\s,;)]/g, ""); }
+function resolveLeg(a, b, pref) {
+  for (const layer of pref.concat(ROUTE_LAYERS.filter(l => !pref.includes(l)))) {
+    const r = findLeg(layer, a, b);
+    if (r) {
+      const R = ROUTES[layer], A = al(layer, a), B = al(layer, b), seq = [A].concat(r.via || [], [B]);
+      const wd = seq.filter(c => R.wPts.has(c));                                  // withdrawn points / segments this leg uses
+      for (let i = 0; i < seq.length - 1; i++) if (R.wSeg.has(`${seq[i]}|${seq[i + 1]}`)) wd.push(`${seq[i]}-${seq[i + 1]}`);
+      return Object.assign({ type: "line", coords: r.coords.map(RP), leg: `${a}-${b}`, layer, t: R.segT.get(`${A}|${r.via ? r.via[0] : B}`) || "" },
+                           r.via ? { via: r.via } : {}, pref.includes(layer) ? {} : { otherLayer: true }, wd.length ? { withdrawn: wd } : {});
+    }
+  }
+  return null;
+}
+// v1.00.013: A-B-C where B is only a point lying on the published leg A-C (within ON_LEG_KM): that leg
+const ON_LEG_KM = 0.5;
+function pointOnLeg(a, b, c, pref) {
+  for (const layer of pref.concat(ROUTE_LAYERS.filter(l => !pref.includes(l)))) {
+    const R = ROUTES[layer], A = al(layer, a), B = al(layer, b), C = al(layer, c), line = R.seg.get(`${A}|${C}`), pb = R.pts.get(B);
+    if (!line || !pb || lineDistKm(pb, line) > ON_LEG_KM) continue;
+    const wd = [A, B, C].filter(x => R.wPts.has(x)); if (R.wSeg.has(`${A}|${C}`)) wd.push(`${A}-${C}`);
+    return Object.assign({ type: "line", coords: line.map(RP), leg: `${a}-${c}`, layer, t: R.segT.get(`${A}|${C}`) || "", pointOn: [b] },
+                         pref.includes(layer) ? {} : { otherLayer: true }, wd.length ? { withdrawn: wd } : {});
+  }
+  return null;
+}
+// v1.00.014: a leg to a point known only as an IFR point: straight line (VFR position first for the other end)
+function straightLeg(a, b, pref) {
+  if (!IFR_PTS || !IFR_PTS.size) return null;
+  const order = pref.concat(ROUTE_LAYERS.filter(l => !pref.includes(l)));
+  const vfr = c => { for (const l of order) { const q = ROUTES[l].pts.get(al(l, c)); if (q) return q; } return null; };
+  const va = vfr(a), vb = vfr(b);
+  if (va && vb) return null;                                                      // both VFR points: not this rule
+  const pa = va || IFR_PTS.get(IFR_ALIAS[a] || a), pb = vb || IFR_PTS.get(IFR_ALIAS[b] || b);
+  if (!pa || !pb) return null;
+  return { type: "line", coords: [pa, pb].map(RP), leg: `${a}-${b}`, layer: pref[0] || "cvfr", t: "", straight: true };
+}
+const ptName = (layer, c) => ROUTES[layer].names.get(al(layer, c)) || c;
+function routeLegs(notam) {
+  const text = String(notam.eText || "").toUpperCase().replace(/\s+F\)\s.*$/s, "").replace(RX_SPELL, w => SPELL[w]);   // v1.00.017: known spellings
+  if (!/\bRTE\b/.test(text) || !/\bCLSD\b/.test(text) || /\bATS\s+RTE\b/.test(text)) return null;
+  if (!ROUTES) return { reject: "route layers not available" };
+  const cut = text.search(/\bDIVERT/), closedPart = cut < 0 ? text : text.slice(0, cut), divPart = cut < 0 ? "" : text.slice(cut);
+  const legs = [], seen = new Set(), unknown = new Set();
+  let layers = null, lastLayers = ["cvfr"];                                      // layers of the last "RTE ... CLSD" sentence
+  for (const s of closedPart.split(/\.(?=\s|$|\))/)) {
+    const chains = s.match(RX_CHAIN) || [];
+    if (/\bRTE\b/.test(s) && /\bCLSD\b/.test(s)) {
+      const w = [...s.matchAll(/\b(CVFR|ULTRALIGHT|HEL)\b/g)].map(m => m[1]);
+      layers = [...new Set(w.map(x => x === "ULTRALIGHT" ? "sport" : "cvfr"))];
+      if (!layers.length) layers = ["cvfr"];
+      lastLayers = layers;
+    } else if (!(layers && isChainList(s))) { layers = null; continue; }        // some other sentence: stop reading legs
+    chainLegs(chains, layers, legs, seen);
+    // v1.00.017 (Eli, issue #18): a name in a closed-route chain that is not 4-5 letters was skipped silently; now it is reported
+    for (const tok of s.replace(/\bFLY-PAST\b/g, " ").match(/[A-Z0-9]+(?:-[A-Z0-9]+)+/g) || []) for (const nm of tok.split("-")) if (!/^[A-Z][A-Z0-9]{3,4}$/.test(nm)) unknown.add(nm);
+  }
+  // ── the diversion (open) ──
+  const divParts = []; let divNames = null;
+  const via = divPart.match(/^DIVERT\w*\s+VIA\s+([\s\S]*)$/);
+  if (via) {
+    const rest = via[1], sents = rest.split(/\.(?=\s|$|\))/);
+    const lead = sents[0].trim().match(/^([A-Z][A-Z0-9]{3,4})(?![A-Z0-9-])\s*([\s\S]*)$/);
+    if (/^[A-Z][A-Z0-9]{3,4}-/.test(sents[0].trim())) {
+      // "DIVERTED VIA FRDIS-HASID." : the diversion is the chain(s) of that sentence
+      const dl = []; chainLegs(sents[0].match(RX_CHAIN) || [], lastLayers, dl, new Set());
+      const found = dl.map(({ a, b, layers: pr }) => resolveLeg(a, b, pr));
+      if (found.length && found.every(Boolean)) {
+        found.forEach(p => divParts.push(Object.assign(p, { role: "diversion" })));
+        const ch = sents[0].match(RX_CHAIN)[0].split("-");
+        divNames = ch.map(c => ptName(found[0].layer, c));
+      }
+    } else if (lead && !legs.length) {
+      // "DIVERTED VIA MZDOT SOKET-MYTAR-.... MMORR-ARRAD-LLMZ." : MZDOT names the diversion route,
+      // the chains after it are the closed legs (the RTE CLSD sentence named none)
+      const X = lead[1];
+      const layer = lastLayers.concat(ROUTE_LAYERS).find(l => ROUTES[l].adj.has(al(l, X)));
+      const XX = layer ? al(layer, X) : X, nb = layer ? [...ROUTES[layer].adj.get(XX)] : [];
+      const after = [lead[2]].concat(sents.slice(1)), closedChains = [];
+      for (const s of after) { if (!s.trim()) continue; if (!isChainList(s)) break; closedChains.push(...s.match(RX_CHAIN)); }
+      // ambiguous if X is itself in the chains, or X links to the very next point ("MZDOT SOKET-..." read as MZDOT-SOKET-...)
+      const first = closedChains.length ? closedChains[0].split("-")[0] : null;
+      const touches = closedChains.some(ch => ch.split("-").some(c => c === X || al(layer || "cvfr", c) === XX)) || (first && nb.includes(al(layer || "cvfr", first)));
+      if (layer && (nb.length === 1 || nb.length === 2) && closedChains.length && !touches) {
+        chainLegs(closedChains, lastLayers, legs, seen);
+        const S = ROUTES[layer].seg, seq = nb.length === 2 ? [nb[0], XX, nb[1]] : [XX, nb[0]];
+        for (let i = 0; i < seq.length - 1; i++)
+          divParts.push({ type: "line", role: "diversion", coords: S.get(`${seq[i]}|${seq[i + 1]}`).map(RP), leg: `${seq[i]}-${seq[i + 1]}`,
+                          layer, t: ROUTES[layer].segT.get(`${seq[i]}|${seq[i + 1]}`) || "" });
+        divNames = seq.map(c => ptName(layer, c));
+      }
+    }
+  }
+  if (!legs.length) return null;
+  const parts = [], missing = [];
+  const res = legs.map(({ a, b, layers: pref }) => resolveLeg(a, b, pref));
+  for (let i = 0; i < legs.length - 1; i++) {                                     // v1.00.013: A-B + B-C both missing, B on the leg A-C
+    if (res[i] || res[i + 1] || legs[i].b !== legs[i + 1].a) continue;
+    const hit = pointOnLeg(legs[i].a, legs[i].b, legs[i + 1].b, legs[i].layers);
+    if (hit) { res[i] = hit; res[i + 1] = false; i++; }
+  }
+  legs.forEach(({ a, b, layers: pref }, i) => { if (res[i] === null) res[i] = straightLeg(a, b, pref); });   // v1.00.014
+  legs.forEach(({ a, b }, i) => { if (res[i]) parts.push(res[i]); else if (res[i] !== false) missing.push(`${a}-${b}`); });
+  if (!parts.length) return { reject: `no closed leg found in the route layers (${missing.join(", ")})` };
+  const qp = notam.qLine?.position || notam.position;
+  const inQ = q => !(qp && qp.lat != null && qp.lon != null && qp.radiusNm != null) || distNm([qp.lat, qp.lon], q) <= qp.radiusNm + ROUTE_Q_SLACK_NM;
+  const inFir = q => q[0] >= FIR.latMin && q[0] <= FIR.latMax && q[1] >= FIR.lonMin && q[1] <= FIR.lonMax;
+  for (const p of parts) for (const q of p.coords) if (!inFir(q)) return { reject: "route leg outside the FIR" };
+  // a leg reaching outside the NOTAM's own Q circle is left out (and flagged), the other legs are still drawn;
+  // only if every leg is outside is the NOTAM rejected (back to the Q circle)
+  // exact leg = both named end points are published points of that layer, joined directly (no skipped point filled in):
+  // drawn even outside the Q circle (round 3 rule). Only legs filled in through a skipped point get the Q check.
+  const exact = p => { const [a, b] = p.leg.split("-"), R = ROUTES[p.layer];
+                       return !p.via && !p.straight && R.pts.has(al(p.layer, a)) && R.pts.has(al(p.layer, b)); };
+  const outQ = parts.filter(p => !exact(p) && !p.coords.every(inQ)).map(p => p.leg);
+  if (outQ.length === parts.length) return { reject: `route legs reach outside the Q-line circle (${outQ.join(", ")})` };
+  for (let i = parts.length - 1; i >= 0; i--) if (outQ.includes(parts[i].leg)) parts.splice(i, 1);
+  // the diversion must pass the same checks, or it is simply not drawn (the closed legs stay)
+  const divOk = divParts.length && divParts.every(p => p.coords.every(q => inFir(q) && inQ(q)));
+  // map dot: halfway along the longest closed leg
+  const main = parts.slice().sort((x, y) => lineKm(y.coords) - lineKm(x.coords))[0].coords;
+  let half = lineKm(main) / 2, anchor = main[0];
+  for (let i = 0; i < main.length - 1; i++) {
+    const d = Math.hypot(...kmVec(main[i], main[i + 1]));
+    if (d >= half) { const t = d ? half / d : 0; anchor = [main[i][0] + (main[i + 1][0] - main[i][0]) * t, main[i][1] + (main[i + 1][1] - main[i][1]) * t]; break; }
+    half -= d;
+  }
+  const g = { source: "route", parts: divOk ? parts.concat(divParts) : parts, anchor: RP(anchor) };
+  if (divOk && divNames) g.diversionNames = divNames;
+  if (missing.length) g.missing = missing;
+  if (outQ.length) g.outsideQ = outQ;
+  if (unknown.size) g.unknownNames = [...unknown];
+  return { geometry: g };
+}
+
+// ── named airspace (CTR / ATZ / TMA / LLP / LLR / LLD) ──────────────────────
+// AREAS[kind] = Map normalised code -> [{name, kind, polys:[[[lat,lon],...],...]}]
+let AREAS = null;
+const AREA_ALIAS = { LLGV: "GVULT", LLPL: "LL59" };                              // ICAO code -> the code the GIS uses
+const normCode = c => String(c || "").toUpperCase().replace(/^(LL[PRD])0+(?=\d)/, "$1");   // LLR01 -> LLR1
+function loadAreas(dir) {
+  AREAS = { CTR: new Map(), TMA: new Map(), PRD: new Map() };
+  for (const [file, kind] of [["ctr", "CTR"], ["tma", "TMA"], ["prd", "PRD"]]) {
+    const fc = JSON.parse(readFileSync(`${dir}/${file}.json`, "utf8"));
+    for (const f of fc.features || []) {
+      const c = normCode(f.properties.c); if (!c) continue;
+      const g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates[0]] : g.type === "MultiPolygon" ? g.coordinates.map(p => p[0]) : [];
+      if (!polys.length) continue;
+      if (!AREAS[kind].has(c)) AREAS[kind].set(c, []);
+      AREAS[kind].get(c).push({ name: String(f.properties.n || "").trim(), kind: f.properties.k || f.properties.t || kind,
+        polys: polys.map(r => r.map(([lon, lat]) => [lat, lon])) });
+    }
+  }
+}
+// the area must be the subject of the sentence: "CTR CLSD", "LLHZ CTR CLSD", "LLR01 ACTIVATED", "LLER TRG AREA HAR BERECH CLSD"
+const RX_AREA_VERB = String.raw`\s+(?:IS\s+)?(?:CLSD|CLOSED|ACTIVATED|ACTIVE|ACT|AVBL\s+FOR\b[^.]*\bONLY)\b`;
+// v1.00.020 (Eli, 2026-10-31): training areas are also drawn when the NOTAM limits them ("LTD TO MAX 1,600FT AMSL"): the pilot has to see where something applies
+const RX_AREA_VERB_TRG = String.raw`\s+(?:IS\s+)?(?:CLSD|CLOSED|ACTIVATED|ACTIVE|ACT|LTD|LIMITED|AVBL\s+FOR\b[^.]*\bONLY)\b`;
+const RX_NAMED = [
+  { kind: "CTR", rx: new RegExp(String.raw`^(?:THE\s+)?(?:(LL[A-Z0-9]{2})\s+)?(?:CTR|ATZ)` + RX_AREA_VERB) },
+  { kind: "TMA", rx: new RegExp(String.raw`^(?:THE\s+)?(?:(LL[A-Z0-9]{2})\s+)?TMA` + RX_AREA_VERB) },
+  { kind: "PRD", rx: new RegExp(String.raw`^(?:THE\s+)?(LL[PRD]\s?\d+)` + RX_AREA_VERB) },
+  { kind: "TRG", rx: new RegExp(String.raw`^(?:THE\s+)?((?:LL[A-Z0-9]{2}\s+)?TRG\s+AREA\b[^.]*?)` + RX_AREA_VERB_TRG) },   // v1.00.020: + "LTD TO MAX 1,600FT"
+];
+// ── training areas (v1.00.019): gis/manual/training-areas.json, traced and checked by Eli on the CVFR chart ──
+let TRAIN = null;                                                                 // "LLHA A" -> [{name, ring [[lat,lon],...]}]  (several shapes under one name are all kept)
+const RX_TRG_NOTAM = /^(LL[A-Z0-9]{2})\s+TRG\s+AREA\s+(?:NR\s+)?(.+)$/;
+const trainKey = (af, nm) => `${af} ${String(nm).replace(/\s+/g, " ").trim()}`;
+function loadTraining(dir) {
+  TRAIN = new Map();
+  const fc = JSON.parse(readFileSync(`${dir}/training-areas.json`, "utf8"));
+  for (const f of fc.features || []) {
+    const p = f.properties || {}, g = f.geometry;
+    if (!p.checked) continue;                                                     // only areas Eli ticked as checked in the tool
+    const m = String(p.notam || "").toUpperCase().match(RX_TRG_NOTAM);            // the name as written in the NOTAM; an empty name (Eilat west coast) is never matched
+    if (!m || !g || g.type !== "Polygon" || !g.coordinates?.[0] || g.coordinates[0].length < 4) continue;
+    const k = trainKey(m[1], m[2]);
+    if (!TRAIN.has(k)) TRAIN.set(k, []);
+    TRAIN.get(k).push({ name: String(p.name || "").trim(), ring: g.coordinates[0].map(([lon, lat]) => [lat, lon]) });
+  }
+}
+function trainingArea(notam, raw) {
+  const miss = why => ({ reject: `named area not in the GIS layers: ${raw}${why ? " (" + why + ")" : ""}`, missingArea: raw });
+  if (!TRAIN) return miss("training areas file not available");
+  const m = raw.match(/^(LL[A-Z0-9]{2})\s+TRG\s+AREA\s*(.*)$/);
+  if (!m) return miss("no airfield code");
+  const af = m[1], rest = m[2].trim();
+  const codes = [];                                                               // bubble codes in brackets: "(BZVUL AND BZVUN)", "(BMGEB)"
+  for (const b of rest.matchAll(/\(([^)]*)\)/g)) for (const c of b[1].matchAll(/\bB[A-Z]{4}\b/g)) if (!codes.includes(c[0])) codes.push(c[0]);
+  const mb = rest.match(/^AND\s+(?:ULTRALIGHT\s+)?BUBBLES?\s+(.*?)\s*(?:\(|$)/);  // "TRG AREA AND ULTRALIGHT BUBBLE NR B-EAST (BMGEB)": the name follows the bubble words
+  const nameStr = mb ? mb[1] : rest.split(/\s+AND\s+(?:[A-Z]+\s+)*?ULTRALIGHT\b|\s+(?:ULTRALIGHT\s+)?BUBBLES?\b|\s*\(/)[0];
+  const names = nameStr.replace(/^NR\s+/, "").split(/\s*(?:,|&|\bAND\b)\s*/).map(s => s.trim()).filter(Boolean);
+  if (!names.length || names.some(s => !/^[A-Z0-9]+(?:[ -][A-Z0-9]+)*$/.test(s))) return miss("area names not understood");
+  const areas = [], rings = [];
+  for (const nm of names) {
+    const hit = TRAIN.get(trainKey(af, nm));
+    if (!hit) return miss(`${af} ${nm} is not in gis/manual/training-areas.json`);
+    for (const h of hit) { areas.push({ code: trainKey(af, nm), kind: "TRG", name: h.name }); rings.push(h.ring); }
+  }
+  const noBubble = codes.filter(c => !BUBBLES || !BUBBLES.has(c));
+  if (noBubble.length) return miss(`bubble ${noBubble.join(", ")} is not in gis/manual/bubbles.json`);   // all or nothing, never half a closure
+  for (const c of codes) { const b = BUBBLES.get(c); areas.push({ code: c, kind: "BUBBLE", name: b.name }); rings.push(b.ring); }
+  const qp = notam.qLine?.position || notam.position;
+  if (qp && qp.lat != null && qp.lon != null && qp.radiusNm != null && rings.some(r => r.some(q => distNm([qp.lat, qp.lon], q) > qp.radiusNm + Q_SLACK_NM)))
+    return { reject: `named area ${raw} reaches outside the Q-line circle`, missingArea: raw };
+  const parts = rings.map(r => ({ type: "polygon", coords: r.map(RP) }));
+  const main = parts.slice().sort((x, y) => areaNm2(y.coords) - areaNm2(x.coords))[0];
+  return { geometry: { source: "named", areas, parts, anchor: RP(polyAnchor(main.coords)) } };
+}
+function namedArea(notam) {
+  const text = String(notam.eText || "").toUpperCase().replace(/\s+F\)\s.*$/s, "");
+  let hit = null;
+  for (const s0 of text.split(/\.(?=\s|$|\))/)) {
+    const s = s0.trim();
+    for (const { kind, rx } of RX_NAMED) { const m = s.match(rx); if (m) { hit = { kind, raw: (m[1] || "").replace(/\s+/g, " ").trim() }; break; } }
+    if (hit) break;
+  }
+  if (!hit) return null;
+  if (hit.kind === "TRG") return trainingArea(notam, hit.raw);                    // v1.00.019: gis/manual/training-areas.json
+  let code = hit.raw.replace(/\s+/g, "");
+  if (!code) code = String(notam.location || "").toUpperCase();                   // "CTR CLSD": the CTR of field A
+  const label = `${code || "?"} ${hit.kind === "PRD" ? "" : hit.kind}`.trim();
+  if (!AREAS) return { reject: "airspace layers not available", missingArea: label };
+  const key = normCode(AREA_ALIAS[code] || code);
+  const cands = (AREAS[hit.kind === "PRD" ? "PRD" : hit.kind].get(key)) || [];
+  if (!cands.length) return { reject: `named area not in the GIS layers: ${label}`, missingArea: label };
+  const qp = notam.qLine?.position || notam.position;
+  const inQ = q => !(qp && qp.lat != null && qp.lon != null && qp.radiusNm != null) || distNm([qp.lat, qp.lon], q) <= qp.radiusNm + Q_SLACK_NM;
+  const inFir = q => q[0] >= FIR.latMin && q[0] <= FIR.latMax && q[1] >= FIR.lonMin && q[1] <= FIR.lonMax;
+  const ok = cands.filter(a => a.polys.every(r => r.every(q => inFir(q) && inQ(q))));
+  if (!ok.length) return { reject: `named area ${label} reaches outside the Q-line circle`, missingArea: label };
+  const parts = [], areas = [];
+  for (const a of ok) { areas.push({ code: key, kind: a.kind, name: a.name }); for (const r of a.polys) parts.push({ type: "polygon", coords: r.map(RP) }); }
+  const main = parts.slice().sort((x, y) => areaNm2(y.coords) - areaNm2(x.coords))[0];
+  return { geometry: { source: "named", areas, parts, anchor: RP(polyAnchor(main.coords)) } };
+}
+
+// ── ultralight bubbles (v1.00.015): "ULTRALIGHT BUBBLE CLSD HAHULA (BHULA), KARMIEL (BKRML)." ──
+let BUBBLES = null;                                                               // code -> {name, ring [[lat,lon],...]}
+// v1.00.017 (Eli, 2026-10-31): hand corrections of one NOTAM's text. Applied only when the NOTAM number matches AND the "wrong" text
+// is found exactly in Item E; the stored NOTAM is never changed, only the text the shape is read from. Anything else: no effect.
+function loadCorrections(dir) {
+  CORRECTIONS = [];
+  try { for (const c of JSON.parse(readFileSync(`${dir}/text-corrections.json`, "utf8")).corrections || []) if (c.id && c.wrong && c.right) CORRECTIONS.push(c); }
+  catch (e) { if (e.code !== "ENOENT") PATCH_ERRORS.push(`text-corrections.json: could not be read (${e.message})`); }
+}
+const correctionFor = n => CORRECTIONS.find(c => c.id === n.id && String(n.eText || "").includes(c.wrong));
+const typoHint = t => RX_TYPO.test(t) ? " (looks like a latitude typed with E instead of N: " + t.match(RX_TYPO)[0] + ")" : "";
+function loadBubbles(dir) {
+  BUBBLES = new Map();
+  const fc = JSON.parse(readFileSync(`${dir}/bubbles.json`, "utf8"));
+  for (const f of fc.features || []) {
+    const c = String(f.properties?.code || "").toUpperCase(), g = f.geometry;
+    if (!c || !g || g.type !== "Polygon" || !g.coordinates?.[0] || g.coordinates[0].length < 4) continue;
+    BUBBLES.set(c, { name: String(f.properties.name || "").trim(), ring: g.coordinates[0].map(([lon, lat]) => [lat, lon]) });
+  }
+}
+const RX_BUBBLE_QUAL = /\b(?:[NSEW]|NE|NW|SE|SW)\s+(?:OF|FM)\b|\bROAD\b|\bEXC(?:EPT)?\b|\bTKOF\b|\bLDG\b|\bAVBL\b|\bWI\b|\bACT\b|\bBTN\b|\bFM\b|\bABV\b|\bBLW\b|\bUP TO\b|\bAMSL\b|\bAGL\b/;
+function bubbleArea(notam) {
+  if (!BUBBLES) return null;
+  const text = String(notam.eText || "").toUpperCase().replace(/\s+F\)\s.*$/s, "");
+  const codes = [];
+  for (const s0 of text.split(/\.(?=\s|$|\))/)) {
+    const s = s0.trim();
+    if (!/\bBUBBLES?\b/.test(s) || !/\b(?:CLSD|CLOSED)\b/.test(s)) continue;
+    if (RX_BUBBLE_QUAL.test(s)) return null;                                     // partial / exception wording: Q circle
+    for (const m of s.matchAll(/\((B[A-Z]{4})\)/g)) if (!codes.includes(m[1])) codes.push(m[1]);
+  }
+  if (!codes.length) return null;
+  if (codes.some(c => !BUBBLES.has(c))) return null;
+  const qp = notam.qLine?.position || notam.position;
+  const hasQ = qp && qp.lat != null && qp.lon != null && qp.radiusNm != null;
+  const parts = [], areas = [];
+  for (const c of codes) {
+    const b = BUBBLES.get(c);
+    if (hasQ && b.ring.some(q => distNm([qp.lat, qp.lon], q) > qp.radiusNm + Q_SLACK_NM)) return null;
+    areas.push({ code: c, kind: "BUBBLE", name: b.name });
+    parts.push({ type: "polygon", coords: b.ring.map(RP) });
+  }
+  const main = parts.slice().sort((x, y) => areaNm2(y.coords) - areaNm2(x.coords))[0];
+  return { geometry: { source: "bubble", areas, parts, anchor: RP(polyAnchor(main.coords)) } };
+}
+
+// v1.00.030: the stretch of a road that touches a shape (inside the shape's bounding box + about 1 NM), for drawing the road line and its tag. tether:false = the road is the shape's own edge.
+function roadNear(ref, road, ring) {
+  const m = 0.02, lat = ring.map(q => q[0]), lon = ring.map(q => q[1]);
+  const lo = [Math.min(...lat) - m, Math.min(...lon) - m], hi = [Math.max(...lat) + m, Math.max(...lon) + m];
+  const idx = []; road.forEach((q, i) => { if (q[0] >= lo[0] && q[0] <= hi[0] && q[1] >= lo[1] && q[1] <= hi[1]) idx.push(i); });
+  if (idx.length < 2) return null;
+  const a = Math.max(0, idx[0] - 1), z = Math.min(road.length - 1, idx[idx.length - 1] + 1);
+  return { ref, coords: road.slice(a, z + 1).map(RP), tether: false };
+}
+
+// ── bubble cut along a road (v1.00.023): "ULTRALIGHT BUBBLE ... (BRGOL) CLSD N OF ROAD NR 91." ──
+let ROADS = null;                                                                 // road number -> [[lat,lon],...] (one line, reviewed = "checked")
+function loadRoads(dir) {
+  ROADS = new Map();
+  const fc = JSON.parse(readFileSync(`${dir}/roads.json`, "utf8"));
+  for (const f of fc.features || []) {
+    const ref = String(f.properties?.ref || ""), g = f.geometry;
+    if (!ref || !f.properties.checked || !g || g.type !== "MultiLineString" || !g.coordinates?.length) continue;
+    const longest = g.coordinates.slice().sort((a, b) => b.length - a.length)[0];
+    if (longest.length >= 2) ROADS.set(ref, longest.map(([lon, lat]) => [lat, lon]));
+  }
+}
+const CUT_DIR = { N: [0, 1], S: [0, -1], E: [1, 0], W: [-1, 0], NE: [Math.SQRT1_2, Math.SQRT1_2], NW: [-Math.SQRT1_2, Math.SQRT1_2], SE: [Math.SQRT1_2, -Math.SQRT1_2], SW: [-Math.SQRT1_2, -Math.SQRT1_2] };
+// cut a ring along a road: returns { closed, open } (rings, [lat,lon]) or null. Flat plane: x = lon * cos(lat0), y = lat.
+function cutRingAlongRoad(ring0, road0, dir) {
+  const ring = ring0.slice(); if (ring.length > 1 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1]) ring.pop();
+  if (ring.length < 3 || road0.length < 2) return null;
+  const k = Math.cos(ring[0][0] * Math.PI / 180), X = p => [p[1] * k, p[0]], back = q => [q[1], q[0] / k];   // back(): flat -> [lat,lon]
+  const R = ring.map(X), D = road0.map(X);
+  const ext = (a, b, len) => { const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1; return [b[0] + dx / n * len, b[1] + dy / n * len]; };
+  const L = 0.3;                                                                  // 0.3 degree (about 33 km): the road line reaches past the bubble on both ends
+  const road = [ext(D[1], D[0], L), ...D, ext(D[D.length - 2], D[D.length - 1], L)];
+  const hits = [];
+  for (let i = 0; i < R.length; i++) {
+    const a = R[i], b = R[(i + 1) % R.length];
+    for (let j = 0; j < road.length - 1; j++) {
+      const c = road[j], d = road[j + 1], rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1], den = rx * sy - ry * sx;
+      if (Math.abs(den) < 1e-15) continue;
+      const t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den, u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den;
+      if (t >= 0 && t < 1 && u >= 0 && u < 1) hits.push({ e: i, t, j, u, pt: [a[0] + t * rx, a[1] + t * ry] });
+    }
+  }
+  if (hits.length !== 2) return null;                                             // the road must go in and out exactly once
+  hits.sort((p, q) => p.e - q.e || p.t - q.t);
+  const [h1, h2] = hits;                                                          // in ring order
+  const viaRoad = (from, to) => {                                                 // road points from one crossing to the other
+    const pts = [from.pt], f = from.j + from.u, t2 = to.j + to.u;
+    if (f <= t2) for (let m = from.j + 1; m <= to.j; m++) pts.push(road[m]);
+    else for (let m = from.j; m >= to.j + 1; m--) pts.push(road[m]);
+    pts.push(to.pt); return pts;
+  };
+  if (h1.e === h2.e) return null;                                                 // both crossings on the same edge: a sliver, not a real cut; keep the circle
+  const n = R.length, arc = (e1, e2) => { const v = []; for (let m = (e1 + 1) % n; ; m = (m + 1) % n) { v.push(R[m]); if (m === e2) break; } return v; };   // vertices after edge e1 up to the start of edge e2
+  const Av = arc(h1.e, h2.e), Bv = arc(h2.e, h1.e);
+  const A = { ring: [h1.pt, ...Av, ...viaRoad(h2, h1)], own: Av };
+  const B = { ring: [h2.pt, ...Bv, ...viaRoad(h1, h2)], own: Bv };
+  const segDist = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2)) : 0, qx = a[0] + t * dx, qy = a[1] + t * dy; return { d: Math.hypot(p[0] - qx, p[1] - qy), v: [p[0] - qx, p[1] - qy] }; };
+  const sideOf = own => {                                                         // the polygon's own vertex farthest from the road: which side of the road is it on
+    let best = null;
+    for (const p of own) { let m = null; for (let j = 0; j < road.length - 1; j++) { const r = segDist(p, road[j], road[j + 1]); if (!m || r.d < m.d) m = r; } if (!best || m.d > best.d) best = m; }
+    return best ? best.v[0] * CUT_DIR[dir][0] + best.v[1] * CUT_DIR[dir][1] : null;
+  };
+  const sa = sideOf(A.own), sb = sideOf(B.own);
+  if (sa == null || sb == null || (sa > 0) === (sb > 0)) return null;             // the two parts must lie on opposite sides
+  const toLL = r => r.map(back);
+  return sa > 0 ? { closed: toLL(A.ring), open: toLL(B.ring) } : { closed: toLL(B.ring), open: toLL(A.ring) };
+}
+const RX_BUBBLE_ROAD = /^ULTRALIGHT\s+BUBBLE\s+[A-Z' -]*?\((B[A-Z]{4})\)\s+CLSD\s+(N|S|E|W|NE|NW|SE|SW)\s+OF\s+ROAD\s+(?:NR\s+)?(\d{1,3})$/;
+function bubbleRoadCut(notam) {
+  if (!BUBBLES || !ROADS) return null;
+  const text = String(notam.eText || "").toUpperCase().replace(/\s+F\)\s.*$/s, "").replace(/\s+/g, " ").trim().replace(/\.$/, "");
+  const m = text.match(RX_BUBBLE_ROAD);
+  if (!m) return null;
+  const [, code, dir, ref] = m;
+  const b = BUBBLES.get(code), road = ROADS.get(ref);
+  if (!b || !road) return null;
+  const cut = cutRingAlongRoad(b.ring, road, dir);
+  if (!cut) return null;
+  const qp = notam.qLine?.position || notam.position;
+  if (qp && qp.lat != null && qp.lon != null && qp.radiusNm != null && [...cut.closed, ...cut.open].some(q => distNm([qp.lat, qp.lon], q) > qp.radiusNm + Q_SLACK_NM)) return null;
+  const closed = cut.closed.map(RP);
+  return { geometry: { source: "bubble", areas: [{ code, kind: "BUBBLE", name: b.name }], parts: [{ type: "polygon", coords: closed }],
+    open: [{ coords: cut.open.map(RP) }], road: { ref, dir }, roads: [roadNear(ref, road, b.ring)].filter(Boolean), anchor: RP(polyAnchor(closed)) } };
+}
+
+// join two rings that touch along a common edge into one ring (v1.00.028): no line is drawn between the two pieces. Returns null if they do not join cleanly.
+function joinRings(A0, B0) {
+  const E = 1e-7, key = p => `${Math.round(p[0] / E)},${Math.round(p[1] / E)}`;
+  const open = r => { const q = r.slice(); if (q.length > 1 && key(q[0]) === key(q[q.length - 1])) q.pop(); return q; };
+  const area = r => r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + (p[1] * q[0] - q[1] * p[0]); }, 0);
+  const ccw = r => area(r) >= 0 ? r : r.slice().reverse();
+  let A = ccw(open(A0)), B = ccw(open(B0));
+  const onEdge = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy; if (!l2) return null; const t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2; if (t <= 1e-9 || t >= 1 - 1e-9) return null;
+    return Math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1]) < E ? t : null; };
+  const split = (R, pts) => { const out = []; for (let i = 0; i < R.length; i++) { const a = R[i], b = R[(i + 1) % R.length], ins = [];
+    out.push(a); for (const p of pts) { const t = onEdge(p, a, b); if (t != null) ins.push({ t, p }); } ins.sort((x, y) => x.t - y.t); for (const x of ins) out.push(x.p); } return out; };
+  const A2 = split(A, B), B2 = split(B, A);
+  const edges = new Map();                                                          // start key -> {from,to}
+  const addAll = (R, other) => { const ok = new Set(); for (let i = 0; i < other.length; i++) ok.add(key(other[i]) + ">" + key(other[(i + 1) % other.length]));
+    for (let i = 0; i < R.length; i++) { const a = R[i], b = R[(i + 1) % R.length]; if (ok.has(key(b) + ">" + key(a))) continue; if (edges.has(key(a))) return false; edges.set(key(a), { a, b }); } return true; };
+  if (!addAll(A2, B2) || !addAll(B2, A2)) return null;
+  if (edges.size === A2.length + B2.length) return null;                            // nothing was shared
+  const first = edges.values().next().value, ring = [first.a]; let cur = first, n = 0;
+  while (n++ <= edges.size) { const nx = edges.get(key(cur.b)); if (!nx) return null; if (nx === first) break; ring.push(nx.a); cur = nx; }
+  return ring.length === edges.size ? ring : null;
+}
+
+// ── bubble cut by TWO roads (v1.00.027): "... (BDRTS) AVBL E OF ROAD NR 34 AND NE OF ROAD NR 25 UP TO 1,000FT AMSL AND CLSD W OF ROAD NR 34 AND SW OF ROAD NR 25." ──
+// Open = on the named side of BOTH roads (purple, not clickable). Everything else in the bubble = closed (red). No grey: a piece is open only if both conditions hold.
+const OPPOSITE = { N: "S", S: "N", E: "W", W: "E", NE: "SW", SW: "NE", NW: "SE", SE: "NW" };
+const RX_BUBBLE_2ROADS = /^(?:ULTRALIGHT BUBBLE [A-Z' -]*?\(B[A-Z]{4}\) AVBL UP TO [\d,]+ ?FT AMSL, )?(?:ULTRALIGHT BUBBLE )?[A-Z' -]*?\((B[A-Z]{4})\) AVBL (N|S|E|W|NE|NW|SE|SW) OF ROAD NR (\d{1,3}) AND (N|S|E|W|NE|NW|SE|SW) OF ROAD NR (\d{1,3}) UP TO [\d,]+ ?FT AMSL AND CLSD (N|S|E|W|NE|NW|SE|SW) OF ROAD NR (\d{1,3}) AND (N|S|E|W|NE|NW|SE|SW) OF ROAD NR (\d{1,3})(?:\. CTN ADZ)?$/;
+function bubbleTwoRoads(notam) {
+  if (!BUBBLES || !ROADS) return null;
+  const text = String(notam.eText || "").toUpperCase().replace(/\s+F\)\s.*$/s, "").replace(/\s+/g, " ").trim().replace(/\.$/, "");
+  const m = text.match(RX_BUBBLE_2ROADS);
+  if (!m) return null;
+  const [, code, o1, r1, o2, r2, c1, cr1, c2, cr2] = m;
+  if (cr1 !== r1 || cr2 !== r2 || OPPOSITE[o1] !== c1 || OPPOSITE[o2] !== c2) return null;   // the closed sides must be the exact opposites of the open sides
+  const b = BUBBLES.get(code), road1 = ROADS.get(r1), road2 = ROADS.get(r2);
+  if (!b || !road1 || !road2) return null;
+  const cutA = cutRingAlongRoad(b.ring, road1, c1);                  // closed = side c1 of road 1, open = the rest
+  if (!cutA) return null;
+  const cutB = cutRingAlongRoad(cutA.open, road2, c2);               // inside the open rest: closed = side c2 of road 2, open = what is left
+  if (!cutB) return null;
+  const qp = notam.qLine?.position || notam.position;
+  const all = [...cutA.closed, ...cutB.closed, ...cutB.open];
+  if (qp && qp.lat != null && qp.lon != null && qp.radiusNm != null && all.some(q => distNm([qp.lat, qp.lon], q) > qp.radiusNm + Q_SLACK_NM)) return null;
+  const joined = joinRings(cutA.closed, cutB.closed);                // one closed shape if the two red pieces touch along the road, else two
+  const closed = joined ? [joined.map(RP)] : [cutA.closed.map(RP), cutB.closed.map(RP)];
+  const main = closed.slice().sort((x, y) => areaNm2(y) - areaNm2(x))[0];
+  return { geometry: { source: "bubble", areas: [{ code, kind: "BUBBLE", name: b.name }], parts: closed.map(coords => ({ type: "polygon", coords })),
+    open: [{ coords: cutB.open.map(RP) }], road: { ref: `${r1} + ${r2}`, dir: `${o1} + ${o2}` }, roads: [roadNear(r1, road1, b.ring), roadNear(r2, road2, b.ring)].filter(Boolean), anchor: RP(polyAnchor(main)) } };
+}
+
+// ── glider area south of two roads (v1.00.029): "GLD ACT AVBL S OF ROAD NR 85 AND ROAD NR 91, MAX 10 GLIDERS ..." ──
+// The Q circle stays as the NOTAM's own shape; the two road lines come along so the app can draw them and tie them to the circle with a dashed tether.
+const RX_GLD_ROADS = /^GLD ACT AVBL S OF ROAD NR (\d{1,3}) AND ROAD NR (\d{1,3})\b/;
+function gliderRoads(notam) {
+  if (!ROADS) return null;
+  const text = String(notam.eText || "").toUpperCase().replace(/\s+F\)\s.*$/s, "").replace(/\s+/g, " ").trim();
+  const m = text.match(RX_GLD_ROADS);
+  if (!m) return null;
+  const qp = notam.qLine?.position || notam.position;
+  if (!qp || qp.lat == null || qp.lon == null || qp.radiusNm == null || qp.radiusNm > 25) return null;
+  const roads = [];
+  for (const ref of [m[1], m[2]]) {
+    const road = ROADS.get(ref);
+    if (!road) return null;
+    if (Math.min(...road.map(q => distNm([qp.lat, qp.lon], q))) > 40) return null;          // sanity: the road is in the area of the Q circle
+    roads.push({ ref, coords: road.map(RP) });
+  }
+  const c = RP([qp.lat, qp.lon]);
+  return { geometry: { source: "qroads", areas: [{ code: `ROAD ${m[1]} + ROAD ${m[2]}`, kind: "ROADS", name: `S of road ${m[1]} and road ${m[2]}` }],
+    parts: [{ type: "circle", center: c, radiusNm: qp.radiusNm }], roads, anchor: c } };
+}
+
+// ── area north of two roads, up to the border (v1.00.024): "AN AREA N OF ROAD NR 85 AND ROAD NR 91 CLSD TO ALL DOM FLT ..." ──
+const RX_AREA_ROADS = /^AN AREA N OF ROAD NR (\d{1,3}) AND ROAD NR (\d{1,3}) CLSD TO ALL DOM FLT\b/;
+function areaNorthOfRoads(notam) {
+  if (!ROADS || !BORDERS || !BORDERS.syria || !BORDERS.lebanon) return null;
+  const text = String(notam.eText || "").toUpperCase().replace(/\s+F\)\s.*$/s, "").replace(/\s+/g, " ").trim();
+  const m = text.match(RX_AREA_ROADS);
+  if (!m) return null;
+  const west = l => l[0][1] <= l[l.length - 1][1] ? l.slice() : l.slice().reverse();      // each road runs west -> east
+  let r1 = ROADS.get(m[1]), r2 = ROADS.get(m[2]);
+  if (!r1 || !r2) return null;
+  r1 = west(r1); r2 = west(r2);
+  if (r1[0][1] > r2[0][1]) [r1, r2] = [r2, r1];                                           // the western road first
+  const syr = BORDERS.syria, leb = BORDERS.lebanon, last = r2[r2.length - 1];
+  let bi = 0; for (let i = 1; i < syr.length; i++) if (distNm(syr[i], last) < distNm(syr[bi], last)) bi = i;
+  if (distNm(syr[bi], last) > 3) return null;                                             // the eastern road must end at the Syrian line
+  const syrNorth = syr[0][0] > syr[syr.length - 1][0] ? syr.slice(0, bi + 1).reverse() : syr.slice(bi);   // from the road's end north along the line
+  const lebWest = leb[0][1] < leb[leb.length - 1][1] ? leb.slice().reverse() : leb.slice();               // from the east end of the Lebanese line to the sea
+  if (distNm(syrNorth[syrNorth.length - 1], lebWest[0]) > 1.5) return null;               // the two border lines must meet
+  const ring = [...r1, ...r2, ...syrNorth, ...lebWest];
+  if (selfCrossing(ring)) return null;
+  const qp = notam.qLine?.position || notam.position;
+  if (qp && qp.lat != null && qp.lon != null && qp.radiusNm != null) {
+    const cy = ring.reduce((a, q) => a + q[0], 0) / ring.length, cx = ring.reduce((a, q) => a + q[1], 0) / ring.length;
+    if (distNm([qp.lat, qp.lon], [cy, cx]) > qp.radiusNm) return null;                    // sanity: the area is where the Q circle is
+  }
+  const coords = ring.map(RP);
+  return { geometry: { source: "roads", areas: [{ code: `ROAD ${m[1]} + ROAD ${m[2]}`, kind: "ROADS", name: `N of road ${m[1]} and road ${m[2]}` }], parts: [{ type: "polygon", coords }], roads: [roadNear(m[1], ROADS.get(m[1]), ring), roadNear(m[2], ROADS.get(m[2]), ring)].filter(Boolean), anchor: RP(polyAnchor(coords)) } };
+}
+
+// ── closed airfields (v1.00.021): "AD CLSD" / "AIRSTRIP CLSD" -> one rectangle round the airfield (1 NM margin) with an exact box round each runway ──
+let RUNWAYS = null;                                                               // [{name, coords [[lat,lon],...]}]
+function loadRunways(dir, manualDir) {                                       // v1.00.022: + gis/manual/extra-runways.json (runways missing from the official file)
+  RUNWAYS = [];
+  const files = [`${dir}/rwy.json`];
+  if (manualDir) files.push(`${manualDir}/extra-runways.json`);
+  files.forEach((fp, i) => {
+    let fc;
+    try { fc = JSON.parse(readFileSync(fp, "utf8")); } catch (e) { if (i === 0) throw e; return; }   // the extra file is optional
+    for (const f of fc.features || []) {
+      const g = f.geometry;
+      if (!g || g.type !== "LineString" || !Array.isArray(g.coordinates) || g.coordinates.length < 2) continue;
+      RUNWAYS.push({ name: String(f.properties?.n || "").trim(), coords: g.coordinates.map(([lon, lat]) => [lat, lon]) });
+    }
+  });
+}
+const RX_AD_CLSD = /\b(?:AD|AIRSTRIP|AIRSRRIP|AERODROME)\s+CLSD\b/;
+const AD_END_NM = 0.16, AD_HALF_NM = 0.13, AD_MARGIN_NM = 1, AD_MATCH_NM = 3, AD_MAX_Q_NM = 10;   // about 300 m, 240 m, 1 NM margin, runway lines within 3 NM of the Q centre
+function ptSegNm(q, a, b) {                                                        // distance point to segment, NM
+  const A = nmVec(q, a), B = nmVec(q, b), dx = B[0] - A[0], dy = B[1] - A[1], L2 = dx * dx + dy * dy;
+  const t = L2 ? Math.max(0, Math.min(1, -(A[0] * dx + A[1] * dy) / L2)) : 0;
+  return Math.hypot(A[0] + t * dx, A[1] + t * dy);
+}
+function airfieldClosed(notam) { return airfieldShape(notam, false); }
+// v1.00.025 (Eli, 2026-11-06): any other airfield notice (stand, taxiway, frequency, runway info ...) that would stay a Q circle gets the same rectangle,
+// marked source "adinfo" so the app shows it under its own filter group ("הודעות שדה"). Only notams that name an airfield (LL...) with a small Q circle.
+function airfieldInfo(notam) { return airfieldShape(notam, true); }
+function airfieldShape(notam, info) {
+  if (!RUNWAYS || !RUNWAYS.length) return null;
+  const qp = notam.qLine?.position || notam.position;
+  if (!qp || qp.lat == null || qp.lon == null || qp.radiusNm == null || qp.radiusNm > AD_MAX_Q_NM) return null;
+  if (info) {
+    if (notam.administrative || !/^LL[A-Z]{2}$/.test(String(notam.location || ""))) return null;
+    if (/^Q[WO]/.test(String(notam.qLine?.qcode || ""))) return null;                // activities (parachuting) and trigger/info notams are not airfield facts
+  } else {
+    if (!/^QFA/.test(String(notam.qLine?.qcode || ""))) return null;
+    const text = String(notam.eText || "").toUpperCase().replace(/\s+F\)\s.*$/s, "");
+    const sent = text.split(/\.(?=\s|$|\))/).find(s => RX_AD_CLSD.test(s));
+    if (!sent || /\bLTD\b|\bLIMITED\b/.test(sent)) return null;
+  }
+  const q = [qp.lat, qp.lon], byName = new Map();
+  for (const r of RUNWAYS) {
+    let d = Infinity;
+    for (let i = 0; i + 1 < r.coords.length; i++) d = Math.min(d, ptSegNm(q, r.coords[i], r.coords[i + 1]));
+    if (d > AD_MATCH_NM) continue;
+    const e = byName.get(r.name) || { name: r.name, d: Infinity, rws: [] };
+    e.d = Math.min(e.d, d); e.rws.push(r); byName.set(r.name, e);
+  }
+  if (!byName.size) return null;
+  const af = [...byName.values()].sort((a, b) => a.d - b.d)[0];                    // two airfields in reach: the nearer one
+  const pts = af.rws.flatMap(r => r.coords), c0 = [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
+  const k = Math.cos(c0[0] * Math.PI / 180), back = ([x, y]) => [c0[0] + y / 60, c0[1] + x / (60 * k)];
+  const rw = [];                                                                   // each runway as [a, b] in flat NM around c0
+  for (const r of af.rws) { const a = nmVec(c0, r.coords[0]), b = nmVec(c0, r.coords[r.coords.length - 1]); if (Math.hypot(b[0] - a[0], b[1] - a[1])) rw.push([a, b]); }
+  if (!rw.length) return null;
+  const main = rw.slice().sort((p, q2) => Math.hypot(q2[1][0] - q2[0][0], q2[1][1] - q2[0][1]) - Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1]))[0];
+  let mx = main[1][0] - main[0][0], my = main[1][1] - main[0][1]; const ml = Math.hypot(mx, my); mx /= ml; my /= ml;   // the longest runway's direction
+  const boxes = [], allc = [];
+  for (const [a, b] of rw) {
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, nx = -uy, ny = ux;
+    const a2 = [a[0] - ux * AD_END_NM, a[1] - uy * AD_END_NM], b2 = [b[0] + ux * AD_END_NM, b[1] + uy * AD_END_NM];
+    const corners = [[a2[0] + nx * AD_HALF_NM, a2[1] + ny * AD_HALF_NM], [b2[0] + nx * AD_HALF_NM, b2[1] + ny * AD_HALF_NM],
+                     [b2[0] - nx * AD_HALF_NM, b2[1] - ny * AD_HALF_NM], [a2[0] - nx * AD_HALF_NM, a2[1] - ny * AD_HALF_NM]];
+    boxes.push(corners.map(back)); allc.push(...corners);
+  }
+  const us = allc.map(c => c[0] * mx + c[1] * my), vs = allc.map(c => -c[0] * my + c[1] * mx);   // along / across the longest runway
+  const u0 = Math.min(...us) - AD_MARGIN_NM, u1 = Math.max(...us) + AD_MARGIN_NM, v0 = Math.min(...vs) - AD_MARGIN_NM, v1 = Math.max(...vs) + AD_MARGIN_NM;
+  const big = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([u, v]) => back([u * mx - v * my, u * my + v * mx]));
+  const cu = (u0 + u1) / 2, cv = (v0 + v1) / 2, ctr = back([cu * mx - cv * my, cu * my + cv * mx]);
+  const parts = [{ type: "polygon", role: "airfield", coords: big.map(RP) }];
+  for (const bx of boxes) parts.push({ type: "polygon", role: "runway", coords: bx.map(RP) });
+  if (big.some(q => distNm([qp.lat, qp.lon], q) > qp.radiusNm + Q_SLACK_NM)) return null;   // reaches outside the NOTAM's own circle: keep the circle
+  return { geometry: { source: info ? "adinfo" : "airfield", areas: [{ code: String(notam.location || ""), kind: "AIRFIELD", name: af.name }], parts, anchor: RP(ctr) } };
+}
+
+// ── "FM GAZA-STRIP BOUNDRAY TO N KM OUTWARD": a border strip from the Gaza Strip boundary line (Israeli side) ──
+const RX_OUTWARD = /\bFM\s+([A-Z][A-Z -]*?)\s+BO?UND[AR]{2,3}Y\s+TO\s+(\d+(?:\.\d+)?)\s?(KM|NM)\s+OUTWARDS?\b/;
+function outwardStrip(notam) {
+  const text = String(notam.eText || "").toUpperCase().replace(/\s+F\)\s.*$/s, "");
+  const m = text.match(RX_OUTWARD);
+  if (!m) return /\bOUTWARDS?\b/.test(text) ? { flag: "OUTWARD wording not understood" } : null;
+  if (!/^GAZA[\s-]*STRIP$/.test(m[1].trim())) return { flag: `OUTWARD strip from "${m[1].trim()}": no boundary line for it` };
+  const r = buildStrip("gaza", parseFloat(m[2]) * (m[3] === "NM" ? 1.852 : 1), null);
+  if (r.reject) return { flag: "Gaza Strip border strip: " + r.reject };
+  const g = r.geometry;
+  return { part: g.parts[0], strip: { border: "gaza", km: g.km, marginKm: g.marginKm, of: m[1].trim() } };
+}
+
+// point inside a polygon (ray casting, [lat,lon])
+function inPolygon(q, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [yi, xi] = poly[i], [yj, xj] = poly[j];
+    if ((yi > q[0]) !== (yj > q[0]) && q[1] < (xj - xi) * (q[0] - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+function geometryFor(notam) {
+  const r = parseE(notam.eText);
+  if (r.reject) return { reject: r.reject };
+  const parts = r.parts;
+  if (!parts.length) return borderStrip(notam.eText) || routeLegs(notam) || namedArea(notam) || bubbleArea(notam) || bubbleRoadCut(notam) || bubbleTwoRoads(notam) || areaNorthOfRoads(notam) || gliderRoads(notam) || airfieldClosed(notam) || airfieldInfo(notam);   // no coordinates: border strip, route legs or a named area
+  for (const p of parts) {
+    for (const q of allPoints(p)) {
+      if (q[0] < FIR.latMin || q[0] > FIR.latMax || q[1] < FIR.lonMin || q[1] > FIR.lonMax) return { reject: "point outside the FIR" };
+    }
+    if (p.type === "circle" && (p.radiusNm < 10 / 1852 || p.radiusNm > 50)) return { reject: "implausible radius" };
+    if (p.type === "polygon") {
+      if (p.coords.length < 3) return { reject: "polygon with fewer than 3 distinct points" };
+      if (areaNm2(p.coords) < 1e-6) return { reject: "polygon with no area" };
+      if (selfCrossing(p.coords)) return { reject: "polygon edges cross each other" };
+    }
+  }
+  const qp = notam.qLine?.position || notam.position;
+  let qOut = false;                                                  // v1.00.012: E shape outside the Q circle = Q/E mismatch, both drawn
+  if (qp && qp.lat != null && qp.lon != null && qp.radiusNm != null) {
+    const c = [qp.lat, qp.lon], lim = qp.radiusNm + Q_SLACK_NM;
+    qOut = parts.some(p => allPoints(p).some(q => distNm(c, q) > lim));
+  }
+  // "FM GAZA-STRIP BOUNDRAY TO N KM OUTWARD": the Gaza border strip, as a second area (must pass the same checks)
+  let strip = null, stripFlag = null, stripInside = null;
+  const ow = outwardStrip(notam);
+  if (ow && ow.part) {
+    const c = qp && qp.lat != null && qp.lon != null && qp.radiusNm != null ? [qp.lat, qp.lon] : null;
+    const bad = ow.part.coords.some(q => q[0] < FIR.latMin || q[0] > FIR.latMax || q[1] < FIR.lonMin || q[1] > FIR.lonMax
+      || (c && distNm(c, q) > qp.radiusNm + Q_SLACK_NM + (ow.strip.km + ow.strip.marginKm) / 1.852));   // the polygon passed the Q check; the strip adds its width
+    if (bad) stripFlag = "Gaza Strip border strip reaches outside the Q-line circle, not drawn"; else strip = ow;
+    // entirely inside one of the NOTAM's own polygons: that area already covers it, so it is not drawn (only noted)
+    if (strip && parts.some(p => p.type === "polygon" && ow.part.coords.every(q => inPolygon(q, p.coords)))) { stripInside = ow.strip; strip = null; }
+  } else if (ow && ow.flag) stripFlag = ow.flag;
+  // main part = the biggest; its anchor is where the app puts the map dot
+  const size = p => p.type === "polygon" ? areaNm2(p.coords) : p.type === "circle" ? Math.PI * p.radiusNm ** 2 : 0;
+  const main = parts.slice().sort((a, b) => size(b) - size(a))[0];
+  let anchor = main.type === "polygon" ? polyAnchor(main.coords) : main.type === "circle" ? main.center : main.coord;
+  if (main.type === "circle" && main.half) {                         // half circle: dot inside the half, not on its straight edge
+    const d = main.radiusNm * 0.45 / 60, k = Math.cos(anchor[0] * Math.PI / 180);
+    anchor = { N: [anchor[0] + d, anchor[1]], S: [anchor[0] - d, anchor[1]], E: [anchor[0], anchor[1] + d / k], W: [anchor[0], anchor[1] - d / k] }[main.half];
+  }
+  const g = {
+    source: "e_text",
+    parts: parts.map(p => p.type === "polygon" ? { type: "polygon", coords: p.coords.map(RP) }
+      : p.type === "circle" ? Object.assign({ type: "circle", center: RP(p.center), radiusNm: Math.round(p.radiusNm * 1e4) / 1e4 }, p.half ? { half: p.half } : {})
+      : { type: "point", coord: RP(p.coord) }),
+    anchor: RP(anchor),
+  };
+  if (strip) { g.parts.push({ type: "polygon", role: "strip", coords: strip.part.coords, fill: "nonzero" }); g.strip = strip.strip; }
+  if (stripFlag) g.stripFlag = stripFlag;
+  if (stripInside) g.stripInside = stripInside;
+  if (r.semi) g.note = "semi-circle drawn as full circle";
+  if (qOut) {                                                        // v1.00.012: keep the Q circle too, linked to the E area
+    g.parts.push({ type: "circle", role: "q", center: RP([qp.lat, qp.lon]), radiusNm: qp.radiusNm });
+    g.mismatch = { kind: "q-e", distNm: Math.round(distNm([qp.lat, qp.lon], anchor) * 10) / 10 };
+  }
+  return { geometry: g };
+}
+
+// ── flags: what deserves a human look (see FLAGS above) ─────────────────────
+const AREA_WORDS = [
+  ["RADIUS", /\bRADIUS\b/], ["BOUNDARY", /\bBO?UND[AR]{2,3}Y\b/], ["BOUNDED", /\bBOUNDED\b/], ["SEMI-CIRCLE", /\bSEMI-?CIRCLE\b/],
+  ["ARC", /\bARC\b/], ["CORRIDOR", /\bCORRIDOR\b/], ["RTE CLSD", /\bRTE\b[^.]*\bCLSD\b/],
+  ["BTN FLW", /\bBTN\s+(?:THE\s+)?(?:FLW|FOLLOWING)\b/], ["PSN", /\bPSN\b/], ["CENTERED", /\bCENT(?:ER|RE)D\b/],
+  ["distance", /\bWI\s+\d+(?:\.\d+)?\s?(?:NM|KM|M)\b|\d+(?:\.\d+)?\s?(?:NM|KM)\s+(?:FM|OF|AROUND)\b/],
+  ["coordinates", RX_LOOSE],
+];
+function flagsFor(notams) {
+  const out = [];
+  const add = (n, kind, reason) => out.push({ key: kind + "|" + String(n.eText || "").replace(/\s+/g, " ").trim(),
+    id: n.id, kind, reason, qLine: n.qLine || null, fromDate: n.fromDate || null, toDate: n.toDate || null, eText: n.eText || "" });
+  for (const n of notams) {
+    if (n.administrative) continue;                                              // v1.00.017: administrative NOTAMs are hidden in the app, never flagged
+    const t = String(n.eText || "").toUpperCase(), g = n.geometry;
+    if (n.geometryReject && /^named area /.test(n.geometryReject)) { add(n, "area missing", n.geometryReject); continue; }
+    if (n.geometryReject) { add(n, "rejected", n.geometryReject + typoHint(t)); continue; }
+    if (g && g.stripFlag) { add(n, "outward", g.stripFlag); continue; }
+    if (g && g.unknownNames) { add(n, "name unknown", "closed-route chain has a name the parser cannot read as a point: " + g.unknownNames.join(", ") + (g.missing ? "; legs not in the GIS: " + g.missing.join(", ") : "")); continue; }
+    if (g && g.missing) { add(n, "legs missing", "route legs not in the GIS: " + g.missing.join(", ")); continue; }
+    if (g && g.outsideQ) { add(n, "outside Q", "route legs reach outside the NOTAM's Q circle, not drawn: " + g.outsideQ.join(", ")); continue; }
+    const wd = g && g.parts ? [...new Set(g.parts.flatMap(p => p.withdrawn || []))] : [];
+    if (wd.length) { add(n, "withdrawn", "uses what the 2025 chart withdrew: " + wd.join(", ")); continue; }
+    if (g && g.corrected && g.mismatch && g.mismatch.kind === "q-e") continue;     // hand-corrected NOTAM: the Q/E gap is the reason for the correction, already reviewed
+    if (g && g.mismatch && g.mismatch.kind === "q-e") { const q = n.qLine?.position || n.position || {};
+      add(n, "Q/E mismatch", `Item Q position (${q.lat},${q.lon} r=${q.radiusNm}NM) does not cover the Item E area: ${g.mismatch.distNm} NM apart; both drawn, linked`); continue; }
+    if (g && g.mismatch && g.mismatch.kind === "e-dir") continue;                    // v1.00.031: handled by rule (the strip is drawn on the Israeli side for flight safety); not flagged. The app counts these as "Corrected, handled by rule" in the admin card
+    if (g && g.note === "semi-circle drawn as full circle") { add(n, "semi-circle", "semi-circle with no side, drawn as a full circle"); continue; }
+    if (g || !t || /\bATS\s+RTE\b/.test(t)) continue;
+    const hits = AREA_WORDS.filter(([, rx]) => { rx.lastIndex = 0; return rx.test(t); }).map(([w]) => w);
+    if (hits.length) add(n, "unfamiliar", "no shape, but the text has: " + hits.join(", ") + typoHint(t));
+  }
+  return out;
+}
+
+function addGeometry(notams) {
+  const stats = { shaped: 0, rejected: 0, none: 0 };
+  for (const n of notams) {
+    delete n.geometry; delete n.geometryReject; delete n.geometryFlag;
+    let res = null;
+    const cor = correctionFor(n);
+    try { res = geometryFor(cor ? Object.assign({}, n, { eText: n.eText.replace(cor.wrong, cor.right) }) : n); if (cor && res.geometry) res.geometry.corrected = cor.id; } catch (e) { res = { reject: "parser error: " + e.message }; }
+    if (res?.geometry) { n.geometry = res.geometry; stats.shaped++; }
+    else if (res?.reject) { n.geometryReject = res.reject; stats.rejected++; }
+    else stats.none++;
+  }
+  for (const f of flagsFor(notams)) { const n = notams.find(x => x.id === f.id && (x.eText || "") === f.eText); if (n) n.geometryFlag = { kind: f.kind, reason: f.reason }; }
+  return stats;
+}
+
+  return {geometryFor,flagsFor,addGeometry,loadBorders,loadRoutes,loadAreas,loadTraining,loadCorrections,loadBubbles,loadRoads,loadRunways,PATCH_ERRORS};
+})();
+const NG_VER="v1.00.032";
+const AR_GIS_O=["cvfr","sport","ifr","ctr","tma","prd","rwy"], AR_GIS_M=["borders","bubbles","roads","training-areas","text-corrections","extra-points","extra-runways","cvfr-patch-2025-10","sport-patch-2025-10"], AR_GIS_NEED=["borders","bubbles","roads","training-areas"];
+let NG_READY=null;
+function arGisLoad(){   // the map files the shape code reads; fetched once per visit, then kept in memory
+  if(NG_READY) return NG_READY;
+  NG_READY=(async()=>{
+    const jobs=[]; AR_GIS_O.forEach(n=>jobs.push(["/g/rata-official/"+n+".json",GIS_BASE+"rata-official/"+n+".json",1]));
+    AR_GIS_M.forEach(n=>jobs.push(["/g/manual/"+n+".json",GIS_BASE+"manual/"+n+".json",AR_GIS_NEED.indexOf(n)>=0]));
+    await Promise.all(jobs.map(async([k,u,need])=>{
+      try{ const r=await fetch(u); if(!r.ok) throw new Error("HTTP "+r.status); NG_FILES[k]=await r.text(); }
+      catch(e){ if(need) throw new Error(k.split("/").pop()+": "+(e&&e.message||e)); }
+    }));
+    const D="/g/rata-official", M="/g/manual";
+    [["borders",()=>NG.loadBorders(M+"/borders.json")],["routes",()=>NG.loadRoutes(D,M)],["runways",()=>NG.loadRunways(D,M)],["bubbles",()=>NG.loadBubbles(M)],["roads",()=>NG.loadRoads(M)],["corrections",()=>NG.loadCorrections(M)],["training",()=>NG.loadTraining(M)],["areas",()=>NG.loadAreas(D)]]
+      .forEach(([n,f])=>{ try{ f(); }catch(e){ alog("autorouter shapes: "+n+" layer not loaded ("+(e&&e.message||e)+")"); } });
+  })().catch(e=>{ NG_READY=null; throw e; });
+  return NG_READY;
+}
+const AR_GARMIN=90/2**30;
+function arAdapt(r){   // one autorouter row -> the record shape the app and the shape code already know
+  const pad=(n,w)=>String(n).padStart(w,"0"), ts=x=>String(x??"").trim(), iso=s=>new Date(s*1000).toISOString();
+  const lat=r.lat==null?null:+(r.lat*AR_GARMIN).toFixed(6), lon=r.lon==null?null:+(r.lon*AR_GARMIN).toFixed(6);
+  const perm=!(r.endvalidity<2147483647), text=r.iteme||"";
+  const adm=(r.code23==="OA"&&r.code45==="TT")||r.code23==="KK"||/^\s*CHECKLIST/i.test(text);
+  const id=`${r.series}${pad(r.number,4)}/${pad(r.year,2)}`, loc=(r.itema&&r.itema[0])||"";
+  return {
+    id, location:loc,
+    fromDate:r.startvalidity?iso(r.startvalidity):null, toDate:perm?null:iso(r.endvalidity),
+    estimated:r.estimation==="EST",
+    qLine:{fir:r.fir,qcode:"Q"+r.code23+r.code45,traffic:ts(r.traffic),purpose:ts(r.purpose),scope:ts(r.scope),lowerLimitFl:pad(r.lower,3),upperLimitFl:pad(r.upper,3)},
+    eText:text, schedule:r.itemd||null, lowerText:r.itemf||null, upperText:r.itemg||null,
+    rawText:id+" "+r.type+" A) "+loc+" B) "+(r.startvalidity||"")+" C) "+(perm?"PERM":r.endvalidity)+(r.itemd?" D) "+r.itemd:"")+" E) "+text+(r.itemf?" F) "+r.itemf:"")+(r.itemg?" G) "+r.itemg:""),
+    position:lat==null?null:{lat,lon,radiusNm:r.radius,source:"autorouter"},
+    administrative:adm, notamType:r.type,
+    replaces:r.referredseries?`${r.referredseries}${pad(r.referrednumber,4)}/${pad(r.referredyear,2)}`:null
+  };
+}
+const AR_SEEN_KEY="airnotam_ar_seen", AR_LAST_KEY="airnotam_ar_last", AR_MAN_KEY="airnotam_ar_man", AR_GAP=5*60*1000;
+function arBuild(rows,shapes){   // the object applyData wants: notams, cancelled, times
+  const now=Date.now(), list=rows.map(arAdapt);
+  let stats=null; if(shapes){ try{ stats=NG.addGeometry(list); }catch(e){ alog("autorouter shapes failed: "+(e&&e.message||e)); } }
+  let seen=null; try{ seen=JSON.parse(localStorage.getItem(AR_SEEN_KEY)||"null"); }catch(_){}
+  const first=!seen; seen=seen||{}; const live={};   // the first look ever: a NOTAM that started in the past counts from its start; later ones count from the moment this phone first saw them (the bell)
+  list.forEach(n=>{ let t=seen[n.id]; if(!t){ const st=n.fromDate?Date.parse(n.fromDate):0; t=(first&&st>0&&st<now)?st:now; } live[n.id]=t; n.firstSeen=new Date(t).toISOString(); });
+  try{ localStorage.setItem(AR_SEEN_KEY,JSON.stringify(live)); }catch(_){}
+  const ids=new Set(list.map(n=>n.id)), cut=now-NEWS_H; let canc=[];
+  if(SNAP&&SNAP.scraperVersion==="autorouter"){   // cancelled = was on the last list, gone now, and had not simply run out
+    canc=(SNAP.cancelled||[]).filter(n=>n&&!ids.has(n.id)&&Date.parse(n.cancelledAt)>cut);
+    (SNAP.notams||[]).forEach(n=>{ if(!n||ids.has(n.id)||n.administrative) return; if(n.toDate&&Date.parse(n.toDate)<=now) return; if(canc.some(c=>c.id===n.id)) return; canc.push(Object.assign({},n,{cancelledAt:new Date(now).toISOString()})); });
+  }
+  return {generatedAt:new Date(now).toISOString(),scraperVersion:"autorouter",geometryVersion:shapes?NG_VER:null,count:list.length,notams:list,cancelled:canc,lastReadFailure:null,_stats:stats};
+}
+let AR_ST=arHasLogin()?"chk":"bad", AR_P=null;   // chk = asking (amber), ok = connected (green), bad = not connected or no answer (red)
+function arStamp(){ const t=Date.now(); try{ localStorage.setItem(AR_LAST_KEY,String(t)); }catch(_){} const rt=document.getElementById("refreshTime"); if(rt) rt.textContent=fmtLocalHM(new Date(t)); }
+function arPull(){ if(AR_P) return AR_P; AR_P=arPull0().finally(()=>{ AR_P=null; }); return AR_P; }
+async function arPull0(){
+  const t=arTok(); if(!t){ AR_ST="bad"; arUi(); return false; }
+  AR_ST="chk"; arUi(); arStamp();
   try{
-    let off=0, n=0;
+    const rows=[], got=new Set(); let off=0;
     for(let i=0;i<30;i++){
       const r=await fetch(AR_HELPER+"/notams?itemas="+encodeURIComponent(JSON.stringify(AR_CODES))+"&offset="+off+"&limit=100",{headers:{Authorization:"Bearer "+t},cache:"no-store"});
-      if(r.status===403){ arExpired(); return; }
+      if(r.status===403){ const e=new Error("pass expired"); e.expired=true; throw e; }
       if(!r.ok) throw new Error("HTTP "+r.status);
-      const d=await r.json(), rows=Array.isArray(d)? d : (d.rows||[]);
-      n+=rows.length; off+=rows.length;
-      if(rows.length<100) break;
+      const d=await r.json(), part=Array.isArray(d)?d:(d.rows||[]);
+      part.forEach(x=>{ const k=x.id!=null?x.id:JSON.stringify([x.series,x.number,x.year]); if(!got.has(k)){ got.add(k); rows.push(x); } });
+      off+=part.length; if(part.length<100) break;
     }
-    AR_N=n; alog("autorouter: "+n+" NOTAMs received");
-  }catch(e){ alog("autorouter: fetch failed ("+(e&&e.message||e)+")"); }
-  finally{ AR_BUSY=false; }
+    if(!rows.length&&SNAP&&SNAP.count>0) throw new Error("empty answer");
+    let shapes=true; try{ await arGisLoad(); }catch(e){ shapes=false; alog("autorouter: map files not loaded, no shapes this time ("+(e&&e.message||e)+")"); }
+    const t0=Date.now(), data=arBuild(rows,shapes), st=data._stats; delete data._stats;
+    applyData(data,true);
+    AR_ST="ok"; arUi();
+    alog("autorouter: "+rows.length+" NOTAMs received"+(st?" ("+st.shaped+" shaped, "+st.rejected+" rejected, "+st.none+" without a shape, "+(Date.now()-t0)+" ms)":""));
+    return true;
+  }catch(e){
+    if(e&&e.expired){ arExpired(); return false; }
+    AR_ST="bad"; arUi(); alog("autorouter: fetch failed ("+(e&&e.message||e)+")"); return false;
+  }
 }
+function arRowTap(){   // the status row at the bottom of the NOTAM popup: red = back to the login screen (or ask again when the pass is fine)
+  if(AR_ST!=="bad") return;
+  try{ mbPillClose(); }catch(_){}
+  if(!arHasLogin()) arShowLogin(); else arPull();
+}
+
 async function arLogoutAsk(){
   if(!(await appConfirm({title:"להתנתק?",text:"",ok:"התנתקות",no:"ביטול"}))) return;
   arLogout();
 }
 function arLogout(){   // forget the pass on this device, clear the review marks and the saved NOTAM list, back to screen 1
-  try{ [AR_TOK_KEY,AR_EXP_KEY,AR_BAD_KEY].forEach(k=>localStorage.removeItem(k)); }catch(_){}
+  try{ [AR_TOK_KEY,AR_EXP_KEY,AR_BAD_KEY,AR_SEEN_KEY,AR_LAST_KEY,AR_MAN_KEY].forEach(k=>localStorage.removeItem(k)); }catch(_){}
   REVIEW={}; try{ saveReview(); }catch(_){}
   SNAP=null; try{ localStorage.removeItem(SNAP_KEY); }catch(_){}
   alog("autorouter: logged out, review marks and NOTAM list cleared");
@@ -5024,7 +6135,7 @@ function cueAdd(sc){
   sc._cue=f;
 }
 function cueAll(){ document.querySelectorAll(".fcard,.sp-body").forEach(sc=>{ if(!sc._cue) cueAdd(sc); setTimeout(sc._cue,60); setTimeout(sc._cue,520); }); }
-function renderSettings(){ try{arUi();}catch(_){} try{renderRte();}catch(_){} try{spFamSync();}catch(_){} try{spNumSync();}catch(_){} }
+function renderSettings(){ try{arUi();}catch(_){} try{spWaitUi();}catch(_){} try{renderRte();}catch(_){} try{spFamSync();}catch(_){} try{spNumSync();}catch(_){} }
 function spNumSync(force){ const a=document.getElementById("spdIn"), b=document.getElementById("burnIn"), r1=v=>String(+v.toFixed(1)); if(a&&(force||document.activeElement!==a)) a.value= CRZ_KT? r1(spdU(CRZ_KT)) : ""; if(b&&(force||document.activeElement!==b)) b.value= BURN_LH? r1(fuelU(BURN_LH)) : ""; spUnitUi(); }
 function spUnitUi(){ [["uSpd",U_SPD==="mph"],["uFuel",U_FUEL==="gal"]].forEach(([id,r])=>{ const e=document.getElementById(id); if(!e) return; e.classList.toggle("r",r); e.setAttribute("aria-checked",r?"true":"false"); const a=e.querySelector(".e0"), b=e.querySelector(".e1"); if(a) a.classList.toggle("on",!r); if(b) b.classList.toggle("on",r); }); }   // v1.09.072: both units are always visible; the active one is highlighted
 function spNumInit(){
@@ -5073,16 +6184,24 @@ function spUpdReset(){
   const r=document.getElementById("spUpd"); if(!r||UPD_BUSY) return;
   r.classList.remove("press","busy","ok"); document.getElementById("spUpdT").textContent="בדוק NOTAMים חדשים";
   const i=r.querySelector(".sp-bar i"); i.style.transition="none"; i.style.width="0";
+  spWaitUi();
+}
+function spWaitLeft(){ let t=0; try{ t=+localStorage.getItem(AR_MAN_KEY)||0; }catch(_){} return Math.max(0,t+AR_GAP-Date.now()); }
+let SP_WT=null;
+function spWaitUi(){   // v1.10.049: after one check the row waits about 5 minutes and shows the time left
+  const r=document.getElementById("spUpd"), t=document.getElementById("spUpdT"); if(!r||!t||UPD_BUSY) return;
+  const left=spWaitLeft();
+  if(left>0){ r.classList.add("wait"); const s=Math.ceil(left/1000); t.textContent="בדיקה הבאה בעוד "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); if(!SP_WT) SP_WT=setInterval(spWaitUi,1000); }
+  else{ r.classList.remove("wait"); if(t.textContent.indexOf("בדיקה הבאה")===0) t.textContent="בדוק NOTAMים חדשים"; clearInterval(SP_WT); SP_WT=null; }
 }
 async function setRefreshData(){
-  if(UPD_BUSY) return; UPD_BUSY=true;
+  if(UPD_BUSY) return; if(spWaitLeft()>0){ spWaitUi(); return; } UPD_BUSY=true;
   const r=document.getElementById("spUpd"), t=document.getElementById("spUpdT"), i=r.querySelector(".sp-bar i");
   r.classList.remove("ok"); r.classList.add("press","busy"); t.textContent="בודק NOTAMים חדשים…";
   i.style.transition="none"; i.style.width="0"; void i.offsetWidth;
   i.style.transition="width 2.6s cubic-bezier(.1,.6,.2,1)"; i.style.width="90%";
   const before=SNAP&&SNAP.savedAt, t0=Date.now();
   try{ await load(true); }catch(e){}
-  try{ arFetchCount(); }catch(_){}
   const wait=700-(Date.now()-t0); if(wait>0) await _sleep(wait);   // fast feed: the feedback is still seen
   const ok=!!SNAP && SNAP.savedAt!==before;
   if(ok){
@@ -5090,9 +6209,11 @@ async function setRefreshData(){
     r.classList.remove("busy"); r.classList.add("ok");
     t.textContent="✓ נבדק · "+ENR.filter(e=>!e.admin).length+" NOTAMים";   // the time already sits in the second line
     alog("manual update ok: "+ENR.filter(e=>!e.admin).length+" NOTAMs");
+    try{ localStorage.setItem(AR_MAN_KEY,String(Date.now())); }catch(_){}
+    setTimeout(()=>{ spUpdReset(); },2500);   // v1.10.049: after the tick, the row shows the time left until the next check
   }else{
     r.classList.remove("press","busy"); t.textContent="בדוק NOTAMים חדשים"; i.style.transition="none"; i.style.width="0";
-    alog("manual update FAILED (feed not reachable)");
+    alog("manual update FAILED (autorouter did not answer)");
   }
   UPD_BUSY=false;
 }
@@ -5906,13 +7027,11 @@ async function admRefresh(){
   ADM_RF=ok?"ok":"fail"; admAdvRender(ok?"ok":"fail"); alog("admin: manual check "+(ok?"ok":"failed"));
   setTimeout(()=>{ ADM_RF=""; admAdvRender(); },2500);
 }
-async function admAdvCheck(){   // the phone step: look at the feed now; a newer file is taken in like a normal refresh
+async function admAdvCheck(){   // the phone step: ask autorouter now
   admAdvRender();   // show what we know at once
-  let chk="ok";
-  try{ const r=await fetch(FEED,{cache:"no-store"}); if(!r.ok) throw new Error("HTTP "+r.status); const d=await r.json();
-    if(!SNAP||d.generatedAt!==SNAP.generatedAt){ applyData(d,true); chk="ok"; } ADM_CHK=Date.now(); }
-  catch(e){ chk="fail"; alog("admin: feed check failed "+e.message); }
-  admAdvRender(chk);
+  const ok=await arPull(); if(ok) ADM_CHK=Date.now();
+  if(!ok) alog("admin: autorouter check failed");
+  admAdvRender(ok?"ok":"fail");
 }
 function admGo(id,ev){ if(ev) ev.stopPropagation(); ADM_PEEK[id]=1; admClose(); const e=ENR_BY_ID[id];
   const go=()=>{ if(e&&e.geo) focusOnMap(id); else focusOnList(id); };
@@ -5940,7 +7059,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.048 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.049 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -6490,11 +7609,11 @@ setInterval(()=>{ try{mbSync(); if(FAM_CTL) famPlace();}catch(_){} },1000);
 FLIGHT=loadFlight();
 if(flightValid(FLIGHT)) timeMode="flight";
 renderFlightBar();
-(function(){ const s=readSnap(); if(s&&s.notams){ applyData(s,false,s.savedAt); } })();
+(function(){ const s=readSnap(); if(s&&s.notams&&s.scraperVersion==="autorouter"&&arHasLogin()){ applyData(s,false,s.savedAt); } else if(s){ try{ localStorage.removeItem(SNAP_KEY); }catch(_){} } })();   // v1.10.049: only a list from autorouter is kept; the old feed list is dropped
 if(WIDE_MQ){ applyWide(true); (WIDE_MQ.addEventListener? WIDE_MQ.addEventListener("change",()=>applyWide()) : WIDE_MQ.addListener(()=>applyWide())); }   // v1.06.005
 setView("map");
 arReturn(); arUi();   // v1.10.048: a return from the login is read before anything else starts
-if(arHasLogin()){ load(); arFetchCount(); }   // v1.10.048: without a saved login nothing is fetched or kept on the device
+if(arHasLogin()){ load(); }   // v1.10.049: without a saved login nothing is fetched or kept on the device
 setInterval(()=>{ if(arHasLogin()) load(false); }, 15*60*1000);
 splashRun();maybeAskFlight();
 
