@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.049 · built by eligrt
+     AirNotam-ISR · v1.10.050 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
+<style>#arBack{display:none}html.ar-back #arBack{display:flex}</style>
+<script>try{if(/[#&](token|error)=/.test(location.hash))document.documentElement.classList.add("ar-back");}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2875,10 +2877,22 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
 @keyframes arpulse{50%{opacity:.35}}
 #spUpd.wait{opacity:.72;cursor:default;}
 #arRow{flex:none;}
+#arBack{position:fixed;inset:0;z-index:99999;background:#1e3a6e;color:#f3ecdc;align-items:center;justify-content:center;direction:rtl;font-family:var(--font-ui,system-ui,sans-serif);}
+#arBack .abx{width:min(300px,80vw);} #arBack .abt{font:700 30px/1.2 var(--font-ui,system-ui,sans-serif);direction:ltr;text-align:center;margin-bottom:30px;}
+#arBack .abs{display:flex;align-items:center;gap:14px;font-size:18px;padding:11px 0;}
+#arBack .abs.wait{opacity:.4;}
+#arBack .abi{flex:none;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid rgba(243,236,220,.25);border-top-color:#d4a94f;animation:abspin .8s linear infinite;}
+#arBack .abs.wait .abi{animation:none;border-top-color:rgba(243,236,220,.25);}
+#arBack .abs.done .abi{animation:none;border:0;background:#3fae6a;position:relative;}
+#arBack .abs.done .abi::after{content:"";position:absolute;left:8.5px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+@keyframes abspin{to{transform:rotate(360deg);}}
+#alCard .al-bt{flex:none;display:flex;flex-direction:row;direction:ltr;gap:5px;} #alCard .al-bt .al-x{padding:5px 8px;font-size:11.5px;white-space:nowrap;}
+#alCard>div:first-of-type{min-width:0;} #mbox #alCard .al-l{font-size:11px;line-height:1.2;}
 #arRow .ar-out{flex:none;background:none;border:0;padding:8px 4px;font:700 12.5px var(--font-ui);color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 </style>
 </head>
 <body>
+<div id="arBack" role="status" aria-live="polite"><div class="abx"><div class="abt">AirNotam</div><div class="abs" id="arbS1"><i class="abi"></i><span>מתחבר ל-autorouter</span></div><div class="abs wait" id="arbS2"><i class="abi"></i><span>קורא NOTAMים</span></div></div></div>
 <div id="rotateGuard" role="alertdialog" aria-modal="true" aria-label="נא לסובב את המכשיר למצב אנכי">
   <div class="rg-inner">
     <div class="rg-icon">
@@ -2913,7 +2927,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.049 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.050 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2965,7 +2979,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.049 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.050 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6016,14 +6030,18 @@ async function arPull0(){
     let shapes=true; try{ await arGisLoad(); }catch(e){ shapes=false; alog("autorouter: map files not loaded, no shapes this time ("+(e&&e.message||e)+")"); }
     const t0=Date.now(), data=arBuild(rows,shapes), st=data._stats; delete data._stats;
     applyData(data,true);
-    AR_ST="ok"; arUi();
+    AR_ST="ok"; arUi(); arbFinish(true);
     alog("autorouter: "+rows.length+" NOTAMs received"+(st?" ("+st.shaped+" shaped, "+st.rejected+" rejected, "+st.none+" without a shape, "+(Date.now()-t0)+" ms)":""));
     return true;
   }catch(e){
-    if(e&&e.expired){ arExpired(); return false; }
-    AR_ST="bad"; arUi(); alog("autorouter: fetch failed ("+(e&&e.message||e)+")"); return false;
+    if(e&&e.expired){ arbFinish(false); arExpired(); return false; }
+    AR_ST="bad"; arUi(); arbFinish(false); alog("autorouter: fetch failed ("+(e&&e.message||e)+")"); return false;
   }
 }
+const arbEl=id=>document.getElementById(id);   // the "connecting" screen shown after coming back from autorouter
+function arbHide(){ document.documentElement.classList.remove("ar-back"); }
+function arbStep1(){ const a=arbEl("arbS1"), b=arbEl("arbS2"); if(!a||!b||b.classList.contains("done")) return; a.classList.remove("wait"); a.classList.add("done"); b.classList.remove("wait","done"); }
+function arbFinish(ok){ if(!document.documentElement.classList.contains("ar-back")) return; if(!ok){ arbHide(); return; } ["arbS1","arbS2"].forEach(i=>{ const e=arbEl(i); if(e){ e.classList.remove("wait"); e.classList.add("done"); } }); setTimeout(arbHide,800); }
 function arRowTap(){   // the status row at the bottom of the NOTAM popup: red = back to the login screen (or ask again when the pass is fine)
   if(AR_ST!=="bad") return;
   try{ mbPillClose(); }catch(_){}
@@ -7059,7 +7077,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.049 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.050 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7612,7 +7630,8 @@ renderFlightBar();
 (function(){ const s=readSnap(); if(s&&s.notams&&s.scraperVersion==="autorouter"&&arHasLogin()){ applyData(s,false,s.savedAt); } else if(s){ try{ localStorage.removeItem(SNAP_KEY); }catch(_){} } })();   // v1.10.049: only a list from autorouter is kept; the old feed list is dropped
 if(WIDE_MQ){ applyWide(true); (WIDE_MQ.addEventListener? WIDE_MQ.addEventListener("change",()=>applyWide()) : WIDE_MQ.addListener(()=>applyWide())); }   // v1.06.005
 setView("map");
-arReturn(); arUi();   // v1.10.048: a return from the login is read before anything else starts
+arReturn(); arUi();
+if(document.documentElement.classList.contains("ar-back")){ if(arHasLogin()&&!arBad()){ setTimeout(arbStep1,700); setTimeout(arbHide,25000); } else arbHide(); }   // v1.10.050: the connecting screen
 if(arHasLogin()){ load(); }   // v1.10.049: without a saved login nothing is fetched or kept on the device
 setInterval(()=>{ if(arHasLogin()) load(false); }, 15*60*1000);
 splashRun();maybeAskFlight();
@@ -7719,11 +7738,13 @@ function modeSet(fly){
 function gpsStart(){
   if(GP.on) return;
   if(!navigator.geolocation){ GP.nogps=true; gpsChip(); return; }
-  GP.nogps=false; GP.denied=false; GP.on=true;
+  GP.nogps=false; GP.denied=false; GP.on=true; GP.fx=false; GP.le=null;
+  try{ alog("gps: asking the phone for location"); if(navigator.permissions&&navigator.permissions.query) navigator.permissions.query({name:"geolocation"}).then(p=>alog("gps: phone permission is "+p.state)).catch(()=>{}); }catch(_){}
   try{ GP.id=navigator.geolocation.watchPosition(gpsPos,gpsErr,{enableHighAccuracy:true,maximumAge:1000,timeout:20000}); }catch(e){ GP.on=false; GP.nogps=true; }
   gpsChip();
 }
 function gpsErr(e){
+  try{ if(e&&GP.le!==e.code){ GP.le=e.code; alog("gps: phone answered "+(e.code===1?"NO (denied)":e.code===2?"position unavailable":e.code===3?"timeout":"error "+e.code)+(e.message?" - "+e.message:"")); } }catch(_){}
   if(e&&e.code===1){ try{ navigator.geolocation.clearWatch(GP.id); }catch(_){} GP.on=false; GP.denied=true; gpsWake(false); gpsChip(); }
 }
 function gpsDist(a,b,c,d){ const R=6371000, r=Math.PI/180, x=(d-b)*r*Math.cos((a+c)/2*r), y=(c-a)*r; return Math.hypot(x,y)*R; }
@@ -7731,6 +7752,7 @@ function gpsBrg(a,b,c,d){ const r=Math.PI/180, y=Math.sin((d-b)*r)*Math.cos(c*r)
 function gpsPos(p){
   if(typeof PVW!=="undefined"&&PVW.on&&!p._demo) return;   // v1.09.040: the demo flight ignores the real GPS
   const c=p.coords; GP.pos={lat:c.latitude,lon:c.longitude,t:Date.now()}; GP.acc=c.accuracy;
+  if(!GP.fx){ GP.fx=true; try{ alog("gps: phone said YES, first position received, accuracy "+Math.round(c.accuracy)+" m"); }catch(_){} }
   let gs=(c.speed!=null&&isFinite(c.speed))? c.speed*1.94384 : null, hd=(c.heading!=null&&isFinite(c.heading))? c.heading : null, src="phone";
   const now=Date.now(); GP.hist=(GP.hist||[]).filter(h=>now-h.t<15000); 
   if(gs==null||hd==null){   // the phone gave no speed or no heading: work them out from our last positions
@@ -8484,9 +8506,9 @@ function alTick(){
   const mb=document.getElementById("mbox"); if(!mb) return;
   let el=document.getElementById("alCard");
   if(!el){ el=document.createElement("div"); el.id="alCard"; el.setAttribute("role","alert"); mb.appendChild(el);
-    el.addEventListener("click",()=>{ if(AL.k==="compass"){ AL.cmp=0; AL.cmpHide=true; alTick(); } else if(AL.k){ AL.gHide=true; alTick(); } }); }
+    el.addEventListener("click",ev=>{ if(AL.k==="blocked"&&ev.target&&ev.target.closest&&ev.target.closest(".al-r")){ try{ alog("gps: retry tapped"); }catch(_){} GP.denied=false; GP.on=false; gpsStart(); AL.k=null; alTick(); return; } if(AL.k==="compass"){ AL.cmp=0; AL.cmpHide=true; alTick(); } else if(AL.k){ AL.gHide=true; alTick(); } }); }
   const k=alWant(); if(k===AL.k) return; AL.k=k;
-  if(k){ el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z" fill="#fff3d6"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg><div style="flex:1"><div class="al-t">'+AL_TXT[k][0]+'</div><div class="al-l">'+AL_TXT[k][1]+'</div></div><span class="al-x">הסתר</span>'; }
+  if(k){ el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z" fill="#fff3d6"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg><div style="flex:1"><div class="al-t">'+AL_TXT[k][0]+'</div><div class="al-l">'+AL_TXT[k][1]+'</div></div><span class="al-bt">'+(k==="blocked"?'<span class="al-x al-r">נסה שוב</span>':'')+'<span class="al-x">הסתר</span></span>'; }
   el.classList.toggle("cmp",k==="compass"); el.classList.toggle("show",!!k);
   AL_SH=alShNow(); mb.style.setProperty("--al-sh",AL_SH+"px"); exApply(); try{ lpFit(); }catch(_){}
 }
