@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.047 · built by eligrt
+     AirNotam-ISR · v1.10.048 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2865,6 +2865,18 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
 #pvBtn{position:absolute;z-index:1300;display:flex;align-items:center;justify-content:center;transform-origin:top right;transform:scale(.7);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s;border-radius:50%;border:2.5px solid #d9922b;background:rgba(255,243,214,.97);color:#1c3d6e;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25);}
 #pvBtn.show{transform:scale(1);opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease .08s,transform .32s cubic-bezier(.22,1,.36,1) .08s,visibility 0s;} #pvBtn.show:active{transform:scale(.94);}
 body.demo #pvBar,body.demo #dmStop{display:none !important;}
+
+/* v1.10.048: autorouter login - pill, screens, settings row */
+.ar-chip{display:flex;align-items:center;padding-top:1px !important;gap:4px;height:20px;box-sizing:border-box;padding:0 6px;border-radius:12px;border:1.5px solid #8a8a8a;background:#dcd9d2;color:#55585c;font:700 9px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.01em;white-space:nowrap;cursor:pointer;flex:none;direction:ltr;margin:0;}
+#mbox .ar-chip{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:1090;transition:opacity .2s ease;box-shadow:0 1px 3px rgba(0,0,0,.18);}   /* top centre of the map, like the floating GPS chip */
+html.full #mbox .ar-chip{top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(50% + 66px);transform:none;}   /* full screen: just right of the floating GPS chip */
+#mbox:has(#alCard.show) .ar-chip{opacity:0;pointer-events:none;}   /* the GPS warning card takes the spot while it shows */
+.ar-chip i{display:block;width:7px;height:7px;border-radius:50%;background:#8a8a8a;flex:none;}
+.ar-chip.ok{background:#fbf6e8;border-color:#2d8a52;color:#1f6b3f;} .ar-chip.ok i{background:#2d8a52;box-shadow:0 0 0 2.5px rgba(45,138,82,.25);}
+.ar-chip.bad{background:#fbf6e8;border-color:#b3261e;color:#8f1d17;} .ar-chip.bad i{background:#b3261e;}
+#arLg .ar-sign{padding:0 22px 18px;text-align:center;font-size:12.5px;} #arLg .ar-sign a{color:var(--gold-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+#arLg .dhd{padding-top:18px;} #arLg .dbd{text-align:center;} #arLg .dbd .lead{margin-bottom:2px;}
+#arRow .ar-out{flex:none;background:none;border:0;padding:8px 4px;font:700 12.5px var(--font-ui);color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -2902,7 +2914,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.047 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.048 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2916,6 +2928,13 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
       <div class="sp-warn lnch-warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg><span><b class="lw-t">טייס, שים לב</b>AirNotam-ISR היא כלי עזר בלבד ואינה מחליפה את הפרסומים הרשמיים של רת״א. המידע נאסף אוטומטית, עלול להיות חלקי או לא מעודכן, ומוצג כפי שהוא.<strong class="lw-p">כטייס מפקד (PIC) באחריותך לאמת את ה-NOTAMים מול המקור הרשמי לפני כל טיסה.</strong></span></div>
       <span class="note">וכמו בכל גרסה דיגיטלית, ייתכנו אי-דיוקים או תקלות. אם הבחנת במשהו, <a href="mailto:eligrt@gmail.com?subject=AirNotam%20-%20%D7%9E%D7%A9%D7%95%D7%91"><span>אשמח אם תעדכן</span> <svg class="env" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>.</span>
     </div><div class="dbtn"><button id="lnchGo">הבנתי, למפה</button></div></div>
+  </div></div>
+
+  <div class="disc lnch" id="arLg"><div class="dcard">
+    <div class="dbanner"><img id="arLgImg" alt=""><div class="dname">AirNotam-ISR</div></div>
+    <div class="dbody"><div id="arLgBd"></div>
+    <div class="dbtn"><button type="button" onclick="arLogin()">התחברות</button></div>
+    <div class="ar-sign" id="arLgSign"><a href="https://www.autorouter.aero/" target="_blank" rel="noopener">אין לכם חשבון? פתיחת חשבון</a></div></div>
   </div></div>
 
   <div class="amodal" id="amodal" onclick="if(event.target===this)amodalClose(false)"><div class="am-card" role="alertdialog" aria-labelledby="amTtl" aria-describedby="amTxt">
@@ -2943,11 +2962,12 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
       <div class="sp-grp">עזרה</div>
       <a class="sp-row sp-irow" href="mailto:eligrt@gmail.com?subject=AirNotam%20-%20משוב"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg></span><span class="sp-tx"><b>יש תקלה או רעיון? כתוב לי</b></span></a>
       <button type="button" class="sp-row sp-irow sp-red" onclick="setFullReset()"><span class="sp-ic r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg></span><span class="sp-tx"><b>איפוס מלא של האפליקציה</b></span></button>
+      <div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b>autorouter: מחובר</b></span><button type="button" class="ar-out" onclick="arLogoutAsk()">התנתקות</button></div>
     </div>
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.047 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.048 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3046,6 +3066,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
         <i class="mk-sep" style="left:304.75px"></i>
         <button type="button" class="mk-b" id="fyAut" style="left:315px" aria-label="זום אוטומטי" onclick="flyAuto()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg><span class="mk-l">AUTO</span></button>
       </div>
+      <button type="button" class="ar-chip" id="arChip" onclick="arChipTap()"><i></i><span>autorouter</span></button>
       <button type="button" class="gps-chip gps-f" id="gpsChipF" onclick="gpsTap()"><i></i><span>GPS</span></button>
       <i id="mbProbe" style="position:absolute;left:0;bottom:var(--dkb);width:1px;height:0;pointer-events:none"></i>
       <div class="lp-cue mb-m hide" id="lpCue"><button type="button" class="scroll-btn" id="lpCueBtn" aria-label="גלול למטה"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button></div>
@@ -4794,7 +4815,8 @@ function splashEnd(){
   if(SPL_DONE) return; SPL_DONE=true; SPL_TM.forEach(t=>{clearTimeout(t);clearInterval(t);});
   const sp=document.getElementById("spl"); sp.classList.add("out");
   setTimeout(()=>{ sp.classList.remove("show"); },260);
-  lnchShow();   // v1.07.043: the one card on EVERY launch (families + disclaimer); a pilot with a saved route gets the "same route?" card after it
+  if(arHasLogin()) lnchShow(); else arShowLogin();   // v1.10.048: no saved login = the login screen first; the launch card follows after login
+  // v1.07.043: the one card on EVERY launch (families + disclaimer); a pilot with a saved route gets the "same route?" card after it
 }
 let LNCH_POLL=null;
 function lnchCount(){ const n=document.getElementById("lnchN"); if(n){
@@ -4832,6 +4854,82 @@ function lnchGo(){
     document.getElementById("stage").addEventListener("pointerdown",()=>{ MB_RET=false; mbSync(); },{once:true,capture:true}); }
 }
 document.getElementById("lnchGo").addEventListener("click",lnchGo);
+
+// ═══ v1.10.048: autorouter login (step 1: screens, login, check state, save on device, count) ═══
+const AR_HELPER="https://airnotam-login.eligrt.workers.dev";
+const AR_TOK_KEY="airnotam_ar_token", AR_EXP_KEY="airnotam_ar_exp", AR_BAD_KEY="airnotam_ar_bad", AR_STATE_KEY="airnotam_ar_state";
+const AR_CODES=["LLLL","LLAH","LLAR","LLBG","LLBI","LLBO","LLBS","LLDM","LLEK","LLER","LLES","LLEV","LLEY","LLFK","LLGV","LLHA","LLHB","LLHS","LLHZ","LLIB","LLKD","LLKS","LLKZ","LLLV","LLMG","LLMZ","LLNN","LLNV","LLOV","LLPL","LLRD","LLRM","LLRS","LLSD","LLSO","LLTN","LLTS"];   // asked from autorouter: easy to extend
+let AR_N=null, AR_BUSY=false;
+function arTok(){ try{ const t=localStorage.getItem(AR_TOK_KEY), e=+localStorage.getItem(AR_EXP_KEY)||0; if(t&&(!e||Date.now()<e)) return t; }catch(_){} return null; }
+function arHasLogin(){ return !!arTok(); }
+function arBad(){ try{ return localStorage.getItem(AR_BAD_KEY)==="1" || (!!localStorage.getItem(AR_TOK_KEY) && !arTok()); }catch(_){ return false; } }   // a failed, cancelled or expired login = screen 2
+function arSetBad(){ try{ localStorage.setItem(AR_BAD_KEY,"1"); localStorage.removeItem(AR_TOK_KEY); localStorage.removeItem(AR_EXP_KEY); }catch(_){} }
+function arRand(){ const a=new Uint8Array(16); if(window.crypto&&crypto.getRandomValues) crypto.getRandomValues(a); else for(let i=0;i<16;i++) a[i]=Math.floor(Math.random()*256); return Array.from(a,b=>b.toString(16).padStart(2,"0")).join(""); }
+function arLogin(){
+  const st=arRand(); try{ sessionStorage.setItem(AR_STATE_KEY,st); }catch(_){}
+  location.href="https://www.autorouter.aero/authorize?client_id=airnotam&redirect_uri="+encodeURIComponent(AR_HELPER+"/callback")+"&response_type=code&state="+st;
+}
+function arReturn(){   // the helper sends the pilot back with #token=...&expires_in=...&state=... (or #error=...): check state, save on the device, clear the address bar at once
+  const h=location.hash||""; if(h.length<2) return;
+  const q=new URLSearchParams(h.slice(1)); if(!q.has("token")&&!q.has("error")) return;
+  let want=null; try{ want=sessionStorage.getItem(AR_STATE_KEY); sessionStorage.removeItem(AR_STATE_KEY); }catch(_){}
+  const tok=q.get("token"), st=q.get("state"), sec=+q.get("expires_in")||0, err=q.get("error");
+  try{ history.replaceState(null,"",location.pathname+location.search); }catch(_){}
+  if(tok&&st&&want&&st===want){
+    try{ localStorage.setItem(AR_TOK_KEY,tok); localStorage.setItem(AR_EXP_KEY,sec?String(Date.now()+sec*1000):"0"); localStorage.removeItem(AR_BAD_KEY); }catch(_){}
+    try{ alog("autorouter: login ok"); }catch(_){}
+  }else{
+    arSetBad(); try{ alog("autorouter: login not accepted ("+(err||(tok?"state mismatch":"no pass"))+")"); }catch(_){}
+  }
+}
+function arShowLogin(){
+  const bad=arBad();
+  document.getElementById("arLgBd").innerHTML= bad
+    ? '<div class="dhd">צריך להתחבר שוב</div><div class="dbd"><span class="lead">ההתחברות לא הושלמה או שפג תוקפה.</span></div>'
+    : '<div class="dbd"><span class="lead">ה-NOTAMים המוצגים ב-AirNotam מגיעים משירות autorouter.</span></div>';
+  document.getElementById("arLgSign").style.display= bad? "none" : "";
+  try{ document.getElementById("arLgImg").src=document.getElementById("dBanner").querySelector("img").src; }catch(_){}
+  try{ clearInterval(LNCH_POLL); document.getElementById("lnch").classList.remove("show"); }catch(_){}
+  document.getElementById("arLg").classList.add("show");
+  arUi(); alog("autorouter: login screen "+(bad?"2 (login problem)":"1 (first launch)"));
+}
+function arUi(){
+  const on=arHasLogin(), c=document.getElementById("arChip"), r=document.getElementById("arRow");
+  if(c){ c.className="ar-chip "+(on?"ok":"bad"); c.setAttribute("aria-label", on? "autorouter מחובר" : "autorouter לא מחובר"); }
+  if(r) r.style.display= on? "" : "none";
+}
+function arChipTap(){
+  if(!arHasLogin()){ arShowLogin(); return; }
+  openSettings(); try{ setTimeout(()=>document.getElementById("arRow").scrollIntoView({block:"center",behavior:"smooth"}),380); }catch(_){}
+}
+function arExpired(){ arSetBad(); alog("autorouter: pass expired (403)"); arUi(); arShowLogin(); }
+async function arFetchCount(){   // step 1 only counts what autorouter sends; the map and list still use the old feed. Runs when the app opens and on refresh tap.
+  const t=arTok(); if(!t||AR_BUSY) return; AR_BUSY=true;
+  try{
+    let off=0, n=0;
+    for(let i=0;i<30;i++){
+      const r=await fetch(AR_HELPER+"/notams?itemas="+encodeURIComponent(JSON.stringify(AR_CODES))+"&offset="+off+"&limit=100",{headers:{Authorization:"Bearer "+t},cache:"no-store"});
+      if(r.status===403){ arExpired(); return; }
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      const d=await r.json(), rows=Array.isArray(d)? d : (d.rows||[]);
+      n+=rows.length; off+=rows.length;
+      if(rows.length<100) break;
+    }
+    AR_N=n; alog("autorouter: "+n+" NOTAMs received");
+  }catch(e){ alog("autorouter: fetch failed ("+(e&&e.message||e)+")"); }
+  finally{ AR_BUSY=false; }
+}
+async function arLogoutAsk(){
+  if(!(await appConfirm({title:"להתנתק?",text:"",ok:"התנתקות",no:"ביטול"}))) return;
+  arLogout();
+}
+function arLogout(){   // forget the pass on this device, clear the review marks and the saved NOTAM list, back to screen 1
+  try{ [AR_TOK_KEY,AR_EXP_KEY,AR_BAD_KEY].forEach(k=>localStorage.removeItem(k)); }catch(_){}
+  REVIEW={}; try{ saveReview(); }catch(_){}
+  SNAP=null; try{ localStorage.removeItem(SNAP_KEY); }catch(_){}
+  alog("autorouter: logged out, review marks and NOTAM list cleared");
+  const u=new URL(location.href); u.hash=""; location.replace(u.toString());
+}
 
 const FLIGHT_KEY='airnotam_flight';
 let FLIGHT=null;              // {date:"YYYY-MM-DD", tkof:"HH:MM", ldg:"HH:MM", grace:2}
@@ -4926,7 +5024,7 @@ function cueAdd(sc){
   sc._cue=f;
 }
 function cueAll(){ document.querySelectorAll(".fcard,.sp-body").forEach(sc=>{ if(!sc._cue) cueAdd(sc); setTimeout(sc._cue,60); setTimeout(sc._cue,520); }); }
-function renderSettings(){ try{renderRte();}catch(_){} try{spFamSync();}catch(_){} try{spNumSync();}catch(_){} }
+function renderSettings(){ try{arUi();}catch(_){} try{renderRte();}catch(_){} try{spFamSync();}catch(_){} try{spNumSync();}catch(_){} }
 function spNumSync(force){ const a=document.getElementById("spdIn"), b=document.getElementById("burnIn"), r1=v=>String(+v.toFixed(1)); if(a&&(force||document.activeElement!==a)) a.value= CRZ_KT? r1(spdU(CRZ_KT)) : ""; if(b&&(force||document.activeElement!==b)) b.value= BURN_LH? r1(fuelU(BURN_LH)) : ""; spUnitUi(); }
 function spUnitUi(){ [["uSpd",U_SPD==="mph"],["uFuel",U_FUEL==="gal"]].forEach(([id,r])=>{ const e=document.getElementById(id); if(!e) return; e.classList.toggle("r",r); e.setAttribute("aria-checked",r?"true":"false"); const a=e.querySelector(".e0"), b=e.querySelector(".e1"); if(a) a.classList.toggle("on",!r); if(b) b.classList.toggle("on",r); }); }   // v1.09.072: both units are always visible; the active one is highlighted
 function spNumInit(){
@@ -4984,6 +5082,7 @@ async function setRefreshData(){
   i.style.transition="width 2.6s cubic-bezier(.1,.6,.2,1)"; i.style.width="90%";
   const before=SNAP&&SNAP.savedAt, t0=Date.now();
   try{ await load(true); }catch(e){}
+  try{ arFetchCount(); }catch(_){}
   const wait=700-(Date.now()-t0); if(wait>0) await _sleep(wait);   // fast feed: the feedback is still seen
   const ok=!!SNAP && SNAP.savedAt!==before;
   if(ok){
@@ -5841,7 +5940,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.047 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.048 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -6394,8 +6493,9 @@ renderFlightBar();
 (function(){ const s=readSnap(); if(s&&s.notams){ applyData(s,false,s.savedAt); } })();
 if(WIDE_MQ){ applyWide(true); (WIDE_MQ.addEventListener? WIDE_MQ.addEventListener("change",()=>applyWide()) : WIDE_MQ.addListener(()=>applyWide())); }   // v1.06.005
 setView("map");
-load();
-setInterval(()=>load(false), 15*60*1000);
+arReturn(); arUi();   // v1.10.048: a return from the login is read before anything else starts
+if(arHasLogin()){ load(); arFetchCount(); }   // v1.10.048: without a saved login nothing is fetched or kept on the device
+setInterval(()=>{ if(arHasLogin()) load(false); }, 15*60*1000);
 splashRun();maybeAskFlight();
 
 function dkSync(){
