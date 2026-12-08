@@ -159,7 +159,7 @@
    "id": "LLBS 1",
    "airfield": "LLBS",
    "area": "1",
-   "name": "Beer Sheva 1 (up to 5000)",
+   "name": "Beer Sheva ג-1 (up to 5000)",
    "notam": "LLBS TRG AREA NR 1",
    "checked": true
   },
@@ -167,7 +167,7 @@
    "id": "LLBS 2",
    "airfield": "LLBS",
    "area": "2",
-   "name": "Beer Sheva 2 (up to 5000)",
+   "name": "Beer Sheva ג-2 (up to 5000)",
    "notam": "LLBS TRG AREA NR 2",
    "checked": true
   },
@@ -175,7 +175,7 @@
    "id": "LLBS 3",
    "airfield": "LLBS",
    "area": "3",
-   "name": "Beer Sheva 3 (up to 2000)",
+   "name": "Beer Sheva ג-3 (up to 2000)",
    "notam": "LLBS TRG AREA NR 3",
    "checked": true
   },
@@ -183,7 +183,7 @@
    "id": "LLBS 4",
    "airfield": "LLBS",
    "area": "4",
-   "name": "Beer Sheva 4 (up to 2000)",
+   "name": "Beer Sheva ג-4 (up to 2000)",
    "notam": "LLBS TRG AREA NR 4",
    "checked": true
   }
@@ -1266,7 +1266,7 @@
     "id": "LLBS 1",
     "airfield": "LLBS",
     "area": "1",
-    "name": "Beer Sheva 1 (up to 5000)",
+    "name": "Beer Sheva ג-1 (up to 5000)",
     "notam": "LLBS TRG AREA NR 1",
     "checked": true,
     "source": "AIP Israel LLBS appendix D, update 1/23 (18 May 2023): traced from the chart outline by Claude 2026-12-08, to be checked by Eli; the NOTAM wording is a guess in the same style as the others"
@@ -1381,7 +1381,7 @@
     "id": "LLBS 2",
     "airfield": "LLBS",
     "area": "2",
-    "name": "Beer Sheva 2 (up to 5000)",
+    "name": "Beer Sheva ג-2 (up to 5000)",
     "notam": "LLBS TRG AREA NR 2",
     "checked": true,
     "source": "AIP Israel LLBS appendix D, update 1/23 (18 May 2023): traced from the chart outline by Claude 2026-12-08, to be checked by Eli; the NOTAM wording is a guess in the same style as the others"
@@ -1432,7 +1432,7 @@
     "id": "LLBS 3",
     "airfield": "LLBS",
     "area": "3",
-    "name": "Beer Sheva 3 (up to 2000)",
+    "name": "Beer Sheva ג-3 (up to 2000)",
     "notam": "LLBS TRG AREA NR 3",
     "checked": true,
     "source": "AIP Israel LLBS appendix D, update 1/23 (18 May 2023): traced from the chart outline by Claude 2026-12-08, to be checked by Eli; the NOTAM wording is a guess in the same style as the others"
@@ -1499,7 +1499,7 @@
     "id": "LLBS 4",
     "airfield": "LLBS",
     "area": "4",
-    "name": "Beer Sheva 4 (up to 2000)",
+    "name": "Beer Sheva ג-4 (up to 2000)",
     "notam": "LLBS TRG AREA NR 4",
     "checked": true,
     "source": "AIP Israel LLBS appendix D, update 1/23 (18 May 2023): traced from the chart outline by Claude 2026-12-08, to be checked by Eli; the NOTAM wording is a guess in the same style as the others"
