@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.063 · built by eligrt
+     AirNotam-ISR · v1.10.065 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2723,8 +2723,9 @@ html.full #app #mbox>#mbGear svg{width:24px !important;height:24px !important;st
 body>.zoom-lbl{display:none !important;}
 
 .mk-b.ldg,.mk-b.ch.emp.ldg{opacity:1 !important;} .mk-b.ldg>svg{opacity:.45;}
-.mk-b.ldg::after,.mkgrp .mkg-mini.ldg::after{content:"";position:absolute;pointer-events:none;border-radius:50%;background:conic-gradient(#1c3d6e calc(var(--p,0)*1%),rgba(28,61,110,.2) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));}
-.mk-b.ldg::after{inset:-4px;}
+.mk-b.ldg::after,.mkgrp .mkg-mini.ldg::after{content:"";position:absolute;pointer-events:none;border-radius:50%;background:conic-gradient(#e0a100 calc(var(--p,0)*1%),rgba(28,61,110,.16) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));z-index:1;}   /* v1.10.065: gold ring on a pale track, under the label */
+.mk-b.ldg::after{inset:-3px;}
+.mk-b.ldg .mk-l{z-index:3;}
 .mkgrp .mkg-mini.ldg::after{left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;}
 .mkgrp .mkg-mini.ldg svg{opacity:.55;}
 .src-row small.ldt{color:#1c3d6e;font-weight:700;}
@@ -2834,6 +2835,7 @@ img.pat-img{box-sizing:border-box;border:2.5px solid #1c3d6e;border-radius:10px;
 .src-b.go{width:100px;justify-content:center;border-radius:22px;padding:0 14px;gap:7px;background:#1c3d6e;border-color:#1c3d6e;color:#fff;font:700 15px var(--font-ui);display:flex;align-items:center;height:44px;}
 .src-b.go svg{stroke:#fff;width:22px;height:22px;}
 .src-row.busy .src-b{opacity:.4;pointer-events:none;}
+.src-b:disabled{opacity:.3;pointer-events:none;}   /* v1.10.064: nothing loaded yet: add button active, delete greyed */
 
 
 .mkgrp .mkg-mini::before{background:#fbf6e8 !important;}
@@ -2953,7 +2955,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.063 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.065 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3007,7 +3009,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.063 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.065 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7159,7 +7161,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.063 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.065 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8891,7 +8893,7 @@ function demoTick(){
       sm.className=loaded?"":"no"; sm.textContent=loaded?(i&&i.date?"עודכנה ל-AIP "+i.date:"נטענה"):"לא נטען"; delete sm.dataset.ld; if(CHP.k===k){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
       r.classList.toggle("busy",busy);
       bt.innerHTML=loaded?'<button type="button" class="src-b" data-a="rep" aria-label="החלף '+NAMES[k]+'">'+UP+'</button><button type="button" class="src-b del" data-a="del" aria-label="מחק '+NAMES[k]+'">'+DEL+'</button>'
-                         :'<button type="button" class="src-b go" data-a="load">'+ADD+'<span>טען</span></button>';
+                         :'<button type="button" class="src-b" data-a="load" aria-label="טען '+NAMES[k]+'">'+ADD+'</button><button type="button" class="src-b del" data-a="del" disabled aria-label="מחק '+NAMES[k]+'">'+DEL+'</button>';
     });
   }
   box.addEventListener("click",async e=>{
@@ -8958,7 +8960,7 @@ function demoTick(){
     sm.className=n?"":"no"; sm.textContent=n?(n+" שדות, עודכן ל-AIP "+fmt(info.fields.map(f=>f.date).sort().slice(-1)[0])):"לא נטען"; delete sm.dataset.ld; if(CHP.k==="pat"){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
     row.classList.toggle("busy",busy);
     bt.innerHTML=n?'<button type="button" class="src-b" data-a="rep" aria-label="החלף תרשימי הקפה">'+UP+'</button><button type="button" class="src-b del" data-a="del" aria-label="מחק תרשימי הקפה">'+DEL+'</button>'
-                  :'<button type="button" class="src-b go" data-a="load">'+ADD+'<span>טען</span></button>';
+                  :'<button type="button" class="src-b" data-a="load" aria-label="טען תרשימי הקפה">'+ADD+'</button><button type="button" class="src-b del" data-a="del" disabled aria-label="מחק תרשימי הקפה">'+DEL+'</button>';
     X.classList.toggle("on",n>0);
     const nm=f=>f.he||f.name, all=n?info.fields.slice().sort((a,b)=>nm(a).localeCompare(nm(b),"he")):[], shown=open?all:[];
     ex.style.display=n?"flex":"none"; ex.classList.toggle("open",open); ex.innerHTML=CHV+'<span>'+(open?"הסתר רשימה":"הצג "+n+" שדות")+'</span>';
