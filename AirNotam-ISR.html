@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.074 · built by eligrt
+     AirNotam-ISR · v1.10.076 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
-<style>#arBk{display:none;position:fixed;left:0;right:0;top:0;height:var(--app-h,100%)}html.ar-back #arBk{display:flex}html.ar-back #spl{display:none}html{background:#f4ecdc}#bootCover{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#f4ecdc}html.ar-back #bootCover{display:none}</style>
-<script>try{var h0=window.navigator.standalone===true?Math.max(window.innerHeight,screen.height):window.innerHeight;document.documentElement.style.setProperty("--app-h",h0+"px");}catch(e){}</script>
+<style>#arBk{display:none;position:fixed;left:0;right:0;top:0;height:var(--app-h,100%)}html.ar-back #arBk{display:flex;transition:opacity .35s ease}html.ar-out #arBk{opacity:0}html.ar-back #arBk.disc.lnch{background:#f4ecdc !important}html.ar-back #spl{display:none}html{background:#f4ecdc}#bootCover{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#f4ecdc}html.ar-back #bootCover{display:none}</style>
+<script>try{if(window.navigator.standalone===true&&screen.height){document.documentElement.style.setProperty("--app-h",screen.height+"px");}}catch(e){}</script>
 <script>setTimeout(function(){try{var c=document.getElementById("bootCover");if(c)c.remove();}catch(e){}},8000);</script>
 <script>try{window.__arb0=Date.now();if(/[#&](token|error)=/.test(location.hash)){document.documentElement.classList.add("ar-back");window.__arbk=true;window.__arbk0=true;}}catch(e){}</script>
 <meta charset="UTF-8">
@@ -1969,7 +1969,7 @@ body.wide #mbFull{display:none !important;}
 .adm-sw{position:relative;flex:none;width:50px;height:28px;}
 .adm-sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1;}
 .adm-sw i{position:absolute;inset:0;border-radius:14px;background:#3a4a6a;transition:background .15s;}
-.adm-sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;}   /* v1.10.074: on = knob to the right */
+.adm-sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;}   /* v1.10.076: on = knob to the right */
 .adm-sw input:checked + i{background:#3d7be0;}
 .adm-sw input:checked + i::after{left:25px;}
 .hdr-glyph{position:relative;}
@@ -2184,7 +2184,9 @@ body.lv #list{padding-bottom:86px;}
 .mp-fr:active{filter:brightness(.94);}
 .mp-fr.tap{animation:mptap .5s ease;}
 @keyframes mptap{0%{background:rgba(200,160,74,0);}30%{background:rgba(200,160,74,.55);}100%{background:rgba(200,160,74,0);}}
-#arRow.glow,#srcPat.glow{animation:arglow 2.4s ease-in-out;}
+#arRow.glow{animation:arglow 2.4s ease-in-out;}
+.src-card.glow{animation:arglow2 2.4s ease-in-out;}
+@keyframes arglow2{0%,100%{box-shadow:0 0 0 0 rgba(200,160,74,0);background-color:#fcf6e8;}18%,60%{box-shadow:0 0 0 3px rgba(200,160,74,.95),0 0 16px 4px rgba(200,160,74,.55);background-color:#f3e6c4;}}
 @keyframes arglow{0%,100%{box-shadow:0 0 0 0 rgba(200,160,74,0);background-color:transparent;}18%,60%{box-shadow:0 0 0 3px rgba(200,160,74,.95),0 0 16px 4px rgba(200,160,74,.55);background-color:rgba(200,160,74,.22);}}
 .mp-fr b{font-weight:800;font-size:12px;white-space:nowrap;}
 .mp-fr small{display:block;font-weight:600;font-size:9.5px;color:#8a7a52;}
@@ -2945,7 +2947,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.074 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.076 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -2999,7 +3001,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.074 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.076 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4596,7 +4598,7 @@ function xfEnd(){   // end of the map/list fade: settle on the final picture
   try{ if(MAP) MAP.invalidateSize(); }catch(_){}
 }
 const FLIP_IDS=["mkL","mkR","mkZ","pvPanel","pvBtn","alCard"];
-function flipPrep(){ return FLIP_IDS.map(i=>{ const e=document.getElementById(i); if(!e) return null; const r=e.getBoundingClientRect(); return r.height>0? r.top : null; }); }   // v1.10.074: remember where the top buttons are before the layout changes
+function flipPrep(){ return FLIP_IDS.map(i=>{ const e=document.getElementById(i); if(!e) return null; const r=e.getBoundingClientRect(); return r.height>0? r.top : null; }); }   // v1.10.076: remember where the top buttons are before the layout changes
 function flipGo(old){ try{ if(window.mkTick) window.mkTick(); }catch(_){}
   const els=FLIP_IDS.map(i=>document.getElementById(i)); const mv=[];
   const pr=e=>(e.id==="mkL"||e.id==="mkR")?"transform":"translate";   // the two side columns block "translate" in their style, so they slide with transform
@@ -6058,7 +6060,7 @@ async function arPull0(hook){   // hook(step,state) is only used by the admin ch
   }
 }
 const arbEl=id=>document.getElementById(id);   // the "connecting" screen shown after coming back from autorouter
-function arbHide(){ document.documentElement.classList.remove("ar-back"); if(window.__arbk){ window.__arbk=false; arAfterBack(); } }
+function arbHide(){ { const h=document.documentElement; if(h.classList.contains("ar-back")){ h.classList.add("ar-out"); setTimeout(()=>{ h.classList.remove("ar-back","ar-out"); },380); } } if(window.__arbk){ window.__arbk=false; arAfterBack(); } }
 function arAfterBack(){   // v1.10.054: the connecting card is gone; the disclaimer (or the login screen when something went wrong) follows, no second logo screen
   try{ if(document.getElementById("arLg").classList.contains("show")) return; lnchShow(); }catch(_){}   // v1.10.057: no card after the first launch
 }
@@ -6069,7 +6071,7 @@ function arLgClose(){   // v1.10.052: the login screen can be closed; the app th
   document.getElementById("arLg").classList.remove("show"); alog("autorouter: login screen closed, no NOTAMs this visit"); arUi();
   try{ if(!document.getElementById("lnch").classList.contains("show")) lnchShow(); }catch(_){}
 }
-function spFocus(id){ const r=document.getElementById(id); if(!r) return; const b=document.querySelector("#setp .sp-body"); if(b){ const rb=r.getBoundingClientRect(), bb=b.getBoundingClientRect(); const to=Math.max(0,b.scrollTop+(rb.top-bb.top)-(bb.height-rb.height)/2); try{ b.scrollTo({top:to,behavior:"smooth"}); }catch(_){ b.scrollTop=to; } } setTimeout(()=>{ r.classList.remove("glow"); void r.offsetWidth; r.classList.add("glow"); setTimeout(()=>r.classList.remove("glow"),2400); }, b?420:0); }
+function spFocus(id){ const r0=document.getElementById(id); if(!r0) return; const r=(r0.closest&&r0.closest(".src-card"))||r0; const b=document.querySelector("#setp .sp-body"); if(b){ const rb=r.getBoundingClientRect(), bb=b.getBoundingClientRect(); const to=Math.max(0,b.scrollTop+(rb.top-bb.top)-(bb.height-rb.height)/2); try{ b.scrollTo({top:to,behavior:"smooth"}); }catch(_){ b.scrollTop=to; } } setTimeout(()=>{ r.classList.remove("glow"); void r.offsetWidth; r.classList.add("glow"); setTimeout(()=>r.classList.remove("glow"),2400); }, b?420:0); }
 function arGlow(){ spFocus("arRow"); }
 function arRowTap(){   // the status row at the bottom of the NOTAM popup: it blinks when tapped, then settings opens and the autorouter line glows (v1.10.057: also when not connected)
   const m=document.getElementById("mpAr"); if(m){ m.classList.remove("tap"); void m.offsetWidth; m.classList.add("tap"); setTimeout(()=>m.classList.remove("tap"),500); }
@@ -7144,7 +7146,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.074 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.076 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7884,7 +7886,7 @@ function gpsChip(){
   });
   document.documentElement.classList.toggle("gps-vis",GP.shown);
 }
-function gpsNote(t){ let d=document.getElementById("gpsNote"); if(!d){ d=document.createElement("div"); d.id="gpsNote"; d.className="gps-note"; document.body.appendChild(d); } d.textContent=t; { const m=document.getElementById("meta"); if(m){ const r=m.getBoundingClientRect(); if(r.height) d.style.top=Math.round(r.bottom+8)+"px"; } }   /* v1.10.074: always just under the navy data bar, fully on the map */
+function gpsNote(t){ let d=document.getElementById("gpsNote"); if(!d){ d=document.createElement("div"); d.id="gpsNote"; d.className="gps-note"; document.body.appendChild(d); } d.textContent=t; { const m=document.getElementById("meta"); if(m){ const r=m.getBoundingClientRect(); if(r.height) d.style.top=Math.round(r.bottom+8)+"px"; } }   /* v1.10.076: always just under the navy data bar, fully on the map */
   d.classList.add("show"); clearTimeout(d._t); d._t=setTimeout(()=>d.classList.remove("show"),4200); }
 function gpsTap(){
   const st=gpsState();
@@ -8302,7 +8304,7 @@ function symSet(k){
 
 // ═══ v1.10.042: AUTO zoom, rebuilt. One rule: the map keeps you and the next waypoint in view. Far from it the map is wide (ZOOM OUT AT, nm across); inside ZOOM IN AT (nm to the waypoint) it glides tighter, and glides wide again once the waypoint is passed. One place moves the map, slowly, with a dead band. ═══
 const AZ={on:false,zv:null,t:0,own:false,W:10,C:3,Z:13.5};
-let TUNE_ON=false; try{TUNE_ON=localStorage.getItem("airnotam_tune")==="1";}catch(e){}   // v1.10.074: the TUNE strip is an admin tool, switched in the admin panel (not by AUTO)
+let TUNE_ON=false; try{TUNE_ON=localStorage.getItem("airnotam_tune")==="1";}catch(e){}   // v1.10.076: the TUNE strip is an admin tool, switched in the admin panel (not by AUTO)
 function tuneSet(v){ TUNE_ON=!!v; try{localStorage.setItem("airnotam_tune",TUNE_ON?"1":"0");}catch(e){} if(typeof pvPlace==="function") pvPlace(); }
 try{ localStorage.removeItem("fy_az"); const w=+localStorage.getItem("fy_azw"), c=+localStorage.getItem("fy_azc"); if(w>=2&&w<=30) AZ.W=w; if(c>=1&&c<=10) AZ.C=c; const zz=+localStorage.getItem("fy_azz"); if(zz>=11&&zz<=16) AZ.Z=zz; }catch(_){}
 function azSet(on){
@@ -8840,7 +8842,7 @@ function demoTick(){
       else if(full) top0=Math.round(10+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat"))||0));
       let col=top0+2; if(WIDE) col+=46;   // v1.10.061: on a wide screen the side buttons sit lower, both sides the same
       if(ac){ ac.style.setProperty("top",top0+"px","important"); if(AL&&AL.k) col=top0+ac.offsetHeight+14; }
-      if(WIDE){ col=top0+82; if(AL&&AL.k) col=Math.max(col,top0+ac.offsetHeight+30); { const lb=$("mkLyr"), tg=$("mkT"), fl=$("mbFull"); if(tg&&lb&&lb.offsetHeight){ tg.style.marginTop=(fl&&fl.offsetHeight? 0 : lb.offsetHeight+16)+"px"; } } }   // v1.10.074: on a wide screen the side buttons sit lower and stay put, TOOLS starts level with CHARTS
+      if(WIDE){ col=top0+82; if(AL&&AL.k) col=Math.max(col,top0+ac.offsetHeight+30); { const lb=$("mkLyr"), tg=$("mkT"), fl=$("mbFull"); if(tg&&lb&&lb.offsetHeight){ tg.style.marginTop=(fl&&fl.offsetHeight? 0 : lb.offsetHeight+16)+"px"; } } }   // v1.10.076: on a wide screen the side buttons sit lower and stay put, TOOLS starts level with CHARTS
       mb.style.setProperty("--col-top",col+"px"); }
     if(O.classList.contains("show")) opPlace();
     { const m=$("meta"); if(m&&m.offsetHeight){ const r=m.getBoundingClientRect(); zl.style.display="block"; { const lc=$("mkL"), lr=lc&&lc.offsetWidth? lc.getBoundingClientRect() : null; zl.style.left=Math.round(lr? lr.left+lr.width/2 : r.left+34)+"px"; } let zy=r.top+r.height/2; const ly=$("mkLyr"); const wz=!!(WIDE&&ly&&ly.offsetWidth); if(wz) zy=ly.getBoundingClientRect().top-11; zl.classList.toggle("wz",wz); zl.style.top=Math.round(zy)+"px"; } else zl.style.display="none"; }   // v1.10.060: on a wide screen the zoom number sits above the LAYERS button, never behind it
@@ -8929,7 +8931,7 @@ function demoTick(){
   paint(); draw(); MAP.on("zoomend",draw);
   $("mkPat").onclick=()=>{
     const info=getInfo();
-    if(!info){ openSettings(); setTimeout(()=>spFocus("srcPat"),380); return; }   // v1.10.074: no Pattern pages yet = open Settings at the Pattern row
+    if(!info){ openSettings(); setTimeout(()=>spFocus("srcPat"),380); return; }   // v1.10.076: no Pattern pages yet = open Settings at the Pattern row
     on=!on; try{ localStorage.setItem(ONK,on?"1":"0"); }catch(_){} paint(); draw();
     if(on&&MAP.getZoom()<MINZ) gpsNote("Zoom in close to an airfield to see its Pattern page.");
   };
