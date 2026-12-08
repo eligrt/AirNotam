@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.069 · built by eligrt
+     AirNotam-ISR · v1.10.071 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1401,8 +1401,8 @@ body.wide .spl{position:fixed}
 .rvq .bar i{border-radius:3px;}
 @keyframes rvSl{from{transform:translateX(-44px);opacity:0}to{transform:none;opacity:1}}
 @keyframes rvSr{from{transform:translateX(44px);opacity:0}to{transform:none;opacity:1}}
-#rvMid.sl{animation:rvSl .3s ease-out;} #rvMid.sr{animation:rvSr .3s ease-out;}
-@media (prefers-reduced-motion:reduce){#rvMid.sl,#rvMid.sr{animation:none;}}
+#rvMid.swl{animation:rvSl .3s ease-out;} #rvMid.swr{animation:rvSr .3s ease-out;}   /* v1.10.070: renamed from sl/sr, the old name clashed with the old switch style and turned the bell into a switch */
+@media (prefers-reduced-motion:reduce){#rvMid.swl,#rvMid.swr{animation:none;}}
 .rv-cur{position:absolute;top:0;bottom:0;min-width:10px;background:#e0a63a;border-radius:3px;display:none;transition:right .35s ease;}   
 .rv-cur.show{display:block;}
 .rv-pl{position:absolute;top:50%;width:22px;height:22px;margin:-11px -11px 0 0;pointer-events:none;transition:right .35s ease;display:none;}
@@ -1814,9 +1814,6 @@ body .rvc.slim .rvc-mid .card>.c-acts{margin-top:8px;}
 .rvdone span{font-size:13px;color:#1c3d6e;line-height:1.4;}
 
 @keyframes bellRing6{0%,16.7%,100%{transform:rotate(0)}2%{transform:rotate(16deg)}4.7%{transform:rotate(-14deg)}7.3%{transform:rotate(10deg)}10%{transform:rotate(-7deg)}12.7%{transform:rotate(3deg)}}
-.rvd-bl{display:inline-block;color:#b94a3a;vertical-align:-5px;margin:0 2px;transform-origin:50% 12%;animation:bellRing6 6s ease-in-out infinite;}
-.rvd-bl svg{display:block;}
-@media (prefers-reduced-motion:reduce){.rvd-bl{animation:none;}}
 .rvd-ck{width:52px;height:52px;border-radius:50%;background:#1f6f3f;color:#fff;display:flex;align-items:center;justify-content:center;}
 .rvd-ck svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
 .rvd-go{width:100%;height:48px;border:none;border-radius:10px;background:#c8a04a;color:#0e2348;font-family:var(--font-ui);font-size:16px;font-weight:700;cursor:pointer;margin-top:4px;}
@@ -2955,7 +2952,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.069 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.071 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3009,7 +3006,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.069 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.071 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7147,7 +7144,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.069 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.071 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7433,7 +7430,7 @@ function rvRender(id,dir){   // the card of one NOTAM goes into the panel; with 
   const nx=RV.news&&RV.nitems[id], e=nx? nx.e : ENR_BY_ID[id], m=document.getElementById("rvMid"); if(!e) return false;
   const can=!!nx&&nx.t==="can", st=can? "can" : statusOf(e);
   m.style.opacity="1"; m.innerHTML= can? newsCanCard(nx) : card(e,st,true); m.scrollTop=0;
-  m.classList.remove("sl","sr"); if(dir){ void m.offsetWidth; m.classList.add(dir>0?"sl":"sr"); }
+  m.classList.remove("swl","swr"); if(dir){ void m.offsetWidth; m.classList.add(dir>0?"swl":"swr"); }
   document.getElementById("rvc").classList.toggle("pend",st==="new"||st==="chg");
   document.getElementById("stage").style.setProperty("--rvh",document.getElementById("rvc").offsetHeight+"px");
   rvCardFade(); return true;
@@ -7544,7 +7541,7 @@ function rvDoneShow(){   // everything is marked: a short message, the button on
     rvMorph(()=>{ RV.slim=false; r.classList.remove("slim");
     m.innerHTML='<div class="rvdone"><div class="rvd-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>'+(RV.news?'סיימת לעבור על החדשות':'סיימת את הסקירה')+'</b>'
       +(RV.news?'<span>הפעמון יופיע שוב כשיתפרסם NOTAM חדש.</span>'
-      :'<span>ניתן לחזור ולעבור על הכל בכל רגע.</span><span>כשיתפרסם NOTAM חדש, יופיע <i class="rvd-bl" aria-label="פעמון"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i> במפה.</span>')   /* v1.08.076: two short lines; the same red bell as the button on the map */
+      :'<span>ניתן לחזור ולעבור על רשימת ה-NOTAMים בכל רגע.</span>')   /* v1.08.076: two short lines; the same red bell as the button on the map */
       +'<button type="button" class="rvd-go" onclick="rvClose()">חזרה למפה</button></div>'; });
     rvFadeIn(); rvUi(); try{mbSync();}catch(_){}
     if(MAP&&ROUTE.length>=2){ try{   // the whole route comes into view above the panel
