@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.054 · built by eligrt
+     AirNotam-ISR · v1.10.055 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -552,6 +552,7 @@ html,body{height:100%;height:var(--app-h,100%);background:var(--paper-hi);font-f
 .fam-ctl .fam-step span{font-family:var(--font-mono);font-size:11px;color:var(--ink);}
 .fam-ctl .fam-list{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;}
 .fam-ctl .fam-list::-webkit-scrollbar{display:none;}
+.fam-lw{position:relative;} .fam-lw .scroll-btn{width:26px;height:26px;bottom:3px;} .fam-lw .scroll-btn svg{width:13px;height:13px;}
 .fam-ctl .fam-list.more{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);}
 .fam-ctl .fam-n{font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);margin-inline-start:auto;padding-inline-start:6px;}
 
@@ -1960,6 +1961,7 @@ body.wide #mbFull{display:none !important;}
 .adm-grip{cursor:pointer;margin-top:6px;}
 .adm-grip>i{background:#3a4a6a;}
 .adm .cg-x{color:#9fb0cc;}   
+.adm.drag{transition:none !important;}
 .adm-wrap.show .adm{transform:none;box-shadow:0 10px 28px rgba(0,0,0,.4);}   
 .adm-hd{background:#b94a3a;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;color:#fff;}
 .adm-hd b{font-size:19px;margin-inline-end:10px;}
@@ -2033,7 +2035,9 @@ body.wide #mbFull{display:none !important;}
 .adm-path::before{content:"";position:absolute;left:12%;right:12%;top:6px;height:2px;background:#22314f;}
 .adm-st1{position:relative;flex:1;text-align:center;font-family:system-ui,sans-serif;}
 .adm-st1 .d{width:13px;height:13px;border-radius:50%;margin:0 auto 8px;background:#4cc28a;position:relative;}
-.adm-st1 .d.a{background:#e0a63a;}.adm-st1 .d.r{background:#e0524a;}
+.adm-st1 .d.a{background:#e0a63a;}.adm-st1 .d.r{background:#e0524a;}.adm-st1 .d.n{background:#5b6b86;}
+.adm-st1 .d.spin{background:transparent;border:2.5px solid #5b6b86;border-top-color:#c9d6ee;box-sizing:border-box;animation:abspin .8s linear infinite;}
+.adm-st1 small.n{color:#8fa0bd;}
 .adm-st1 b{display:block;font-size:11.5px;line-height:1.25;color:#e8edf5;}
 .adm-st1 em{display:block;font:normal 10px "JetBrains Mono",monospace;color:#7a8bab;margin-top:1px;}
 .adm-st1 small{display:block;font-size:11px;margin-top:2px;color:#4cc28a;}
@@ -2183,6 +2187,10 @@ body.lv #list{padding-bottom:86px;}
 .mp-fr{display:flex;align-items:center;justify-content:space-between;width:100%;height:var(--mpc);border:0;background:none;padding:0 10px;color:#6b3a30;font:800 11px/1.15 var(--font-mono);cursor:pointer;text-align:left;font-family:var(--font-mono);}
 .mp-fr+.mp-fr{border-top:1px solid #e3d9bf;}
 .mp-fr:active{filter:brightness(.94);}
+.mp-fr.tap{animation:mptap .5s ease;}
+@keyframes mptap{0%{background:rgba(200,160,74,0);}30%{background:rgba(200,160,74,.55);}100%{background:rgba(200,160,74,0);}}
+#arRow.glow{animation:arglow 2.4s ease-in-out;}
+@keyframes arglow{0%,100%{box-shadow:0 0 0 0 rgba(200,160,74,0);background-color:transparent;}18%,60%{box-shadow:0 0 0 3px rgba(200,160,74,.95),0 0 16px 4px rgba(200,160,74,.55);background-color:rgba(200,160,74,.22);}}
 .mp-fr b{font-weight:800;font-size:12px;white-space:nowrap;}
 .mp-fr small{display:block;font-weight:600;font-size:9.5px;color:#8a7a52;}
 .mp-fr svg{width:20px;height:20px;fill:none;stroke:#8a4a3f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;}
@@ -2383,6 +2391,7 @@ html.full.gps-vis #fpWrap{top:var(--pill-top,calc(52px + env(safe-area-inset-top
 #fpIn .rw.dr .pl{flex:none;border:2px dashed #7d1c33;border-radius:15px;font:800 14px var(--font-mono);}
 #fpIn .dn{font-weight:800;color:#0e2348;padding:6px 0;}
 #fpHnd{align-self:center;pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;margin-top:-2.5px;box-sizing:border-box;border:2.5px solid #1c3d6e;background:var(--glass);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);color:#1c3d6e;font:700 12px var(--font-mono);letter-spacing:.08em;cursor:pointer;}
+#fpOpen{touch-action:none;}
 #fpHnd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
 
 
@@ -2933,7 +2942,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.054 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.055 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -2987,7 +2996,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.054 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.055 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4250,24 +4259,25 @@ function famUi(){
   const arr=(d,pth)=>`<button type="button" data-d="${d}" aria-label="${d<0?"הקודם":"הבא"}"><svg viewBox="0 0 24 24"><path d="${pth}"/></svg></button>`;
   const stp=L_.length? `<div class="fam-step">${arr(-1,"M9 5l7 7-7 7")}<span dir="ltr">${pos}</span>${arr(1,"M15 5l-7 7 7 7")}</div>` : "";
   box.classList.toggle("col",FAM_COL);
-  box.innerHTML='<div class="fam-tg"><button type="button" aria-label="כווץ / הרחב">'+FAM_UP+'</button></div><div class="fam-body"><div><div class="fam-list">'+FAMS.map(([k,t,on])=>(FAM_DIV.has(k)?'<div class="fam-dv"></div>':"")+`<label class="${on?"":"off"}"><input type="radio" name="fam" value="${k}" ${FAM===k?"checked":""} ${on?"":"disabled"}>${t}<span class="fam-n">${on?(c[k]||0):""}</span></label>`).join("")+'</div>'+stp+'</div></div>'
+  box.innerHTML='<div class="fam-tg"><button type="button" aria-label="כווץ / הרחב">'+FAM_UP+'</button></div><div class="fam-body"><div><div class="fam-lw"><div class="fam-list">'+FAMS.map(([k,t,on])=>(FAM_DIV.has(k)?'<div class="fam-dv"></div>':"")+`<label class="${on?"":"off"}"><input type="radio" name="fam" value="${k}" ${FAM===k?"checked":""} ${on?"":"disabled"}>${t}<span class="fam-n">${on?(c[k]||0):""}</span></label>`).join("")+'</div><button type="button" class="scroll-btn hide" aria-label="גלול למטה"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button></div>'+stp+'</div></div>'
     +`<div class="fam-mini"><div><div class="fam-mt"><span>${nm}</span><span class="fam-mc">${pos}</span></div><div class="fam-mb">${arr(-1,"M9 5l7 7-7 7")}${arr(1,"M15 5l-7 7 7 7")}</div></div></div>`;
   box.querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{ FAM=i.value; FAM_I=-1; renderMap(); famFit(); }));
   box.querySelectorAll("button[data-d]").forEach(b=>b.addEventListener("click",()=>famStep(+b.dataset.d)));
   box.querySelector(".fam-tg button").addEventListener("click",()=>famCol(!FAM_COL));
-  const ls=box.querySelector(".fam-list"); if(ls){ ls.addEventListener("scroll",famFade,{passive:true}); }
+  const ls=box.querySelector(".fam-list"); if(ls){ ls.addEventListener("scroll",famFade,{passive:true}); const sb=box.querySelector(".fam-lw .scroll-btn"); if(sb) sb.addEventListener("click",ev=>{ ev.stopPropagation(); ls.scrollBy({top:ls.clientHeight*.8,behavior:"smooth"}); }); }
   famPlace();
 }
-function famFade(){ const ls=document.querySelector(".fam-ctl .fam-list"); if(!ls) return; ls.classList.toggle("more", ls.scrollTop+ls.clientHeight < ls.scrollHeight-3); }
+function famFade(){ const ls=document.querySelector(".fam-ctl .fam-list"); if(!ls) return; const more=ls.scrollTop+ls.clientHeight < ls.scrollHeight-3; ls.classList.toggle("more",more); const sb=document.querySelector(".fam-ctl .fam-lw .scroll-btn"); if(sb) sb.classList.toggle("hide",!more); }   // v1.10.055: the small bouncing chevron shows while the list can scroll
 function famPlace(){   // v1.08.101: hangs under the top buttons and grows downward; the list scrolls so the panel never reaches the red NOTAM button
   const box=document.querySelector(".fam-ctl"), ls=box&&box.querySelector(".fam-list"), a=document.getElementById("mbFull"), r=document.getElementById("mbPill")||document.getElementById("mbRv"), m=MAP&&MAP.getContainer(); if(!ls||!a||!r||!m) return;
   const mr=m.getBoundingClientRect(), ar=a.getBoundingClientRect(), rr=r.getBoundingClientRect();
   const cap=document.getElementById("pfCtl"), capB=cap&&cap.offsetWidth? cap.getBoundingClientRect().bottom : 0;
-  let top=Math.max(0,Math.round(Math.max(ar.bottom,capB)-mr.top+8)); box.style.marginTop=top+"px"; box.style.marginRight="19px";
-  { const d=box.getBoundingClientRect().top-(Math.max(ar.bottom,capB)+8); if(Math.abs(d)>1){ top=Math.max(0,Math.round(top-d)); box.style.marginTop=top+"px"; } }   // other controls in the same corner push it down: measure and correct
+  const tg=document.getElementById("mkT"), tgB=tg&&tg.offsetWidth? tg.getBoundingClientRect().bottom : 0, obB=Math.max(ar.bottom,capB,tgB);   // v1.10.055: the panel hangs under the TOOLS button too, never behind it
+  let top=Math.max(0,Math.round(obB-mr.top+8)); box.style.marginTop=top+"px"; box.style.marginRight="19px";
+  { const d=box.getBoundingClientRect().top-(obB+8); if(Math.abs(d)>1){ top=Math.max(0,Math.round(top-d)); box.style.marginTop=top+"px"; } }   // other controls in the same corner push it down: measure and correct
   const keep=ls.scrollTop; ls.style.maxHeight="none"; const natural=ls.scrollHeight;
   const chv=box.querySelector(".fam-tg"), stp=box.querySelector(".fam-step"), chrome=(chv?chv.offsetHeight+3:0)+(stp?stp.offsetHeight+8:0)+14;
-  const avail=Math.round(rr.top-ar.bottom)-8-24;
+  const avail=Math.round(rr.top-obB)-8-24;
   ls.style.maxHeight=Math.max(40,Math.min(natural,avail-chrome))+"px";
   ls.scrollTop=keep; famFade();
 }
@@ -5970,19 +5980,21 @@ function addGeometry(notams) {
 const NG_VER="v1.00.032";
 const AR_GIS_O=["cvfr","sport","ifr","ctr","tma","prd","rwy"], AR_GIS_M=["borders","bubbles","roads","training-areas","text-corrections","extra-points","extra-runways","cvfr-patch-2025-10","sport-patch-2025-10"], AR_GIS_NEED=["borders","bubbles","roads","training-areas"];
 let NG_READY=null;
-function arGisLoad(){   // the map files the shape code reads; fetched once per visit, then kept in memory
+let GIS_OKT=0, GIS_ERR=null, GIS_FRESH=false;   // v1.10.055: the admin flow shows whether the map files arrived
+function arGisLoad(){   // the map files the shape code reads; fetched once per visit, then kept in memory (the admin check reloads them fresh)
   if(NG_READY) return NG_READY;
   NG_READY=(async()=>{
     const jobs=[]; AR_GIS_O.forEach(n=>jobs.push(["/g/rata-official/"+n+".json",GIS_BASE+"rata-official/"+n+".json",1]));
     AR_GIS_M.forEach(n=>jobs.push(["/g/manual/"+n+".json",GIS_BASE+"manual/"+n+".json",AR_GIS_NEED.indexOf(n)>=0]));
     await Promise.all(jobs.map(async([k,u,need])=>{
-      try{ const r=await fetch(u); if(!r.ok) throw new Error("HTTP "+r.status); NG_FILES[k]=await r.text(); }
+      try{ const r=await fetch(u,GIS_FRESH?{cache:"no-store"}:undefined); if(!r.ok) throw new Error("HTTP "+r.status); NG_FILES[k]=await r.text(); }
       catch(e){ if(need) throw new Error(k.split("/").pop()+": "+(e&&e.message||e)); }
     }));
     const D="/g/rata-official", M="/g/manual";
     [["borders",()=>NG.loadBorders(M+"/borders.json")],["routes",()=>NG.loadRoutes(D,M)],["runways",()=>NG.loadRunways(D,M)],["bubbles",()=>NG.loadBubbles(M)],["roads",()=>NG.loadRoads(M)],["corrections",()=>NG.loadCorrections(M)],["training",()=>NG.loadTraining(M)],["areas",()=>NG.loadAreas(D)]]
       .forEach(([n,f])=>{ try{ f(); }catch(e){ alog("autorouter shapes: "+n+" layer not loaded ("+(e&&e.message||e)+")"); } });
-  })().catch(e=>{ NG_READY=null; throw e; });
+    GIS_OKT=Date.now(); GIS_ERR=null;
+  })().catch(e=>{ NG_READY=null; GIS_ERR=String(e&&e.message||e); throw e; });
   return NG_READY;
 }
 const AR_GARMIN=90/2**30;
@@ -6021,11 +6033,13 @@ function arBuild(rows,shapes){   // the object applyData wants: notams, cancelle
 }
 let AR_ST=arHasLogin()?"chk":"bad", AR_P=null;   // chk = asking (amber), ok = connected (green), bad = not connected or no answer (red)
 function arStamp(){ const t=Date.now(); try{ localStorage.setItem(AR_LAST_KEY,String(t)); }catch(_){} const rt=document.getElementById("refreshTime"); if(rt) rt.textContent=fmtLocalHM(new Date(t)); }
-function arPull(){ if(AR_P) return AR_P; AR_P=arPull0().finally(()=>{ AR_P=null; }); return AR_P; }
-async function arPull0(){
-  const t=arTok(); if(!t){ AR_ST="bad"; arUi(); return false; }
+function arPull(hook){ if(AR_P) return AR_P; AR_P=arPull0(hook).finally(()=>{ AR_P=null; }); return AR_P; }
+async function arPull0(hook){   // hook(step,state) is only used by the admin check: step 0 connection, 1 NOTAMs, 2 GIS files (reloaded fresh), 3 shapes
+  const H=async(i,st)=>{ if(hook){ try{ await hook(i,st); }catch(_){} } }; let cur=0;
+  const t=arTok(); if(!t){ AR_ST="bad"; arUi(); if(hook){ await H(0,"run"); await H(0,"fail"); } return false; }
   AR_ST="chk"; arUi(); arStamp();
   try{
+    if(hook){ await H(0,"run"); const r0=await fetch(AR_HELPER+"/notams?itemas="+encodeURIComponent(JSON.stringify(AR_CODES))+"&offset=0&limit=1",{headers:{Authorization:"Bearer "+t},cache:"no-store"}); if(r0.status===403){ const e=new Error("pass expired"); e.expired=true; throw e; } if(!r0.ok) throw new Error("HTTP "+r0.status); await H(0,"ok"); cur=1; await H(1,"run"); }
     const rows=[], got=new Set(); let off=0;
     for(let i=0;i<30;i++){
       const r=await fetch(AR_HELPER+"/notams?itemas="+encodeURIComponent(JSON.stringify(AR_CODES))+"&offset="+off+"&limit=100",{headers:{Authorization:"Bearer "+t},cache:"no-store"});
@@ -6036,13 +6050,17 @@ async function arPull0(){
       off+=part.length; if(part.length<100) break;
     }
     if(!rows.length&&SNAP&&SNAP.count>0) throw new Error("empty answer");
-    let shapes=true; try{ await arGisLoad(); }catch(e){ shapes=false; alog("autorouter: map files not loaded, no shapes this time ("+(e&&e.message||e)+")"); }
+    if(hook){ await H(1,"ok"); cur=2; await H(2,"run"); NG_READY=null; GIS_FRESH=true; }
+    let shapes=true; try{ await arGisLoad(); if(hook) await H(2,"ok"); }catch(e){ shapes=false; if(hook) await H(2,"fail"); alog("autorouter: map files not loaded, no shapes this time ("+(e&&e.message||e)+")"); } finally{ GIS_FRESH=false; }
+    if(hook){ if(shapes){ cur=3; await H(3,"run"); } else await H(3,"skip"); }
     const t0=Date.now(), data=arBuild(rows,shapes), st=data._stats; delete data._stats;
     applyData(data,true);
+    if(hook&&shapes) await H(3,"ok");
     AR_ST="ok"; arUi(); arbFinish(true);
     alog("autorouter: "+rows.length+" NOTAMs received"+(st?" ("+st.shaped+" shaped, "+st.rejected+" rejected, "+st.none+" without a shape, "+(Date.now()-t0)+" ms)":""));
     return true;
   }catch(e){
+    if(hook) await H(cur,"fail");
     if(e&&e.expired){ arbFinish(false); arExpired(); return false; }
     AR_ST="bad"; arUi(); arbFinish(false); alog("autorouter: fetch failed ("+(e&&e.message||e)+")"); return false;
   }
@@ -6059,10 +6077,11 @@ function arLgClose(){   // v1.10.052: the login screen can be closed; the app th
   document.getElementById("arLg").classList.remove("show"); alog("autorouter: login screen closed, no NOTAMs this visit"); arUi();
   try{ if(!document.getElementById("lnch").classList.contains("show")) lnchShow(); }catch(_){}
 }
-function arRowTap(){   // the status row at the bottom of the NOTAM popup: red = back to the login screen (or ask again when the pass is fine)
-  if(AR_ST!=="bad") return;
-  try{ mbPillClose(); }catch(_){}
-  if(!arHasLogin()) arShowLogin(); else arPull();
+function arRowTap(){   // the status row at the bottom of the NOTAM popup: it blinks when tapped; red = back to the login screen (or ask again when the pass is fine); otherwise settings opens and the autorouter line glows
+  const m=document.getElementById("mpAr"); if(m){ m.classList.remove("tap"); void m.offsetWidth; m.classList.add("tap"); setTimeout(()=>m.classList.remove("tap"),500); }
+  if(AR_ST==="bad"){ try{ mbPillClose(); }catch(_){} if(!arHasLogin()) arShowLogin(); else arPull(); return; }
+  setTimeout(()=>{ try{ mbPillClose(); }catch(_){} openSettings();
+    setTimeout(()=>{ const r=document.getElementById("arRow"); if(r){ r.classList.remove("glow"); void r.offsetWidth; r.classList.add("glow"); setTimeout(()=>r.classList.remove("glow"),2400); } },380); },300);
 }
 
 function arRowAct(){ if(arHasLogin()){ arLogoutAsk(); } else { try{ closeSettings(); }catch(_){} setTimeout(arShowLogin,250); } }
@@ -6725,7 +6744,7 @@ async function gisApply(id){
   GIS.lay[id].addTo(MAP); gisPts(); if(id==="borders") gisCredit();
 }
 const GIS_DATA={};
-const GIS_BASE= location.protocol==="file:" ? "https://raw.githubusercontent.com/eligrt/AirNotam-ISR/main/gis/" : "gis/";
+const GIS_BASE= location.protocol==="file:" ? "https://raw.githubusercontent.com/eligrt/AirNotam/main/gis/" : "gis/";
 const GIS_PATCH={sport:"sport-patch-2025-10.json",cvfr:"cvfr-patch-2025-10.json"};
 const GIS_DIR={borders:"manual",bubbles:"manual"}, GIS_DIR_DEF="rata-official";
 function gisApplyPatch(d, P, keepWithdrawn){
@@ -7019,48 +7038,50 @@ function admOpen(){
   const w=document.getElementById("admWrap"), host=document.getElementById("app"); if(host&&w.parentNode!==host) host.appendChild(w);
   { const hr=host.getBoundingClientRect(); let bt=0; document.querySelectorAll(".lsa-hdr,#meta").forEach(x=>{ const r=x.getBoundingClientRect(); if(r.height) bt=Math.max(bt,r.bottom-hr.top); }); w.style.setProperty("--adm-top",bt+"px"); const ft=document.querySelector(".lsa-foot:not(.sp)"); let bb=0; if(ft){ const fr=ft.getBoundingClientRect(); if(fr.height) bb=Math.max(0,hr.bottom-fr.top); } w.style.setProperty("--adm-bot",bb+"px"); }   // v1.08.101: the curtain stops above the footer   // v1.08.082: stays inside the phone-width app column on a wide screen
   const cb=document.getElementById("famSetA"); if(cb){ cb.checked=FAM_ON; if(!cb._on){ cb._on=1; cb.addEventListener("change",()=>famSet(cb.checked)); } }
-  const v=document.querySelector(".lsa-foot-ver"), m=/v\d+\.\d+\.\d+/.exec(v&&v.textContent||""); document.getElementById("vApp").textContent=m?m[0]:"--"; document.getElementById("vScr").textContent=(SNAP&&SNAP.scraperVersion)||"--"; document.getElementById("vGeo").textContent=(SNAP&&SNAP.geometryVersion)||"--";
   document.getElementById("admCopy").textContent="העתק"; ADM_ALL=false; ADM_PEEK={}; { const ad=document.getElementById("admAdv"); if(ad&&ad.classList.contains("open")) admAdvToggle(); } w.classList.add("show"); alog("admin opened"); admAdvCheck();
 }
-let ADM_ALL=false, ADM_PEEK={}, ADM_CHK=0, ADM_RF="";
+let ADM_ALL=false, ADM_PEEK={}, ADM_CHK=0, ADM_RF="", ADM_FL=null;
 const ADM_LBL={"Q/E mismatch":"Q/E mismatch","area missing":"Area missing","name unknown":"Name unknown","legs missing":"Legs missing","outside Q":"Outside Q","rejected":"Shape rejected","outward":"Strip outward","withdrawn":"Withdrawn point","semi-circle":"Semi-circle","unfamiliar":"Unfamiliar text"};
 function admAgo(ms){ const m=Math.max(0,Math.round(ms/60000)); return m<2?"just now":m<60?m+" min ago":m<120?"1 h ago":m<2880?Math.floor(m/60)+" h ago":Math.floor(m/1440)+" days ago"; }
 function admFlagged(){ const now=Date.now(); return ENR.filter(e=>!e.admin&&e.raw&&e.raw.geometryFlag&&!(e.end&&e.end.getTime()<=now)); }
-function admSteps(chk){
+function admSteps(chk){   // v1.10.055: the data path as a chain: autorouter connection, autorouter NOTAMs, GitHub map files, shapes on the phone
   const S=SNAP||{}, gen=S.generatedAt?Date.parse(S.generatedAt):0, age=gen?Date.now()-gen:Infinity, fl=admFlagged().length;
   let s1,s2,s3,s4;
-  if(S.lastReadFailure) s1=["r","cannot reach IAA"]; else if(S.tlsVerified===false) s1=["a","not secure"]; else s1=["g","secure"];
-  if(!gen) s2=["r","unknown"]; else s2=[age<=3600000?"g":age<=10800000?"a":"r",admAgo(age),"("+fmtLocalHM(new Date(gen))+")"];
-  if(!S.geometryVersion) s3=["r","no shapes in data"]; else s3=fl?["a",fl+" to look at"]:["g","all clear"];
-  if(chk==="fail") s4=["r","cannot check"]; else if(chk==="new") s4=["a","new data found"]; else s4=ADM_CHK?["g",admAgo(Date.now()-ADM_CHK),"("+fmtLocalHM(new Date(ADM_CHK))+")"]:["g","checking..."];
-  return [["IAA NOTAM source","",s1],["Reading NOTAMs","(YML)",s2],["Creating shapes","(MJS)",s3],["Your phone","",s4]];
+  if(!arHasLogin()) s1=["r","not logged in"]; else if(AR_ST==="ok") s1=["g","OK"]; else if(AR_ST==="chk") s1=["a","checking"]; else s1=["r","no answer"];
+  if(!gen) s2=["r","none yet"]; else if(AR_ST==="bad") s2=["r","no answer","(last "+fmtLocalHM(new Date(gen))+")"]; else s2=["g",admAgo(age),"("+fmtLocalHM(new Date(gen))+")"];
+  if(GIS_ERR) s3=["r","not loaded"]; else if(GIS_OKT) s3=["g","OK","("+fmtLocalHM(new Date(GIS_OKT))+")"]; else s3=["a","not loaded yet"];
+  if(!S.geometryVersion) s4=["r","no shapes in data"]; else s4=fl?["a",fl+" to look at"]:["g","all clear"];
+  const st=[["autorouter","connected",s1],["autorouter","NOTAMs received",s2],["GitHub","GIS data received",s3],["Your phone","shapes built",s4]];
+  if(ADM_FL) st.forEach((x,i)=>{ const f=ADM_FL[i]; if(f==="run") x[2]=["n","checking..."]; else if(f==="ok") x[2]=["g","OK"]; else if(f==="fail") x[2]=["r","failed"]; else x[2]=["n",f==="skip"?"skipped":"waiting"]; });
+  return st;
 }
 function admAdvRender(chk){
   const el=document.getElementById("admDyn"); if(!el||!SNAP) return;
-  const st=admSteps(chk), rank={g:0,a:1,r:2}, worst=st.reduce((w,x)=>rank[x[2][0]]>rank[w]?x[2][0]:w,"g");
+  const st=admSteps(chk), rank={g:0,n:0,a:1,r:2}, worst=st.reduce((w,x)=>rank[x[2][0]]>rank[w]?x[2][0]:w,"g");
   const fl=admFlagged(), n=fl.length;
   const ind=document.getElementById("admInd"), hint=document.getElementById("admHint");
   ind.className="adm-ind"+(worst==="g"?"":" "+worst);
   const bad=st.filter(x=>x[2][0]==="r").length;
   hint.className="adm-hint"+(worst==="g"?"":" "+(bad?"r":"a"));
-  hint.textContent= bad? "Data path is stuck" : n? (n===1?"1 item needs a look":n+" items need a look") : worst==="a"? "Take a look at the data path" : "All fine";
+  hint.textContent= ADM_FL? "Checking the data path..." : bad? "Data path is stuck" : n? (n===1?"1 item needs a look":n+" items need a look") : worst==="a"? "Take a look at the data path" : "All fine";
   const nowT=Date.now(), act=ENR.filter(e=>!e.admin&&!(e.end&&e.end.getTime()<=nowT));
   const rows=(ADM_ALL?fl:fl.slice(0,3)).map(e=>{ const f=e.raw.geometryFlag, id=esc(e.id), go=e.geo?"Map":"Open";
     return `<div class="adm-lr" onclick="this.classList.toggle('open')"><div class="adm-lt"><b>${id}</b><u>${esc(ADM_LBL[f.kind]||f.kind)}</u><button type="button" onclick="admGo('${id}',event)">${go} &rsaquo;</button></div><div class="adm-why">${esc(f.reason||"")}</div></div>`; }).join("");
   const kv=(a,b)=>`<div class="adm-kv">${a}<span>${b}</span></div>`;
   const bx=(t,bar,right,inner)=>`<div class="adm-box"><div class="adm-bh"><b><i class="${bar}"></i>${t}</b><span class="${bar}">${right||""}</span></div><div class="adm-bb">${inner}</div></div>`;
   const amb=st.filter(x=>x[2][0]==="a").length;
-  el.innerHTML=bx("DATA PATH",bad?"r":amb?"a":"g",bad?bad+" red":amb?amb+" amber":"all green",`<div class="adm-path">${st.map(x=>`<div class="adm-st1"><div class="d ${x[2][0]==="g"?"":x[2][0]}"></div><b>${x[0]}</b>${x[1]?`<em>${x[1]}</em>`:""}<small class="${x[2][0]==="g"?"":x[2][0]}">${esc(x[2][1])}${x[2][2]?"<br>"+esc(x[2][2]):""}</small></div>`).join("")}</div><button type="button" class="adm-rf${ADM_RF==="busy"?" busy":ADM_RF==="ok"?" ok":ADM_RF==="fail"?" fail":""}" onclick="admRefresh()">${ADM_RF==="busy"?"Checking...":ADM_RF==="ok"?"Checked &#10003;":ADM_RF==="fail"?"Could not reach the data file":"Check for new NOTAMs now"}</button>`)
+  el.innerHTML=bx("DATA PATH",bad?"r":amb?"a":"g",bad?bad+" red":amb?amb+" amber":"all green",`<div class="adm-path">${st.map(x=>`<div class="adm-st1"><div class="d ${x[2][0]==="g"?"":x[2][0]}${x[2][1]==="checking..."?" spin":""}"></div><b>${x[0]}</b>${x[1]?`<em>${x[1]}</em>`:""}<small class="${x[2][0]==="g"?"":x[2][0]}">${esc(x[2][1])}${x[2][2]?"<br>"+esc(x[2][2]):""}</small></div>`).join("")}</div><button type="button" class="adm-rf${ADM_RF==="busy"?" busy":ADM_RF==="ok"?" ok":ADM_RF==="fail"?" fail":""}" onclick="admRefresh()">${ADM_RF==="busy"?"Checking...":ADM_RF==="ok"?"Checked &#10003;":ADM_RF==="fail"?"Check failed - see the red step":"Check for new NOTAMs now"}</button>`)
    +bx("NEEDS A LOOK",n?"a":"g",n?String(n):"none",n?rows+(n>3?`<button type="button" class="adm-all" onclick="ADM_ALL=!ADM_ALL;admAdvRender()">${ADM_ALL?"Show fewer &#9652;":"Show all "+n+" &#9662;"}</button>`:"")+`<div class="adm-tip">Tap a row to read the reason.</div>`:`<div class="adm-tip">Nothing to look at.</div>`)
-   +bx("COUNTS","",``,kv("NOTAMs read from IAA",SNAP.count!=null?SNAP.count:ALL.length)+kv("On the map",act.filter(e=>e.geo).length)+kv("No location",act.filter(e=>!e.geo).length)+kv("Hidden (administrative)",ALL.filter(x=>x.administrative).length)+kv("Cancelled, last 72 hours",CANC.length));
+   +bx("COUNTS","",``,kv("NOTAMs read from autorouter",SNAP.count!=null?SNAP.count:ALL.length)+kv("On the map",act.filter(e=>e.geo).length)+kv("No location",act.filter(e=>!e.geo).length)+kv("Hidden (administrative)",ALL.filter(x=>x.administrative).length)+kv("Cancelled, last 72 hours",CANC.length));
 }
 function admAdvToggle(){ const a=document.getElementById("admAdv"), o=!a.classList.contains("open"); a.classList.toggle("open",o); a.querySelector(".adm-ah").setAttribute("aria-expanded",o); document.getElementById("admChev").innerHTML=o?"&#9652;":"&#9662;"; if(o) alog("admin: advanced opened"); }
-async function admRefresh(){
-  if(ADM_RF==="busy") return; ADM_RF="busy"; admAdvRender();
-  const t0=Date.now(); let ok=false;
-  try{ await load(true); ok=true; ADM_CHK=Date.now(); }catch(e){}
-  const w=700-(Date.now()-t0); if(w>0) await _sleep(w);
-  ADM_RF=ok?"ok":"fail"; admAdvRender(ok?"ok":"fail"); alog("admin: manual check "+(ok?"ok":"failed"));
+async function admRefresh(){   // v1.10.055: runs the whole chain one step at a time, a spinner on the step that works, green when done, red where it breaks
+  if(ADM_RF==="busy") return; ADM_RF="busy"; ADM_FL=[null,null,null,null]; admAdvRender();
+  try{ if(AR_P) await AR_P; }catch(_){}
+  let t0=0; const hook=async(i,st)=>{ ADM_FL[i]=st; if(st==="run") t0=Date.now(); else if(st==="ok"||st==="fail"){ const w=650-(Date.now()-t0); if(w>0) await _sleep(w); } admAdvRender(); };
+  let ok=false; try{ ok=await arPull(hook); }catch(e){}
+  ADM_FL=null; if(ok) ADM_CHK=Date.now();
+  ADM_RF=ok?"ok":"fail"; admAdvRender(ok?"ok":"fail"); alog("admin: full check "+(ok?"ok":"failed"));
   setTimeout(()=>{ ADM_RF=""; admAdvRender(); },2500);
 }
 async function admAdvCheck(){   // the phone step: ask autorouter now
@@ -7079,6 +7100,7 @@ function admFlagStrip(e){   // the amber line on the card: why this NOTAM was ma
   return `<div class="pu-flag"><b>לבדיקה: ${esc(ADM_LBL[f.kind]||f.kind)}</b><span>${esc(f.reason||"")}</span></div>`;
 }
 function admClose(){ const w=document.getElementById("admWrap"); if(w) w.classList.remove("show"); }
+window.addEventListener("load",()=>dragClose(document.getElementById("admGrip"),document.getElementById("adm"),"y",-1,()=>admClose()));   // v1.10.055: swipe up (or tap the handle, or tap outside) closes it, like settings
 function admCopy(){
   const t=ALOG.join("\n"), b=document.getElementById("admCopy");
   const done=ok=>{ b.textContent=ok?"הועתק ✓":"לא הועתק"; alog("admin: log "+(ok?"copied":"copy FAILED")); };
@@ -7095,7 +7117,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.054 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.055 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8387,6 +8409,13 @@ function fpFuel(h){ return (h==null||!BURN_LH)? "" : "≈"+fuelFmt(h*BURN_LH)+(U
 const FPO={open:false};
 const FP_FLAG='<svg class="cf" viewBox="0 0 28 28" aria-hidden="true"><defs><clipPath id="fpcp"><circle cx="14" cy="14" r="12"/></clipPath></defs><g clip-path="url(#fpcp)"><rect width="28" height="28" fill="#fff"/><g fill="#0e2348"><rect x="2" y="2" width="6" height="6"/><rect x="14" y="2" width="6" height="6"/><rect x="8" y="8" width="6" height="6"/><rect x="20" y="8" width="6" height="6"/><rect x="2" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/><rect x="8" y="20" width="6" height="6"/><rect x="20" y="20" width="6" height="6"/></g></g><circle cx="14" cy="14" r="12" fill="none" stroke="#0e2348" stroke-width="2"/></svg>';
 function fpToggle(){ FPO.open=!FPO.open; try{ flyPills(); }catch(_){} try{ railSync(); }catch(_){} }
+(function(){   // v1.10.055: a swipe down anywhere on the open Route info closes it (it does not scroll, so the whole box acts as the handle)
+  let y0=null, sw=false, tsw=0;
+  document.addEventListener("pointerdown",e=>{ const o=e.target&&e.target.closest&&e.target.closest("#fpOpen"); y0=(o&&FPO.open)? e.clientY : null; sw=false; },true);
+  document.addEventListener("pointermove",e=>{ if(y0==null||sw) return; if(e.clientY-y0>36){ sw=true; tsw=Date.now(); y0=null; try{ alog("route info: swipe down closes"); }catch(_){} if(FPO.open) fpToggle(); } },true);
+  document.addEventListener("pointerup",()=>{ y0=null; },true); document.addEventListener("pointercancel",()=>{ y0=null; },true);
+  document.addEventListener("click",e=>{ if(Date.now()-tsw<500&&e.target&&e.target.closest&&e.target.closest("#fpWrap")){ e.stopPropagation(); e.preventDefault(); } },true);
+})();
 function flyPills(){
   const mb=document.getElementById("mbox"); if(!mb) return;
   let w=document.getElementById("fpWrap");
@@ -8511,9 +8540,9 @@ function alWant(){
   if(GP.denied) g="blocked";
   else if(GP.nogps) g="lost";
   else if(GP.on){
-    if(GP.pos&&Date.now()-GP.pos.t<=12000) AL.t0=0;
+    if(GP.pos&&Date.now()-GP.pos.t<=30000) AL.t0=0;   // v1.10.055: the card waits 30 seconds (was 12), so a flicker near a window does not trigger it; the GPS pill still tells the truth at once
     else if(GP.pos) g="lost";
-    else { if(!AL.t0) AL.t0=Date.now(); if(Date.now()-AL.t0>=12000) g="lost"; }
+    else { if(!AL.t0) AL.t0=Date.now(); if(Date.now()-AL.t0>=30000) g="lost"; }
   }
   if(!g) AL.gHide=false;   /* v1.10.046: GPS is fine again, so the next loss shows the card again */
   else if(!AL.gHide) return g;
@@ -8635,15 +8664,10 @@ function demoTick(){
       <button type="button" class="adm-ah" onclick="admAdvToggle()" aria-expanded="false"><div><div class="adm-at"><span class="adm-ind" id="admInd"></span>ADVANCED</div><span class="adm-hint" id="admHint">&nbsp;</span></div><span class="adm-chev" id="admChev">&#9662;</span></button>
       <div class="adm-ab" id="admAb">
       <div id="admDyn"></div>
-      <div class="adm-box"><div class="adm-bh"><b><i></i>VERSIONS</b></div><div class="adm-bb">
-      <div class="adm-vr"><div class="adm-vt"><b>AirNotam-ISR.html</b><span id="vApp">--</span></div><small>The app on your phone</small></div>
-      <div class="adm-vr"><div class="adm-vt"><b>scrape.yml</b><span id="vScr">--</span></div><small>Reads the NOTAMs from the IAA site</small></div>
-      <div class="adm-vr"><div class="adm-vt"><b>notam-geometry.mjs</b><span id="vGeo">--</span></div><small>Draws the shapes (the "Add shapes" step)</small></div>
-      </div></div>
       </div>
     </div>
   </div>
-  <button type="button" class="sp-grip adm-grip" onclick="admClose()" aria-label="סגור"><i></i><em class="cg-x"><b>×</b>סגור</em></button>
+  <button type="button" class="sp-grip adm-grip" id="admGrip" aria-label="סגור"><i></i><em class="cg-x"><b>×</b>סגור</em></button>
 </div></div>
 
 <script>
