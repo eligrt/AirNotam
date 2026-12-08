@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.060 · built by eligrt
+     AirNotam-ISR · v1.10.063 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1559,7 +1559,9 @@ body.lv #list{padding-top:62px;}
 .lp-li .gsw{margin:0;flex:none;opacity:.5;}
 .lp-li:has(input:checked) .gsw{opacity:1;}
 .lp-nm{flex:1;min-width:0;font:600 13px var(--font-ui);color:var(--ink-dark);}
-.lp-li small{display:none !important;}   
+.lp-li small{display:none !important;}
+.lp-li.ld small,.lp-li.er small{display:inline !important;flex:none;font-size:12px;color:#5b6577;white-space:nowrap;}
+.lp-li.er small{color:#b00020;font-weight:700;}   /* v1.10.063: loading or error shows in the layer's own row */   
 .lp-li.ld{opacity:.7;}
 .lp-tg{width:42px;height:24px;border-radius:12px;background:#d8cba8;position:relative;flex:none;transition:background .2s;}
 .lp-tg::after{content:"";position:absolute;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .2s;}
@@ -1646,9 +1648,9 @@ body.lv #list{padding-top:62px;}
 .lp-li.rt:has(input:checked)+.lp-sl{display:flex;}
 .lp-sl .lp-rs{margin:0;}
 .lcur .lp-li:last-of-type{border-bottom:0;}
-.lp-tg::after{left:20px;}
+.lp-tg::after{left:2px;}
 .lp-li:has(input:checked) .lp-tg{background:#1c3d6e;}
-.lp-li:has(input:checked) .lp-tg::after{left:2px;}
+.lp-li:has(input:checked) .lp-tg::after{left:20px;}   /* v1.10.062: on = knob to the right, like the settings switches */
 .lnch .lnch-load{font-size:12px;color:var(--ink-muted);text-align:center;}
 .lnch .lnch-load.amber{color:#a86400;font-weight:700;}
 
@@ -2720,6 +2722,12 @@ html.full #app #mbox>#mbGear svg{width:24px !important;height:24px !important;st
 #mbox #mbPill.open{z-index:9 !important;}
 body>.zoom-lbl{display:none !important;}
 
+.mk-b.ldg,.mk-b.ch.emp.ldg{opacity:1 !important;} .mk-b.ldg>svg{opacity:.45;}
+.mk-b.ldg::after,.mkgrp .mkg-mini.ldg::after{content:"";position:absolute;pointer-events:none;border-radius:50%;background:conic-gradient(#1c3d6e calc(var(--p,0)*1%),rgba(28,61,110,.2) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));}
+.mk-b.ldg::after{inset:-4px;}
+.mkgrp .mkg-mini.ldg::after{left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;}
+.mkgrp .mkg-mini.ldg svg{opacity:.55;}
+.src-row small.ldt{color:#1c3d6e;font-weight:700;}
 #mkZ.wz{color:#1c3d6e;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;}
 #mkZ{position:fixed;z-index:1200;transform:translate(-50%,-50%);font:italic 700 11.5px/1 var(--font-mono);color:#f4ecdc;letter-spacing:.04em;pointer-events:none;direction:ltr;white-space:nowrap;}
 #meta{padding-left:52px !important;}
@@ -2945,7 +2953,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.060 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.063 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -2999,7 +3007,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.060 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.063 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6325,9 +6333,13 @@ const GIS_FILL_ZOOM=9; let GIS_FILLED=null;
 const gisOn=id=> id in GIS_ON ? !!GIS_ON[id] : !!GIS_DEF[id];
 function gisSave(){ try{localStorage.setItem("airnotam_gis2",JSON.stringify(GIS_ON));}catch(e){} }
 function gisStatus(id,txt,err){
-  const s=document.getElementById("gst_"+id); if(s){ s.textContent=txt||""; s.classList.toggle("gst-err",!!err); }
-  const c=document.getElementById("gc_"+id); if(c){ c.classList.toggle("ld",!!txt&&!err); c.classList.toggle("er",!!err); }
-  try{ lpStatus(id,txt,err); lpSync(); }catch(_){}   // v1.08.065: one status line in the Layers panel
+  GIS._stt=GIS._stt||{}; clearTimeout(GIS._stt[id]);
+  const apply=()=>{
+    const s=document.getElementById("gst_"+id); if(s){ s.textContent=txt||""; s.classList.toggle("gst-err",!!err); }
+    const c=document.getElementById("gc_"+id); if(c){ c.classList.toggle("ld",!!txt&&!err); c.classList.toggle("er",!!err); }
+    try{ lpSync(); }catch(_){}   // v1.10.063: no floating line at the top any more, the layer's own row says it
+  };
+  apply();
 }
 function gisInitUi(){
   GIS_IDS.forEach(id=>{
@@ -6396,10 +6408,19 @@ async function lsaImport(file,k){
     const part=tiles.slice(i,i+60);
     const items=await Promise.all(part.map(e=>{ const m=e.name.match(/(\d+)\/(\d+)\/(\d+)\.webp$/i); return lsaReadEntry(file,e).then(b=>[CH[k].pfx+m[1]+"/"+m[2]+"/"+m[3],b]); }));
     await lsaPutMany(items);
-    lsaStatus("טוען "+Math.min(100,Math.round((i+60)/tiles.length*100))+"%...");
+    chProg(k,Math.min(100,(i+60)/tiles.length*100));
   }
   try{ if(chInfo&&chInfo.date) localStorage.setItem("airnotam_chart_info_"+k,JSON.stringify({date:String(chInfo.date),ver:chInfo.ver?String(chInfo.ver):""})); else localStorage.removeItem("airnotam_chart_info_"+k); }catch(_){}
   return tiles.length;
+}
+const CHP={k:null,p:0};   // v1.10.061: which chart file is loading right now, and how far it is (0-100)
+function chProg(k,p){
+  CHP.k=(p==null)?null:k; CHP.p=Math.max(0,Math.min(100,Math.round(p||0)));
+  ["lsa","cvfr","hel","pat"].forEach(c=>{ const b=document.getElementById(c==="pat"?"mkPat":"mkCh_"+c); if(!b) return; const ld=(c===CHP.k); b.classList.toggle("ldg",ld); b.style.setProperty("--p",ld?CHP.p:0); });
+  const gm=document.querySelector("#mkG .mkg-mini"); if(gm){ const ld=!!CHP.k&&CHP.k!=="pat"; gm.classList.toggle("ldg",ld); gm.style.setProperty("--p",ld?CHP.p:0); }
+  ["lsa","cvfr","hel","pat"].forEach(c=>{ const r=document.getElementById(c==="pat"?"srcPat":"srcR_"+c); if(!r) return; const sm=r.querySelector("small"); if(!sm) return;
+    if(c===CHP.k){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
+    else if(sm.dataset.ld){ delete sm.dataset.ld; try{ window.srcRefresh&&window.srcRefresh(); }catch(_){} } });
 }
 function lsaStatus(t,err,ms){
   const s=document.getElementById("lsaSt"); if(!s) return;
@@ -6521,14 +6542,14 @@ async function lsaOnFile(){
   const f=LSA.file.files&&LSA.file.files[0]; if(!f){ LSA.replacing=false; return; }
   const k=LSA.pend||"lsa";
   alog("chart zip picked ("+k+"): "+f.name+" "+Math.round(f.size/1048576)+" MB");
-  LSA.busy=true; lsaBoxUi(); lsaStatus("קורא את הקובץ...");
+  LSA.busy=true; lsaBoxUi(); lsaStatus(""); chProg(k,0);
   try{
     const n=await lsaImport(f,k); CH[k].stored=Math.max(0,await lsaCount(k)); alog("chart zip imported ("+k+"): "+n+" tiles");
-    LSA.busy=false; if(chOp(k)<=0.01){ LSA.ops[k]=1; try{localStorage.setItem("airnotam_chart_ops",JSON.stringify(LSA.ops));}catch(e){} }
+    LSA.busy=false; chProg(k,null); if(chOp(k)<=0.01){ LSA.ops[k]=1; try{localStorage.setItem("airnotam_chart_ops",JSON.stringify(LSA.ops));}catch(e){} }
     lsaSet(k); if(CH[k].chart) CH[k].chart.redraw(); lsaStatus("מוכן, נשמר רק במכשיר שלך",false,2500);
     try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){}
   }catch(e){
-    LSA.busy=false; alog("chart zip import FAILED ("+k+") "+(e&&e.message)); lsaBoxUi();
+    LSA.busy=false; chProg(k,null); alog("chart zip import FAILED ("+k+") "+(e&&e.message)); lsaBoxUi();
     lsaStatus(e&&e.message==="compressed zip"?"הקובץ דחוס, שמור אותו בלי דחיסה":"לא נטען, נסה שוב",true);
   }
   LSA.replacing=false; LSA.file.value="";
@@ -7138,7 +7159,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.060 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.063 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8835,7 +8856,7 @@ function demoTick(){
       let top0=10;
       if(full&&ch&&ch.offsetHeight) top0=Math.round(ch.getBoundingClientRect().bottom-hr.top+10);
       else if(full) top0=Math.round(10+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat"))||0));
-      let col=top0+2;
+      let col=top0+2; if(WIDE) col+=46;   // v1.10.061: on a wide screen the side buttons sit lower, both sides the same
       if(ac){ ac.style.setProperty("top",top0+"px","important"); if(AL&&AL.k) col=top0+ac.offsetHeight+14; }
       mb.style.setProperty("--col-top",col+"px"); }
     if(O.classList.contains("show")) opPlace();
@@ -8867,7 +8888,7 @@ function demoTick(){
     const busy=!!LSA.busy; const s=["lsa","cvfr","hel"].map(k=>CH[k].stored>0?(info(k)?JSON.stringify(info(k)):"1"):"0").join("|")+busy; if(s===sig) return; sig=s;
     ["lsa","cvfr","hel"].forEach(k=>{
       const r=$("srcR_"+k), sm=r.querySelector("small"), bt=r.querySelector(".src-bt"), loaded=CH[k].stored>0, i=info(k);
-      sm.className=loaded?"":"no"; sm.textContent=loaded?(i&&i.date?"עודכנה ל-AIP "+i.date:"נטענה"):"לא נטען";
+      sm.className=loaded?"":"no"; sm.textContent=loaded?(i&&i.date?"עודכנה ל-AIP "+i.date:"נטענה"):"לא נטען"; delete sm.dataset.ld; if(CHP.k===k){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
       r.classList.toggle("busy",busy);
       bt.innerHTML=loaded?'<button type="button" class="src-b" data-a="rep" aria-label="החלף '+NAMES[k]+'">'+UP+'</button><button type="button" class="src-b del" data-a="del" aria-label="מחק '+NAMES[k]+'">'+DEL+'</button>'
                          :'<button type="button" class="src-b go" data-a="load">'+ADD+'<span>טען</span></button>';
@@ -8884,6 +8905,7 @@ function demoTick(){
     }
   });
   const old=window.lsaStatus; window.lsaStatus=function(t,err,ms){ old(t,err,ms); const s=$("srcSt"); if(!s) return; s.textContent=t||""; s.classList.toggle("on",!!t); s.classList.toggle("err",!!err); clearTimeout(s._t); if(t&&ms) s._t=setTimeout(()=>{ s.classList.remove("on"); },ms); };
+  window.srcRefresh=()=>{ sig=""; sync(); };
   setInterval(sync,300); sync();
 })();
 
@@ -8933,7 +8955,7 @@ function demoTick(){
   function sync(force){
     const info=getInfo(), s=JSON.stringify(info)+open+busy; if(s===sig&&!force) return; sig=s;
     const n=info?info.fields.length:0;
-    sm.className=n?"":"no"; sm.textContent=n?(n+" שדות, עודכן ל-AIP "+fmt(info.fields.map(f=>f.date).sort().slice(-1)[0])):"לא נטען";
+    sm.className=n?"":"no"; sm.textContent=n?(n+" שדות, עודכן ל-AIP "+fmt(info.fields.map(f=>f.date).sort().slice(-1)[0])):"לא נטען"; delete sm.dataset.ld; if(CHP.k==="pat"){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
     row.classList.toggle("busy",busy);
     bt.innerHTML=n?'<button type="button" class="src-b" data-a="rep" aria-label="החלף תרשימי הקפה">'+UP+'</button><button type="button" class="src-b del" data-a="del" aria-label="מחק תרשימי הקפה">'+DEL+'</button>'
                   :'<button type="button" class="src-b go" data-a="load">'+ADD+'<span>טען</span></button>';
@@ -8945,7 +8967,7 @@ function demoTick(){
   ex.onclick=()=>{ open=!open; sync(); };
   const fi=document.createElement("input"); fi.type="file"; fi.accept=".zip,application/zip,application/x-zip-compressed"; fi.style.display="none"; document.body.appendChild(fi);
   async function load(f){
-    busy=true; sync(); lsaStatus("קורא את הקובץ...");
+    busy=true; sync(); lsaStatus(""); chProg("pat",0);
     try{
       const ents=await lsaReadZip(f);
       if(ents.some(e=>e.method!==0)) throw new Error("compressed zip");
@@ -8956,16 +8978,16 @@ function demoTick(){
       for(const x of fl){
         const e=ents.find(q=>q.name.split("/").pop()===x.file); if(!e) continue;
         recs.push([x.icao,{blob:new Blob([await lsaReadEntry(f,e)],{type:"image/webp"})}]);
-        lsaStatus("טוען "+Math.round(++i/fl.length*100)+"%...");
+        chProg("pat",++i/fl.length*100);
       }
       if(!recs.length) throw new Error("not pattern");
       const keep=new Set(recs.map(r=>r[0]));
       await dbop("readwrite",s=>{ s.clear(); recs.forEach(r=>s.put(r[1],r[0])); });
       localStorage.setItem(INFO,JSON.stringify({v:String(man.zip_version||"1"),fields:fl.filter(x=>keep.has(x.icao)).map(x=>({icao:x.icao,name:String(x.name||x.icao),he:String(x.name_he||""),date:String(x.date||""),ver:x.amendment?String(x.amendment):"",bounds:x.bounds,rot:Number(x.rot)||0}))}));
       alog("pattern zip imported: "+recs.length+" airfields");
-      clearLayers(); busy=false; on=true; try{ localStorage.setItem(ONK,"1"); }catch(_){} paint(); draw(); sync(true); lsaStatus("מוכן, נשמר רק במכשיר שלך",false,2500);
+      clearLayers(); busy=false; chProg("pat",null); on=true; try{ localStorage.setItem(ONK,"1"); }catch(_){} paint(); draw(); sync(true); lsaStatus("מוכן, נשמר רק במכשיר שלך",false,2500);
     }catch(e){
-      busy=false; alog("pattern zip import FAILED "+(e&&e.message)); sync(true);
+      busy=false; chProg("pat",null); alog("pattern zip import FAILED "+(e&&e.message)); sync(true);
       lsaStatus(e&&e.message==="compressed zip"?"הקובץ דחוס, שמור אותו בלי דחיסה":(e&&e.message==="not pattern"?"זה לא קובץ תרשימי הקפה":"לא נטען, נסה שוב"),true);
     }
   }
