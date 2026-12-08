@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.057 · built by eligrt
+     AirNotam-ISR · v1.10.058 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1917,6 +1917,7 @@ body .rvc.news{border-top-color:#b94a3a;}
 .card.st-can .c-id{text-decoration:line-through;color:#8a7a5a;}
 body.bell-on.lv .lstat{padding-right:62px;}
 
+.trg-lbm span{color:#0a6b74 !important;}
 .bub-lbm{position:relative;width:0;height:0;}
 .bub-lbm span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;direction:rtl;font-family:var(--font-ui);font-size:11px;font-weight:700;color:#4b2a85;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;}
 
@@ -2025,6 +2026,7 @@ body.wide #mbFull{display:none !important;}
 .adm-ind{width:13px;height:13px;border-radius:50%;background:#4cc28a;box-shadow:0 0 0 3px rgba(76,194,138,.2);flex:none;}
 .adm-ind.a{background:#e0a63a;box-shadow:0 0 0 3px rgba(224,166,58,.22);}
 .adm-ind.r{background:#e0524a;box-shadow:0 0 0 3px rgba(224,82,74,.25);}
+.adm-adv.noar .adm-at,.adm-adv.noar .adm-hint{color:#e0a63a;}   /* v1.10.058: not connected is a state, not an error: amber */
 .adm-hint{display:block;font:400 12.5px system-ui,sans-serif;letter-spacing:0;margin-top:3px;color:#4cc28a;}
 .adm-hint.a{color:#e0a63a;}.adm-hint.r{color:#e0524a;}
 .adm-chev{width:26px;height:26px;border-radius:50%;border:1.5px solid #3d7be0;display:grid;place-items:center;color:#7fb0ff;font-size:14px;flex:none;}
@@ -2942,7 +2944,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.057 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.058 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -2977,7 +2979,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <button type="button" class="sp-grip" id="spGrip" aria-label="סגור"><i></i><em class="cg-x"><b>×</b>סגור</em></button>
     <div class="sp-body"><div class="sp-ttl" id="setTtl">הגדרות</div>
       <div class="sp-grp g1">NOTAM</div>
-      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">autorouter נשאל לאחרונה: <span class="rtime" id="refreshTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b id="arRowT">autorouter: מחובר</b><small>ה-NOTAMים המוצגים ב-AirNotam מגיעים משירות autorouter</small></span><button type="button" class="ar-out" id="arRowB" onclick="arRowAct()">התנתקות</button></div><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div class="src-cap">מפות</div><div id="srcBox" class="src-card"></div><div class="src-cap">תרשימי הקפה (Pattern)</div><div class="src-card" id="srcPatCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div>
+      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">autorouter נשאל לאחרונה: <span class="rtime" id="refreshTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b id="arRowT">autorouter: מחובר</b><small>ה-NOTAMים המוצגים באפליקציה מגיעים משירות autorouter, אליו ניתן להירשם בחינם.</small></span><button type="button" class="ar-out" id="arRowB" onclick="arRowAct()">התנתקות</button></div><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div class="src-cap">מפות</div><div id="srcBox" class="src-card"></div><div class="src-cap">תרשימי הקפה (Pattern)</div><div class="src-card" id="srcPatCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div>
       <div class="sp-grp">המטוס שלי</div>
       <div class="sp-two">
       <div class="sp-row sp-irow sp-static" id="rteSpdBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sp-tx"><b>מהירות שיוט</b><small id="spdSm" data-ok="לחישוב זמן הטיסה">לחישוב זמן הטיסה</small></span><div class="sp-num"><input type="text" inputmode="decimal" id="spdIn" aria-label="מהירות שיוט" placeholder="--"><div class="sl" id="uSpd" role="switch" aria-checked="false" tabindex="0" aria-label="יחידת מהירות: קשר או מייל לשעה"><em class="e0">KT</em><i></i><em class="e1">MPH</em></div></div></div>
@@ -2996,7 +2998,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.057 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.058 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6308,10 +6310,10 @@ function maybeAskFlight(){ /* v1.04.018: no auto-open, the "מתי" tile asks fo
 
 
 const GIS_VER="2023a";
-const GIS_IDS=["ctr","tma","prd","sport","cvfr","ifr","ratag","rwy","borders","bubbles"];   // v1.06.001: + state borders (OpenStreetMap)
-const GIS_DEF={ctr:0,tma:0,prd:0,sport:1,cvfr:1,ifr:0,ratag:0,rwy:0,borders:1,bubbles:0};
+const GIS_IDS=["ctr","tma","prd","sport","cvfr","ifr","ratag","rwy","borders","bubbles","trg"];   // v1.06.001: + state borders (OpenStreetMap)
+const GIS_DEF={ctr:0,tma:0,prd:0,sport:1,cvfr:1,ifr:0,ratag:0,rwy:0,borders:1,bubbles:0,trg:0};
 const GIS_COL={CTR:"#2a2218",ATZ:"#2a2218",CTA:"#4a3f33",TMA:"#4a3f33",P:"#c0267e",R:"#d9468f",D:"#e27bb1",
-  ratag:"#5d8f2f",ratagF:"#7cb342",sport:"#1f7a3f",cvfr:"#1f7a3f",cvfrMil:"#1c6fc4",ifr:"#4d5a1f",rwy:"#1a1308",bubbles:"#7a4fb5"};
+  ratag:"#5d8f2f",ratagF:"#7cb342",sport:"#1f7a3f",cvfr:"#1f7a3f",cvfrMil:"#1c6fc4",ifr:"#4d5a1f",rwy:"#1a1308",bubbles:"#7a4fb5",trg:"#0e9aa7"};
 const gisBR=p=>/^BR\b/.test((p&&p.t)||""), gisMil=p=>/\bMIL\b/.test((p&&p.t)||"");
 const SPORT_COL={AllWeek:"#1f7a3f",Weekend:"#8b5a2b",special:"#6b21a8"};
 function sportCol(p){ const t=(p&&p.t)||""; return t.includes("Weekend")? SPORT_COL.Weekend : t.includes("מיוחד")? SPORT_COL.special : SPORT_COL.AllWeek; }
@@ -6664,6 +6666,8 @@ function gisPanel(){
   const lay='<div class="lcur mb-m" id="lpL">'
       +item("cvfr",'<i class="gsw ln" style="border-color:#1f7a3f"></i>',"נתיבי CVFR").replace('class="lp-li"','class="lp-li rt"')+slider("cvfr")
       +item("sport",'<i class="gsw ln" style="border-color:#1f7a3f"></i>',"נתיבי LSA").replace('class="lp-li"','class="lp-li rt"')+slider("sport")+'<div class="lp-div"></div>'
+      +item("bubbles",'<i class="gsw" style="background:#7a4fb522;border-color:#7a4fb5;border-style:dashed"></i>','בועות אז"מ')
+      +item("trg",'<i class="gsw" style="background:#0e9aa722;border-color:#0e9aa7;border-style:dashed"></i>',"אזורי אימון")+'<div class="lp-div"></div>'
       +item("borders",'<i class="gsw ln gsw-brd"></i>',"גבולות מדינה")
       +item("ctr",'<i class="gsw" style="background:#2a221814;border-color:#2a2218"></i>',"CTR/ATZ/CTA")
       +item("tma",'<i class="gsw dsh" style="border-color:#4a3f33"></i>',"TMA")
@@ -6671,7 +6675,6 @@ function gisPanel(){
       +item("ratag",'<i class="gsw" style="background:#7cb34255;border-color:#5d8f2f"></i>',"שמורות טבע")
       +item("ifr",'<i class="gsw dsh" style="border-color:#4d5a1f;border-style:dotted"></i>',"IFR")
       +item("rwy",'<i class="gsw ln" style="border-color:#1a1308"></i>',"מסלולי נחיתה")
-      +item("bubbles",'<i class="gsw" style="background:#7a4fb522;border-color:#7a4fb5;border-style:dashed"></i>','בועות אז"מ')
     +'</div><i class="lp-arr mb-m" id="lpArr"></i><div class="lp-st lpf mb-m" id="lpSt2"></div>';   // the status line floats under the popup, so the popup never changes size
   const bo=BASE_LIST.map(b=>'<div class="lp-bo'+(b.k===MAP_BASE?' on':'')+'" role="button" data-b="'+b.k+'"><span class="lp-bsw '+b.k+'"></span>'+b.n+'</div>').join("");
   const bcur=BASE_LIST.find(x=>x.k===MAP_BASE)||BASE_LIST[0];
@@ -6703,7 +6706,7 @@ function gisTabPos(){
   t.style.bottom=((mapOn()&&a?a.offsetHeight:0)+(mapOn()?6:14))+"px";   // v1.06.005
 }
 function gisInitMap(){
-  [["bub",350],["ratag",351],["tma",352],["prd",353],["ctr",354],["rwy",355],["gcv",356],["gln",357],["gpt",358],["brd",359]].forEach(([n,z])=>{
+  [["bub",350],["trg",350],["ratag",351],["tma",352],["prd",353],["ctr",354],["rwy",355],["gcv",356],["gln",357],["gpt",358],["brd",359]].forEach(([n,z])=>{
     const pn=MAP.createPane("g_"+n); pn.style.zIndex=z; pn.style.pointerEvents="none";
     GIS.R[n]=L.canvas({pane:"g_"+n});
   });
@@ -6744,7 +6747,7 @@ async function gisApply(id){
 const GIS_DATA={};
 const GIS_BASE= location.protocol==="file:" ? "https://raw.githubusercontent.com/eligrt/AirNotam/main/gis/" : "gis/";
 const GIS_PATCH={sport:"sport-patch-2025-10.json",cvfr:"cvfr-patch-2025-10.json"};
-const GIS_DIR={borders:"manual",bubbles:"manual"}, GIS_DIR_DEF="rata-official";
+const GIS_DIR={borders:"manual",bubbles:"manual",trg:"manual"}, GIS_DIR_DEF="rata-official", GIS_FILE={trg:"training-areas"};   // v1.10.058: the training areas layer reads gis/manual/training-areas.json
 function gisApplyPatch(d, P, keepWithdrawn){
   d = JSON.parse(JSON.stringify(d)); d._alias = {}; d._patchErrors = [];
   if(!P) return d;
@@ -6795,7 +6798,7 @@ function gisApplyPatch(d, P, keepWithdrawn){
 }
 function gisFetch(id){
   if(!GIS_DATA[id]){
-    const base=fetch(`${GIS_BASE}${GIS_DIR[id]||GIS_DIR_DEF}/${id}.json?v=${GIS_VER}`).then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); });
+    const base=fetch(`${GIS_BASE}${GIS_DIR[id]||GIS_DIR_DEF}/${GIS_FILE[id]||id}.json?v=${GIS_VER}`).then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); });
     const patch=GIS_PATCH[id]? fetch(`${GIS_BASE}manual/${GIS_PATCH[id]}?v=${GIS_VER}`).then(r=>r.ok?r.json():null).catch(()=>null) : Promise.resolve(null);
     GIS_DATA[id]=Promise.all([base,patch]).then(([d,P])=>{ if(!P) return d;
       try{ const o=gisApplyPatch(d,P,false); if(o._patchErrors.length) console.warn("GIS patch "+id+":",o._patchErrors); return o; }
@@ -6807,8 +6810,10 @@ function gisFetch(id){
 function gisBbox(coords){ let a=[180,90,-180,-90]; coords.forEach(([x,y])=>{if(x<a[0])a[0]=x;if(y<a[1])a[1]=y;if(x>a[2])a[2]=x;if(y>a[3])a[3]=y;}); return a; }
 function bubCentroid(r){ let a=0,cx=0,cy=0; for(let i=0,j=r.length-1;i<r.length;j=i++){ const f=r[j][0]*r[i][1]-r[i][0]*r[j][1]; a+=f; cx+=(r[j][0]+r[i][0])*f; cy+=(r[j][1]+r[i][1])*f; }
   if(Math.abs(a)<1e-12) return [r[0][1],r[0][0]]; a*=3; return [cy/a,cx/a]; }
-function gisBubLbl(){ if(!GIS.lbl||!MAP) return; const on=MAP.getZoom()>=10&&gisOn("bubbles")&&GIS.lay.bubbles&&MAP.hasLayer(GIS.lay.bubbles);
-  if(on){ if(!MAP.hasLayer(GIS.lbl)) GIS.lbl.addTo(MAP); } else if(MAP.hasLayer(GIS.lbl)) MAP.removeLayer(GIS.lbl); }
+function gisBubLbl(){ if(!MAP) return;
+  [["lbl","bubbles"],["lbl2","trg"]].forEach(([k,id])=>{ const g=GIS[k]; if(!g) return;
+    const on=MAP.getZoom()>=10&&gisOn(id)&&GIS.lay[id]&&MAP.hasLayer(GIS.lay[id]);
+    if(on){ if(!MAP.hasLayer(g)) g.addTo(MAP); } else if(MAP.hasLayer(g)) MAP.removeLayer(g); }); }
 function gisBuild(id,d){
   const idx=GIS.idx[id]=[];
   if(id==="borders"){   // v1.06.001: "this is where Israel ends": a dark solid line with a light halo, readable on every base map
@@ -6826,6 +6831,16 @@ function gisBuild(id,d){
       idx.push({k:"poly",bb:gisBbox(polys.flat(2)),polys,p:{n:nm,c:pr.code},c:COL});
       L.marker(bubCentroid(polys[0][0]),{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],iconAnchor:[0,0],
         html:'<div class="bub-lbm"><span>'+esc(nm)+'</span></div>'})}).addTo(GIS.lbl); });
+    return;
+  }
+  if(id==="trg"){   // v1.10.058: training areas (gis/manual/training-areas.json, traced and checked by Eli): same look as the bubbles, in teal
+    const COL=GIS_COL.trg, feats=((d&&d.features)||[]).filter(f=>f.geometry&&f.geometry.type==="Polygon"&&f.properties&&f.properties.checked);
+    GIS.lay[id]=L.geoJSON({type:"FeatureCollection",features:feats},{pane:"g_trg",renderer:GIS.R.trg,interactive:false,style:{color:COL,weight:1.8,dashArray:"7 5",fillColor:COL,fillOpacity:.12}});
+    GIS.lbl2=L.layerGroup();
+    feats.forEach(f=>{ const g=f.geometry, pr=f.properties||{}, polys=[g.coordinates], nm=pr.name||pr.id||"";
+      idx.push({k:"poly",bb:gisBbox(polys.flat(2)),polys,p:{n:nm,c:pr.notam},c:COL});
+      L.marker(bubCentroid(polys[0][0]),{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],iconAnchor:[0,0],
+        html:'<div class="bub-lbm trg-lbm"><span dir="ltr">'+esc(nm)+'</span></div>'})}).addTo(GIS.lbl2); });
     return;
   }
   if(["ctr","tma","prd","ratag"].includes(id)){
@@ -6878,12 +6893,12 @@ function gisInRing(x,y,r){ let ins=false; for(let i=0,j=r.length-1;i<r.length;j=
   if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi)) ins=!ins; } return ins; }
 function gisSegPx(p,a,b){ const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy; let t=l?((p.x-a.x)*dx+(p.y-a.y)*dy)/l:0; t=Math.max(0,Math.min(1,t));
   return Math.hypot(p.x-(a.x+t*dx),p.y-(a.y+t*dy)); }
-const GIS_ORDER=["ctr","tma","prd","bubbles","ratag","rwy","sport","cvfr","ifr"];
+const GIS_ORDER=["ctr","tma","prd","bubbles","trg","ratag","rwy","sport","cvfr","ifr"];
 function gisAlt(p){ if((p.lo===""||p.lo==null)&&(p.hi===""||p.hi==null)) return "";
   const f=v=>{const n=Number(v);return Number.isFinite(n)&&String(v).trim()!==""?n.toLocaleString("en-US"):String(v);};
   return `${f(p.lo)} - ${f(p.hi)}`; }
 function gisItem(p,c,alt){
-  if(c===GIS_COL.bubbles) return `<div class="pu-g pu-bub"><i style="background:${c}"></i><b>${esc(p.n||p.c)}</b>${p.c&&p.c!==p.n?`<span dir="ltr">${esc(p.c)}</span>`:""}</div>`;
+  if(c===GIS_COL.bubbles||c===GIS_COL.trg) return `<div class="pu-g pu-bub"><i style="background:${c}"></i><b>${esc(p.n||p.c)}</b>${p.c&&p.c!==p.n?`<span dir="ltr">${esc(p.c)}</span>`:""}</div>`;
   let s=`<div class="pu-g"><div class="g-h"><i style="background:${c}"></i>${esc(p.n||p.c)}</div>`;
   if(p.c&&p.c!==p.n) s+=`<div class="g-c">${esc(p.c)}</div>`;
   if(p.t) s+=`<div class="g-t">${esc(p.t)}</div>`;
@@ -6914,7 +6929,7 @@ function gisHtml(ll){
         const q=MAP.latLngToContainerPoint([o.y,o.x]); if(Math.hypot(q.x-P.x,q.y-P.y)<=tol) out+=gisItem(o.p,o.c,"");
       }
     });
-    if(id!=="bubbles"&&out.length>n0) other=true;
+    if(id!=="bubbles"&&id!=="trg"&&out.length>n0) other=true;
   });
   GIS._bubOnly=!!out&&!other;
   if(GIS._bubOnly) return out;   // v1.08.065: bubbles alone get a small card with no header
@@ -7122,7 +7137,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.057 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.058 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
