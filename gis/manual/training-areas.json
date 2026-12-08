@@ -146,6 +146,46 @@
    "name": "Eilat west coast",
    "notam": "",
    "checked": true
+  },
+  {
+   "id": "LLRS B",
+   "airfield": "LLRS",
+   "area": "B",
+   "name": "Rishon LeZion B (200-400 AGL)",
+   "notam": "LLRS TRG AREA NR B",
+   "checked": true
+  },
+  {
+   "id": "LLBS 1",
+   "airfield": "LLBS",
+   "area": "1",
+   "name": "Beer Sheva 1 (up to 5000)",
+   "notam": "LLBS TRG AREA NR 1",
+   "checked": true
+  },
+  {
+   "id": "LLBS 2",
+   "airfield": "LLBS",
+   "area": "2",
+   "name": "Beer Sheva 2 (up to 5000)",
+   "notam": "LLBS TRG AREA NR 2",
+   "checked": true
+  },
+  {
+   "id": "LLBS 3",
+   "airfield": "LLBS",
+   "area": "3",
+   "name": "Beer Sheva 3 (up to 2000)",
+   "notam": "LLBS TRG AREA NR 3",
+   "checked": true
+  },
+  {
+   "id": "LLBS 4",
+   "airfield": "LLBS",
+   "area": "4",
+   "name": "Beer Sheva 4 (up to 2000)",
+   "notam": "LLBS TRG AREA NR 4",
+   "checked": true
   }
  ],
  "features": [
@@ -1088,6 +1128,441 @@
       [
        34.947116,
        29.495302
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "LLRS B",
+    "airfield": "LLRS",
+    "area": "B",
+    "name": "Rishon LeZion B (200-400 AGL)",
+    "notam": "LLRS TRG AREA NR B",
+    "checked": true,
+    "source": "AIP Israel LLRS appendix D, update 2/26 (26 Nov 2026): traced from the chart outline by Claude 2026-12-08, to be checked by Eli; the NOTAM wording is a guess in the same style as the others"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       34.74055,
+       31.93437
+      ],
+      [
+       34.74034,
+       31.93277
+      ],
+      [
+       34.73922,
+       31.93256
+      ],
+      [
+       34.73765,
+       31.9325
+      ],
+      [
+       34.73721,
+       31.93273
+      ],
+      [
+       34.73634,
+       31.93397
+      ],
+      [
+       34.73576,
+       31.93442
+      ],
+      [
+       34.73501,
+       31.93479
+      ],
+      [
+       34.73439,
+       31.93498
+      ],
+      [
+       34.73265,
+       31.93518
+      ],
+      [
+       34.7296,
+       31.93522
+      ],
+      [
+       34.72777,
+       31.93511
+      ],
+      [
+       34.72846,
+       31.94832
+      ],
+      [
+       34.72856,
+       31.94893
+      ],
+      [
+       34.72889,
+       31.94966
+      ],
+      [
+       34.72949,
+       31.95044
+      ],
+      [
+       34.73003,
+       31.95086
+      ],
+      [
+       34.73098,
+       31.95133
+      ],
+      [
+       34.73152,
+       31.95146
+      ],
+      [
+       34.74742,
+       31.95186
+      ],
+      [
+       34.74773,
+       31.95168
+      ],
+      [
+       34.74823,
+       31.94966
+      ],
+      [
+       34.7482,
+       31.94848
+      ],
+      [
+       34.74791,
+       31.94706
+      ],
+      [
+       34.74205,
+       31.94023
+      ],
+      [
+       34.74105,
+       31.93709
+      ],
+      [
+       34.74055,
+       31.93437
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "LLBS 1",
+    "airfield": "LLBS",
+    "area": "1",
+    "name": "Beer Sheva 1 (up to 5000)",
+    "notam": "LLBS TRG AREA NR 1",
+    "checked": true,
+    "source": "AIP Israel LLBS appendix D, update 1/23 (18 May 2023): traced from the chart outline by Claude 2026-12-08, to be checked by Eli; the NOTAM wording is a guess in the same style as the others"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       34.71624,
+       31.3362
+      ],
+      [
+       34.73654,
+       31.3475
+      ],
+      [
+       34.77861,
+       31.33567
+      ],
+      [
+       34.7809,
+       31.28401
+      ],
+      [
+       34.78436,
+       31.27544
+      ],
+      [
+       34.76375,
+       31.28207
+      ],
+      [
+       34.76383,
+       31.28617
+      ],
+      [
+       34.76326,
+       31.29068
+      ],
+      [
+       34.76218,
+       31.29476
+      ],
+      [
+       34.76061,
+       31.29855
+      ],
+      [
+       34.75822,
+       31.30262
+      ],
+      [
+       34.75597,
+       31.30555
+      ],
+      [
+       34.75129,
+       31.31014
+      ],
+      [
+       34.74723,
+       31.31305
+      ],
+      [
+       34.74332,
+       31.31526
+      ],
+      [
+       34.74022,
+       31.31663
+      ],
+      [
+       34.73581,
+       31.31812
+      ],
+      [
+       34.73171,
+       31.31905
+      ],
+      [
+       34.72597,
+       31.31982
+      ],
+      [
+       34.723,
+       31.31992
+      ],
+      [
+       34.71823,
+       31.31971
+      ],
+      [
+       34.7141,
+       31.31909
+      ],
+      [
+       34.70995,
+       31.32567
+      ],
+      [
+       34.71624,
+       31.3362
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "LLBS 2",
+    "airfield": "LLBS",
+    "area": "2",
+    "name": "Beer Sheva 2 (up to 5000)",
+    "notam": "LLBS TRG AREA NR 2",
+    "checked": true,
+    "source": "AIP Israel LLBS appendix D, update 1/23 (18 May 2023): traced from the chart outline by Claude 2026-12-08, to be checked by Eli; the NOTAM wording is a guess in the same style as the others"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       34.76883,
+       31.42507
+      ],
+      [
+       34.77758,
+       31.41813
+      ],
+      [
+       34.78067,
+       31.37397
+      ],
+      [
+       34.78481,
+       31.35821
+      ],
+      [
+       34.77861,
+       31.33567
+      ],
+      [
+       34.73654,
+       31.3475
+      ],
+      [
+       34.71624,
+       31.3362
+      ],
+      [
+       34.76883,
+       31.42507
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "LLBS 3",
+    "airfield": "LLBS",
+    "area": "3",
+    "name": "Beer Sheva 3 (up to 2000)",
+    "notam": "LLBS TRG AREA NR 3",
+    "checked": true,
+    "source": "AIP Israel LLBS appendix D, update 1/23 (18 May 2023): traced from the chart outline by Claude 2026-12-08, to be checked by Eli; the NOTAM wording is a guess in the same style as the others"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       34.80037,
+       31.29501
+      ],
+      [
+       34.79735,
+       31.3259
+      ],
+      [
+       34.80606,
+       31.35921
+      ],
+      [
+       34.80286,
+       31.37202
+      ],
+      [
+       34.81558,
+       31.37474
+      ],
+      [
+       34.83189,
+       31.36692
+      ],
+      [
+       34.84602,
+       31.3657
+      ],
+      [
+       34.85231,
+       31.35901
+      ],
+      [
+       34.86914,
+       31.3358
+      ],
+      [
+       34.8931,
+       31.31538
+      ],
+      [
+       34.82497,
+       31.28166
+      ],
+      [
+       34.80037,
+       31.29501
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "LLBS 4",
+    "airfield": "LLBS",
+    "area": "4",
+    "name": "Beer Sheva 4 (up to 2000)",
+    "notam": "LLBS TRG AREA NR 4",
+    "checked": true,
+    "source": "AIP Israel LLBS appendix D, update 1/23 (18 May 2023): traced from the chart outline by Claude 2026-12-08, to be checked by Eli; the NOTAM wording is a guess in the same style as the others"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       34.80182,
+       31.37793
+      ],
+      [
+       34.79026,
+       31.41859
+      ],
+      [
+       34.81062,
+       31.41562
+      ],
+      [
+       34.81729,
+       31.4119
+      ],
+      [
+       34.83232,
+       31.40618
+      ],
+      [
+       34.83986,
+       31.40445
+      ],
+      [
+       34.85806,
+       31.40923
+      ],
+      [
+       34.86572,
+       31.41385
+      ],
+      [
+       34.87778,
+       31.40753
+      ],
+      [
+       34.8767,
+       31.36881
+      ],
+      [
+       34.86667,
+       31.35257
+      ],
+      [
+       34.85809,
+       31.36827
+      ],
+      [
+       34.81637,
+       31.38125
+      ],
+      [
+       34.80182,
+       31.37793
       ]
      ]
     ]
