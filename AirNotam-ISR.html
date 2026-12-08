@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.066 · built by eligrt
+     AirNotam-ISR · v1.10.067 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1805,7 +1805,7 @@ body .rvc.slim .rvc-mid .card>.c-acts{margin-top:8px;}
 
 .rvc .c-acts.c2 .c-act{position:relative;gap:7px;}
 .rv-ic{width:20px;height:20px;flex:none;}
-.rv-bdg{position:absolute;top:-8px;left:-8px;width:20px;height:20px;border-radius:50%;background:#1c3d6e;border:2px solid #fbf6e8;display:flex;align-items:center;justify-content:center;}
+.rv-bdg{position:absolute;top:-8px;left:-8px;right:auto;bottom:auto;width:20px;height:20px;min-width:20px;max-width:20px;flex:none;box-sizing:border-box;overflow:hidden;border-radius:50%;background:#1c3d6e;border:2px solid #fbf6e8;display:flex;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none;font-style:normal;pointer-events:none;}   /* v1.10.067: sturdier badge, a plain span with fixed size */
 .rvc .c-acts.c2 .c-act .rv-bdg svg,.rv-bdg svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;}
 
 .rvc .c-acts.c2 .c-act svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none;}
@@ -2956,7 +2956,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.066 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.067 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3010,7 +3010,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.066 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.067 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7162,7 +7162,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.066 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.067 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7439,7 +7439,7 @@ const RV_CHEV_R='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6
 const RV_CHEV_L='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 const RV_IC_OK='<svg class="rv-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#fbf6e8" stroke="#b94a3a" stroke-width="2.4" stroke-dasharray="4.2 3"/></svg>';
 const RV_IC_NO='<svg class="rv-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#e4e1da" stroke="#6b6b6b" stroke-width="2.4" stroke-dasharray="1.2 3.6" stroke-linecap="round"/></svg>';
-const RV_BDG='<i class="rv-bdg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></i>';
+const RV_BDG='<span class="rv-bdg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span>';
 function rvActs(st){   // v1.08.038: the same two equal buttons always; the chosen one carries a small navy check, tapping it again clears the answer
   const ok=st==="ok", no=st==="irr";
   return `<button class="c-act c-hide${no?" rv-sel":""}" onclick="rvAct('${no?"un":"irr"}',this)">${no?RV_BDG:""}${RV_IC_NO}לא רלוונטי לי</button><button class="c-act c-ok${ok?" rv-sel":""}" onclick="rvAct('${ok?"un":"ok"}',this)">${ok?RV_BDG:""}${RV_IC_OK}קראתי</button>`;
