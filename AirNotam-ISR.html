@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.076 · built by eligrt
+     AirNotam-ISR · v1.10.077 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1969,7 +1969,7 @@ body.wide #mbFull{display:none !important;}
 .adm-sw{position:relative;flex:none;width:50px;height:28px;}
 .adm-sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1;}
 .adm-sw i{position:absolute;inset:0;border-radius:14px;background:#3a4a6a;transition:background .15s;}
-.adm-sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;}   /* v1.10.076: on = knob to the right */
+.adm-sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;}   /* v1.10.077: on = knob to the right */
 .adm-sw input:checked + i{background:#3d7be0;}
 .adm-sw input:checked + i::after{left:25px;}
 .hdr-glyph{position:relative;}
@@ -2186,7 +2186,9 @@ body.lv #list{padding-bottom:86px;}
 @keyframes mptap{0%{background:rgba(200,160,74,0);}30%{background:rgba(200,160,74,.55);}100%{background:rgba(200,160,74,0);}}
 #arRow.glow{animation:arglow 2.4s ease-in-out;}
 .src-card.glow{animation:arglow2 2.4s ease-in-out;}
-@keyframes arglow2{0%,100%{box-shadow:0 0 0 0 rgba(200,160,74,0);background-color:#fcf6e8;}18%,60%{box-shadow:0 0 0 3px rgba(200,160,74,.95),0 0 16px 4px rgba(200,160,74,.55);background-color:#f3e6c4;}}
+.src-card.glow .src-head{animation:arglow3 2.4s ease-in-out;}
+@keyframes arglow2{0%,100%{box-shadow:0 0 0 0 rgba(200,160,74,0);background-color:#fcf6e8;}18%,60%{box-shadow:0 0 0 3px rgba(200,160,74,.95),0 0 16px 4px rgba(200,160,74,.55);background-color:rgb(234,219,187);}}
+@keyframes arglow3{0%,100%{background-color:#fbf4e1;}18%,60%{background-color:rgb(234,219,187);}}
 @keyframes arglow{0%,100%{box-shadow:0 0 0 0 rgba(200,160,74,0);background-color:transparent;}18%,60%{box-shadow:0 0 0 3px rgba(200,160,74,.95),0 0 16px 4px rgba(200,160,74,.55);background-color:rgba(200,160,74,.22);}}
 .mp-fr b{font-weight:800;font-size:12px;white-space:nowrap;}
 .mp-fr small{display:block;font-weight:600;font-size:9.5px;color:#8a7a52;}
@@ -2666,7 +2668,7 @@ html.pm-pill #mbox #fpWrap.op,html.pm-thr #mbox #fpWrap.op{right:100px !importan
 #pfSw,#app>#pfCtl,#app>#mbMode,#mbDock,#mbDockF,#dkHnd,#mdWash,#dkPrev,.leaflet-control.lyr-ctl,#lpBite,#cpOp{display:none !important;}
 #app>#mbMode{visibility:hidden !important;}
 
-.mkc{position:absolute;top:calc(12px + var(--al-sh2,0px));z-index:5;display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none;transition:top var(--glide,.32s ease);}
+.mkc{position:absolute;top:calc(12px + var(--al-sh2,0px));z-index:5;display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none;}
 .mkc>*{pointer-events:auto;}
 #mkL{left:10px;top:var(--col-top,12px);} #mkR{right:10px;top:var(--col-top,12px);}
 #mkB{left:10px;top:auto !important;bottom:calc(var(--dkb) + var(--ri-h,0px) + 17px);flex-direction:column;transition:bottom .32s cubic-bezier(.3,.8,.3,1);}
@@ -2722,7 +2724,7 @@ body>.zoom-lbl{display:none !important;}
 .mkgrp .mkg-mini.ldg svg{opacity:.55;}
 .src-row small.ldt{color:#1c3d6e;font-weight:700;}
 #mkZ.wz{color:#1c3d6e;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;}
-#mkZ{transition:top var(--glide,.4s ease);position:fixed;z-index:1200;transform:translate(-50%,-50%);font:italic 700 11.5px/1 var(--font-mono);color:#f4ecdc;letter-spacing:.04em;pointer-events:none;direction:ltr;white-space:nowrap;}
+#mkZ{position:fixed;z-index:1200;transform:translate(-50%,-50%);font:italic 700 11.5px/1 var(--font-mono);color:#f4ecdc;letter-spacing:.04em;pointer-events:none;direction:ltr;white-space:nowrap;}
 #meta{padding-left:52px !important;}
 
 #mbox .mb-info{left:72px !important;right:100px !important;}
@@ -2730,7 +2732,7 @@ body>.zoom-lbl{display:none !important;}
 #mbox .mkc,#mbox #mkOp{translate:none !important;}
 
 
-#mkR{transition:opacity .25s ease,top var(--glide,.32s ease);}
+#mkR{transition:opacity .25s ease;}
 #mbox.pl-open #mkR{opacity:0;pointer-events:none;}
 
 
@@ -2842,7 +2844,7 @@ html .disc.lnch .lnch-warn{font-size:12px !important;padding:9px 11px !important
 #mbox.off > *{display:none !important;}
 #mbox.off > #mkL,#mbox.off > #mkOp{display:flex !important;}
 #mbox.off > #lpL.open,#mbox.off > #lpC.open{display:block !important;} #mbox.off > #lpArr.open{display:block !important;}   /* v1.10.042: the layers popup stays usable while drawing a route */
-#mkL,#mkR{transition:opacity .25s ease,top var(--glide,.4s ease);} #mkB{transition:opacity .25s ease;}
+#mkL,#mkR{transition:opacity .25s ease;} #mkB{transition:opacity .25s ease;}
 #app:has(#stage:not(.v-map)) #fpWrap{display:none !important;}
 body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnch.show) #mkB{opacity:.25;}
 
@@ -2872,8 +2874,8 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
 .mkgrp.col .mkg-mini{opacity:1;pointer-events:auto;transition:opacity .22s ease .12s;}
 .mkgrp .mkg-mini::before{display:none !important;}
 
-#pvPanel{position:absolute;z-index:1300;width:58px;box-sizing:border-box;padding:8px 0;border-radius:29px;border:2.5px solid #d9922b;background:rgba(255,243,214,.95);display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(14,35,72,.3);direction:ltr;--s:1;transform-origin:top right;transform:scale(calc(var(--s)*.9)) translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s,top var(--glide,.4s ease);}
-#pvPanel.show{transform:scale(var(--s));opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s,top var(--glide,.4s ease);}
+#pvPanel{position:absolute;z-index:1300;width:58px;box-sizing:border-box;padding:8px 0;border-radius:29px;border:2.5px solid #d9922b;background:rgba(255,243,214,.95);display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(14,35,72,.3);direction:ltr;--s:1;transform-origin:top right;transform:scale(calc(var(--s)*.9)) translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s;}
+#pvPanel.show{transform:scale(var(--s));opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s;}
 @keyframes pvIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 #pvPanel .pvb,#pvPanel .pvs{width:34px;height:34px;border-radius:50%;border:2px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;padding:0;display:flex;align-items:center;justify-content:center;}
 #pvPanel .pvb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
@@ -2886,7 +2888,7 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
 #pvPanel .pvq{width:34px;height:26px;border-radius:15px;border:2px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;font:800 20px/1 system-ui;padding:0;display:flex;align-items:center;justify-content:center;}
 #pvPanel .pvh{font:800 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#fff;background:#1c3d6e;border-radius:9px;padding:3px 7px;margin-bottom:1px;}
 #pvPanel .pvc{width:34px;height:22px;border:0;background:none;color:#1c3d6e;padding:0;display:flex;align-items:center;justify-content:center;} #pvPanel .pvc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
-#pvBtn{position:absolute;z-index:1300;display:flex;align-items:center;justify-content:center;transform-origin:top right;transform:scale(.7);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s,top var(--glide,.4s ease);border-radius:50%;border:2.5px solid #d9922b;background:rgba(255,243,214,.97);color:#1c3d6e;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#pvBtn{position:absolute;z-index:1300;display:flex;align-items:center;justify-content:center;transform-origin:top right;transform:scale(.7);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s;border-radius:50%;border:2.5px solid #d9922b;background:rgba(255,243,214,.97);color:#1c3d6e;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25);}
 #pvBtn.show{transform:scale(1);opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease .08s,transform .32s cubic-bezier(.22,1,.36,1) .08s,visibility 0s;} #pvBtn.show:active{transform:scale(.94);}
 body.demo #pvBar,body.demo #dmStop{display:none !important;}
 
@@ -2947,7 +2949,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.076 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.077 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3001,7 +3003,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.076 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.077 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4597,23 +4599,37 @@ function xfEnd(){   // end of the map/list fade: settle on the final picture
   document.getElementById("map").style.display  = currentView==="map"||WIDE? "block":"none";
   try{ if(MAP) MAP.invalidateSize(); }catch(_){}
 }
-const FLIP_IDS=["mkL","mkR","mkZ","pvPanel","pvBtn","alCard"];
-function flipPrep(){ return FLIP_IDS.map(i=>{ const e=document.getElementById(i); if(!e) return null; const r=e.getBoundingClientRect(); return r.height>0? r.top : null; }); }   // v1.10.076: remember where the top buttons are before the layout changes
-function flipGo(old){ try{ if(window.mkTick) window.mkTick(); }catch(_){}
-  const els=FLIP_IDS.map(i=>document.getElementById(i)); const mv=[];
-  const pr=e=>(e.id==="mkL"||e.id==="mkR")?"transform":"translate";   // the two side columns block "translate" in their style, so they slide with transform
-  els.forEach((e,i)=>{ if(!e||old[i]==null) return; const r=e.getBoundingClientRect(); if(!(r.height>0)) return; const d=old[i]-r.top; if(Math.abs(d)<2) return; e.style.transition="top 0s, "+pr(e)+" 0s"; e.style[pr(e)]=pr(e)==="transform"?"translateY("+d+"px)":"0 "+d+"px"; mv.push(e); });
-  if(!mv.length) return; void document.body.offsetHeight;
-  requestAnimationFrame(()=>{ mv.forEach(e=>{ e.style.transition="top 0s, "+pr(e)+" .4s cubic-bezier(.32,.72,.2,1)"; e.style[pr(e)]=pr(e)==="transform"?"translateY(0px)":"0 0"; }); });
-  setTimeout(()=>{ mv.forEach(e=>{ e.style.transition=""; e.style[pr(e)]=""; }); },520); }
+// v1.10.077: one dependable glide for the top buttons, whatever moves them (full screen, the amber message, route info).
+// It watches where each one sits; when the place changes it slides the button from the old place to the new one with the Web Animations API (no CSS transition involved).
+const GL_IDS=["mkL","mkR","mkZ","pvPanel","pvBtn","alCard"], GL_LAST={}, GL_EASE="cubic-bezier(.32,.72,.2,1)";
+function glTop(e){ const t=parseFloat(getComputedStyle(e).top); if(isNaN(t)) return null; const op=e.offsetParent; return t+(op? op.getBoundingClientRect().top : 0); }   // the place on the screen: its own top plus where its holder sits, so a holder that moves (the bars returning) is counted too
+function glCheck(){ const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  GL_IDS.forEach(id=>{ const e=document.getElementById(id); if(!e) return; const t=glTop(e); if(t==null) return; const p=GL_LAST[id]; GL_LAST[id]=t;
+    if(p==null||calm||!e.animate) return; const d=p-t; if(Math.abs(d)<2||Math.abs(d)>700) return;
+    try{ e.animate([{transform:"translateY("+d+"px)"},{transform:"translateY(0px)"}],{duration:520,easing:GL_EASE,composite:"add"}); }catch(_){}
+  }); }
+let GL_BUSY=0;
+function glWatch(ms){ GL_BUSY=Date.now()+ms; if(glWatch.on) return; glWatch.on=true; const f=()=>{ try{ glCheck(); }catch(_){} if(Date.now()<GL_BUSY) requestAnimationFrame(f); else glWatch.on=false; }; requestAnimationFrame(f); }
+setInterval(()=>{ try{ glCheck(); }catch(_){} },250);
+// the navy bar slides up and the footer slides down (and back): a copy of each is slid away, the real ones just come in
+function fullBars(on,old){ const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches; if(calm) return;
+  const D=520, sel=[[".lsa-hdr",-1],[".hdr-meta",-1],[".lsa-foot:not(.sp)",1]];
+  sel.forEach(([q,dir],i)=>{
+    if(on){ const o=old&&old[i]; if(!o) return; const g=o.node.cloneNode(true); g.removeAttribute("id"); g.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id")); g.style.cssText="position:fixed;margin:0;z-index:2700;pointer-events:none;left:"+o.r.left+"px;top:"+o.r.top+"px;width:"+o.r.width+"px;height:"+o.r.height+"px;";
+      g.style.setProperty("display",o.disp||"block","important"); document.body.appendChild(g);   // the copy keeps the bar's classes, and full screen hides those with "important"
+      if(!g.animate){ g.remove(); return; } const a=g.animate([{transform:"translateY(0)",opacity:1},{transform:"translateY("+(dir<0? -(o.r.top+o.r.height+8) : (window.innerHeight-o.r.top+8))+"px)",opacity:0}],{duration:D,easing:GL_EASE,fill:"forwards"}); a.onfinish=a.oncancel=()=>g.remove(); setTimeout(()=>g.remove(),D+300);
+    } else { const e=document.querySelector(q); if(!e||!e.animate) return; const rr=e.getBoundingClientRect(), h=rr.height; if(!h) return; const fr=dir<0? -(rr.top+h+8) : (window.innerHeight-rr.top+8); const z=e.style.zIndex, pos=e.style.position; e.style.position=getComputedStyle(e).position==="static"?"relative":pos; e.style.zIndex="2700";
+      const a=e.animate([{transform:"translateY("+fr+"px)",opacity:0},{transform:"translateY(0)",opacity:1}],{duration:D,easing:GL_EASE}); const fin=()=>{ e.style.zIndex=z; e.style.position=pos; }; a.onfinish=a.oncancel=fin; setTimeout(fin,D+300); }
+  }); }
+function fullBarsPrep(){ return [".lsa-hdr",".hdr-meta",".lsa-foot:not(.sp)"].map(q=>{ const n=document.querySelector(q); if(!n) return null; const cs=getComputedStyle(n); if(cs.display==="none") return null; const r=n.getBoundingClientRect(); return r.height>0? {node:n,r:{left:r.left,top:r.top,width:r.width,height:r.height},disp:cs.display} : null; }); }
 function setFull(v){   // v1.08.065: like AirTrack: hide the header strip and the footer so the map fills the screen (iPhone web pages cannot do true full screen)
-  const __fl=flipPrep();
+  const __fl=fullBarsPrep(); try{ glCheck(); }catch(_){}
   const h=document.documentElement; h.classList.toggle("full",!!v); const on=h.classList.contains("full");
   const b=document.getElementById("mbFull"); if(b){ b.classList.toggle("on",on); b.setAttribute("aria-label",on?"יציאה ממסך מלא":"מסך מלא");
     const sv=b.querySelector("svg"); if(sv) sv.innerHTML= on? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'; }
   alog("full screen "+(on?"on":"off")); try{ pfFullSync(); }catch(_){}
   try{ window.dispatchEvent(new Event("resize")); }catch(_){}
-  try{ flipGo(__fl); }catch(_){}
+  try{ if(window.mkTick) window.mkTick(); }catch(_){} try{ glWatch(900); fullBars(on,__fl); }catch(_){}
   [60,350].forEach(t=>setTimeout(()=>{ try{ if(MAP) MAP.invalidateSize(); }catch(_){} try{ mbSync(); }catch(_){} },t));
 }
 function setView(v){
@@ -4888,7 +4904,12 @@ function arSetBad(){ try{ localStorage.setItem(AR_BAD_KEY,"1"); localStorage.rem
 function arRand(){ const a=new Uint8Array(16); if(window.crypto&&crypto.getRandomValues) crypto.getRandomValues(a); else for(let i=0;i<16;i++) a[i]=Math.floor(Math.random()*256); return Array.from(a,b=>b.toString(16).padStart(2,"0")).join(""); }
 function arLogin(){
   const st=arRand(); try{ sessionStorage.setItem(AR_STATE_KEY,st); }catch(_){}
-  location.href="https://www.autorouter.aero/authorize?client_id=airnotam&redirect_uri="+encodeURIComponent(AR_HELPER+"/callback")+"&response_type=code&state="+st;
+  const url="https://www.autorouter.aero/authorize?client_id=airnotam&redirect_uri="+encodeURIComponent(AR_HELPER+"/callback")+"&response_type=code&state="+st;
+  // v1.10.077: the same calm "connecting" card that welcomes the pilot back is shown on the way out, so our screen holds still while the phone opens autorouter
+  try{ const h=document.documentElement, c=document.getElementById("arBk"); if(c&&!h.classList.contains("ar-back")){ arbImg(); h.classList.add("ar-back"); if(c.animate) c.animate([{opacity:0},{opacity:1}],{duration:200,easing:"ease-out"});
+      const clr=()=>{ h.classList.remove("ar-back","ar-out"); }; window.addEventListener("pageshow",clr,{once:true}); setTimeout(clr,9000);
+      setTimeout(()=>{ location.href=url; },230); return; } }catch(_){}
+  location.href=url;
 }
 function arReturn(){   // the helper sends the pilot back with #token=...&expires_in=...&state=... (or #error=...): check state, save on the device, clear the address bar at once
   const h=location.hash||""; if(h.length<2) return;
@@ -7146,7 +7167,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.076 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.077 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7886,7 +7907,7 @@ function gpsChip(){
   });
   document.documentElement.classList.toggle("gps-vis",GP.shown);
 }
-function gpsNote(t){ let d=document.getElementById("gpsNote"); if(!d){ d=document.createElement("div"); d.id="gpsNote"; d.className="gps-note"; document.body.appendChild(d); } d.textContent=t; { const m=document.getElementById("meta"); if(m){ const r=m.getBoundingClientRect(); if(r.height) d.style.top=Math.round(r.bottom+8)+"px"; } }   /* v1.10.076: always just under the navy data bar, fully on the map */
+function gpsNote(t){ let d=document.getElementById("gpsNote"); if(!d){ d=document.createElement("div"); d.id="gpsNote"; d.className="gps-note"; document.body.appendChild(d); } d.textContent=t; { const m=document.getElementById("meta"); if(m){ const r=m.getBoundingClientRect(); if(r.height) d.style.top=Math.round(r.bottom+8)+"px"; } }   /* v1.10.077: always just under the navy data bar, fully on the map */
   d.classList.add("show"); clearTimeout(d._t); d._t=setTimeout(()=>d.classList.remove("show"),4200); }
 function gpsTap(){
   const st=gpsState();
@@ -8304,7 +8325,7 @@ function symSet(k){
 
 // ═══ v1.10.042: AUTO zoom, rebuilt. One rule: the map keeps you and the next waypoint in view. Far from it the map is wide (ZOOM OUT AT, nm across); inside ZOOM IN AT (nm to the waypoint) it glides tighter, and glides wide again once the waypoint is passed. One place moves the map, slowly, with a dead band. ═══
 const AZ={on:false,zv:null,t:0,own:false,W:10,C:3,Z:13.5};
-let TUNE_ON=false; try{TUNE_ON=localStorage.getItem("airnotam_tune")==="1";}catch(e){}   // v1.10.076: the TUNE strip is an admin tool, switched in the admin panel (not by AUTO)
+let TUNE_ON=false; try{TUNE_ON=localStorage.getItem("airnotam_tune")==="1";}catch(e){}   // v1.10.077: the TUNE strip is an admin tool, switched in the admin panel (not by AUTO)
 function tuneSet(v){ TUNE_ON=!!v; try{localStorage.setItem("airnotam_tune",TUNE_ON?"1":"0");}catch(e){} if(typeof pvPlace==="function") pvPlace(); }
 try{ localStorage.removeItem("fy_az"); const w=+localStorage.getItem("fy_azw"), c=+localStorage.getItem("fy_azc"); if(w>=2&&w<=30) AZ.W=w; if(c>=1&&c<=10) AZ.C=c; const zz=+localStorage.getItem("fy_azz"); if(zz>=11&&zz<=16) AZ.Z=zz; }catch(_){}
 function azSet(on){
@@ -8827,6 +8848,7 @@ function demoTick(){
     { let sel=Object.keys(CHB).find(k=>{const o=$(CHB[k]); return o&&o.classList.contains("on");})||"none"; { const op=$("lsaOp"); if(sel!=="none"&&op&&+op.value<=0) sel="none"; } if(GM.dataset.k!==sel){ GM.dataset.k=sel; GM.innerHTML=sel==="none"?SV(MAPCH):IC[sel]; } }
   }
   function tick(){
+    try{ glCheck(); }catch(_){}   // v1.10.077: note where the buttons are now, so any move this round is slid, in the same frame, with no jump
     chSync();
     const fix=gpsState()==="fix";
     ["fyCmp","fyDir","fyRng"].forEach(id=>{ const e=$(id); if(e){ e.classList.toggle("nofix",!fix);  } });
@@ -8842,10 +8864,11 @@ function demoTick(){
       else if(full) top0=Math.round(10+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat"))||0));
       let col=top0+2; if(WIDE) col+=46;   // v1.10.061: on a wide screen the side buttons sit lower, both sides the same
       if(ac){ ac.style.setProperty("top",top0+"px","important"); if(AL&&AL.k) col=top0+ac.offsetHeight+14; }
-      if(WIDE){ col=top0+82; if(AL&&AL.k) col=Math.max(col,top0+ac.offsetHeight+30); { const lb=$("mkLyr"), tg=$("mkT"), fl=$("mbFull"); if(tg&&lb&&lb.offsetHeight){ tg.style.marginTop=(fl&&fl.offsetHeight? 0 : lb.offsetHeight+16)+"px"; } } }   // v1.10.076: on a wide screen the side buttons sit lower and stay put, TOOLS starts level with CHARTS
+      if(WIDE){ col=top0+82; if(AL&&AL.k) col=Math.max(col,top0+ac.offsetHeight+30); { const lb=$("mkLyr"), tg=$("mkT"), fl=$("mbFull"); if(tg&&lb&&lb.offsetHeight){ tg.style.marginTop=(fl&&fl.offsetHeight? 0 : lb.offsetHeight+16)+"px"; } } }   // v1.10.077: on a wide screen the side buttons sit lower and stay put, TOOLS starts level with CHARTS
       mb.style.setProperty("--col-top",col+"px"); }
     if(O.classList.contains("show")) opPlace();
     { const m=$("meta"); if(m&&m.offsetHeight){ const r=m.getBoundingClientRect(); zl.style.display="block"; { const lc=$("mkL"), lr=lc&&lc.offsetWidth? lc.getBoundingClientRect() : null; zl.style.left=Math.round(lr? lr.left+lr.width/2 : r.left+34)+"px"; } let zy=r.top+r.height/2; const ly=$("mkLyr"); const wz=!!(WIDE&&ly&&ly.offsetWidth); if(wz) zy=ly.getBoundingClientRect().top-11; zl.classList.toggle("wz",wz); zl.style.top=Math.round(zy)+"px"; } else zl.style.display="none"; }   // v1.10.060: on a wide screen the zoom number sits above the LAYERS button, never behind it
+    try{ glCheck(); }catch(_){}
   }
   window.mkOpShow=opShow;
   setInterval(tick,250); tick();
@@ -8931,7 +8954,7 @@ function demoTick(){
   paint(); draw(); MAP.on("zoomend",draw);
   $("mkPat").onclick=()=>{
     const info=getInfo();
-    if(!info){ openSettings(); setTimeout(()=>spFocus("srcPat"),380); return; }   // v1.10.076: no Pattern pages yet = open Settings at the Pattern row
+    if(!info){ openSettings(); setTimeout(()=>spFocus("srcPat"),380); return; }   // v1.10.077: no Pattern pages yet = open Settings at the Pattern row
     on=!on; try{ localStorage.setItem(ONK,on?"1":"0"); }catch(_){} paint(); draw();
     if(on&&MAP.getZoom()<MINZ) gpsNote("Zoom in close to an airfield to see its Pattern page.");
   };
