@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.055 · built by eligrt
+     AirNotam-ISR · v1.10.056 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2942,7 +2942,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.055 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.056 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -2996,7 +2996,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.055 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.056 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7117,7 +7117,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.055 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.056 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8825,12 +8825,7 @@ function demoTick(){
   try{ mbSync(); }catch(_){}
 })();
 
-(function(){ let was=false; const T=()=>document.getElementById("mkT"), P=()=>document.getElementById("mbPill");
-  document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#mkT .mkg-hd,#mkT .mkg-mini")) was=false; },true);
-  function chk(){ const p=P(), t=T(); if(!p||!t) return; const open=p.classList.contains("open");
-    if(open&&!t.classList.contains("col")&&!was){ was=true; t.classList.add("col"); }
-    else if(!open&&was){ was=false; t.classList.remove("col"); } }
-  setInterval(chk,150); })();
+// v1.10.056: the old 150 ms fold/unfold watcher for TOOLS was removed - the popup priority rule already folds and reopens TOOLS, and the two fought each other (open, close, open, close)
 
 (function(){
   const $=id=>document.getElementById(id), box=$("srcBox"); if(!box) return;
