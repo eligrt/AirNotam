@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.067 · built by eligrt
+     AirNotam-ISR · v1.10.069 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2105,7 +2105,8 @@ html.full #mbox{--mt:env(safe-area-inset-top,0px);}
 .mk-l{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:#1c3d6e;color:#fff;font:700 8.5px/12px var(--font-mono);letter-spacing:.03em;padding:1px 5px;border-radius:8px;white-space:nowrap;pointer-events:none;}
 .mk-b.on{background:#dfe8f6;}
 .mk-b.nr{border-color:#b94a3a;background:#f6d7d1;color:#b94a3a;} .mk-b.nr .mk-l{background:#b94a3a;}
-.mk-b.nr svg{width:22px;height:22px;transform:translateY(-6px);}   
+.mk-b.nr svg{width:22px;height:22px;transform:translateY(-6px);}
+.mk-b.nr svg.rc-ic{width:30px;height:30px;transform:translateY(-5px);}   /* v1.10.068: the ROUTE CHECK picture is drawn bigger than the line icons */   
 .mk-b.nr .mk-l{bottom:-9px;line-height:9px;padding:2px 6px;text-align:center;}
 .mk-b.nr .mk-l::before{content:"NOTAM";display:block;font-size:6.5px;line-height:8px;opacity:.85;letter-spacing:.06em;}
 .mk-dock,.mk-tab,.mk-hnd,.mb-info .mib{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
@@ -2131,10 +2132,10 @@ html.full #mbox{--mt:env(safe-area-inset-top,0px);}
 .mk-hnd{position:absolute;left:50%;margin-left:-32px;bottom:var(--dkb);width:64px;height:32px;box-sizing:border-box;border-radius:16px;background:var(--glass);border:2.5px solid #c8a04a;display:flex;opacity:0;pointer-events:none;align-items:center;justify-content:center;color:#1c3d6e;padding:0;cursor:pointer;z-index:3;}
 #mbox.dk-c .mk-dock{transform:scale(.72) translateY(24px);opacity:0;pointer-events:none;}
 #mbox.dk-c .mk-hnd{opacity:1;pointer-events:auto;}
-#mbGear,#mbTime,#mbOnly,.mbox:not(.rv) .mb-leg{transition:bottom .32s cubic-bezier(.3,.8,.3,1);}
+#mbGear,#mbTime,.mbox:not(.rv) .mb-leg{transition:bottom .32s cubic-bezier(.3,.8,.3,1);}
 
 
-#mbChart,#mbDraw,#mbRv,#mbList,#mbTime,#mbOnly{visibility:hidden !important;pointer-events:none !important;}
+#mbChart,#mbDraw,#mbRv,#mbList,#mbTime{visibility:hidden !important;pointer-events:none !important;}
 
 .mb-info{left:78px;}
 .zoom-tl{position:absolute !important;margin:0 !important;}
@@ -2200,8 +2201,6 @@ body.lv #list{padding-bottom:86px;}
 .mp-fr svg{width:20px;height:20px;fill:none;stroke:#8a4a3f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;}
 .rsw{flex:none;width:36px;height:21px;border-radius:11px;background:#c9bfae;position:relative;transition:background .15s;}
 .rsw:after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:left .15s;}
-#mpOnly.on .rsw{background:#b94a3a;} #mpOnly.on .rsw:after{left:17px;}
-#mpOnly.dis{opacity:.55;}
 :is(#stage.v-map,#mapside) #mbBell{top:auto !important;right:13px !important;bottom:calc(var(--dkb) + 123px + 68px);transition:bottom .32s cubic-bezier(.3,.8,.3,1),opacity .2s ease;}
 :is(#stage.v-map,#mapside) #mbox.dk-c #mbBell{bottom:calc(var(--dkb) + 38px + 68px);}
 #mbox.pill-o #mbBell{opacity:0;pointer-events:none;}
@@ -2489,7 +2488,7 @@ body.demo #pvBar{display:flex;}
 #mbox.dk-c .mk-dock{transition:transform .36s cubic-bezier(.4,0,.2,1),opacity .3s ease;}
 .mk-hnd{transition:opacity .25s ease;}
 #mbox.dk-c .mk-hnd{transition:opacity .4s ease .16s;}
-#mbTime,#mbOnly,.mbox:not(.rv) .mb-leg{transition:bottom var(--glide);}
+#mbTime,.mbox:not(.rv) .mb-leg{transition:bottom var(--glide);}
 #mbPill{transition:transform .32s cubic-bezier(.3,.8,.3,1),border-radius .32s ease,background .25s,bottom var(--glide);}
 
 #symBox,#lookBox,#sizeBox,#rteCorrBox,#driftBox{min-height:66px;padding-top:12px;padding-bottom:12px;}
@@ -2956,7 +2955,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.067 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.069 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3010,7 +3009,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.067 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.069 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3084,11 +3083,10 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
       <button type="button" id="mbFull" class="mb-b mb-n mb-m" style="right:10px;top:10px" aria-label="מסך מלא" onclick="setFull(!document.documentElement.classList.contains('full'))"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="mb-t mb-t-l" id="mbFullT">FULL</span></button>
       <button type="button" id="mbList" class="mb-b mb-n" style="right:10px;top:62px" aria-label="רשימה" onclick="mbListGo()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span class="mb-t mb-t-l" id="mbListT">LIST</span></button>
       <button type="button" id="mbDraw" class="mb-b mb-n mb-m" style="left:10px;bottom:218px" aria-label="מסלול" onclick="mbDrawGo()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M13 12l.8-3 6.7-7 2.5 2.5-7 6.7z"/><circle cx="3.5" cy="21" r="1.8"/><path d="M4.6 19.4L7 13.5L10 19.5L13 12"/></svg><span class="mb-t mb-t-r" id="mbDrawT">DRAW</span></button>
-      <button type="button" id="mbOnly" class="mb-b mb-n mb-m" style="left:10px;bottom:160px" aria-label="רק מסלול" onclick="mbOnlyGo()" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path d="M8 15.5l3-4.2 2.2 2.2 3-4"/></svg><span class="mb-t mb-t-r" id="mbOnlyT">ALL</span></button>
       <button type="button" id="mbTime" class="mb-b mb-n mb-m" style="left:10px;bottom:102px" aria-label="זמן" onclick="mbTimeGo()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="mb-t mb-t-r" id="mbTimeT">24 HR</span></button>
-      <div id="mbPill" class="mb-pill mb-m" role="group" aria-label="סינון NOTAM לפי סוג" style="right:10px;bottom:116px"><div class="mp-clip"><button type="button" class="mp-cl" id="mpCl" aria-label="סינון NOTAM לפי סוג" aria-expanded="false" onclick="mbPillOpen()"><div class="mp-face"><span id="mpf_cvfr"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="10.5" y="3.5" width="3" height="17.5" rx="1.5"/><rect x="2" y="9" width="20" height="3.6" rx="1.4"/><rect x="7.5" y="18" width="9" height="2.6" rx="1.2"/><rect x="8.5" y="1.6" width="7" height="1.4" rx=".7"/></g></svg></span><span id="mpf_apt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M6.4 17.4L4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></span><span id="mpf_hel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M12 5v3"/><path d="M7 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1H7z"/><path d="M7 13H3M8 19h9"/></svg></span><span id="mpf_ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="1.5"/><path d="M8 13a5.5 5.5 0 0 1 8 0M5 9.5a10 10 0 0 1 14 0"/></svg></span></div></button><div class="mp-op" id="mpOp"><button type="button" class="mp-hd" aria-label="סגור" onclick="mbPillClose()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mv-cap">MAP VIEW</div><button type="button" class="mv-seg" id="mpView" aria-label="FADED / SOLID" onclick="mbView()"><i class="mv-pin"></i><span id="mvF">FADED</span><span id="mvS">SOLID</span></button><button type="button" id="mbF_hz" class="mp-cell" aria-label="אזהרות" onclick="mbFam('hz')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>ALERT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg></button><button type="button" id="mbF_cvfr" class="mp-cell" aria-label="CVFR וספורט" onclick="mbFam('cvfr')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>CVFR/LSA</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="10.5" y="3.5" width="3" height="17.5" rx="1.5"/><rect x="2" y="9" width="20" height="3.6" rx="1.4"/><rect x="7.5" y="18" width="9" height="2.6" rx="1.2"/><rect x="8.5" y="1.6" width="7" height="1.4" rx=".7"/></g></svg></button><button type="button" id="mbF_apt" class="mp-cell" aria-label="שדות גדולים" onclick="mbFam('apt')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>AIRPORT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M6.4 17.4L4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></button><button type="button" id="mbF_hel" class="mp-cell" aria-label="מסוקים" onclick="mbFam('hel')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>HELI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M12 5v3"/><path d="M7 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1H7z"/><path d="M7 13H3M8 19h9"/></svg></button><button type="button" id="mbF_ins" class="mp-cell" aria-label="IFR" onclick="mbFam('ins')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>IFR</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="1.5"/><path d="M8 13a5.5 5.5 0 0 1 8 0M5 9.5a10 10 0 0 1 14 0"/></svg></button><div class="mp-fb"><button type="button" class="mp-fr" id="mpTime" aria-label="זמן" onclick="mbPillTime()"><span><b id="mpTimeT">24 HR</b><small>TIME</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><button type="button" class="mp-fr" id="mpOnly" aria-label="רק על המסלול" aria-pressed="false" onclick="mbPillOnly()"><span>ON ROUTE<small>only</small></span><i class="rsw"></i></button><button type="button" class="mp-fr chk" id="mpAr" aria-label="autorouter" onclick="arRowTap()"><span><b>AUTOROUTER</b><small id="mpArT">checking...</small></span><i class="ar-dot"></i></button></div></div></div><span class="mb-t mb-t-l" id="mbPillT">NOTAM</span></div>
+      <div id="mbPill" class="mb-pill mb-m" role="group" aria-label="סינון NOTAM לפי סוג" style="right:10px;bottom:116px"><div class="mp-clip"><button type="button" class="mp-cl" id="mpCl" aria-label="סינון NOTAM לפי סוג" aria-expanded="false" onclick="mbPillOpen()"><div class="mp-face"><span id="mpf_cvfr"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="10.5" y="3.5" width="3" height="17.5" rx="1.5"/><rect x="2" y="9" width="20" height="3.6" rx="1.4"/><rect x="7.5" y="18" width="9" height="2.6" rx="1.2"/><rect x="8.5" y="1.6" width="7" height="1.4" rx=".7"/></g></svg></span><span id="mpf_apt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M6.4 17.4L4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></span><span id="mpf_hel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M12 5v3"/><path d="M7 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1H7z"/><path d="M7 13H3M8 19h9"/></svg></span><span id="mpf_ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="1.5"/><path d="M8 13a5.5 5.5 0 0 1 8 0M5 9.5a10 10 0 0 1 14 0"/></svg></span></div></button><div class="mp-op" id="mpOp"><button type="button" class="mp-hd" aria-label="סגור" onclick="mbPillClose()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mv-cap">MAP VIEW</div><button type="button" class="mv-seg" id="mpView" aria-label="FADED / SOLID" onclick="mbView()"><i class="mv-pin"></i><span id="mvF">FADED</span><span id="mvS">SOLID</span></button><button type="button" id="mbF_hz" class="mp-cell" aria-label="אזהרות" onclick="mbFam('hz')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>ALERT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg></button><button type="button" id="mbF_cvfr" class="mp-cell" aria-label="CVFR וספורט" onclick="mbFam('cvfr')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>CVFR/LSA</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="10.5" y="3.5" width="3" height="17.5" rx="1.5"/><rect x="2" y="9" width="20" height="3.6" rx="1.4"/><rect x="7.5" y="18" width="9" height="2.6" rx="1.2"/><rect x="8.5" y="1.6" width="7" height="1.4" rx=".7"/></g></svg></button><button type="button" id="mbF_apt" class="mp-cell" aria-label="שדות גדולים" onclick="mbFam('apt')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>AIRPORT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M6.4 17.4L4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></button><button type="button" id="mbF_hel" class="mp-cell" aria-label="מסוקים" onclick="mbFam('hel')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>HELI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M12 5v3"/><path d="M7 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1H7z"/><path d="M7 13H3M8 19h9"/></svg></button><button type="button" id="mbF_ins" class="mp-cell" aria-label="IFR" onclick="mbFam('ins')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>IFR</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="1.5"/><path d="M8 13a5.5 5.5 0 0 1 8 0M5 9.5a10 10 0 0 1 14 0"/></svg></button><div class="mp-fb"><button type="button" class="mp-fr" id="mpTime" aria-label="זמן" onclick="mbPillTime()"><span><b id="mpTimeT">24 HR</b><small>TIME</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><button type="button" class="mp-fr chk" id="mpAr" aria-label="autorouter" onclick="arRowTap()"><span><b>AUTOROUTER</b><small id="mpArT">checking...</small></span><i class="ar-dot"></i></button></div></div></div><span class="mb-t mb-t-l" id="mbPillT">NOTAM</span></div>
       <button type="button" id="mbChart" class="mb-b mb-c mb-m" style="left:10px;bottom:44px" aria-label="מפות" onclick="lyrPanel('charts')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="mb-t mb-t-r" id="mbChartT">CHARTS</span></button>
-      <button type="button" id="mbRv" class="mb-rv mb-m" aria-label="סקירה" onclick="slotReview()"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2L6.8 17"/></svg><span class="mb-t mb-t-l" id="mbRvT">REVIEW</span><span class="mb-bd" id="mbRvN"></span></button>
+      <button type="button" id="mbRv" class="mb-rv mb-m" aria-label="סקירה" onclick="slotReview()"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2L6.8 17"/></svg><span class="mb-t mb-t-l" id="mbRvT">ROUTE CHECK</span><span class="mb-bd" id="mbRvN"></span></button>
       <button type="button" class="mk-b" id="mbGear" aria-label="הגדרות" onclick="toggleSettings()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="mk-l">SETTINGS</span></button>
       <div class="mk-dock mb-m" id="mbDock" role="group" aria-label="תכנון">
         <button type="button" class="mk-tab" id="dkTab" aria-label="כווץ" onclick="dkSet(false)"><span class="tl" data-m="plan"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -3096,7 +3094,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
         <button type="button" class="mk-b" id="dkPrev" style="left:87.5px" aria-label="תצוגה מקדימה" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.2v11.6a.6.6 0 0 0 .9.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8a.6.6 0 0 0-.9.5z" style="fill:currentColor"/></svg><span class="mk-l">PREVIEW</span></button>
         <i class="mk-sep" style="left:157.75px"></i>
         <button type="button" class="mk-b nr" id="dkList" style="left:177.5px" aria-label="רשימה" onclick="mbListGo()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2L6.8 17"/></svg><span class="mk-l">LIST</span></button>
-        <button type="button" class="mk-b nr" id="dkRv" style="left:239.5px" aria-label="סקירה" onclick="slotReview()"><svg viewBox="0.5 0.5 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.8 10.6l2 2 3.4-4"/></svg><span class="mk-l" id="dkRvT">REVIEW</span><span class="mk-bd" id="dkRvN" hidden></span></button>
+        <button type="button" class="mk-b nr" id="dkRv" style="left:239.5px" aria-label="סקירה" onclick="slotReview()"><svg viewBox="0 0 32 32" aria-hidden="true" class="rc-ic"><path d="M2 29L12 27L6 18L28 5" fill="none" stroke="#1c3d6e" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="4" stroke-linecap="butt"/><path d="M2 29L12 27L6 18L28 5" fill="none" stroke="#f0b429" stroke-width="3.2" stroke-linejoin="miter" stroke-miterlimit="4" stroke-linecap="butt"/><circle cx="15" cy="15" r="8.5" fill="#fff" fill-opacity=".92" stroke="#1c3d6e" stroke-width="2.2"/><path d="M21.1 21.1L26.1 26.1" fill="none" stroke="#1c3d6e" stroke-width="3"/><path d="M15 10.8V15.2M15 18.2V18.3" fill="none" stroke="#b9473a" stroke-width="2.4"/></svg><span class="mk-l" id="dkRvT">ROUTE CHECK</span><span class="mk-bd" id="dkRvN" hidden></span></button>
       </div>
       <div class="mk-dock fl mb-m" id="mbDockF" role="group" aria-label="טיסה">
         <button type="button" class="mk-tab" id="dkTabF" aria-label="כווץ" onclick="dkSet(false)"><span class="tl" data-m="fly"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -3302,14 +3300,13 @@ function timePass(e){ if(timeMode!=="flight") return winPass(e); const w=flightW
 function qWhy(e){
   if(famHidden(e)) return "fam";
   if(!timePass(e)) return "time";
-  if(e.geo&&ROUTE.length>=2&&!inCorridor(e)) return "route";
   if(offMap(e.id)) return "irr";
   if(!e.geo&&currentView==="map"&&!WIDE) return "nopos";
   return "";
 }
-const QWHY={fam:"מסונן: הגדרות",time:"מסונן: זמן",route:"מסונן: מסלול",irr:"מוסתר: לא רלוונטי",nopos:"ללא מיקום"};
+const QWHY={fam:"מסונן: הגדרות",time:"מסונן: זמן",irr:"מוסתר: לא רלוונטי",nopos:"ללא מיקום"};
 function qHidden(skip){   // active NOTAMים that match the search but are not shown by the normal view
-  const T=qTerms(); if(!T.length) return []; const now=Date.now(), ord={fam:0,time:1,route:2,irr:3,nopos:4};
+  const T=qTerms(); if(!T.length) return []; const now=Date.now(), ord={fam:0,time:1,irr:3,nopos:4};
   return ENR.filter(e=>!e.admin&&!(e.end&&e.end.getTime()<=now)&&!PIN.has(e.id)&&!(skip&&skip.includes(e.id))&&qMatch(e,T)&&qWhy(e))
     .map(e=>({e,w:qWhy(e)})).sort((a,b)=>ord[a.w]-ord[b.w]||a.e.id.localeCompare(b.e.id));
 }
@@ -3322,8 +3319,8 @@ function qHl(str){ const T=qTerms(); str=String(str??""); if(!T.length) return e
   return str.split(re).map((p,i)=>i%2? '<mark class="qh">'+esc(p)+'</mark>' : esc(p)).join(""); }
 function locPass(e){ return LOC==="all" || (LOC==="geo"? !!e.geo : !e.geo); }
 function filtMods(){
-  const fv=flightValid(FLIGHT), hasR=ROUTE.length>=2;
-  return (fv&&timeMode!=="flight"?1:0) + (hasR&&!ROUTE_ONLY?1:0) + (SHOW_IRR?0:1) + (currentView==="list"&&LOC!=="all"?1:0);
+  const fv=flightValid(FLIGHT);
+  return (fv&&timeMode!=="flight"?1:0) + (SHOW_IRR?0:1) + (currentView==="list"&&LOC!=="all"?1:0);
 }
 function filtUi(){
   const n=filtMods(), b=document.getElementById("t_viw"), bd=document.getElementById("fBd");
@@ -3345,17 +3342,15 @@ function render(opts){
   const S={new:[],chg:[],ok:[],irr:[]};
   items.forEach(e=>S[statusOf(e)].push(e));
 
-  const onMap=items.filter(e=>e.geo&&!offMap(e.id)&&mapRoutePass(e)).length;
+  const onMap=items.filter(e=>e.geo&&!offMap(e.id)).length;
   const noGeo=items.filter(e=>!e.geo&&!offMap(e.id)).length;
-  const hasR=ROUTE_ONLY&&ROUTE.length>=2, onMap0= hasR? items.filter(e=>e.geo&&!offMap(e.id)).length : onMap;
   const nowT=Date.now(), full=ENR.filter(e=>!e.admin&&!offMap(e.id)&&!(e.end&&e.end.getTime()<=nowT));   // v1.07.028: the first number counts only NOTAMים that are still active
   const QS=qTerms();   // v1.07.041: while a search is typed, the strip also counts what the search found (the last step of the chain)
-  const sMap= QS.length? items.filter(e=>e.geo&&!offMap(e.id)&&mapRoutePass(e)&&qMatch(e,QS)).length : null, sNo= QS.length? items.filter(e=>!e.geo&&!offMap(e.id)&&qMatch(e,QS)).length : null;
-  csUi([full.filter(e=>e.geo).length,onMap0,onMap].concat(QS.length?[sMap]:[]),[full.filter(e=>!e.geo).length,noGeo,noGeo].concat(QS.length?[sNo]:[]));
+  const sMap= QS.length? items.filter(e=>e.geo&&!offMap(e.id)&&qMatch(e,QS)).length : null, sNo= QS.length? items.filter(e=>!e.geo&&!offMap(e.id)&&qMatch(e,QS)).length : null;
+  csUi([full.filter(e=>e.geo).length,onMap,onMap].concat(QS.length?[sMap]:[]),[full.filter(e=>!e.geo).length,noGeo,noGeo].concat(QS.length?[sNo]:[]));
   updateProgress();
   READY.irr=S.irr.length;
 
-  if(ROUTE.length>=2 && ROUTE_MODE==='only') Object.keys(S).forEach(k=>{ S[k]=S[k].filter(e=>!e.geo||inCorridor(e)||PIN.has(e.id)); });   // v1.08.044: the list mirrors the map: only the route NOTAMs in ONLY, everything in FADE and ALL
   const QT=qTerms(), q=QT.join(",")+(LOC!=="all"?"|"+LOC:"");   // q: any narrowing of the list (search or location)
   if(q) Object.keys(S).forEach(k=>{ S[k]=S[k].filter(e=>qMatch(e,QT)&&locPass(e)); });
   const base=[];
@@ -3374,12 +3369,10 @@ function render(opts){
 let UNREAD_ONLY=false; try{ UNREAD_ONLY=localStorage.getItem("airnotam_unread_only")==="1"; }catch(_){}   // v1.08.039: remembered, off on a fresh install
 function setUnreadOnly(v){ UNREAD_ONLY=!!v; try{localStorage.setItem("airnotam_unread_only",v?"1":"0");}catch(_){} const l=document.getElementById("list"); if(l) l.scrollTop=0; render(); }
 const LST_TIME='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-const LST_ONLY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path d="M8 15.5l3-4.2 2.2 2.2 3-4"/></svg>';
 function lstUi(x,y,pend){   // the status line of the list: what you are looking at, and which map choices narrow it (flat, nothing to tap)
   const el=document.getElementById("lstat"); if(!el) return;
-  const hasR=ROUTE.length>=2, H=winH(), ch=[];
+  const H=winH(), ch=[];
   if(timeMode==="flight") ch.push('<span>'+LST_TIME+'CUSTOM</span>'); else if(H!==0) ch.push('<span>'+LST_TIME+H+' HR</span>');
-  if(ROUTE_ONLY&&hasR) ch.push('<span>'+LST_ONLY+'ONLY</span>');
   const on=["cvfr","apt","hel","ins"].filter(k=>FAMC[k]);
   if(on.length<4) ch.push('<i>'+on.map(k=>{ const f=document.getElementById("mpf_"+k); return f? f.innerHTML : ""; }).join("")+'</i>');
   el.innerHTML='<div class="l1"><span>מוצגים <b>'+x+'</b> מתוך '+y+'</span>'+(ch.length?'<span class="fx">'+ch.join("")+'</span>':"")+'</div>'
@@ -3396,7 +3389,6 @@ function csUi(mapChain,noChain){
   set("csMap","csMapOld",mapChain); set("csNo","csNoOld",noChain);
 }
 let READY={total:0,done:0,geoPend:0,noGeoPend:0,chg:0,irr:0,noGeo:0};
-function mapRoutePass(e){ return DRAWING || PIN.has(e.id) || NEWS_PIN.has(e.id) || !(ROUTE_ONLY && ROUTE.length>=2 && !inCorridor(e)); }
 function reviewSet(){ return LAST_ITEMS.filter(e=>!e.geo || ROUTE.length<2 || inCorridor(e)); }
 function updateProgress(){
   const items=reviewSet(), total=items.length, done=items.filter(e=>{const s=statusOf(e);return s==="ok"||s==="irr";}).length;
@@ -3543,13 +3535,9 @@ function routeTF(){
   return t;
 }
 let CORR_NM=3; try{CORR_NM=+localStorage.getItem("airnotam_corr")||3;}catch(e){}
-let ROUTE=[], ROUTE_ONLY=false, DRAWING=false, ROUTE_LAYER=null, ROUTE_BAK=[];   // v1.08.023: ROUTE_BAK = the saved route while editing, for CANCEL
+let ROUTE=[], DRAWING=false, ROUTE_LAYER=null, ROUTE_BAK=[];   // v1.08.023: ROUTE_BAK = the saved route while editing, for CANCEL
 try{ROUTE=JSON.parse(localStorage.getItem(ROUTE_KEY)||"[]")||[];}catch(e){ROUTE=[];}
-try{ROUTE_ONLY=localStorage.getItem("airnotam_route_only")==="1";}catch(e){}
-let ROUTE_MODE=ROUTE_ONLY?"only":"all"; try{ const m=localStorage.getItem("airnotam_route_mode"); if(m==="only"||m==="fade"||m==="all"){ ROUTE_MODE=(m==="fade"?"all":m); ROUTE_ONLY=(ROUTE_MODE==="only"); } }catch(e){}   // v1.08.108: the route button has two states now (ONLY / ALL); a saved FADE becomes ALL
-function setRouteMode(m){ ROUTE_MODE=m; ROUTE_ONLY=(m==="only"); try{localStorage.setItem("airnotam_route_mode",m); localStorage.setItem("airnotam_route_only",ROUTE_ONLY?"1":"0");}catch(e){} render(); }
 function saveRoute(){try{localStorage.setItem(ROUTE_KEY,JSON.stringify(ROUTE));}catch(e){}}
-function setRouteOnly(v){ setRouteMode(v?"only":"all"); }
 function distToRouteNm(lat,lon){
   if(!ROUTE.length) return Infinity;
   const k=Math.cos(lat*Math.PI/180), P=([a,b])=>[(b-lon)*60*k,(a-lat)*60];   // NM, origin at the point
@@ -3831,7 +3819,6 @@ function drawDone(showRes){
   snapShow(); renderMap(); mapHost().classList.remove("drawing-on"); zoomRoLift();   // v1.06.005
   if(ROUTE.length<2){ ROUTE=[]; }
   saveRoute();
-  if(ROUTE.length>=2){ ROUTE_MODE="only"; ROUTE_ONLY=true; try{localStorage.setItem("airnotam_route_only","1"); localStorage.setItem("airnotam_route_mode","only");}catch(e){} }   // a new route always starts on ONLY
   render(); drawRoute();
 }
 async function drawCancel(){
@@ -3886,14 +3873,13 @@ async function loadGpx(txt){
   if(ROUTE.length>=2 && !(await appConfirm({title:"להחליף את המסלול?",text:"המסלול הנוכחי יוחלף במסלול מהקובץ, וכל ה-NOTAMים שסקרת יאופסו.",ok:"החלף מסלול"}))) return;
   if(ROUTE.length>=2){ REVIEW={}; saveReview(); }   // v1.08.042: a new route = a new review
   ROUTE=out.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]); saveRoute();
-  ROUTE_MODE="only"; ROUTE_ONLY=true; try{localStorage.setItem("airnotam_route_only","1"); localStorage.setItem("airnotam_route_mode","only");}catch(e){}
   closeCurtains(); setView("map"); render(); drawRoute();
   try{ MAP.fitBounds(L.latLngBounds(ROUTE.map(q=>L.latLng(q[0],q[1]))).pad(.15)); }catch(e){}
 }
 async function newRoute(){   // v1.08.042: a new route removes the current one and resets the review, after one question
   if(ROUTE.length>=2){
     if(!(await appConfirm({title:"מסלול חדש?",text:"המסלול הנוכחי יימחק, וכל ה-NOTAMים שסקרת יאופסו.",ok:"מסלול חדש",no:"ביטול"}))) return;
-    ROUTE=[]; saveRoute(); ROUTE_ONLY=false; try{localStorage.setItem("airnotam_route_only","0");}catch(e){}
+    ROUTE=[]; saveRoute();
     REVIEW={}; saveReview(); render();
   }
   startDraw();
@@ -3906,7 +3892,7 @@ function reverseRoute(){   // v1.10.042: fly the same route the other way round 
 }
 async function clearRoute(){
   if(!(await appConfirm({title:"למחוק את המסלול?",text:"המסלול הנוכחי יימחק, וכל ה-NOTAMים שסקרת יאופסו.",ok:"מחק מסלול"}))) return;
-  ROUTE=[]; saveRoute(); ROUTE_ONLY=false; REVIEW={}; saveReview(); render(); drawRoute();   // v1.08.101: deleting the route also resets the review, same rule as a new route
+  ROUTE=[]; saveRoute(); REVIEW={}; saveReview(); render(); drawRoute();   // v1.08.101: deleting the route also resets the review, same rule as a new route
 }
 
 
@@ -4335,7 +4321,7 @@ function renderMap(){
   nvUi();
   if(NVIS==="hide"){ const em=document.getElementById("mapEmpty"); if(em) em.style.display="none"; return; }
   LAST_ITEMS.forEach(e=>{
-    if(!e.geo||offMap(e.id)||!qMatch(e,QT)||!famPass(e)||!mapRoutePass(e)) return;
+    if(!e.geo||offMap(e.id)||!qMatch(e,QT)||!famPass(e)) return;
     const key=`${e.lat.toFixed(3)},${e.lon.toFixed(3)}`;   // ~100m bucket
     (GROUPS[key]=GROUPS[key]||{ids:[],lat:e.lat,lon:e.lon}).ids.push(e.id);
   });
@@ -4540,7 +4526,6 @@ function puIrr(id,ev){
 function focusOnMap(id){
   if(NVIS!=="normal") setNvis("normal");
   if(offMap(id)) setShowIrr(true);
-  if(ROUTE_ONLY && ENR_BY_ID[id] && !inCorridor(ENR_BY_ID[id])) setRouteOnly(false);
   setView("map");
   const go=()=>{
     const hit=MAP_INDEX[id], c=CIRCLES[id];
@@ -4829,7 +4814,7 @@ function welcomeUi(err){   // screen 1 data-source line: loading (gold bar, dash
 }
 function welcomeGo(){ discHide(); setTimeout(()=>openCurtain("rte"),250); }   // empty לאן curtain (2a), not straight into drawing
 function returnYes(){ discHide(); setTimeout(openFlightDlg,250); }
-function returnNo(){ ROUTE=[]; saveRoute(); ROUTE_ONLY=false; try{localStorage.setItem("airnotam_route_only","0");}catch(e){}
+function returnNo(){ ROUTE=[]; saveRoute();
   render(); try{drawRoute();}catch(_){} discHide(); setTimeout(()=>openCurtain("rte"),250); }
 
 const FAM_KEY='airnotam_fam';   // presence = the pilot already did the first-launch card; S1 only saves the choices, S2 filters by them
@@ -7162,7 +7147,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.067 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.069 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7601,7 +7586,6 @@ const MB_IC_LIST='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" st
 let MB_TAPPED=false;
 function mbDrawGo(){ MB_TAPPED=true; toggleCurtain("rte"); }
 function mbToast(t){ let d=document.getElementById("mbToast"); if(!d){ d=document.createElement("div"); d.id="mbToast"; d.className="mb-toast"; const b=document.getElementById("mbox"); if(!b) return; b.appendChild(d); } d.textContent=t; d.classList.add("show"); clearTimeout(d._t); d._t=setTimeout(()=>d.classList.remove("show"),3200); }
-function mbOnlyGo(){ try{gisPanelToggle(false);}catch(_){} setRouteMode(ROUTE_MODE==="only"?"all":"only"); mbSync(); }   // v1.08.108: two states, ONLY <-> ALL; with no route the button is greyed and only shows a short note (it no longer forces the drawing popup); the faded state moved to the red pill
 function mbTimeGo(){ try{gisPanelToggle(false);}catch(_){} toggleFlightDlg(); }
 function mbListGo(){ setView(currentView==="list"?"map":"list"); mbSync(); }
 let MP_T=null;
@@ -7613,11 +7597,10 @@ function mpTimeTxt(dflt){   // v1.09.011: a custom range shows short dates (NOV1
 function mbPillFit(){   // v1.09.012: the open popup is exactly as tall as its rows (the last row was cut on some phones)
   const p=document.getElementById("mbPill"); if(!p) return;
   if(!p.classList.contains("open")){ p.style.removeProperty("height"); return; }
-  const last=document.getElementById("mpOnly"); if(!last) return; const lr=last.getBoundingClientRect(), pr=p.getBoundingClientRect(); if(!lr.height) return;
+  const last=document.getElementById("mpAr"); if(!last) return; const lr=last.getBoundingClientRect(), pr=p.getBoundingClientRect(); if(!lr.height) return;
   const need=Math.ceil(lr.bottom-pr.top+3), cur=Math.round(pr.height); if(Math.abs(need-cur)>1) p.style.setProperty("height",need+"px","important");
 }
 function mbPillTime(){ mbPillClose(); toggleFlightDlg(); }
-function mbPillOnly(){ mbPillArm(); mbOnlyGo(); }
 function mbPillOpen(){ if(seqOpen("pill",mbPillOpen)) return; try{gisPanelToggle(false);}catch(_){} const p=document.getElementById("mbPill"); clearTimeout(p._ct); p._closing=false; p.style.opacity=""; p.style.transition="none"; p.style.transform=""; p.classList.remove("open"); const cw=p.offsetWidth, ch=p.offsetHeight; p.classList.add("open"); document.getElementById("mbox").classList.add("pill-o"); { const fcx=document.querySelector(".fam-ctl"); if(fcx) fcx.classList.add("lp-hid"); } try{ mbPillFit(); }catch(_){} try{ prioTick(); }catch(_){} const fw=p.offsetWidth, fh=p.offsetHeight; if(cw&&ch&&fw&&fh){ p.style.transformOrigin="100% 100%"; p._cs=[cw/fw,ch/fh]; p.style.transform="scale("+(cw/fw).toFixed(4)+","+(ch/fh).toFixed(4)+")"; p.style.opacity="0"; void p.offsetWidth; p.style.transition=""; requestAnimationFrame(()=>{ p.style.transform="none"; p.style.opacity=""; }); } requestAnimationFrame(()=>{ try{lpCueUpd();}catch(_){} }); document.getElementById("mpCl").setAttribute("aria-expanded","true"); mbPillArm(); }
 function mbPillClose(){ clearTimeout(MP_T); const p=document.getElementById("mbPill"); if(!p) return; if(p._closing) return;
   const fin=()=>{ p._closing=false; p.style.transition="none"; p.style.opacity="0"; p.style.transform=""; if(p.classList.contains("open")) popNote(); p.classList.remove("open"); document.getElementById("mbox").classList.remove("pill-o"); p.style.removeProperty("height"); document.getElementById("mpCl").setAttribute("aria-expanded","false"); try{ if(FAM_CTL) famPlace(); }catch(_){} try{lpCueUpd();}catch(_){} void p.offsetWidth; p.style.transition="opacity .2s ease"; p.style.opacity=""; clearTimeout(p._ft); p._ft=setTimeout(()=>{ p.style.transition=""; },230); };   // v1.10.046: the closed button fades back in instead of popping
@@ -7655,7 +7638,7 @@ function mbFit(){
   const mpc=Math.max(34,Math.min(44,Math.floor((H-dkb-(document.getElementById("mbox").classList.contains("dk-c")?38:123)-125-28-10)/7)));   // v1.08.038: short screens: the stretched pill keeps below the LIST button
   const k=[rs,rp,gt,fb,lp,mpc].join(","); if(k===MB_FITK) return; MB_FITK=k;
   { const pl=document.getElementById("mbPill"); if(pl) pl.style.setProperty("--mpc",mpc+"px"); }
-  ["mbTime","mbOnly","mbDraw"].forEach((id,i)=>{ const e=document.getElementById(id); e.style.top="auto"; e.style.bottom=(b0+i*lp)+"px"; });
+  ["mbTime","mbDraw"].forEach((id,i)=>{ const e=document.getElementById(id); e.style.top="auto"; e.style.bottom=(b0+i*lp)+"px"; });
 }
 window.addEventListener("resize",()=>{ try{mbFit();}catch(_){} });
 function mbSync(){
@@ -7673,7 +7656,7 @@ function mbSync(){
   const hasR=ROUTE.length>=2, inRv=!!(RV&&RV.on);
   q("mbox").classList.toggle("off", !!DRAWING); q("mbox").classList.toggle("rv", inRv);
   let l1,l2;
-  const N= hasR? READY.total : (typeof LAST_ITEMS!=="undefined"&&LAST_ITEMS? LAST_ITEMS.length : 0);
+  const N= typeof LAST_ITEMS!=="undefined"&&LAST_ITEMS? LAST_ITEMS.length : 0;   // v1.10.068: the map shows every NOTAM, so the count is all of them
   let hid=0; try{ const t=Date.now(); hid=Math.max(0,ENR.filter(e=>!e.admin&&!offMap(e.id)&&!(e.end&&e.end.getTime()<=t)).length-(LAST_ITEMS||[]).length); }catch(_){}
   const cnt='<b>'+N+'</b> NOTAMים מוצגים'+(hid? ' · <span class="mi-h"><b>'+hid+'</b> מוסתרים</span>' : "");
   if(hasR){ l1=routeSum(); l2=cnt; }   // v1.08.116: the "last route / tap DRAW" text is gone; the pill always shows the route summary
@@ -7682,11 +7665,9 @@ function mbSync(){
   { const tf=hasR? routeTF() : "", m5=q("mi5"); m5.innerHTML=tf; m5.hidden=!tf; }
   const tw=q("tlsWarn"), ins=!!(tw&&!tw.hidden);
   q("mi4").hidden=!ins; q("mi4").textContent="חיבור לא מאובטח - ייתכן שהמידע אינו מעודכן";
-  const rm=ROUTE_MODE, ro=rm!=="all";
-  q("mbOnly").classList.toggle("on",ro); q("mbOnly").setAttribute("aria-pressed",ro?"true":"false"); q("mbOnly").classList.toggle("grey",!ro); q("mbOnly").classList.remove("dis"); q("mbOnly").setAttribute("aria-disabled","false"); q("mbOnlyT").textContent= rm==="only"? "ONLY":"ALL";
   if(timeMode==="flight"&&!flightValid(FLIGHT)){ renderFlightBar(); try{render();}catch(_){} }   // v1.08.023: a custom range ends when the planned landing has passed
   const H=winH(); q("mbTimeT").textContent= timeMode==="flight"? "CUSTOM" : H===0? "ALL" : H+" HR";
-  { const pt=q("mpTimeT"); if(pt) pt.textContent=mpTimeTxt(q("mbTimeT").textContent); const po=q("mpOnly"); if(po){ po.classList.toggle("on",ro); po.classList.remove("dis"); po.setAttribute("aria-pressed",ro?"true":"false"); } }
+  { const pt=q("mpTimeT"); if(pt) pt.textContent=mpTimeTxt(q("mbTimeT").textContent);  }
   [["hz","mbF_hz"],["cvfr","mbF_cvfr"],["apt","mbF_apt"],["hel","mbF_hel"],["ins","mbF_ins"]].forEach(([k,id])=>{ const v=FAMC[k]; q(id).classList.toggle("on",v!==0); q(id).classList.remove("fd"); q(id).setAttribute("aria-pressed",v?"true":"false"); const f=document.getElementById("mpf_"+k); if(f){ f.classList.toggle("o",!v); f.classList.toggle("f",v===2); } });
   q("mbPill").classList.toggle("faded",FAM_VIEW==="faded"); q("mbPill").classList.toggle("solid",FAM_VIEW!=="faded");
   q("mbPill").classList.toggle("alloff",!(FAMC.cvfr||FAMC.apt||FAMC.hel||FAMC.ins));
@@ -7700,7 +7681,7 @@ function mbSync(){
     q("mbList").innerHTML=(isList?MB_IC_MAP:MB_IC_LIST)+'<span class="mb-t mb-t-l">'+(isList?"MAP":"LIST")+'</span>';
     q("mbList").setAttribute("aria-label",isList?"מפה":"רשימה"); }
   const R=READY, all= hasR? R.done>=R.total : R.total>0&&R.done>=R.total;   // v1.08.030: with a route and nothing on it: green REVIEWED, 0
-  q("mbRv").classList.toggle("done",all); q("mbRvT").textContent= all? "REVIEWED":"REVIEW";
+  q("mbRv").classList.toggle("done",all); q("mbRvT").textContent= all? "CHECKED":"ROUTE CHECK";
   q("mbRvN").textContent=R.total; q("mbRvN").hidden=!(R.total||hasR);   // v1.08.030: the number is every NOTAM on the route
   q("mbDraw").classList.toggle("on",hasR); q("mbTime").classList.toggle("on",timeMode==="flight"||H!==0);   /* v1.08.070: 24 / 48 / CUSTOM = blue, ALL = neutral */ q("mbTime").classList.toggle("cust",timeMode==="flight");
   q("mbDraw").classList.toggle("pulse", !hasR && !MB_TAPPED && !DRAWING);
