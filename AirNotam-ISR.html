@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.050 · built by eligrt
+     AirNotam-ISR · v1.10.051 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
 <style>#arBack{display:none}html.ar-back #arBack{display:flex}</style>
-<script>try{if(/[#&](token|error)=/.test(location.hash))document.documentElement.classList.add("ar-back");}catch(e){}</script>
+<script>try{window.__arb0=Date.now();if(/[#&](token|error)=/.test(location.hash))document.documentElement.classList.add("ar-back");}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2877,6 +2877,9 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
 @keyframes arpulse{50%{opacity:.35}}
 #spUpd.wait{opacity:.72;cursor:default;}
 #arRow{flex:none;}
+#arLg .dcard{position:relative;}
+#arLg .ar-xr{display:flex;justify-content:flex-end;padding:10px 10px 0;direction:rtl;} #arLg .ar-x{display:flex;align-items:center;gap:5px;height:30px;padding:0 12px 0 9px;border-radius:15px;border:1.5px solid #1e3a6e;background:transparent;color:#1e3a6e;font:600 12.5px var(--font-ui,system-ui,sans-serif);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+#arLg .ar-x b{font-size:17px;line-height:1;font-weight:500;}
 #arBack{position:fixed;inset:0;z-index:99999;background:#1e3a6e;color:#f3ecdc;align-items:center;justify-content:center;direction:rtl;font-family:var(--font-ui,system-ui,sans-serif);}
 #arBack .abx{width:min(300px,80vw);} #arBack .abt{font:700 30px/1.2 var(--font-ui,system-ui,sans-serif);direction:ltr;text-align:center;margin-bottom:30px;}
 #arBack .abs{display:flex;align-items:center;gap:14px;font-size:18px;padding:11px 0;}
@@ -2927,7 +2930,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.050 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.051 · by eligrt</div></div>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div class="dbd">
@@ -2944,6 +2947,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div></div>
 
   <div class="disc lnch" id="arLg"><div class="dcard">
+    <div class="ar-xr"><button type="button" class="ar-x" aria-label="סגור" onclick="arLgClose()"><b>×</b>סגור</button></div>
     <div class="dbanner"><img id="arLgImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div id="arLgBd"></div>
     <div class="dbtn"><button type="button" onclick="arLogin()">התחברות</button></div>
@@ -2979,7 +2983,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.050 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.051 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6041,7 +6045,11 @@ async function arPull0(){
 const arbEl=id=>document.getElementById(id);   // the "connecting" screen shown after coming back from autorouter
 function arbHide(){ document.documentElement.classList.remove("ar-back"); }
 function arbStep1(){ const a=arbEl("arbS1"), b=arbEl("arbS2"); if(!a||!b||b.classList.contains("done")) return; a.classList.remove("wait"); a.classList.add("done"); b.classList.remove("wait","done"); }
-function arbFinish(ok){ if(!document.documentElement.classList.contains("ar-back")) return; if(!ok){ arbHide(); return; } ["arbS1","arbS2"].forEach(i=>{ const e=arbEl(i); if(e){ e.classList.remove("wait"); e.classList.add("done"); } }); setTimeout(arbHide,800); }
+function arbFinish(ok){ if(!document.documentElement.classList.contains("ar-back")) return; if(!ok){ arbHide(); return; } const w=Math.max(0,(window.__arb0||0)+2000-Date.now()); setTimeout(()=>{ ["arbS1","arbS2"].forEach(i=>{ const e=arbEl(i); if(e){ e.classList.remove("wait"); e.classList.add("done"); } }); setTimeout(arbHide,800); },w); }   // v1.10.051: the second line never ticks before about 2 seconds, so the steps can be seen
+function arLgClose(){   // v1.10.051: the login screen can be closed; the app then runs without NOTAMs until the pilot connects (red AUTOROUTER row opens the screen again)
+  document.getElementById("arLg").classList.remove("show"); alog("autorouter: login screen closed, no NOTAMs this visit"); arUi();
+  try{ if(!document.getElementById("lnch").classList.contains("show")) lnchShow(); }catch(_){}
+}
 function arRowTap(){   // the status row at the bottom of the NOTAM popup: red = back to the login screen (or ask again when the pass is fine)
   if(AR_ST!=="bad") return;
   try{ mbPillClose(); }catch(_){}
@@ -7077,7 +7085,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.050 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.051 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7631,7 +7639,7 @@ renderFlightBar();
 if(WIDE_MQ){ applyWide(true); (WIDE_MQ.addEventListener? WIDE_MQ.addEventListener("change",()=>applyWide()) : WIDE_MQ.addListener(()=>applyWide())); }   // v1.06.005
 setView("map");
 arReturn(); arUi();
-if(document.documentElement.classList.contains("ar-back")){ if(arHasLogin()&&!arBad()){ setTimeout(arbStep1,700); setTimeout(arbHide,25000); } else arbHide(); }   // v1.10.050: the connecting screen
+if(document.documentElement.classList.contains("ar-back")){ if(arHasLogin()&&!arBad()){ setTimeout(arbStep1,900); setTimeout(arbHide,25000); } else arbHide(); }   // v1.10.050: the connecting screen
 if(arHasLogin()){ load(); }   // v1.10.049: without a saved login nothing is fetched or kept on the device
 setInterval(()=>{ if(arHasLogin()) load(false); }, 15*60*1000);
 splashRun();maybeAskFlight();
