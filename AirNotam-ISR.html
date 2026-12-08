@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.059 · built by eligrt
+     AirNotam-ISR · v1.10.060 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2200,12 +2200,12 @@ body.lv #list{padding-bottom:86px;}
 .rsw:after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:left .15s;}
 #mpOnly.on .rsw{background:#b94a3a;} #mpOnly.on .rsw:after{left:17px;}
 #mpOnly.dis{opacity:.55;}
-#stage.v-map #mbBell{top:auto !important;right:13px !important;bottom:calc(var(--dkb) + 123px + 68px);transition:bottom .32s cubic-bezier(.3,.8,.3,1),opacity .2s ease;}
-#stage.v-map #mbox.dk-c #mbBell{bottom:calc(var(--dkb) + 38px + 68px);}
+:is(#stage.v-map,#mapside) #mbBell{top:auto !important;right:13px !important;bottom:calc(var(--dkb) + 123px + 68px);transition:bottom .32s cubic-bezier(.3,.8,.3,1),opacity .2s ease;}
+:is(#stage.v-map,#mapside) #mbox.dk-c #mbBell{bottom:calc(var(--dkb) + 38px + 68px);}
 #mbox.pill-o #mbBell{opacity:0;pointer-events:none;}
 .mb-pill .mb-t{transition:background .25s,left .3s cubic-bezier(.3,.8,.3,1),bottom .3s cubic-bezier(.3,.8,.3,1);}
 .mb-pill.open .mb-t{bottom:-7.5px;}   
-#stage.v-map #mbBell{width:52px !important;height:52px !important;border-width:2.5px !important;}   
+:is(#stage.v-map,#mapside) #mbBell{width:52px !important;height:52px !important;border-width:2.5px !important;}   
 
 #fdlg{border-color:#b94a3a !important;background:rgba(247,225,220,.80) !important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
 #fdlg .pp-arr::before{background:#b94a3a;} #fdlg .pp-arr::after{background:rgba(247,225,220,.80);}
@@ -2715,11 +2715,12 @@ html.full #app #mbox>#mbGear svg{width:24px !important;height:24px !important;st
 #fpIn .rw .nm{font-size:17px !important;}
 #fpIn .st{font-size:17px !important;}
 #mbox #mbPill{bottom:calc(var(--dkb) + var(--ri-h,0px) + 14px) !important;transition:bottom .32s cubic-bezier(.3,.8,.3,1),transform .4s cubic-bezier(.22,1,.36,1),opacity .24s ease,border-radius .32s ease,background .25s;}   /* v1.10.046: no "important" on the transition, so the open and close motion set by the script works (it was ignored before: the popup popped) */
-#stage.v-map #mbox #mbBell{bottom:calc(var(--dkb) + var(--ri-h,0px) + 14px + 68px) !important;}
+:is(#stage.v-map,#mapside) #mbox #mbBell{bottom:calc(var(--dkb) + var(--ri-h,0px) + 14px + 68px) !important;}
 .mbox:not(.rv) .mb-leg,.mbox.dk-c:not(.rv) .mb-leg{bottom:calc(var(--dkb) + var(--ri-h,0px) + 22px) !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;}
 #mbox #mbPill.open{z-index:9 !important;}
 body>.zoom-lbl{display:none !important;}
 
+#mkZ.wz{color:#1c3d6e;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;}
 #mkZ{position:fixed;z-index:1200;transform:translate(-50%,-50%);font:italic 700 11.5px/1 var(--font-mono);color:#f4ecdc;letter-spacing:.04em;pointer-events:none;direction:ltr;white-space:nowrap;}
 #meta{padding-left:52px !important;}
 
@@ -2944,7 +2945,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.059 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.060 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -2998,7 +2999,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.059 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.060 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6898,7 +6899,7 @@ function gisAlt(p){ if((p.lo===""||p.lo==null)&&(p.hi===""||p.hi==null)) return 
   const f=v=>{const n=Number(v);return Number.isFinite(n)&&String(v).trim()!==""?n.toLocaleString("en-US"):String(v);};
   return `${f(p.lo)} - ${f(p.hi)}`; }
 function gisItem(p,c,alt){
-  if(c===GIS_COL.bubbles||c===GIS_COL.trg) return `<div class="pu-g pu-bub"><i style="background:${c}"></i><b>${esc(p.n||p.c)}</b>${p.c&&p.c!==p.n?`<span dir="ltr">${esc(p.c)}</span>`:""}</div>`;
+  if(c===GIS_COL.bubbles||c===GIS_COL.trg) return `<div class="pu-g pu-bub"><i style="background:${c}"></i><b${c===GIS_COL.trg?' dir="ltr"':""}>${esc(p.n||p.c)}</b>${p.c&&p.c!==p.n?`<span dir="ltr">${esc(p.c)}</span>`:""}</div>`;
   let s=`<div class="pu-g"><div class="g-h"><i style="background:${c}"></i>${esc(p.n||p.c)}</div>`;
   if(p.c&&p.c!==p.n) s+=`<div class="g-c">${esc(p.c)}</div>`;
   if(p.t) s+=`<div class="g-t">${esc(p.t)}</div>`;
@@ -7137,7 +7138,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.059 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.060 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8838,7 +8839,7 @@ function demoTick(){
       if(ac){ ac.style.setProperty("top",top0+"px","important"); if(AL&&AL.k) col=top0+ac.offsetHeight+14; }
       mb.style.setProperty("--col-top",col+"px"); }
     if(O.classList.contains("show")) opPlace();
-    { const m=$("meta"); if(m&&m.offsetHeight){ const r=m.getBoundingClientRect(); zl.style.display="block"; { const lc=$("mkL"), lr=lc&&lc.offsetWidth? lc.getBoundingClientRect() : null; zl.style.left=Math.round(lr? lr.left+lr.width/2 : r.left+34)+"px"; } zl.style.top=Math.round(r.top+r.height/2)+"px"; } else zl.style.display="none"; }
+    { const m=$("meta"); if(m&&m.offsetHeight){ const r=m.getBoundingClientRect(); zl.style.display="block"; { const lc=$("mkL"), lr=lc&&lc.offsetWidth? lc.getBoundingClientRect() : null; zl.style.left=Math.round(lr? lr.left+lr.width/2 : r.left+34)+"px"; } let zy=r.top+r.height/2; const ly=$("mkLyr"); const wz=!!(WIDE&&ly&&ly.offsetWidth); if(wz) zy=ly.getBoundingClientRect().top-11; zl.classList.toggle("wz",wz); zl.style.top=Math.round(zy)+"px"; } else zl.style.display="none"; }   // v1.10.060: on a wide screen the zoom number sits above the LAYERS button, never behind it
   }
   window.mkOpShow=opShow;
   setInterval(tick,250); tick();
