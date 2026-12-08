@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.058 · built by eligrt
+     AirNotam-ISR · v1.10.059 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2677,10 +2677,10 @@ html.pm-pill #mbox #fpWrap.op,html.pm-thr #mbox #fpWrap.op{right:100px !importan
 .mkc>*{pointer-events:auto;}
 #mkL{left:10px;top:var(--col-top,12px);} #mkR{right:10px;top:var(--col-top,12px);}
 #mkB{left:10px;top:auto !important;bottom:calc(var(--dkb) + var(--ri-h,0px) + 17px);flex-direction:column;transition:bottom .32s cubic-bezier(.3,.8,.3,1);}
-#app #mbox .mkc .mk-b,#app #mbox .mkc #mbFull,html.full #app #mbox .mkc #mbFull{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;margin:0 !important;transform:none !important;translate:none !important;width:52px !important;height:52px !important;flex:none;}
-#app #mbox .mkc #mbFull{border-radius:50% !important;border:2.5px solid #1c3d6e !important;background:#fbf6e8 !important;color:#1c3d6e !important;box-shadow:0 1px 4px rgba(14,35,72,.25) !important;}
-#app #mbox .mkc #mbFull svg{width:22px !important;height:22px !important;transform:translateY(-3px);}
-#app #mbox .mkc #mbFull .mb-t{left:50% !important;bottom:-7px !important;transform:translateX(-50%);}
+:is(#app,#mapside) #mbox .mkc .mk-b,:is(#app,#mapside) #mbox .mkc #mbFull,html.full :is(#app,#mapside) #mbox .mkc #mbFull{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;margin:0 !important;transform:none !important;translate:none !important;width:52px !important;height:52px !important;flex:none;}
+:is(#app,#mapside) #mbox .mkc #mbFull{border-radius:50% !important;border:2.5px solid #1c3d6e !important;background:#fbf6e8 !important;color:#1c3d6e !important;box-shadow:0 1px 4px rgba(14,35,72,.25) !important;}
+:is(#app,#mapside) #mbox .mkc #mbFull svg{width:22px !important;height:22px !important;transform:translateY(-3px);}
+:is(#app,#mapside) #mbox .mkc #mbFull .mb-t{left:50% !important;bottom:-7px !important;transform:translateX(-50%);}
 
 .mk-b.ch svg{width:24px;height:24px;}
 .mk-b.ch.emp{opacity:.55;}
@@ -2743,8 +2743,8 @@ body>.zoom-lbl{display:none !important;}
 html.full #app #mbox .gps-chip.gps-f{top:calc(env(safe-area-inset-top,0px) + 6px) !important;left:calc(50% + 24px) !important;transform:translateX(-50%) !important;width:68px !important;min-width:68px !important;max-width:68px !important;height:28px !important;font-size:12.5px !important;line-height:25px !important;border-radius:14px !important;}
 
 
-#app #mbox .mkc .mk-b.ch.on,#app #mbox .mkc #mkLyr.on{background:#dfe8f6 !important;color:#1c3d6e !important;}
-#app #mbox .mkc .mk-b.ch .mk-l,#app #mbox .mkc #mkLyr .mk-l{background:#1c3d6e !important;color:#fff !important;}
+:is(#app,#mapside) #mbox .mkc .mk-b.ch.on,:is(#app,#mapside) #mbox .mkc #mkLyr.on{background:#dfe8f6 !important;color:#1c3d6e !important;}
+:is(#app,#mapside) #mbox .mkc .mk-b.ch .mk-l,:is(#app,#mapside) #mbox .mkc #mkLyr .mk-l{background:#1c3d6e !important;color:#fff !important;}
 
 
 #mkOp .tr{position:absolute;left:50%;top:38px;bottom:38px;width:8px;margin-left:-4px;border-radius:4px;background:#d8cba8;}
@@ -2780,7 +2780,7 @@ html .disc.lnch .dbtn{padding:10px 16px 14px !important;}
 
 .mkgrp .mkg-mini svg{width:30px;height:30px;}
 .mkgrp .mkg-mini svg:not(.fl){fill:none;stroke:#1c3d6e;stroke-width:1.7;stroke-linejoin:round;}
-#app #mbox .mkc .mk-b.ch svg{width:33px;height:33px;}
+:is(#app,#mapside) #mbox .mkc .mk-b.ch svg{width:33px;height:33px;}
 #mkL{align-items:flex-start !important;} #mkR{align-items:flex-end !important;}
 #mkOp{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:#fbf6e8 !important;}
 .mk-b.soon{opacity:.45;box-shadow:none;} .mk-b.soon svg{stroke:#6b7485;}
@@ -2795,7 +2795,7 @@ html .disc.lnch .dbtn{padding:10px 16px 14px !important;}
 .mkgrp.col .mkg-mini{opacity:1;pointer-events:auto;transition:max-height .32s cubic-bezier(.3,.8,.3,1),opacity .24s ease .08s;}
 .mkgrp .mkg-mini::before{inset:0 !important;}
 
-#app #mbox .mkc #mkPat svg{width:34px;height:34px;}
+:is(#app,#mapside) #mbox .mkc #mkPat svg{width:34px;height:34px;}
 
 
 
@@ -2944,7 +2944,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.058 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.059 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -2998,7 +2998,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.058 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.059 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7137,7 +7137,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.058 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.059 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
