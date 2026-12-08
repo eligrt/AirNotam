@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.056 · built by eligrt
+     AirNotam-ISR · v1.10.057 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2942,7 +2942,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.056 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.057 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -2964,7 +2964,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="dbanner"><img id="arLgImg" alt=""><div class="dname">AirNotam-ISR</div></div>
     <div class="dbody"><div id="arLgBd"></div>
     <div class="dbtn"><button type="button" onclick="arLogin()">התחברות</button></div>
-    <div class="ar-sign" id="arLgSign"><a href="https://www.autorouter.aero/" target="_blank" rel="noopener">אין לכם חשבון? פתיחת חשבון</a></div></div>
+    </div>
   </div></div>
 
   <div class="amodal" id="amodal" onclick="if(event.target===this)amodalClose(false)"><div class="am-card" role="alertdialog" aria-labelledby="amTtl" aria-describedby="amTxt">
@@ -2976,8 +2976,8 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   <div class="setp" id="setp" role="dialog" aria-labelledby="setTtl">
     <button type="button" class="sp-grip" id="spGrip" aria-label="סגור"><i></i><em class="cg-x"><b>×</b>סגור</em></button>
     <div class="sp-body"><div class="sp-ttl" id="setTtl">הגדרות</div>
-      <div class="sp-grp g1">נתונים</div>
-      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">autorouter נשאל לאחרונה: <span class="rtime" id="refreshTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b id="arRowT">autorouter: מחובר</b><small>מקור ה-NOTAMים</small></span><button type="button" class="ar-out" id="arRowB" onclick="arRowAct()">התנתקות</button></div><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div class="src-cap">מפות</div><div id="srcBox" class="src-card"></div><div class="src-cap">תרשימי הקפה (Pattern)</div><div class="src-card" id="srcPatCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div>
+      <div class="sp-grp g1">NOTAM</div>
+      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">autorouter נשאל לאחרונה: <span class="rtime" id="refreshTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b id="arRowT">autorouter: מחובר</b><small>ה-NOTAMים המוצגים ב-AirNotam מגיעים משירות autorouter</small></span><button type="button" class="ar-out" id="arRowB" onclick="arRowAct()">התנתקות</button></div><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div class="src-cap">מפות</div><div id="srcBox" class="src-card"></div><div class="src-cap">תרשימי הקפה (Pattern)</div><div class="src-card" id="srcPatCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div>
       <div class="sp-grp">המטוס שלי</div>
       <div class="sp-two">
       <div class="sp-row sp-irow sp-static" id="rteSpdBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sp-tx"><b>מהירות שיוט</b><small id="spdSm" data-ok="לחישוב זמן הטיסה">לחישוב זמן הטיסה</small></span><div class="sp-num"><input type="text" inputmode="decimal" id="spdIn" aria-label="מהירות שיוט" placeholder="--"><div class="sl" id="uSpd" role="switch" aria-checked="false" tabindex="0" aria-label="יחידת מהירות: קשר או מייל לשעה"><em class="e0">KT</em><i></i><em class="e1">MPH</em></div></div></div>
@@ -2996,7 +2996,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.056 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.057 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4840,7 +4840,7 @@ function splashEnd(){
   if(SPL_DONE) return; SPL_DONE=true; SPL_TM.forEach(t=>{clearTimeout(t);clearInterval(t);});
   const sp=document.getElementById("spl"); sp.classList.add("out");
   setTimeout(()=>{ sp.classList.remove("show"); },260);
-  if(arHasLogin()) lnchShow(); else arShowLogin();   // v1.10.048: no saved login = the login screen first; the launch card follows after login
+  if(arHasLogin()||!arFirst()) lnchShow(); else arShowLogin();   // v1.10.057: the autorouter card shows on the very first launch only; after that the app just starts and the pilot connects from settings
   // v1.07.043: the one card on EVERY launch (families + disclaimer); a pilot with a saved route gets the "same route?" card after it
 }
 let LNCH_POLL=null;
@@ -4907,16 +4907,14 @@ function arReturn(){   // the helper sends the pilot back with #token=...&expire
     arSetBad(); try{ alog("autorouter: login not accepted ("+(err||(tok?"state mismatch":"no pass"))+")"); }catch(_){}
   }
 }
-function arShowLogin(){
-  const bad=arBad();
-  document.getElementById("arLgBd").innerHTML= bad
-    ? '<div class="dhd">צריך להתחבר שוב</div><div class="dbd"><span class="lead">ההתחברות לא הושלמה או שפג תוקפה.</span></div>'
-    : '<div class="dbd"><span class="lead">ה-NOTAMים המוצגים ב-AirNotam מגיעים משירות autorouter.</span></div>';
-  document.getElementById("arLgSign").style.display= bad? "none" : "";
+function arFirst(){ try{ return localStorage.getItem("airnotam_ar_intro")!=="1"; }catch(_){ return false; } }
+function arShowLogin(){   // v1.10.057: first launch only - a short explanation and one button that goes to autorouter's own page
+  try{ localStorage.setItem("airnotam_ar_intro","1"); }catch(_){}
+  document.getElementById("arLgBd").innerHTML='<div class="dbd"><span class="lead">ה-NOTAMים המוצגים ב-AirNotam מגיעים משירות autorouter.</span></div>';
   try{ document.getElementById("arLgImg").src=document.getElementById("dBanner").querySelector("img").src; }catch(_){}
   try{ clearInterval(LNCH_POLL); document.getElementById("lnch").classList.remove("show"); }catch(_){}
   document.getElementById("arLg").classList.add("show");
-  arUi(); alog("autorouter: login screen "+(bad?"2 (login problem)":"1 (first launch)"));
+  arUi(); alog("autorouter: first-launch card shown");
 }
 function arUi(){
   const on=arHasLogin(), r=document.getElementById("arRow"), m=document.getElementById("mpAr"), t=document.getElementById("mpArT");
@@ -4925,7 +4923,7 @@ function arUi(){
   if(m){ m.className="mp-fr "+st; m.setAttribute("aria-label","autorouter "+(st==="ok"?"connected":st==="chk"?"checking":"not connected")); }
   if(t) t.textContent= st==="ok"? "connected" : st==="chk"? "checking..." : on? "no answer" : "not connected";
 }
-function arExpired(){ AR_ST="bad"; arSetBad(); alog("autorouter: pass expired (403)"); arUi(); arShowLogin(); }
+function arExpired(){ AR_ST="bad"; arSetBad(); alog("autorouter: pass expired (403)"); arUi(); }   // v1.10.057: no card; the red row and settings lead to the connection
 // ═══ v1.10.049: autorouter is now the NOTAM source. Its rows become the app's records, the old shape code (v1.00.032) draws them ═══
 const NG_FILES={};   // a virtual folder for the shape code: path -> text of the map files, filled once by arGisLoad()
 const NG=(function(){
@@ -6068,7 +6066,7 @@ async function arPull0(hook){   // hook(step,state) is only used by the admin ch
 const arbEl=id=>document.getElementById(id);   // the "connecting" screen shown after coming back from autorouter
 function arbHide(){ document.documentElement.classList.remove("ar-back"); if(window.__arbk){ window.__arbk=false; arAfterBack(); } }
 function arAfterBack(){   // v1.10.054: the connecting card is gone; the disclaimer (or the login screen when something went wrong) follows, no second logo screen
-  try{ if(document.getElementById("arLg").classList.contains("show")) return; if(arHasLogin()) lnchShow(); else arShowLogin(); }catch(_){}
+  try{ if(document.getElementById("arLg").classList.contains("show")) return; lnchShow(); }catch(_){}   // v1.10.057: no card after the first launch
 }
 function arbImg(){ try{ document.getElementById("arBkImg").src=document.getElementById("dBanner").querySelector("img").src; }catch(_){} }
 function arbStep1(){ const a=arbEl("arbS1"), b=arbEl("arbS2"); if(!a||!b||b.classList.contains("done")) return; a.classList.remove("wait"); a.classList.add("done"); b.classList.remove("wait","done"); }
@@ -6077,14 +6075,14 @@ function arLgClose(){   // v1.10.052: the login screen can be closed; the app th
   document.getElementById("arLg").classList.remove("show"); alog("autorouter: login screen closed, no NOTAMs this visit"); arUi();
   try{ if(!document.getElementById("lnch").classList.contains("show")) lnchShow(); }catch(_){}
 }
-function arRowTap(){   // the status row at the bottom of the NOTAM popup: it blinks when tapped; red = back to the login screen (or ask again when the pass is fine); otherwise settings opens and the autorouter line glows
+function arGlow(){ const r=document.getElementById("arRow"); if(r){ r.classList.remove("glow"); void r.offsetWidth; r.classList.add("glow"); setTimeout(()=>r.classList.remove("glow"),2400); } }
+function arRowTap(){   // the status row at the bottom of the NOTAM popup: it blinks when tapped, then settings opens and the autorouter line glows (v1.10.057: also when not connected)
   const m=document.getElementById("mpAr"); if(m){ m.classList.remove("tap"); void m.offsetWidth; m.classList.add("tap"); setTimeout(()=>m.classList.remove("tap"),500); }
-  if(AR_ST==="bad"){ try{ mbPillClose(); }catch(_){} if(!arHasLogin()) arShowLogin(); else arPull(); return; }
-  setTimeout(()=>{ try{ mbPillClose(); }catch(_){} openSettings();
-    setTimeout(()=>{ const r=document.getElementById("arRow"); if(r){ r.classList.remove("glow"); void r.offsetWidth; r.classList.add("glow"); setTimeout(()=>r.classList.remove("glow"),2400); } },380); },300);
+  if(AR_ST==="bad"&&arHasLogin()) arPull();
+  setTimeout(()=>{ try{ mbPillClose(); }catch(_){} openSettings(); setTimeout(arGlow,380); },300);
 }
 
-function arRowAct(){ if(arHasLogin()){ arLogoutAsk(); } else { try{ closeSettings(); }catch(_){} setTimeout(arShowLogin,250); } }
+function arRowAct(){ if(arHasLogin()){ arLogoutAsk(); } else { alog("autorouter: connect from settings, straight to autorouter"); arLogin(); } }   // v1.10.057: no card in between
 async function arLogoutAsk(){
   if(!(await appConfirm({title:"להתנתק?",text:"",ok:"התנתקות",no:"ביטול"}))) return;
   arLogout();
@@ -7032,7 +7030,7 @@ function alog(t){
   if(ALOG.length>ALOG_MAX) ALOG=ALOG.slice(-ALOG_MAX);
   try{localStorage.setItem(ALOG_KEY,JSON.stringify(ALOG));}catch(e){}
 }
-function admOpen(){
+function admOpen(){ admNoAr();
   const a=document.getElementById("adm"); if(!a) return;
   try{ closeCurtains(); }catch(_){}
   const w=document.getElementById("admWrap"), host=document.getElementById("app"); if(host&&w.parentNode!==host) host.appendChild(w);
@@ -7056,6 +7054,7 @@ function admSteps(chk){   // v1.10.055: the data path as a chain: autorouter con
   return st;
 }
 function admAdvRender(chk){
+  if(admNoAr()) return;
   const el=document.getElementById("admDyn"); if(!el||!SNAP) return;
   const st=admSteps(chk), rank={g:0,n:0,a:1,r:2}, worst=st.reduce((w,x)=>rank[x[2][0]]>rank[w]?x[2][0]:w,"g");
   const fl=admFlagged(), n=fl.length;
@@ -7074,7 +7073,13 @@ function admAdvRender(chk){
    +bx("NEEDS A LOOK",n?"a":"g",n?String(n):"none",n?rows+(n>3?`<button type="button" class="adm-all" onclick="ADM_ALL=!ADM_ALL;admAdvRender()">${ADM_ALL?"Show fewer &#9652;":"Show all "+n+" &#9662;"}</button>`:"")+`<div class="adm-tip">Tap a row to read the reason.</div>`:`<div class="adm-tip">Nothing to look at.</div>`)
    +bx("COUNTS","",``,kv("NOTAMs read from autorouter",SNAP.count!=null?SNAP.count:ALL.length)+kv("On the map",act.filter(e=>e.geo).length)+kv("No location",act.filter(e=>!e.geo).length)+kv("Hidden (administrative)",ALL.filter(x=>x.administrative).length)+kv("Cancelled, last 72 hours",CANC.length));
 }
-function admAdvToggle(){ const a=document.getElementById("admAdv"), o=!a.classList.contains("open"); a.classList.toggle("open",o); a.querySelector(".adm-ah").setAttribute("aria-expanded",o); document.getElementById("admChev").innerHTML=o?"&#9652;":"&#9662;"; if(o) alog("admin: advanced opened"); }
+function admNoAr(){   // v1.10.057: without an autorouter login there is no NOTAM data to look at: the row says so and cannot open
+  const a=document.getElementById("admAdv"); if(!a) return false; const no=!arHasLogin(); a.classList.toggle("noar",no);
+  const t=document.getElementById("admTtl"), h=document.getElementById("admHint"), ind=document.getElementById("admInd"), ch=document.getElementById("admChev");
+  if(t) t.textContent= no? "NOTAM DATA" : "ADVANCED"; if(no){ if(h) h.textContent="Not connected to autorouter"; if(ind) ind.style.display="none"; if(ch) ch.style.display="none"; a.classList.remove("open"); } else { if(ind) ind.style.display=""; if(ch) ch.style.display=""; }
+  return no;
+}
+function admAdvToggle(){ if(admNoAr()){ admClose(); setTimeout(()=>{ openSettings(); setTimeout(arGlow,380); },300); return; } const a=document.getElementById("admAdv"), o=!a.classList.contains("open"); a.classList.toggle("open",o); a.querySelector(".adm-ah").setAttribute("aria-expanded",o); document.getElementById("admChev").innerHTML=o?"&#9652;":"&#9662;"; if(o) alog("admin: advanced opened"); }
 async function admRefresh(){   // v1.10.055: runs the whole chain one step at a time, a spinner on the step that works, green when done, red where it breaks
   if(ADM_RF==="busy") return; ADM_RF="busy"; ADM_FL=[null,null,null,null]; admAdvRender();
   try{ if(AR_P) await AR_P; }catch(_){}
@@ -7117,7 +7122,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.056 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.057 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8661,7 +8666,7 @@ function demoTick(){
     <div class="adm-row"><span><b>מסנן צורות במפה</b><small>מופיע במפה בצד ימין למטה כשהוא פעיל</small></span><label class="adm-sw"><input type="checkbox" id="famSetA"><i></i></label></div>
     <div class="adm-row"><span><b>העתק יומן אירועים</b><small>200 האירועים האחרונים, להדבקה כשיש תקלה</small></span><button type="button" class="adm-btn" id="admCopy" onclick="admCopy()">העתק</button></div>
     <div class="adm-adv" id="admAdv">
-      <button type="button" class="adm-ah" onclick="admAdvToggle()" aria-expanded="false"><div><div class="adm-at"><span class="adm-ind" id="admInd"></span>ADVANCED</div><span class="adm-hint" id="admHint">&nbsp;</span></div><span class="adm-chev" id="admChev">&#9662;</span></button>
+      <button type="button" class="adm-ah" onclick="admAdvToggle()" aria-expanded="false"><div><div class="adm-at"><span class="adm-ind" id="admInd"></span><span id="admTtl">ADVANCED</span></div><span class="adm-hint" id="admHint">&nbsp;</span></div><span class="adm-chev" id="admChev">&#9662;</span></button>
       <div class="adm-ab" id="admAb">
       <div id="admDyn"></div>
       </div>
