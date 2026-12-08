@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.065 · built by eligrt
+     AirNotam-ISR · v1.10.066 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2706,7 +2706,7 @@ html.full #app #mbox>#mbGear svg{width:24px !important;height:24px !important;st
 .mb-pill.open .mp-fb{border-radius:0 !important;}
 #mbox .mk-nrow .mk-b{position:relative !important;left:auto !important;top:auto !important;flex:none;}
 
-#app #mbox #fpWrap,#app #mbox #fpWrap.op{top:auto !important;bottom:var(--dkb) !important;left:10px !important;right:10px !important;translate:none !important;z-index:8;}
+:is(#app,#mapside) #mbox #fpWrap,:is(#app,#mapside) #mbox #fpWrap.op{top:auto !important;bottom:var(--dkb) !important;left:10px !important;right:10px !important;translate:none !important;z-index:8;}
 #fpIn{-webkit-mask-position:0 0,50% 0 !important;mask-position:0 0,50% 0 !important;}
 #fpOpen{display:flex;flex-direction:column-reverse;transform-origin:50% 100% !important;}
 #fpWrap:not(.op) #fpOpen{transform:scale(.72) translateY(24px) !important;}
@@ -2726,6 +2726,7 @@ body>.zoom-lbl{display:none !important;}
 .mk-b.ldg::after,.mkgrp .mkg-mini.ldg::after{content:"";position:absolute;pointer-events:none;border-radius:50%;background:conic-gradient(#e0a100 calc(var(--p,0)*1%),rgba(28,61,110,.16) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));z-index:1;}   /* v1.10.065: gold ring on a pale track, under the label */
 .mk-b.ldg::after{inset:-3px;}
 .mk-b.ldg .mk-l{z-index:3;}
+.mk-b.ldg .mk-pl{display:none !important;}   /* v1.10.066: while loading the + badge steps aside and the label shows the percent */
 .mkgrp .mkg-mini.ldg::after{left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;}
 .mkgrp .mkg-mini.ldg svg{opacity:.55;}
 .src-row small.ldt{color:#1c3d6e;font-weight:700;}
@@ -2955,7 +2956,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.065 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.066 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3009,7 +3010,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.065 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.066 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6418,7 +6419,7 @@ async function lsaImport(file,k){
 const CHP={k:null,p:0};   // v1.10.061: which chart file is loading right now, and how far it is (0-100)
 function chProg(k,p){
   CHP.k=(p==null)?null:k; CHP.p=Math.max(0,Math.min(100,Math.round(p||0)));
-  ["lsa","cvfr","hel","pat"].forEach(c=>{ const b=document.getElementById(c==="pat"?"mkPat":"mkCh_"+c); if(!b) return; const ld=(c===CHP.k); b.classList.toggle("ldg",ld); b.style.setProperty("--p",ld?CHP.p:0); });
+  ["lsa","cvfr","hel","pat"].forEach(c=>{ const b=document.getElementById(c==="pat"?"mkPat":"mkCh_"+c); if(!b) return; const ld=(c===CHP.k); b.classList.toggle("ldg",ld); b.style.setProperty("--p",ld?CHP.p:0); const l=b.querySelector(".mk-l"); if(l){ if(ld){ if(l.dataset.nm==null) l.dataset.nm=l.textContent; l.textContent=CHP.p+"%"; } else if(l.dataset.nm!=null){ l.textContent=l.dataset.nm; delete l.dataset.nm; } } });
   const gm=document.querySelector("#mkG .mkg-mini"); if(gm){ const ld=!!CHP.k&&CHP.k!=="pat"; gm.classList.toggle("ldg",ld); gm.style.setProperty("--p",ld?CHP.p:0); }
   ["lsa","cvfr","hel","pat"].forEach(c=>{ const r=document.getElementById(c==="pat"?"srcPat":"srcR_"+c); if(!r) return; const sm=r.querySelector("small"); if(!sm) return;
     if(c===CHP.k){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
@@ -7161,7 +7162,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.065 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.066 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
