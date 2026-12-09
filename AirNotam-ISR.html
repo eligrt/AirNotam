@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.082 · built by eligrt
+     AirNotam-ISR · v1.10.083 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2980,7 +2980,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.082 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.083 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3034,7 +3034,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.082 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.083 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7234,7 +7234,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.082 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.083 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7386,9 +7386,12 @@ function rvVis(){
 function rvFit(){   // the NOTAM card has a fixed height, so the buttons never move; shorter on a short screen so the map stays visible
   const st=document.getElementById("stage"), H=st&&st.clientHeight||600;
   const tt=RV.news?22:0;   // v1.08.045: the news panel has a title line, the card gives that much
-  RV.th=Math.max(190-tt,Math.min(228,Math.round(H*.5-90))-tt);   // v1.08.101: about 7 lines of text (80% of the NOTAMים need no scroll), shorter only on a short screen
+  RV.th=Math.max(190-tt,Math.min(228,Math.round(H*.5-90))-tt);
+  if(WIDE){ const AH=(document.getElementById("app")||{}).clientHeight||H; RV.th=Math.max(228,Math.min(620,Math.round(AH*.7-94)))-tt; }   // v1.10.083: on a wide screen the list behind the review is dimmed, so the panel takes about 70% of the height; set once from the screen size, it never changes while the review goes on
+  // v1.08.101: about 7 lines of text (80% of the NOTAMים need no scroll), shorter only on a short screen
   document.getElementById("rvc").style.setProperty("--rvch",RV.th+"px");
 }
+window.addEventListener("resize",()=>{ if(RV.on&&WIDE){ try{ rvFit(); }catch(_){} } });   // v1.10.083: the review panel size follows a turn of the screen, and is fixed in between
 function rvUi(){
   if(!RV.on) return;
   rvVis();
