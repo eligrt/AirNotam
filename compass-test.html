@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compass test</title>
+<style>body{margin:0;font-family:-apple-system,Helvetica,Arial,sans-serif;background:#f4ecdc;color:#10264d;text-align:center;padding:18px}
+h1{font-size:26px;margin:6px 0}p{font-size:19px;margin:8px 0}
+button{font-size:22px;padding:12px 24px;border-radius:14px;border:2px solid #10264d;background:#fff;color:#10264d;margin:4px}
+.big{font-size:56px;font-weight:700;margin:6px 0}.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.box{background:#fff;border:2px solid #d4b878;border-radius:14px;padding:10px 18px;min-width:180px}
+.l{font-size:16px;color:#6b5a2a}textarea{width:92%;height:170px;font:15px monospace;margin-top:10px}</style></head><body>
+<h1>Compass test</h1>
+<p>1. Tap Start. 2. Point the TOP of the screen to real north. 3. Tap Save reading. Do it in portrait, then both landscape positions. 4. Tap Copy log and paste it to Claude.</p>
+<p><button id="go">Start</button><button id="sv">Save reading</button><button id="cp">Copy log</button><button id="cl">Clear</button></p>
+<div class="row">
+<div class="box"><div class="l">Raw reading</div><div class="big" id="raw">-</div></div>
+<div class="box"><div class="l">Screen turn</div><div class="big" id="wo">-</div></div>
+<div class="box"><div class="l">Result shown</div><div class="big" id="res">-</div></div>
+</div>
+<p id="pos" style="font-size:22px"></p>
+<textarea id="log" readonly placeholder="Saved readings appear here"></textarea>
+<p class="l">Test file only. Not part of AirNotam. v0.02</p>
+<script>
+const n=a=>((a%360)+360)%360,$=i=>document.getElementById(i);
+const wo=()=>(typeof window.orientation==="number")?window.orientation:null;
+const sa=()=>(screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:null;
+function pos(){const w=wo();return w===0?"Portrait":w===90?"Landscape, home button on the RIGHT":w===-90?"Landscape, home button on the LEFT":w===180?"Portrait upside down":"unknown"}
+let cur={raw:null,acc:null,al:null,ab:null};
+function h(e){let r=null;if(typeof e.webkitCompassHeading==="number"){r=e.webkitCompassHeading;cur.acc=e.webkitCompassAccuracy;}else if(e.absolute&&e.alpha!=null)r=360-e.alpha;if(r==null)return;
+ cur.raw=r;cur.al=e.alpha;cur.ab=e.absolute;const w=wo()||0;
+ $("raw").textContent=Math.round(r)+"°";$("wo").textContent=(wo()===null?"?":wo())+"°";$("res").textContent=Math.round(n(r+w))+"°";$("pos").textContent=pos();}
+$("go").onclick=async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=="granted"){alert("Permission was not given");return;}}}catch(e){}
+ addEventListener("deviceorientation",h,true);addEventListener("deviceorientationabsolute",h,true);$("go").style.display="none";};
+$("sv").onclick=()=>{if(cur.raw==null){alert("Tap Start first");return;}
+ const l=[pos(),"raw="+Math.round(cur.raw),"windowOrientation="+wo(),"screenAngle="+sa(),"accuracy="+cur.acc,"alpha="+(cur.al==null?"-":Math.round(cur.al)),"absolute="+cur.ab,"shown="+Math.round(n(cur.raw+(wo()||0))),"inner="+innerWidth+"x"+innerHeight].join(" | ");
+ $("log").value+=(($("log").value?"\n":"")+l);};
+$("cp").onclick=async()=>{const t=$("log").value;if(!t){alert("Nothing saved yet");return;}try{await navigator.clipboard.writeText(t);$("cp").textContent="Copied";}catch(e){$("log").removeAttribute("readonly");$("log").select();$("cp").textContent="Select and copy";}setTimeout(()=>$("cp").textContent="Copy log",2000);};
+$("cl").onclick=()=>{$("log").value="";};
+</script></body></html>
