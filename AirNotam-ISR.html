@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.083 · built by eligrt
+     AirNotam-ISR · v1.10.084 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2163,7 +2163,8 @@ html.full #mbFull{top:calc(282px + env(safe-area-inset-top,0px)) !important;}
 .lp-cue .scroll-btn{pointer-events:auto;bottom:8px;}
 .lp-cue.hide .scroll-btn{pointer-events:none;}
 body.lv #list{padding-bottom:86px;}
-.rvc{padding-bottom:calc(12px + max(0px,calc(env(safe-area-inset-bottom,0px) - 6px))) !important;}   
+.rvc{padding-bottom:calc(12px + max(0px,calc(env(safe-area-inset-bottom,0px) - 6px))) !important;}
+body.wide .rvc{padding-bottom:calc(36px + max(0px,calc(env(safe-area-inset-bottom,0px) - 6px))) !important;}   /* v1.10.084: PC and tablet: the buttons and the date line above them sit clearly above the screen edge */   
 .setp{padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 8px));}
 
 .lcur{width:min(304px,calc(100% - 86px)) !important;border:2.5px solid #1c3d6e !important;border-radius:22px !important;background:var(--glass) !important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);padding:16px 14px 20px !important;}
@@ -2980,7 +2981,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.083 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.084 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3034,7 +3035,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.083 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.084 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7234,7 +7235,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.083 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.084 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7387,7 +7388,7 @@ function rvFit(){   // the NOTAM card has a fixed height, so the buttons never m
   const st=document.getElementById("stage"), H=st&&st.clientHeight||600;
   const tt=RV.news?22:0;   // v1.08.045: the news panel has a title line, the card gives that much
   RV.th=Math.max(190-tt,Math.min(228,Math.round(H*.5-90))-tt);
-  if(WIDE){ const AH=(document.getElementById("app")||{}).clientHeight||H; RV.th=Math.max(228,Math.min(620,Math.round(AH*.7-94)))-tt; }   // v1.10.083: on a wide screen the list behind the review is dimmed, so the panel takes about 70% of the height; set once from the screen size, it never changes while the review goes on
+  if(WIDE){ const AH=(document.getElementById("app")||{}).clientHeight||H; RV.th=Math.max(228,Math.min(600,Math.round(AH*.66-94-24)))-tt; }   // v1.10.084: about 66% of the height, and 24 px of free space under the buttons (v1.10.083: 70%, buttons almost at the edge); set once from the screen size, it never changes while the review goes on
   // v1.08.101: about 7 lines of text (80% of the NOTAMים need no scroll), shorter only on a short screen
   document.getElementById("rvc").style.setProperty("--rvch",RV.th+"px");
 }
