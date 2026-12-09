@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.077 · built by eligrt
+     AirNotam-ISR · v1.10.078 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1035,6 +1035,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 
 #mapside{display:none;}
 body.wide #app{max-width:430px;margin:0 0 0 auto;border-left:1px solid var(--paper-edge);}
+@media (min-width:431px) and (max-width:999.98px){ body:not(.wide) #app{max-width:none;} }   /* v1.10.078: a tablet in portrait uses the whole width, no cream margins */
 body.wide #mapside{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;right:430px;overflow:hidden;background:#aad3df;}
 body.wide .vtoggle{display:none;}
 body.wide .amodal,body.wide .disc{position:fixed;}
@@ -1945,7 +1946,9 @@ html.full #mbList{top:calc(62px + env(safe-area-inset-top,0px)) !important;}
 html.full #mbBell{top:calc(114px + env(safe-area-inset-top,0px)) !important;}
 html.full .mb-info{top:calc(10px + env(safe-area-inset-top,0px));}
 html.full .leaflet-top{padding-top:env(safe-area-inset-top,0px);}
-body.wide #mbFull{display:none !important;}
+/* v1.10.078: FULL stays on every device; on a wide screen it also draws the list away like a curtain */
+html.full body.wide #app{margin-right:-431px;}
+html.full body.wide #mapside{right:0;}
 
 
 .adm-wrap{position:absolute;left:0;right:0;bottom:var(--adm-bot,0px);top:var(--adm-top,0px);z-index:3500;overflow:hidden;pointer-events:none;}   
@@ -1969,7 +1972,7 @@ body.wide #mbFull{display:none !important;}
 .adm-sw{position:relative;flex:none;width:50px;height:28px;}
 .adm-sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1;}
 .adm-sw i{position:absolute;inset:0;border-radius:14px;background:#3a4a6a;transition:background .15s;}
-.adm-sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;}   /* v1.10.077: on = knob to the right */
+.adm-sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;}   /* v1.10.078: on = knob to the right */
 .adm-sw input:checked + i{background:#3d7be0;}
 .adm-sw input:checked + i::after{left:25px;}
 .hdr-glyph{position:relative;}
@@ -2949,7 +2952,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.077 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.078 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3003,7 +3006,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.077 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.078 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4599,7 +4602,7 @@ function xfEnd(){   // end of the map/list fade: settle on the final picture
   document.getElementById("map").style.display  = currentView==="map"||WIDE? "block":"none";
   try{ if(MAP) MAP.invalidateSize(); }catch(_){}
 }
-// v1.10.077: one dependable glide for the top buttons, whatever moves them (full screen, the amber message, route info).
+// v1.10.078: one dependable glide for the top buttons, whatever moves them (full screen, the amber message, route info).
 // It watches where each one sits; when the place changes it slides the button from the old place to the new one with the Web Animations API (no CSS transition involved).
 const GL_IDS=["mkL","mkR","mkZ","pvPanel","pvBtn","alCard"], GL_LAST={}, GL_EASE="cubic-bezier(.32,.72,.2,1)";
 function glTop(e){ const t=parseFloat(getComputedStyle(e).top); if(isNaN(t)) return null; const op=e.offsetParent; return t+(op? op.getBoundingClientRect().top : 0); }   // the place on the screen: its own top plus where its holder sits, so a holder that moves (the bars returning) is counted too
@@ -4622,6 +4625,12 @@ function fullBars(on,old){ const calm=window.matchMedia&&matchMedia("(prefers-re
       const a=e.animate([{transform:"translateY("+fr+"px)",opacity:0},{transform:"translateY(0)",opacity:1}],{duration:D,easing:GL_EASE}); const fin=()=>{ e.style.zIndex=z; e.style.position=pos; }; a.onfinish=a.oncancel=fin; setTimeout(fin,D+300); }
   }); }
 function fullBarsPrep(){ return [".lsa-hdr",".hdr-meta",".lsa-foot:not(.sp)"].map(q=>{ const n=document.querySelector(q); if(!n) return null; const cs=getComputedStyle(n); if(cs.display==="none") return null; const r=n.getBoundingClientRect(); return r.height>0? {node:n,r:{left:r.left,top:r.top,width:r.width,height:r.height},disp:cs.display} : null; }); }
+// v1.10.078: on a wide screen (PC, iPad landscape) full screen draws the list away to the right like a curtain, and back; the map widens in the same motion
+function listCurtain(on){ const a=document.getElementById("app"), m=document.getElementById("mapside"); const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!calm&&a&&m&&a.animate){ const o={duration:520,easing:GL_EASE};
+    a.animate(on?[{marginRight:"0px"},{marginRight:"-431px"}]:[{marginRight:"-431px"},{marginRight:"0px"}],o);
+    m.animate(on?[{right:"430px"},{right:"0px"}]:[{right:"0px"},{right:"430px"}],o); }
+  const t0=Date.now(); const f=()=>{ try{ if(MAP) MAP.invalidateSize({animate:false}); }catch(_){} if(Date.now()-t0<600) setTimeout(f,45); }; f(); }
 function setFull(v){   // v1.08.065: like AirTrack: hide the header strip and the footer so the map fills the screen (iPhone web pages cannot do true full screen)
   const __fl=fullBarsPrep(); try{ glCheck(); }catch(_){}
   const h=document.documentElement; h.classList.toggle("full",!!v); const on=h.classList.contains("full");
@@ -4629,11 +4638,11 @@ function setFull(v){   // v1.08.065: like AirTrack: hide the header strip and th
     const sv=b.querySelector("svg"); if(sv) sv.innerHTML= on? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'; }
   alog("full screen "+(on?"on":"off")); try{ pfFullSync(); }catch(_){}
   try{ window.dispatchEvent(new Event("resize")); }catch(_){}
-  try{ if(window.mkTick) window.mkTick(); }catch(_){} try{ glWatch(900); fullBars(on,__fl); }catch(_){}
+  try{ if(window.mkTick) window.mkTick(); }catch(_){} try{ glWatch(900); if(WIDE) listCurtain(on); else fullBars(on,__fl); }catch(_){}
   [60,350].forEach(t=>setTimeout(()=>{ try{ if(MAP) MAP.invalidateSize(); }catch(_){} try{ mbSync(); }catch(_){} },t));
 }
 function setView(v){
-  if(v!=="map"&&document.documentElement.classList.contains("full")) setFull(false);   // v1.08.065: the list always has its bars; full screen is a one-time choice
+  if(v!=="map"&&!WIDE&&document.documentElement.classList.contains("full")) setFull(false);   // v1.08.065: the list always has its bars; full screen is a one-time choice
   const was=currentView, calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(XF_A) xfEnd();
   if(WIDE) v="list";   // v1.06.005: wide screen: the panel is always the list, the map is always beside it
@@ -4905,7 +4914,7 @@ function arRand(){ const a=new Uint8Array(16); if(window.crypto&&crypto.getRando
 function arLogin(){
   const st=arRand(); try{ sessionStorage.setItem(AR_STATE_KEY,st); }catch(_){}
   const url="https://www.autorouter.aero/authorize?client_id=airnotam&redirect_uri="+encodeURIComponent(AR_HELPER+"/callback")+"&response_type=code&state="+st;
-  // v1.10.077: the same calm "connecting" card that welcomes the pilot back is shown on the way out, so our screen holds still while the phone opens autorouter
+  // v1.10.078: the same calm "connecting" card that welcomes the pilot back is shown on the way out, so our screen holds still while the phone opens autorouter
   try{ const h=document.documentElement, c=document.getElementById("arBk"); if(c&&!h.classList.contains("ar-back")){ arbImg(); h.classList.add("ar-back"); if(c.animate) c.animate([{opacity:0},{opacity:1}],{duration:200,easing:"ease-out"});
       const clr=()=>{ h.classList.remove("ar-back","ar-out"); }; window.addEventListener("pageshow",clr,{once:true}); setTimeout(clr,9000);
       setTimeout(()=>{ location.href=url; },230); return; } }catch(_){}
@@ -7167,7 +7176,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.077 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.078 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7907,7 +7916,7 @@ function gpsChip(){
   });
   document.documentElement.classList.toggle("gps-vis",GP.shown);
 }
-function gpsNote(t){ let d=document.getElementById("gpsNote"); if(!d){ d=document.createElement("div"); d.id="gpsNote"; d.className="gps-note"; document.body.appendChild(d); } d.textContent=t; { const m=document.getElementById("meta"); if(m){ const r=m.getBoundingClientRect(); if(r.height) d.style.top=Math.round(r.bottom+8)+"px"; } }   /* v1.10.077: always just under the navy data bar, fully on the map */
+function gpsNote(t){ let d=document.getElementById("gpsNote"); if(!d){ d=document.createElement("div"); d.id="gpsNote"; d.className="gps-note"; document.body.appendChild(d); } d.textContent=t; { const m=document.getElementById("meta"); if(m){ const r=m.getBoundingClientRect(); if(r.height) d.style.top=Math.round(r.bottom+8)+"px"; } }   /* v1.10.078: always just under the navy data bar, fully on the map */
   d.classList.add("show"); clearTimeout(d._t); d._t=setTimeout(()=>d.classList.remove("show"),4200); }
 function gpsTap(){
   const st=gpsState();
@@ -8068,7 +8077,7 @@ function cmpOri(e){
   if(typeof e.webkitCompassHeading==="number"){ if(e.webkitCompassAccuracy!=null&&e.webkitCompassAccuracy<0) return; h=e.webkitCompassHeading; }
   else if(e.absolute&&e.alpha!=null) h=360-e.alpha;
   else return;
-  const sa=(screen.orientation&&typeof screen.orientation.angle==="number")? screen.orientation.angle : (window.orientation||0);
+  const sa=(typeof window.orientation==="number")? window.orientation : ((screen.orientation&&typeof screen.orientation.angle==="number")? screen.orientation.angle : 0);   // v1.10.078: iPad and iPhone report the screen turn with the wrong sign in the newer value, so the older one comes first
   h=n360(h+sa);
   const x=Math.cos(h*RADc), y=Math.sin(h*RADc);
   if(!CMP.cv) CMP.cv={x,y}; else { CMP.cv.x+=(x-CMP.cv.x)*0.07; CMP.cv.y+=(y-CMP.cv.y)*0.07; }
@@ -8325,7 +8334,7 @@ function symSet(k){
 
 // ═══ v1.10.042: AUTO zoom, rebuilt. One rule: the map keeps you and the next waypoint in view. Far from it the map is wide (ZOOM OUT AT, nm across); inside ZOOM IN AT (nm to the waypoint) it glides tighter, and glides wide again once the waypoint is passed. One place moves the map, slowly, with a dead band. ═══
 const AZ={on:false,zv:null,t:0,own:false,W:10,C:3,Z:13.5};
-let TUNE_ON=false; try{TUNE_ON=localStorage.getItem("airnotam_tune")==="1";}catch(e){}   // v1.10.077: the TUNE strip is an admin tool, switched in the admin panel (not by AUTO)
+let TUNE_ON=false; try{TUNE_ON=localStorage.getItem("airnotam_tune")==="1";}catch(e){}   // v1.10.078: the TUNE strip is an admin tool, switched in the admin panel (not by AUTO)
 function tuneSet(v){ TUNE_ON=!!v; try{localStorage.setItem("airnotam_tune",TUNE_ON?"1":"0");}catch(e){} if(typeof pvPlace==="function") pvPlace(); }
 try{ localStorage.removeItem("fy_az"); const w=+localStorage.getItem("fy_azw"), c=+localStorage.getItem("fy_azc"); if(w>=2&&w<=30) AZ.W=w; if(c>=1&&c<=10) AZ.C=c; const zz=+localStorage.getItem("fy_azz"); if(zz>=11&&zz<=16) AZ.Z=zz; }catch(_){}
 function azSet(on){
@@ -8848,7 +8857,7 @@ function demoTick(){
     { let sel=Object.keys(CHB).find(k=>{const o=$(CHB[k]); return o&&o.classList.contains("on");})||"none"; { const op=$("lsaOp"); if(sel!=="none"&&op&&+op.value<=0) sel="none"; } if(GM.dataset.k!==sel){ GM.dataset.k=sel; GM.innerHTML=sel==="none"?SV(MAPCH):IC[sel]; } }
   }
   function tick(){
-    try{ glCheck(); }catch(_){}   // v1.10.077: note where the buttons are now, so any move this round is slid, in the same frame, with no jump
+    try{ glCheck(); }catch(_){}   // v1.10.078: note where the buttons are now, so any move this round is slid, in the same frame, with no jump
     chSync();
     const fix=gpsState()==="fix";
     ["fyCmp","fyDir","fyRng"].forEach(id=>{ const e=$(id); if(e){ e.classList.toggle("nofix",!fix);  } });
@@ -8864,7 +8873,7 @@ function demoTick(){
       else if(full) top0=Math.round(10+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat"))||0));
       let col=top0+2; if(WIDE) col+=46;   // v1.10.061: on a wide screen the side buttons sit lower, both sides the same
       if(ac){ ac.style.setProperty("top",top0+"px","important"); if(AL&&AL.k) col=top0+ac.offsetHeight+14; }
-      if(WIDE){ col=top0+82; if(AL&&AL.k) col=Math.max(col,top0+ac.offsetHeight+30); { const lb=$("mkLyr"), tg=$("mkT"), fl=$("mbFull"); if(tg&&lb&&lb.offsetHeight){ tg.style.marginTop=(fl&&fl.offsetHeight? 0 : lb.offsetHeight+16)+"px"; } } }   // v1.10.077: on a wide screen the side buttons sit lower and stay put, TOOLS starts level with CHARTS
+      if(WIDE){ col=top0+82; if(AL&&AL.k) col=Math.max(col,top0+ac.offsetHeight+30); { const tg=$("mkT"); if(tg&&tg.style.marginTop) tg.style.marginTop=""; }   /* v1.10.078: CHARTS and TOOLS always start level; FULL is now on every device, so no extra push */  }   // v1.10.078: on a wide screen the side buttons sit lower and stay put, TOOLS starts level with CHARTS
       mb.style.setProperty("--col-top",col+"px"); }
     if(O.classList.contains("show")) opPlace();
     { const m=$("meta"); if(m&&m.offsetHeight){ const r=m.getBoundingClientRect(); zl.style.display="block"; { const lc=$("mkL"), lr=lc&&lc.offsetWidth? lc.getBoundingClientRect() : null; zl.style.left=Math.round(lr? lr.left+lr.width/2 : r.left+34)+"px"; } let zy=r.top+r.height/2; const ly=$("mkLyr"); const wz=!!(WIDE&&ly&&ly.offsetWidth); if(wz) zy=ly.getBoundingClientRect().top-11; zl.classList.toggle("wz",wz); zl.style.top=Math.round(zy)+"px"; } else zl.style.display="none"; }   // v1.10.060: on a wide screen the zoom number sits above the LAYERS button, never behind it
@@ -8954,7 +8963,7 @@ function demoTick(){
   paint(); draw(); MAP.on("zoomend",draw);
   $("mkPat").onclick=()=>{
     const info=getInfo();
-    if(!info){ openSettings(); setTimeout(()=>spFocus("srcPat"),380); return; }   // v1.10.077: no Pattern pages yet = open Settings at the Pattern row
+    if(!info){ openSettings(); setTimeout(()=>spFocus("srcPat"),380); return; }   // v1.10.078: no Pattern pages yet = open Settings at the Pattern row
     on=!on; try{ localStorage.setItem(ONK,on?"1":"0"); }catch(_){} paint(); draw();
     if(on&&MAP.getZoom()<MINZ) gpsNote("Zoom in close to an airfield to see its Pattern page.");
   };
