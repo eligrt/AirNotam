@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.079 · built by eligrt
+     AirNotam-ISR · v1.10.080 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1947,18 +1947,18 @@ html.full #mbBell{top:calc(114px + env(safe-area-inset-top,0px)) !important;}
 html.full .mb-info{top:calc(10px + env(safe-area-inset-top,0px));}
 html.full .leaflet-top{padding-top:env(safe-area-inset-top,0px);}
 /* v1.10.079: FULL stays on every device; on a wide screen it also draws the list away like a curtain */
-html.full body.wide #app{margin-right:-431px;}
-html.full body.wide #mapside{right:0;}
+html.full body.wide #app{margin-right:-413px;}   /* v1.10.080: the list never closes completely, a thin strip stays so the handle is always there */
+html.full body.wide #mapside{right:17px;}
 /* v1.10.079: wide full screen: the gear sits above the zoom number and the GPS chip above FULL, so no button has to move */
 html.full body.wide #mbox>#mbGear{position:absolute !important;left:16px !important;right:auto !important;top:calc(var(--col-top,92px) - 72px) !important;bottom:auto !important;width:40px !important;height:40px !important;margin:0 !important;translate:none !important;animation:lsFade .35s ease;}
 html.full body.wide #mbox .gps-chip.gps-f{left:auto !important;right:10px !important;transform:none !important;top:calc(var(--col-top,92px) - 28px) !important;animation:lsFade .35s ease;}
 @keyframes lsFade{from{opacity:0}to{opacity:1}}
 /* the list handle: the settings grip turned upright, on the edge of the list */
-#lsHd{display:none;position:fixed;top:50%;right:425px;width:10px;height:64px;margin-top:-32px;z-index:1100;background:var(--paper-hi);border:1px solid var(--paper-edge);border-radius:6px;padding:0;cursor:grab;touch-action:none;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;}
+#lsHd{display:none;position:fixed;top:50%;right:418px;width:10px;height:64px;margin-top:-32px;z-index:1100;background:transparent;border:0;border-radius:6px;padding:0;cursor:grab;touch-action:none;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;}
 #lsHd>i{width:4px;height:38px;border-radius:2px;background:var(--gold-lite);}
 #lsHd::before{content:"";position:absolute;left:-6px;right:-8px;top:-10px;bottom:-10px;}
 body.wide #lsHd{display:flex;}
-html.full #lsHd{right:0;}
+html.full #lsHd{right:5px;}
 
 
 .adm-wrap{position:absolute;left:0;right:0;bottom:var(--adm-bot,0px);top:var(--adm-top,0px);z-index:3500;overflow:hidden;pointer-events:none;}   
@@ -2920,6 +2920,16 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
 #alCard .al-bt{flex:none;display:flex;flex-direction:row;direction:ltr;gap:5px;} #alCard .al-bt .al-x{padding:5px 8px;font-size:11.5px;white-space:nowrap;}
 #alCard>div:first-of-type{min-width:0;} #mbox #alCard .al-l{font-size:11px;line-height:1.2;}
 #arRow .ar-out{flex:none;background:none;border:0;padding:8px 4px;font:700 12.5px var(--font-ui);color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+
+/* v1.10.080: full screen, every device: the gear (52 px, like LAYERS) sits above LAYERS and the GPS chip above FULL, on one level */
+html.full body #app #mbox>#mbGear.mk-b, html.full body #mbox>#mbGear.mk-b{position:absolute !important;left:10px !important;right:auto !important;top:calc(var(--col-top,92px) - 58px) !important;bottom:auto !important;width:52px !important;height:52px !important;margin:0 !important;transform:none !important;translate:none !important;z-index:1100;background:#fbf6e8 !important;border:2.5px solid #1c3d6e !important;color:#1c3d6e !important;box-shadow:0 1px 4px rgba(14,35,72,.25) !important;border-radius:50% !important;animation:lsFade .35s ease;}
+html.full body #app #mbox>#mbGear.mk-b svg, html.full body #mbox>#mbGear.mk-b svg{width:26px !important;height:26px !important;stroke:#1c3d6e !important;transform:none !important;}
+html.full body #mbox #gpsChipF.gps-chip.gps-f{position:absolute !important;left:auto !important;right:2px !important;top:calc(var(--col-top,92px) - 46px) !important;transform:none !important;width:68px !important;min-width:68px !important;max-width:68px !important;height:28px !important;font-size:12.5px !important;line-height:25px !important;margin:0 !important;z-index:1100;animation:lsFade .35s ease;}
+/* v1.10.080: the amber message: one fixed place between CHARTS and TOOLS, its top level with theirs, on every device */
+#app #mbox #alCard, #mbox #alCard, html.full #mbox #alCard, html.full #app #mbox #alCard{left:78px !important;right:78px !important;height:auto !important;min-height:52px;flex-wrap:wrap;padding:8px 10px;}
+#mbox #alCard .al-bt{margin-inline-start:auto;}
+body:not(.wide) #app #mbox #alCard>div:first-of-type{flex:1 1 130px !important;}
+body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;margin:0;}
 </style>
 </head>
 <body>
@@ -2962,7 +2972,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.079 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.080 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3016,7 +3026,7 @@ body.demo #pvBar,body.demo #dmStop{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.079 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.080 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4637,16 +4647,16 @@ function fullBars(on,old){ const calm=window.matchMedia&&matchMedia("(prefers-re
 function fullBarsPrep(){ return [".lsa-hdr",".hdr-meta",".lsa-foot:not(.sp)"].map(q=>{ const n=document.querySelector(q); if(!n) return null; const cs=getComputedStyle(n); if(cs.display==="none") return null; const r=n.getBoundingClientRect(); return r.height>0? {node:n,r:{left:r.left,top:r.top,width:r.width,height:r.height},disp:cs.display} : null; }); }
 // v1.10.078/079: on a wide screen (PC, iPad landscape) full screen draws the list away to the right like a curtain, and back; the map widens in the same motion.
 // The upright gold handle on the list edge does the same by hand: drag it, or tap it.
-const LS_W=431;
+const LS_W=413;
 function lsPose(sh){ const a=document.getElementById("app"), m=document.getElementById("mapside"), g=document.getElementById("lsHd"); const mr=430-Math.min(sh,430);
-  if(a) a.style.marginRight=(-sh)+"px"; if(m) m.style.right=mr+"px"; if(g) g.style.right=Math.max(0,mr-5)+"px"; }
+  if(a) a.style.marginRight=(-sh)+"px"; if(m) m.style.right=mr+"px"; if(g) g.style.right=Math.max(5,mr-12)+"px"; }
 function lsClear(){ ["app","mapside","lsHd"].forEach(id=>{ const e=document.getElementById(id); if(e){ e.style.marginRight=""; e.style.right=""; } }); }
 function listCurtain(on,from){ const a=document.getElementById("app"), m=document.getElementById("mapside"), g=document.getElementById("lsHd"); const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   const s0=(from!=null)? from : (on?0:LS_W), s1=on?LS_W:0, R=sh=>430-Math.min(sh,430);
   if(!calm&&a&&m&&a.animate){ const o={duration:520,easing:GL_EASE};
     a.animate([{marginRight:(-s0)+"px"},{marginRight:(-s1)+"px"}],o);
     m.animate([{right:R(s0)+"px"},{right:R(s1)+"px"}],o);
-    if(g) g.animate([{right:Math.max(0,R(s0)-5)+"px"},{right:Math.max(0,R(s1)-5)+"px"}],o); }
+    if(g) g.animate([{right:Math.max(5,R(s0)-12)+"px"},{right:Math.max(5,R(s1)-12)+"px"}],o); }
   const t0=Date.now(); const f=()=>{ try{ if(MAP) MAP.invalidateSize({animate:false}); }catch(_){} if(Date.now()-t0<600) setTimeout(f,45); }; f(); }
 (function lsHandle(){
   if(document.getElementById("lsHd")) return;
@@ -6639,7 +6649,7 @@ let LP_OPEN=null;   // "charts" | "layers" | null
 let FP_EX=0;   // v1.09.041: how far the open Route info pill pushes the button columns down
 const COL_OFF=16, AL_H=60, AL_GAP=10; let AL_SH=0;
 function colOff(full){ return full? 34 : 30; }   // v1.09.061: the first button row starts below the mode circle (in the bar) or below the circle on the map (full screen)
-function alShNow(){ return AL.k? (document.documentElement.classList.contains("full")? 54 : 60) : 0; }   // v1.09.061: the alert card sits under the mode circle   // v1.09.042: where the button columns start, counted from the top of the closed Route info pill
+function alShNow(){ return 0&&AL.k? (document.documentElement.classList.contains("full")? 54 : 60) : 0; }   // v1.09.061: the alert card sits under the mode circle   // v1.09.042: where the button columns start, counted from the top of the closed Route info pill
 const GIS_OP=(()=>{ try{ return JSON.parse(localStorage.getItem("airnotam_gis_op")||"{}")||{}; }catch(e){ return {}; } })();   // route line transparency, per route
 const lpEl=id=>document.getElementById(id);
 const lpOp=id=> id in GIS_OP ? Math.max(.1,Math.min(1,+GIS_OP[id]||1)) : 1;   // v1.08.067: the toggle switches a route on or off, the bar only softens it (10% to 100%)
@@ -7209,7 +7219,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.079 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.080 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8112,7 +8122,8 @@ function cmpOri(e){
   else if(e.absolute&&e.alpha!=null) h=360-e.alpha;
   else return;
   const sa=(typeof window.orientation==="number")? window.orientation : ((screen.orientation&&typeof screen.orientation.angle==="number")? screen.orientation.angle : 0);   // v1.10.079: iPad and iPhone report the screen turn with the wrong sign in the newer value, so the older one comes first
-  h=n360(h+sa);
+  const h0=h; h=n360(h+sa);
+  { const nw=Date.now(); if(!CMP.lg||nw-CMP.lg>5000){ CMP.lg=nw; try{ alog("compass: sensor "+Math.round(h0)+" accuracy "+(e.webkitCompassAccuracy!=null?Math.round(e.webkitCompassAccuracy):"-")+" | window turn "+(typeof window.orientation==="number"?window.orientation:"-")+" | screen angle "+((screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:"-")+" | heading used "+Math.round(h)+" | screen "+innerWidth+"x"+innerHeight); }catch(_){} } }
   const x=Math.cos(h*RADc), y=Math.sin(h*RADc);
   if(!CMP.cv) CMP.cv={x,y}; else { CMP.cv.x+=(x-CMP.cv.x)*0.07; CMP.cv.y+=(y-CMP.cv.y)*0.07; }
   CMP.raw=n360(Math.atan2(CMP.cv.y,CMP.cv.x)/RADc);
@@ -8229,6 +8240,7 @@ function cmpDraw(){
   const ray=(a)=>[P.x+L0*Math.sin(a*RADc),P.y-L0*Math.cos(a*RADc)], R0=(LOOKK==="ring"? Math.round(SZPX[SIZEK]*0.585)+2 : Math.round(SZPX[SIZEK]*0.52)), st=(a)=>[P.x+R0*Math.sin(a*RADc),P.y-R0*Math.cos(a*RADc)];   // v1.10.042: lines start just outside the aircraft symbol (outside the ring when the ring is on)
   if(CMP.on&&CMP.hdg!=null){
     const a=n360(CMP.hdg-rot), e=ray(a), s=st(a);
+    { const nw=Date.now(); if(!CMP.lg2||nw-CMP.lg2>5000){ CMP.lg2=nw; try{ alog("compass line: heading "+Math.round(CMP.hdg)+" | map turn "+Math.round(rot)+" | line drawn at "+Math.round(a)+" from screen top | track-up "+(FY.on?"on":"off")+" | moving "+(gpsMoving()?"yes":"no")); }catch(_){} } }
     o+='<line x1="'+s[0].toFixed(1)+'" y1="'+s[1].toFixed(1)+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="#fff" stroke-width="7" stroke-opacity=".9" stroke-linecap="round"/><line x1="'+s[0].toFixed(1)+'" y1="'+s[1].toFixed(1)+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="#111" stroke-width="3.2" stroke-dasharray="8 6" stroke-linecap="round"/>';
   }
   if(gpsMoving()){
@@ -8902,14 +8914,11 @@ function demoTick(){
     mb.style.setProperty("--ri-h",h+"px");
     { const full=document.documentElement.classList.contains("full"), hr=mb.getBoundingClientRect(), g=$("mbGear"), ac=$("alCard"), ch=$("gpsChipF");
       if(g){ if(full&&g.parentNode!==mb) mb.appendChild(g); else if(!full&&g.parentNode===mb) $("app").appendChild(g); }
-      if(g){ const fu=$("mbFull"); if(full&&WIDE&&fu&&fu.offsetWidth){ g.style.setProperty("top",Math.round(fu.getBoundingClientRect().top-hr.top-52)+"px","important"); } else g.style.removeProperty("top"); }   // v1.10.079: wide full screen: the gear sits one step above the top buttons
-      let top0=10;
-      if(full&&WIDE) top0=10;   // v1.10.079: wide screen: the buttons stay exactly where they are in full screen
-      else if(full&&ch&&ch.offsetHeight) top0=Math.round(ch.getBoundingClientRect().bottom-hr.top+10);
-      else if(full) top0=Math.round(10+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat"))||0));
-      let col=top0+2; if(WIDE) col+=46;   // v1.10.061: on a wide screen the side buttons sit lower, both sides the same
-      if(ac){ ac.style.setProperty("top",top0+"px","important"); if(AL&&AL.k) col=top0+ac.offsetHeight+14; }
-      if(WIDE){ col=top0+82; if(AL&&AL.k) col=Math.max(col,top0+ac.offsetHeight+30); { const tg=$("mkT"); if(tg&&tg.style.marginTop) tg.style.marginTop=""; }   /* v1.10.079: CHARTS and TOOLS always start level; FULL is now on every device, so no extra push */  }   // v1.10.079: on a wide screen the side buttons sit lower and stay put, TOOLS starts level with CHARTS
+      if(g) g.style.removeProperty("top");   // v1.10.080: the gear and the GPS chip are placed by the style sheet, the same on every screen
+      let top0=10; if(full&&!WIDE) top0=Math.round(10+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat"))||0));
+      let col=top0+2; if(WIDE||full) col=top0+82;   // v1.10.080: in full screen the side buttons start at the same height on every device (room above for the gear and GPS)
+      { const tg=$("mkT"); if(tg&&tg.style.marginTop) tg.style.marginTop=""; }
+      if(ac) ac.style.setProperty("top",(col+68)+"px","important");   // v1.10.080: the amber message has its own fixed place, level with the top of CHARTS and TOOLS, and never pushes a button
       mb.style.setProperty("--col-top",col+"px"); }
     if(O.classList.contains("show")) opPlace();
     { const m=$("meta"); if(m&&m.offsetHeight){ const r=m.getBoundingClientRect(); zl.style.display="block"; { const lc=$("mkL"), lr=lc&&lc.offsetWidth? lc.getBoundingClientRect() : null; zl.style.left=Math.round(lr? lr.left+lr.width/2 : r.left+34)+"px"; } let zy=r.top+r.height/2; const ly=$("mkLyr"); const wz=!!(WIDE&&ly&&ly.offsetWidth); if(wz) zy=ly.getBoundingClientRect().top-11; zl.classList.toggle("wz",wz); zl.style.top=Math.round(zy)+"px"; } else zl.style.display="none"; }   // v1.10.060: on a wide screen the zoom number sits above the LAYERS button, never behind it
