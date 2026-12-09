@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.084 · built by eligrt
+     AirNotam-ISR · v1.10.085 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2981,7 +2981,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.084 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.085 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3035,7 +3035,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.084 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.085 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4636,6 +4636,7 @@ function xfEnd(){   // end of the map/list fade: settle on the final picture
 const GL_IDS=["mkL","mkR","mkZ","pvPanel","pvBtn","alCard"], GL_LAST={}, GL_EASE="cubic-bezier(.32,.72,.2,1)";
 function glTop(e){ const t=parseFloat(getComputedStyle(e).top); if(isNaN(t)) return null; const op=e.offsetParent; return t+(op? op.getBoundingClientRect().top : 0); }   // the place on the screen: its own top plus where its holder sits, so a holder that moves (the bars returning) is counted too
 function glCheck(){ const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try{ pvPlace(); }catch(_){}   // v1.10.085: the TUNE button is put level with FULL before any place is noted, so it never jumps and then glides back when the navy bar slides
   GL_IDS.forEach(id=>{ const e=document.getElementById(id); if(!e) return; const t=glTop(e); if(t==null) return; const p=GL_LAST[id]; GL_LAST[id]=t;
     if(p==null||calm||!e.animate) return; const d=p-t; if(Math.abs(d)<2||Math.abs(d)>700) return;
     try{ e.animate([{transform:"translateY("+d+"px)"},{transform:"translateY(0px)"}],{duration:520,easing:GL_EASE,composite:"add"}); }catch(_){}
@@ -7235,7 +7236,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.084 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.085 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8418,10 +8419,11 @@ function azPoint(){   // what AUTO zoom follows: the DIRECT point if there is on
   if(typeof ROUTE!=="undefined"&&ROUTE.length>=2&&NXT.i!=null&&NXT.i<ROUTE.length) return {lat:ROUTE[NXT.i][0],lon:ROUTE[NXT.i][1]};
   return null;
 }
+function azSide(){ return Math.max(300,Math.min(window.innerWidth||390,window.innerHeight||390)); }   // v1.10.085: the zoom out and zoom in miles are measured across the SHORTER side of the screen, so a device shows the same view in portrait and landscape (and with the list open or closed)
 function azTarget(){
   const P=GP.pos, T=azPoint(), d=Math.hypot((T.lat-P.lat)*60,(T.lon-P.lon)*60*Math.cos(P.lat*Math.PI/180));
-  const kk=Math.cos(P.lat*Math.PI/180)*40075016.686/(256*1852), tight=Math.min((document.getElementById("mbox").clientWidth||390)*kk/Math.pow(2,AZ.Z),AZ.W), A=0.5, w= tight+(AZ.W-tight)*Math.max(0,Math.min(1,(d-A)/(AZ.C-A)));   // v1.10.042: the map is fully zoomed in to the chosen zoom level 0.5 NM before the waypoint, so every setting ends at the same closest view; AZ.C only decides when it starts
-  const VWd=document.getElementById("mbox").clientWidth||390, k=Math.cos(P.lat*Math.PI/180)*40075016.686/(256*1852), z=Math.log2(VWd/w*k);
+  const kk=Math.cos(P.lat*Math.PI/180)*40075016.686/(256*1852), tight=Math.min(azSide()*kk/Math.pow(2,AZ.Z),AZ.W), A=0.5, w= tight+(AZ.W-tight)*Math.max(0,Math.min(1,(d-A)/(AZ.C-A)));   // v1.10.042: the map is fully zoomed in to the chosen zoom level 0.5 NM before the waypoint, so every setting ends at the same closest view; AZ.C only decides when it starts
+  const VWd=azSide(), k=Math.cos(P.lat*Math.PI/180)*40075016.686/(256*1852), z=Math.log2(VWd/w*k);
   return Math.max(MAP.getMinZoom(),Math.min(Math.min(MAP.getMaxZoom(),16),z));
 }
 function azTick(){
