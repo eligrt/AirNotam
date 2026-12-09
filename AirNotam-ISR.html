@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.10.080 · built by eligrt
+     AirNotam-ISR · v1.10.081 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2928,6 +2928,14 @@ html.full body #mbox #gpsChipF.gps-chip.gps-f{position:absolute !important;left:
 /* v1.10.080: the amber message: one fixed place between CHARTS and TOOLS, its top level with theirs, on every device */
 #app #mbox #alCard, #mbox #alCard, html.full #mbox #alCard, html.full #app #mbox #alCard{left:78px !important;right:78px !important;height:auto !important;min-height:52px;flex-wrap:wrap;padding:8px 10px;}
 #mbox #alCard .al-bt{margin-inline-start:auto;}
+/* v1.10.081: settings: the mouse wheel scrolled on some cards and not on others (a card that hides its overflow keeps the wheel); now every card lets it through */
+.sp-body .src-card,.sp-body .sp-row,.sp-body .sp-bar{overflow:clip !important;}
+/* v1.10.081: wide screen, route review: the list behind it is dimmed (same dim as the other panels) so the review panel is in focus */
+body.wide #app::before{content:"";position:absolute;inset:0;z-index:1200;background:var(--dim);opacity:0;pointer-events:none;transition:opacity .35s ease;}
+body.wide.rv-on #app::before{opacity:1;pointer-events:auto;}
+/* v1.10.081: the closed list strip is one clean cream bar from top to bottom, nothing of the list shows through */
+body.wide::after{content:"";position:fixed;top:0;bottom:0;right:0;width:17px;background:#f4ecdc;border-left:1px solid var(--paper-edge);z-index:1050;pointer-events:none;opacity:0;transition:opacity .52s ease;}
+html.full body.wide::after{opacity:1;}
 body:not(.wide) #app #mbox #alCard>div:first-of-type{flex:1 1 130px !important;}
 body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;margin:0;}
 </style>
@@ -2972,7 +2980,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.10.080 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.10.081 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="lnch"><div class="dcard">
     <div class="dbanner"><img id="lnchImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3026,7 +3034,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.080 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.10.081 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4681,6 +4689,12 @@ function setFull(v,from){   // v1.08.065: like AirTrack: hide the header strip a
   alog("full screen "+(on?"on":"off")); try{ pfFullSync(); }catch(_){}
   try{ window.dispatchEvent(new Event("resize")); }catch(_){}
   try{ if(window.mkTick) window.mkTick(); }catch(_){} try{ glWatch(900); if(WIDE) listCurtain(on,from); else fullBars(on,__fl); }catch(_){}
+  [60,350].forEach(t=>setTimeout(()=>{ try{ if(MAP) MAP.invalidateSize(); }catch(_){} try{ mbSync(); }catch(_){} },t));
+}
+function fullQuiet(){   // v1.10.081: on a wide screen the app starts with the list closed (full screen), no motion
+  const h=document.documentElement; h.classList.add("full");
+  const b=document.getElementById("mbFull"); if(b){ b.classList.add("on"); b.setAttribute("aria-label","יציאה ממסך מלא"); const sv=b.querySelector("svg"); if(sv) sv.innerHTML='<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'; }
+  try{ pfFullSync(); }catch(_){} try{ if(window.mkTick) window.mkTick(); }catch(_){}
   [60,350].forEach(t=>setTimeout(()=>{ try{ if(MAP) MAP.invalidateSize(); }catch(_){} try{ mbSync(); }catch(_){} },t));
 }
 function setView(v){
@@ -7219,7 +7233,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.10.080 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.10.081 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7400,8 +7414,9 @@ function slotReview(){ try{gisPanelToggle(false);}catch(_){}   // the REVIEW but
   if(!READY.total) return;
   startReview();
 }
-function startReview(mode){   // v1.08.045: startReview("news") = the bell's review; no argument = the route review
-  if(WIDE&&document.documentElement.classList.contains("full")){ setFull(false); setTimeout(()=>startReview(mode),360); return; }   // v1.10.079: the review curtain lives in the list column, so on a wide screen the list comes back first
+function startReview(mode,_re){   // v1.08.045: startReview("news") = the bell's review; no argument = the route review
+  if(WIDE&&document.documentElement.classList.contains("full")){ RV.rf=true; setFull(false); setTimeout(()=>startReview(mode,true),360); return; }   // v1.10.081: remember that the list was closed, so it closes again when the review ends
+  if(!_re&&!RV.on) RV.rf=false;   // v1.10.079: the review curtain lives in the list column, so on a wide screen the list comes back first
   const news=mode==="news";
   const _open=TILE_DLGS.some(c=>document.getElementById(c).classList.contains("show"));
   TILE_DLGS.forEach(c=>{ if(c==="fdlg") closeFlightDlg(); else closeCurtain(c); });
@@ -7440,6 +7455,7 @@ function rvClose(){
   if(wasNews){ NEWS_PIN.clear(); render(); }   // v1.08.045: the news NOTAMים go back to the pilot's own choices
   else if(!SHOW_IRR && MAP) renderMap();
   try{mbSync();}catch(_){}
+  if(RV.rf){ RV.rf=false; if(WIDE) setFull(true); }   // v1.10.081: back to how it was before the review: the list was closed, it closes again
 }
 function rvReopen(){}   // no floating popup any more, nothing to bring back
 function rvSync(){   // after a full map redraw (feed update, a filter): keep the review in step, no glide
@@ -7659,7 +7675,8 @@ const MB_IC_LIST='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" st
 let MB_TAPPED=false;
 function mbDrawGo(){ MB_TAPPED=true; toggleCurtain("rte"); }
 function mbTimeGo(){ try{gisPanelToggle(false);}catch(_){} toggleFlightDlg(); }
-function mbListGo(){ setView(currentView==="list"?"map":"list"); mbSync(); }
+function mbListGo(){ if(WIDE){ if(RV.on) return; setFull(!document.documentElement.classList.contains("full")); return; }   // v1.10.081: on a wide screen LIST opens and closes the list panel
+  setView(currentView==="list"?"map":"list"); mbSync(); }
 let MP_T=null;
 function mbPillArm(){ clearTimeout(MP_T); MP_T=setTimeout(mbPillClose,7000); }   // v1.09.086: 7 s, counted from the moment the finger lifts
 function mpTimeTxt(dflt){   // v1.09.011: a custom range shows short dates (NOV11-14, NOV30-DEC2, or one day: NOV11)
@@ -7747,7 +7764,7 @@ function mbSync(){
   { const m3=q("mi3"); m3.hidden=true; }   /* v1.08.110: the red banner listing the off/faded groups is gone; the glow ring, the pill icons and the hidden count say it */
   let chVis=false; try{ chVis=CHK.some(chShown); }catch(_){}   // v1.08.070: blue while a chart is really visible (not faded to zero); the route lines and borders never count
   q("mbChart").classList.toggle("on",LP_OPEN==="charts"||chVis); { const lc=document.querySelector(".lyr-ctl"); if(lc) lc.classList.toggle("act",LP_OPEN==="layers"); document.body.classList.toggle("rv-on",inRv); }   // v1.08.065: one panel each
-  const isList=currentView==="list";
+  const isList= WIDE? !document.documentElement.classList.contains("full") : currentView==="list";
   q("mbList").classList.toggle("on",!isList&&!!(LQ||"").trim());   // v1.08.070: on the map, a search text narrows what you see, so LIST turns blue; tap it to see and clear the search
   if(q("mbList").dataset.v!==(isList?"l":"m")){ q("mbList").dataset.v=isList?"l":"m";
     q("mbList").innerHTML=(isList?MB_IC_MAP:MB_IC_LIST)+'<span class="mb-t mb-t-l">'+(isList?"MAP":"LIST")+'</span>';
@@ -7768,6 +7785,7 @@ renderFlightBar();
 (function(){ const s=readSnap(); if(s&&s.notams&&s.scraperVersion==="autorouter"&&arHasLogin()){ applyData(s,false,s.savedAt); } else if(s){ try{ localStorage.removeItem(SNAP_KEY); }catch(_){} } })();   // v1.10.049: only a list from autorouter is kept; the old feed list is dropped
 if(WIDE_MQ){ applyWide(true); (WIDE_MQ.addEventListener? WIDE_MQ.addEventListener("change",()=>applyWide()) : WIDE_MQ.addListener(()=>applyWide())); }   // v1.06.005
 setView("map");
+if(WIDE) fullQuiet();
 arReturn(); arUi();
 if(document.documentElement.classList.contains("ar-back")){ arbImg(); if(arHasLogin()&&!arBad()){ setTimeout(arbStep1,900); setTimeout(arbHide,25000); } else arbHide(); }   // v1.10.050: the connecting screen
 if(arHasLogin()){ load(); }   // v1.10.049: without a saved login nothing is fetched or kept on the device
@@ -8915,6 +8933,8 @@ function demoTick(){
     { const full=document.documentElement.classList.contains("full"), hr=mb.getBoundingClientRect(), g=$("mbGear"), ac=$("alCard"), ch=$("gpsChipF");
       if(g){ if(full&&g.parentNode!==mb) mb.appendChild(g); else if(!full&&g.parentNode===mb) $("app").appendChild(g); }
       if(g) g.style.removeProperty("top");   // v1.10.080: the gear and the GPS chip are placed by the style sheet, the same on every screen
+      { let sp=window.__satP; if(!sp){ sp=document.createElement("div"); sp.style.cssText="position:fixed;left:0;top:0;width:1px;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px)"; document.body.appendChild(sp); window.__satP=sp; }
+        document.documentElement.style.setProperty("--sat",(parseFloat(getComputedStyle(sp).paddingTop)||0)+"px"); }   // v1.10.081: measure the real top safe area (the faded band on the iPhone), it was never set before
       let top0=10; if(full&&!WIDE) top0=Math.round(10+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat"))||0));
       let col=top0+2; if(WIDE||full) col=top0+82;   // v1.10.080: in full screen the side buttons start at the same height on every device (room above for the gear and GPS)
       { const tg=$("mkT"); if(tg&&tg.style.marginTop) tg.style.marginTop=""; }
