@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.11.004 · built by eligrt
+     AirNotam-ISR · v1.11.005 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -183,6 +183,10 @@ html,body{height:100%;height:var(--app-h,100%);background:var(--paper-hi);font-f
 .pu-txt{font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--ink);direction:ltr;text-align:left;margin-top:5px;
   white-space:pre-wrap;overflow-wrap:break-word;word-break:break-word;}
 
+.cpy-row{display:flex;justify-content:flex-start;direction:ltr;margin:6px 0 2px;}   /* v1.11.005: Copy link, quiet, dashed underline */
+.cpy{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:4px;font:600 11px var(--font-mono);letter-spacing:.04em;color:#1c3d6e;border-bottom:1.5px dashed #1c3d6e;padding:3px 0 1px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;direction:ltr;}
+.cpy svg{width:14px;height:14px;flex:none;} .cpy.ok{color:#1f6f3f;border-bottom-color:#1f6f3f;} .cpy.bad{color:#b94a3a;border-bottom-color:#b94a3a;}
+.rvbox .cpy-row{justify-content:center;margin:2px 0 6px;}
 .pu-when{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);direction:ltr;text-align:left;margin-top:4px;}
 
 
@@ -2997,7 +3001,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.11.004 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.11.005 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3044,7 +3048,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.11.004 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.11.005 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3243,6 +3247,30 @@ function enrich(n){
   return e;
 }
 
+
+/* v1.11.005: copy one NOTAM as plain text (for WhatsApp and the like) */
+const CPY_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
+const CPY_OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function cpyHtml(id){ return '<div class="cpy-row"><button type="button" class="cpy" aria-label="Copy NOTAM details" onclick="ntCopy(\''+id+'\',event)">'+CPY_IC+'<span>Copy</span></button></div>'; }
+function ntCopyText(e){
+  const L=[]; L.push("NOTAM "+e.id+((e.loc||e.airfield)? " - "+[e.loc,e.airfield].filter(Boolean).join(" ") : ""));
+  const a=[]; if(e.lowerStr||e.upperStr||e.lowerFt!=null) a.push(altTxt(e)); if(e.radiusNm!=null) a.push("radius "+e.radiusNm+"NM");
+  if(a.length) L.push("Area: "+a.join(", "));
+  L.push("Active: "+fmtUTC(e.start)+" to "+fmtUTC(e.end));
+  L.push(String(e.text||"").trim());
+  return L.join("\n");
+}
+async function ntCopy(id,ev){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  const e=ENR_BY_ID[id]; const b=ev&&ev.currentTarget; if(!e||!b) return;
+  const txt=ntCopyText(e); let ok=false;
+  try{ await navigator.clipboard.writeText(txt); ok=true; }catch(_){
+    try{ const t=document.createElement("textarea"); t.value=txt; t.setAttribute("readonly",""); t.style.cssText="position:fixed;left:-9999px;top:0;opacity:0"; document.body.appendChild(t); t.select(); t.setSelectionRange(0,txt.length); ok=document.execCommand("copy"); t.remove(); }catch(_){ ok=false; }
+  }
+  clearTimeout(b._t); b.classList.remove("ok","bad"); b.classList.add(ok?"ok":"bad"); b.innerHTML=(ok?CPY_OK:CPY_IC)+"<span>"+(ok?"Copied":"Not copied")+"</span>";
+  b._t=setTimeout(()=>{ b.classList.remove("ok","bad"); b.innerHTML=CPY_IC+"<span>Copy</span>"; },2000);
+  alog("copy: "+id+(ok?" ok":" failed"));
+}
 function fmtUTC(d){return d?d.toISOString().slice(0,16).replace("T"," ")+"Z":"-";}
 function altTxt(e){
   return (e.lowerStr||e.upperStr)? `${e.lowerStr||"?"}-${e.upperStr||"?"}`
@@ -3969,9 +3997,11 @@ function card(e,st,rv,keep,lst){
         ${e.loc?`<span class="c-loc">${esc(e.loc)}${e.airfield?" · "+esc(e.airfield):""}</span>`:""}</div>
       ${rv?"":pillHtml(e,st,"c-st")}
     </div>
+    ${rv?cpyHtml(e.id):""}
     <div class="c-badges">${rv?`${pillHtml(e,st,"c-st")}${alt}${rt}`:`${cat}${alt}${rad}${geoB}${rt}${repl}`}</div>
     <div class="c-text">${qHl(e.text)}</div>
     <div class="c-when">${fmtUTC(e.start)} → ${fmtUTC(e.end)}</div>
+    ${rv?"":cpyHtml(e.id)}
     ${acts?`<div class="c-acts ${rv?"c2":keep?"c3":lst?"lk":"c1"}">${acts}</div>`:""}
     ${rv&&!RV_HINT?`<div class="c-hint">${RV_INFO}לאחר הסימון, ה-NOTAM הבא ייפתח אוטומטית</div>`:""}
   </div>`;
@@ -4463,7 +4493,7 @@ function puItem(e){
     ${e.shape&&e.shape.diversionNames?`<div class="pu-div">נתיב חלופי: ${esc(e.shape.diversionNames.join(" - "))}</div>`:""}
     ${mismHtml(e)}${admFlagStrip(e)}
     <div class="pu-txt">${esc(txt)}</div>
-    <div class="pu-when">${fmtUTC(e.start)} → ${fmtUTC(e.end)}</div>
+    <div class="pu-when">${fmtUTC(e.start)} → ${fmtUTC(e.end)}</div>${cpyHtml(e.id)}
     ${st==="chg"?`<div class="pu-upd">הנוטאם עודכן מאז שסימנת אותו. קרא שוב ובדוק שהסימון עדיין נכון</div>`:""}
   </div>`;
 }
@@ -7192,7 +7222,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.11.004 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.11.005 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
