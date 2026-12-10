@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.001 · built by eligrt
+     AirNotam-ISR · v1.12.004 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1427,6 +1427,13 @@ body.wide .spl{position:fixed}
 }
 *{overscroll-behavior:none;}                            
 html,body{overscroll-behavior:none;}
+/* v1.12.004: PC: the old LIST button in the NOTAM panel showed as a small circle under the panel; the list opens and closes with its edge handle */
+#mkNrow #dkList{display:none !important;}
+/* v1.12.003: the NOTAM panel: the last row (review) no longer sticks out of the rounded bottom corners, and has a little room under it */
+.mb-pill.open .mp-op{border-radius:0 0 19px 19px;overflow:clip;}
+#mpRv{border-radius:0 0 19px 19px;}
+/* v1.12.002: PC: the mouse wheel did not scroll the NOTAM pop-up (the rule above blocks it); the pop-up is now allowed to scroll */
+.leaflet-popup,.leaflet-popup *{overscroll-behavior:auto;}
 body{background:var(--lsa-navy);}                       
 @media (max-width:599px){html{background:var(--lsa-navy);}}
 .lsa-hdr{box-sizing:border-box;min-height:calc(var(--lsa-hdr-min) + env(safe-area-inset-top,0px) + var(--lsa-hdr-extra));padding-top:calc(10px + env(safe-area-inset-top,0px) + var(--lsa-hdr-extra));padding-bottom:10px;}
@@ -3083,7 +3090,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.001 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.004 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3130,7 +3137,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.001 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.004 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7304,7 +7311,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.001 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.004 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7761,8 +7768,8 @@ function mpTimeTxt(dflt){   // v1.09.011: a custom range shows short dates (NOV1
 function mbPillFit(){   // v1.09.012: the open popup is exactly as tall as its rows (the last row was cut on some phones)
   const p=document.getElementById("mbPill"); if(!p) return;
   if(!p.classList.contains("open")){ p.style.removeProperty("height"); return; }
-  const last=document.getElementById("mpAr"); if(!last) return; const lr=last.getBoundingClientRect(), pr=p.getBoundingClientRect(); if(!lr.height) return;
-  const need=Math.ceil(lr.bottom-pr.top+3), cur=Math.round(pr.height); if(Math.abs(need-cur)>1) p.style.setProperty("height",need+"px","important");
+  const last=document.getElementById("mpRv")||document.getElementById("mpAr"); if(!last) return; const lr=last.getBoundingClientRect(), pr=p.getBoundingClientRect(); if(!lr.height) return;
+  const need=Math.ceil(lr.bottom-pr.top+(last.id==="mpRv"?9:3)), cur=Math.round(pr.height); if(Math.abs(need-cur)>1) p.style.setProperty("height",need+"px","important");
 }
 let NT_FROM=false, NT_ANCH=null;   // v1.11.003: the time popup was opened from the NOTAM panel, so it goes back there
 const NT_MORPH=340;
