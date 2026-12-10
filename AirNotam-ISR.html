@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.11.003 · built by eligrt
+     AirNotam-ISR · v1.11.004 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2997,7 +2997,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.11.003 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.11.004 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3044,7 +3044,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.11.003 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.11.004 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4882,7 +4882,7 @@ function splashEnd(){
   if(SPL_DONE) return; SPL_DONE=true; SPL_TM.forEach(t=>{clearTimeout(t);clearInterval(t);});
   const sp=document.getElementById("spl"); sp.classList.add("out");
   setTimeout(()=>{ sp.classList.remove("show"); },260);
-  if(arHasLogin()||!arFirst()) lnchShow(); else arShowLogin();   // v1.10.057: the autorouter card shows on the very first launch only; after that the app just starts and the pilot connects from settings
+  lnchShow();   /* v1.11.004: no first-launch login card any more, the grey NOTAM button leads to settings */ if(false) arShowLogin();   // v1.10.057: the autorouter card shows on the very first launch only; after that the app just starts and the pilot connects from settings
   // v1.07.043: the one card on EVERY launch (families + disclaimer); a pilot with a saved route gets the "same route?" card after it
 }
 // v1.11.002: no card at launch any more. The app just starts; the disclaimer is shown when NOTAMs are turned on (once a day)
@@ -6103,7 +6103,7 @@ const arbEl=id=>document.getElementById(id);   // the "connecting" screen shown 
 function arbHide(){ { const h=document.documentElement; if(h.classList.contains("ar-back")){ h.classList.add("ar-out"); setTimeout(()=>{ h.classList.remove("ar-back","ar-out"); },380); } } if(window.__arbk){ window.__arbk=false; arAfterBack(); } }
 function arAfterBack(){   // v1.10.054: the connecting card is gone; the disclaimer (or the login screen when something went wrong) follows, no second logo screen
   try{ if(document.getElementById("arLg").classList.contains("show")) return; lnchShow(); }catch(_){}   // v1.10.057: no card after the first launch
-  try{ if(arHasLogin()&&AR_ST==="ok"&&famAllOff()) ntDiscAsk().then(()=>{ if(!famAllOff()) return; const v=FAM_VIEW==="faded"?2:1; FAMC.hz=v; FAMC.cvfr=v; famSave(); render(); mbSync(); }); }catch(_){}   // v1.11.003: connected: the map comes with ALERT and CVFR/LSA on
+  try{ if(arHasLogin()&&AR_ST==="ok"&&famAllOff()) ntDiscAsk().then(()=>{ if(famAllOff()) mbNotamAll(true); }); }catch(_){}   // v1.11.003: connected: the map comes with ALERT and CVFR/LSA on
 }
 function arbImg(){ try{ document.getElementById("arBkImg").src=document.getElementById("dBanner").querySelector("img").src; }catch(_){} }
 function arbStep1(){ const a=arbEl("arbS1"), b=arbEl("arbS2"); if(!a||!b||b.classList.contains("done")) return; a.classList.remove("wait"); a.classList.add("done"); b.classList.remove("wait","done"); }
@@ -7192,7 +7192,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.11.003 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.11.004 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7696,7 +7696,8 @@ function mbPillClose(){ clearTimeout(MP_T); const p=document.getElementById("mbP
   if(!p.classList.contains("open")){ fin(); return; }
   p._closing=true; try{ prioTick(); }catch(_){} p.style.transition="opacity .22s ease,transform .3s cubic-bezier(.4,0,.2,1)"; p.style.transformOrigin="100% 100%"; const cs=p._cs||[.92,.92]; p.style.transform="scale("+cs[0].toFixed(4)+","+cs[1].toFixed(4)+")"; p.style.opacity="0"; clearTimeout(p._ct); p._ct=setTimeout(fin,310); }   // v1.10.046: closes back into its button
 document.addEventListener("click",e=>{ const p=document.getElementById("mbPill"); if(p&&p.classList.contains("open")&&!p.contains(e.target)) mbPillClose(); },true);
-function famSave(){ try{ const o=JSON.parse(localStorage.getItem(FAM_KEY)||"null")||{}; o.cvfr=FAMC.cvfr; o.apt=FAMC.apt; o.hel=FAMC.hel; o.ins=FAMC.ins; o.hz=FAMC.hz; o.view=FAM_VIEW; if(!o.ok) o.ok=discToday(); localStorage.setItem(FAM_KEY,JSON.stringify(o)); }catch(_){} }
+function famSave(){ try{ if(!famAllOff()) localStorage.setItem("airnotam_fam_last",JSON.stringify(["cvfr","apt","hel","ins","hz"].filter(k=>FAMC[k]))); }catch(_){}   /* v1.11.004: the last groups that were on */
+  try{ const o=JSON.parse(localStorage.getItem(FAM_KEY)||"null")||{}; o.cvfr=FAMC.cvfr; o.apt=FAMC.apt; o.hel=FAMC.hel; o.ins=FAMC.ins; o.hz=FAMC.hz; o.view=FAM_VIEW; if(!o.ok) o.ok=discToday(); localStorage.setItem(FAM_KEY,JSON.stringify(o)); }catch(_){} }
 function mbFam(k){   // v1.09.086: one tap = group on or off; on uses the current MAP VIEW (faded or solid)
   if(document.getElementById("mbPill").classList.contains("open")) mbPillArm();
   if(!FAMC[k]&&famAllOff()&&ntDiscNeeded()){ ntDiscAsk().then(()=>mbFam(k)); return; }   // v1.11.002: the disclaimer comes first
@@ -7714,7 +7715,9 @@ function mbView(){   // v1.09.086: FADED / SOLID switch: applies to every group 
 /* v1.11.001: the NOTAM button. Tap = every NOTAM on or off. Press and hold = the panel. */
 function famAllOff(){ return !(FAMC.cvfr||FAMC.apt||FAMC.hel||FAMC.ins||FAMC.hz); }
 function mbNotamAll(on){ if(on&&famAllOff()&&ntDiscNeeded()){ ntDiscAsk().then(()=>mbNotamAll(true)); return; }   // v1.11.002: the disclaimer comes first
-  const v=on? (FAM_VIEW==="faded"?2:1) : 0; ["cvfr","apt","hel","ins","hz"].forEach(k=>{ FAMC[k]=v; }); famSave(); render(); mbSync(); }
+  const v=on? (FAM_VIEW==="faded"?2:1) : 0;
+  let set=["cvfr","apt","hel","ins","hz"]; if(on){ try{ const l=JSON.parse(localStorage.getItem("airnotam_fam_last")||"null"); set= Array.isArray(l)&&l.length? l.filter(k=>set.includes(k)) : ["hz","cvfr"]; if(!set.length) set=["hz","cvfr"]; }catch(_){ set=["hz","cvfr"]; } }   // v1.11.004: on = the last groups (first time ever: ALERT and CVFR/LSA)
+  ["cvfr","apt","hel","ins","hz"].forEach(k=>{ FAMC[k]= on? (set.includes(k)?v:0) : 0; }); famSave(); render(); mbSync(); }
 const NT_RK="airnotam_nt_rounds", NT_HK="airnotam_nt_hint";
 function ntHintDone(){ try{ localStorage.setItem(NT_HK,"1"); }catch(_){} ntHintClose(); }
 function arDown(){ try{ return !arHasLogin()||AR_ST==="bad"; }catch(_){ return false; } }   // v1.11.002: no connection to autorouter
