@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.11.002 · built by eligrt
+     AirNotam-ISR · v1.11.003 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2945,6 +2945,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
 .mk-ring{position:absolute;pointer-events:none;overflow:visible;transform:rotate(-90deg);z-index:1;}
 .mk-b>.mk-ring{transform:rotate(-90deg) !important;stroke-width:inherit;}
 .mk-b.nr .mk-l{z-index:6;}
+.mk-b .mk-bd{z-index:7;}   /* v1.11.003: the progress ring passes under the count badge, never over it */
 .mk-b .mk-ck svg{transform:none !important;width:26px !important;height:26px !important;}
 .mk-ck{position:absolute;top:-6px;left:-6px;width:26px;height:26px;z-index:9;pointer-events:none;}
 .mb-pill.open>.mk-ring,.mb-pill.open>.mk-ck{display:none;}
@@ -2996,7 +2997,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.11.002 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.11.003 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3043,7 +3044,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.11.002 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.11.003 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3117,7 +3118,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
       <button type="button" id="mbList" class="mb-b mb-n" style="right:10px;top:62px" aria-label="רשימה" onclick="mbListGo()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span class="mb-t mb-t-l" id="mbListT">LIST</span></button>
       <button type="button" id="mbDraw" class="mb-b mb-n mb-m" style="left:10px;bottom:218px" aria-label="מסלול" onclick="mbDrawGo()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M13 12l.8-3 6.7-7 2.5 2.5-7 6.7z"/><circle cx="3.5" cy="21" r="1.8"/><path d="M4.6 19.4L7 13.5L10 19.5L13 12"/></svg><span class="mb-t mb-t-r" id="mbDrawT">DRAW</span></button>
       <button type="button" id="mbTime" class="mb-b mb-n mb-m" style="left:10px;bottom:102px" aria-label="זמן" onclick="mbTimeGo()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="mb-t mb-t-r" id="mbTimeT">24 HR</span></button>
-      <div id="mbPill" class="mb-pill mb-m" role="group" aria-label="סינון NOTAM לפי סוג" style="right:10px;bottom:116px"><div class="mp-clip"><button type="button" class="mp-cl" id="mpCl" aria-label="סינון NOTAM לפי סוג" aria-expanded="false"><div class="mp-face"><span id="mpf_cvfr"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="10.5" y="3.5" width="3" height="17.5" rx="1.5"/><rect x="2" y="9" width="20" height="3.6" rx="1.4"/><rect x="7.5" y="18" width="9" height="2.6" rx="1.2"/><rect x="8.5" y="1.6" width="7" height="1.4" rx=".7"/></g></svg></span><span id="mpf_apt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M6.4 17.4L4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></span><span id="mpf_hel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M12 5v3"/><path d="M7 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1H7z"/><path d="M7 13H3M8 19h9"/></svg></span><span id="mpf_ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="1.5"/><path d="M8 13a5.5 5.5 0 0 1 8 0M5 9.5a10 10 0 0 1 14 0"/></svg></span></div></button><div class="mp-op" id="mpOp"><button type="button" class="mp-hd" aria-label="סגור" onclick="mbPillClose()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mv-cap">MAP VIEW</div><button type="button" class="mv-seg" id="mpView" aria-label="FADED / SOLID" onclick="mbView()"><i class="mv-pin"></i><span id="mvF">FADED</span><span id="mvS">SOLID</span></button><button type="button" id="mbF_hz" class="mp-cell" aria-label="אזהרות" onclick="mbFam('hz')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>ALERT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg></button><button type="button" id="mbF_cvfr" class="mp-cell" aria-label="CVFR וספורט" onclick="mbFam('cvfr')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>CVFR/LSA</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="10.5" y="3.5" width="3" height="17.5" rx="1.5"/><rect x="2" y="9" width="20" height="3.6" rx="1.4"/><rect x="7.5" y="18" width="9" height="2.6" rx="1.2"/><rect x="8.5" y="1.6" width="7" height="1.4" rx=".7"/></g></svg></button><button type="button" id="mbF_apt" class="mp-cell" aria-label="שדות גדולים" onclick="mbFam('apt')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>AIRPORT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M6.4 17.4L4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></button><button type="button" id="mbF_hel" class="mp-cell" aria-label="מסוקים" onclick="mbFam('hel')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>HELI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M12 5v3"/><path d="M7 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1H7z"/><path d="M7 13H3M8 19h9"/></svg></button><button type="button" id="mbF_ins" class="mp-cell" aria-label="IFR" onclick="mbFam('ins')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>IFR</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="1.5"/><path d="M8 13a5.5 5.5 0 0 1 8 0M5 9.5a10 10 0 0 1 14 0"/></svg></button><div class="mp-fb"><button type="button" class="mp-fr" id="mpTime" aria-label="זמן" onclick="mbPillTime()"><span><b id="mpTimeT">24 HR</b><small>TIME</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><button type="button" class="mp-fr chk" id="mpAr" aria-label="autorouter" onclick="arRowTap()"><span><b>AUTOROUTER</b><small id="mpArT">checking...</small></span><i class="ar-dot"></i></button></div></div></div><span class="mb-t mb-t-l" id="mbPillT">NOTAM</span></div>
+      <div id="mbPill" class="mb-pill mb-m" role="group" aria-label="סינון NOTAM לפי סוג" style="right:10px;bottom:116px"><div class="mp-clip"><button type="button" class="mp-cl" id="mpCl" aria-label="סינון NOTAM לפי סוג" aria-expanded="false"><div class="mp-face"><span id="mpf_cvfr"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="10.5" y="3.5" width="3" height="17.5" rx="1.5"/><rect x="2" y="9" width="20" height="3.6" rx="1.4"/><rect x="7.5" y="18" width="9" height="2.6" rx="1.2"/><rect x="8.5" y="1.6" width="7" height="1.4" rx=".7"/></g></svg></span><span id="mpf_apt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M6.4 17.4L4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></span><span id="mpf_hel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M12 5v3"/><path d="M7 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1H7z"/><path d="M7 13H3M8 19h9"/></svg></span><span id="mpf_ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="1.5"/><path d="M8 13a5.5 5.5 0 0 1 8 0M5 9.5a10 10 0 0 1 14 0"/></svg></span></div></button><div class="mp-op" id="mpOp"><button type="button" class="mp-hd" aria-label="סגור" onclick="mbPillClose()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mv-cap">MAP VIEW</div><button type="button" class="mv-seg" id="mpView" aria-label="FADED / SOLID" onclick="mbView()"><i class="mv-pin"></i><span id="mvF">FADED</span><span id="mvS">SOLID</span></button><button type="button" id="mbF_hz" class="mp-cell" aria-label="אזהרות" onclick="mbFam('hz')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>ALERT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg></button><button type="button" id="mbF_cvfr" class="mp-cell" aria-label="CVFR וספורט" onclick="mbFam('cvfr')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>CVFR/LSA</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="10.5" y="3.5" width="3" height="17.5" rx="1.5"/><rect x="2" y="9" width="20" height="3.6" rx="1.4"/><rect x="7.5" y="18" width="9" height="2.6" rx="1.2"/><rect x="8.5" y="1.6" width="7" height="1.4" rx=".7"/></g></svg></button><button type="button" id="mbF_apt" class="mp-cell" aria-label="שדות גדולים" onclick="mbFam('apt')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>AIRPORT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M6.4 17.4L4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg></button><button type="button" id="mbF_hel" class="mp-cell" aria-label="מסוקים" onclick="mbFam('hel')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>HELI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M12 5v3"/><path d="M7 13a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1H7z"/><path d="M7 13H3M8 19h9"/></svg></button><button type="button" id="mbF_ins" class="mp-cell" aria-label="IFR" onclick="mbFam('ins')" aria-pressed="false"><i class="mp-sw"><b></b></i><span>IFR</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="1.5"/><path d="M8 13a5.5 5.5 0 0 1 8 0M5 9.5a10 10 0 0 1 14 0"/></svg></button><div class="mp-fb"><button type="button" class="mp-fr" id="mpTime" aria-label="זמן" onclick="mbPillTime()"><span><b id="mpTimeT">NEXT 24 HR</b><small>ACTIVE NOTAMS</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><button type="button" class="mp-fr chk" id="mpAr" aria-label="autorouter" onclick="arRowTap()"><span><b>AUTOROUTER</b><small id="mpArT">checking...</small></span><i class="ar-dot"></i></button></div></div></div><span class="mb-t mb-t-l" id="mbPillT">NOTAM</span></div>
       <button type="button" id="mbChart" class="mb-b mb-c mb-m" style="left:10px;bottom:44px" aria-label="מפות" onclick="lyrPanel('charts')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="mb-t mb-t-r" id="mbChartT">CHARTS</span></button>
       <button type="button" id="mbRv" class="mb-rv mb-m" aria-label="סקירה" onclick="slotReview()"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:translateY(-3px)"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2L6.8 17"/></svg><span class="mb-t mb-t-l" id="mbRvT">ROUTE CHECK</span><span class="mb-bd" id="mbRvN"></span></button>
       <button type="button" class="mk-b" id="mbGear" aria-label="הגדרות" onclick="toggleSettings()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="mk-l">SETTINGS</span></button>
@@ -3148,14 +3149,14 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
 
     <div class="ppw" id="ppw"><div class="pp-scrim" onclick="scrimTap(event)"></div>
       <div class="pp" id="rte" role="dialog" aria-label="מסלול"><div class="pp-arr"></div><div class="pp-t">מסלול</div><div id="rdyRoute"></div></div>
-      <div class="pp" id="fdlg" role="dialog" aria-labelledby="fdlgTtl"><div class="pp-arr"></div><div class="pp-t s" id="fdlgTtl">מתי אתה טס?</div><div class="pp-sub">מסנן NOTAMים לפי טווח השעות הקרוב</div>
+      <div class="pp" id="fdlg" role="dialog" aria-labelledby="fdlgTtl"><div class="pp-arr"></div><div class="pp-t s" id="fdlgTtl">מתי אתה טס?</div><div class="pp-sub">מוצגים NOTAMים שפעילים בטווח הזה</div>
         <div id="wSeg">
-          <button type="button" class="pp-row" data-w="24"><span class="g">24 שעות</span><svg class="ck" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f3f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-          <button type="button" class="pp-row" data-w="48"><span class="g">48 שעות</span><svg class="ck" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f3f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-          <button type="button" class="pp-row" data-w="all"><span class="g">הכל</span><svg class="ck" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f3f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="pp-row" data-w="24"><span class="g">24 השעות הקרובות</span><svg class="ck" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f3f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="pp-row" data-w="48"><span class="g">48 השעות הקרובות</span><svg class="ck" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f3f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="pp-row" data-w="all"><span class="g">הכל, בלי סינון זמן</span><svg class="ck" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f3f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
         </div>
         <div id="wPlan">
-          <button type="button" class="pp-row" id="wFlight" data-w="flight"><span class="g">טווח מותאם אישית</span><svg class="ck" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f3f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="pp-row" id="wFlight" data-w="flight"><span class="g">מהמראה עד נחיתה</span><svg class="ck" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f3f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
           <div id="tFields"><div class="tf-in"><div class="tf-box">
             <label for="fTkof">המראה (LT)</label><input type="datetime-local" id="fTkof">
             <label for="fLdg">נחיתה (LT)</label><input type="datetime-local" id="fLdg">
@@ -3492,7 +3493,8 @@ function renderRte(){
 }
 function ppPlace(id,btn){
   const p=document.getElementById(id), b=document.getElementById(btn), w=document.getElementById("ppw"); if(!p||!b||!w) return;
-  const wr=w.getBoundingClientRect(), br=b.getBoundingClientRect(); if(!wr.height) return;
+  const wr=w.getBoundingClientRect(); let br=b.getBoundingClientRect(); if(!wr.height) return;
+  if(btn==="mbPill"&&NT_ANCH){ br=NT_ANCH; } else if(btn==="mbPill"&&b.classList.contains("open")&&b._cs){ const cw=br.width*b._cs[0], ch=br.height*b._cs[1]; br={left:br.right-cw,right:br.right,top:br.bottom-ch,bottom:br.bottom,width:cw,height:ch}; }
   p.classList.toggle("scr",p.scrollHeight>wr.height-16+1);
   const cy=br.top+br.height/2-wr.top, h=p.offsetHeight;
   if(btn==="dkDraw"||btn==="mbPill"){   // v1.09.001: the route popup opens above the dock, its pointer pointing down at DRAW
@@ -3513,8 +3515,10 @@ function scrimTap(ev){
   let btn=null;
   try{ const w=document.getElementById("ppw"); w.style.pointerEvents="none"; const hit=document.elementFromPoint(ev.clientX,ev.clientY); w.style.pointerEvents="";
        btn=hit&&hit.closest? hit.closest("#mbox button, .lyr-btn, .leaflet-control-zoom a") : null; }catch(_){ btn=null; }
+  const other=!!(btn&&btn.id!==own&&!btn.disabled);
+  if(NT_FROM&&!other&&document.getElementById("fdlg").classList.contains("show")){ ntBackToPanel(); return; }   // v1.11.003: tapping outside the time popup goes back to the NOTAM panel
   closePops();
-  if(btn&&btn.id!==own&&!btn.disabled) btn.click();
+  if(other) btn.click();
 }
 const CURTAINS=["rdy","rte"];
 const TILE_DLGS=["rte","fdlg","rdy"]; let _swT=null;
@@ -6099,6 +6103,7 @@ const arbEl=id=>document.getElementById(id);   // the "connecting" screen shown 
 function arbHide(){ { const h=document.documentElement; if(h.classList.contains("ar-back")){ h.classList.add("ar-out"); setTimeout(()=>{ h.classList.remove("ar-back","ar-out"); },380); } } if(window.__arbk){ window.__arbk=false; arAfterBack(); } }
 function arAfterBack(){   // v1.10.054: the connecting card is gone; the disclaimer (or the login screen when something went wrong) follows, no second logo screen
   try{ if(document.getElementById("arLg").classList.contains("show")) return; lnchShow(); }catch(_){}   // v1.10.057: no card after the first launch
+  try{ if(arHasLogin()&&AR_ST==="ok"&&famAllOff()) ntDiscAsk().then(()=>{ if(!famAllOff()) return; const v=FAM_VIEW==="faded"?2:1; FAMC.hz=v; FAMC.cvfr=v; famSave(); render(); mbSync(); }); }catch(_){}   // v1.11.003: connected: the map comes with ALERT and CVFR/LSA on
 }
 function arbImg(){ try{ document.getElementById("arBkImg").src=document.getElementById("dBanner").querySelector("img").src; }catch(_){} }
 function arbStep1(){ const a=arbEl("arbS1"), b=arbEl("arbS2"); if(!a||!b||b.classList.contains("done")) return; a.classList.remove("wait"); a.classList.add("done"); b.classList.remove("wait","done"); }
@@ -6166,7 +6171,7 @@ function wPick(w){
   } else { WIN_H= w==="all"? 0 : +w; WIN_CUR=null; timeMode="all"; try{ localStorage.setItem("airnotam_win",w==="all"?"all":String(WIN_H)); }catch(e){} alog("when: window "+(WIN_H||"all")); }
   whenUi(); renderFlightBar(); render();
   if(w==="flight") ppFollow("fdlg","mbPill");
-  else setTimeout(closeFlightDlg,200);
+  else setTimeout(()=>{ if(!ntBackToPanel()) closeFlightDlg(); },200);
 }
 let _whenT=null;
 function whenLive(src){
@@ -6319,7 +6324,7 @@ function toggleFlightDlg(){
   if(document.getElementById("fdlg").classList.contains("show")){ closeFlightDlg(); renderFlightBar(); }
   else openFlightDlg();
 }
-function closeFlightDlg(){ if(document.getElementById("fdlg").classList.contains("show")){ rvReopen(); popNote(); }document.getElementById("fdlg").classList.remove("show");}
+function closeFlightDlg(){ NT_FROM=false; NT_ANCH=null; if(document.getElementById("fdlg").classList.contains("show")){ rvReopen(); popNote(); }document.getElementById("fdlg").classList.remove("show");}
 function curtainGrip(gripId,dlgId,onClose){
   const g=document.getElementById(gripId), card=document.querySelector("#"+dlgId+" .fcard");
   let y0=null, dy=0;
@@ -6331,7 +6336,7 @@ function curtainGrip(gripId,dlgId,onClose){
 }
 CURTAINS.forEach(c=>{ if(document.getElementById("g_"+c)) curtainGrip("g_"+c,c,()=>closeCurtain(c)); });
 function skipFlight(){
-  closeFlightDlg();
+  if(!ntBackToPanel()) closeFlightDlg();
   if(!flightValid(FLIGHT)) timeMode="all";
   renderFlightBar(); render();
 }
@@ -7187,7 +7192,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.11.002 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.11.003 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7647,8 +7652,45 @@ function mbPillFit(){   // v1.09.012: the open popup is exactly as tall as its r
   const last=document.getElementById("mpAr"); if(!last) return; const lr=last.getBoundingClientRect(), pr=p.getBoundingClientRect(); if(!lr.height) return;
   const need=Math.ceil(lr.bottom-pr.top+3), cur=Math.round(pr.height); if(Math.abs(need-cur)>1) p.style.setProperty("height",need+"px","important");
 }
-function mbPillTime(){ mbPillClose(); toggleFlightDlg(); }
-function mbPillOpen(){ if(seqOpen("pill",mbPillOpen)) return; try{gisPanelToggle(false);}catch(_){} const p=document.getElementById("mbPill"); clearTimeout(p._ct); p._closing=false; p.style.opacity=""; p.style.transition="none"; p.style.transform=""; p.classList.remove("open"); const cw=p.offsetWidth, ch=p.offsetHeight; p.classList.add("open"); document.getElementById("mbox").classList.add("pill-o"); { const fcx=document.querySelector(".fam-ctl"); if(fcx) fcx.classList.add("lp-hid"); } try{ mbPillFit(); }catch(_){} try{ prioTick(); }catch(_){} const fw=p.offsetWidth, fh=p.offsetHeight; if(cw&&ch&&fw&&fh){ p.style.transformOrigin="100% 100%"; p._cs=[cw/fw,ch/fh]; p.style.transform="scale("+(cw/fw).toFixed(4)+","+(ch/fh).toFixed(4)+")"; p.style.opacity="0"; void p.offsetWidth; p.style.transition=""; requestAnimationFrame(()=>{ p.style.transform="none"; p.style.opacity=""; }); } requestAnimationFrame(()=>{ try{lpCueUpd();}catch(_){} }); document.getElementById("mpCl").setAttribute("aria-expanded","true"); mbPillArm(); }
+let NT_FROM=false, NT_ANCH=null;   // v1.11.003: the time popup was opened from the NOTAM panel, so it goes back there
+const NT_MORPH=340;
+function ntMap(a,b){ return "translate("+(b.left-a.left).toFixed(1)+"px,"+(b.top-a.top).toFixed(1)+"px) scale("+(b.width/a.width).toFixed(4)+","+(b.height/a.height).toFixed(4)+")"; }
+function ntCalm(){ return window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function mbPillTime(){   // the panel changes shape into the time popup: one movement, contents cross-fade
+  const p=document.getElementById("mbPill"), f=document.getElementById("fdlg");
+  if(!p.classList.contains("open")||ntCalm()||!p.animate||!f.animate){ mbPillClose(); toggleFlightDlg(); return; }
+  clearTimeout(MP_T); NT_FROM=true; clearTimeout(_swT);
+  if(MAP) MAP.closePopup(); try{CURTAINS.forEach(closeCurtain);}catch(_){}
+  const fl= flightValid(FLIGHT)? FLIGHT : flightDefault();
+  document.getElementById("fTkof").value=fl.tkof; document.getElementById("fLdg").value=fl.ldg;
+  document.getElementById("fErr").style.display="none"; document.getElementById("fLdg").classList.remove("bad"); whenUi();
+  const Pr=p.getBoundingClientRect(); { const cw=Pr.width*(p._cs?p._cs[0]:1), ch=Pr.height*(p._cs?p._cs[1]:1); NT_ANCH={left:Pr.right-cw,right:Pr.right,top:Pr.bottom-ch,bottom:Pr.bottom,width:cw,height:ch}; } f.style.transition="none"; f.classList.add("show"); ppPlace("fdlg","mbPill"); const Fr=f.getBoundingClientRect(), o0=f.style.transformOrigin; f.style.transformOrigin="0 0";
+  const opt={duration:NT_MORPH,easing:GL_EASE,fill:"both"};
+  const a1=f.animate([{transform:ntMap(Fr,Pr),opacity:0},{opacity:0,offset:.25},{transform:"none",opacity:1}],opt);
+  a1.onfinish=()=>{ a1.cancel(); f.style.transition=""; f.style.transformOrigin=o0; };
+  p.style.transformOrigin="0 0"; p.style.transition="none";
+  const a2=p.animate([{transform:"none",opacity:1},{opacity:0,offset:.7},{transform:ntMap(Pr,Fr),opacity:0}],opt);
+  a2.onfinish=()=>{ a2.cancel(); p.style.transition="none"; p.style.opacity="0"; p.style.transform=""; p.style.transformOrigin=""; popNote(); p.classList.remove("open"); document.getElementById("mbox").classList.remove("pill-o"); p.style.removeProperty("height"); document.getElementById("mpCl").setAttribute("aria-expanded","false");
+    try{ if(FAM_CTL) famPlace(); }catch(_){} try{lpCueUpd();}catch(_){} void p.offsetWidth; p.style.transition="opacity .2s ease"; p.style.opacity=""; clearTimeout(p._ft); p._ft=setTimeout(()=>{ p.style.transition=""; },230); };
+  cueAll();
+}
+function ntBackToPanel(){   // the way back: the popup changes shape into the panel; the panel's own 7 s timer starts again
+  if(!NT_FROM) return false;
+  const p=document.getElementById("mbPill"), f=document.getElementById("fdlg");
+  if(!f.classList.contains("show")||ntCalm()||!p.animate||!f.animate){ NT_FROM=false; closeFlightDlg(); return true; }
+  NT_FROM=false; NT_ANCH=null;
+  const Fr=f.getBoundingClientRect(), o0=f.style.transformOrigin; mbPillOpen(true); const Pr=p.getBoundingClientRect();
+  p.style.transformOrigin="0 0"; p.style.transition="none";
+  const opt={duration:NT_MORPH,easing:GL_EASE,fill:"both"};
+  const a1=p.animate([{transform:ntMap(Pr,Fr),opacity:0},{opacity:0,offset:.3},{transform:"none",opacity:1}],opt);
+  a1.onfinish=()=>{ a1.cancel(); p.style.transition=""; p.style.transformOrigin="100% 100%"; };
+  f.style.transformOrigin="0 0"; f.style.transition="none";
+  const a2=f.animate([{transform:"none",opacity:1},{opacity:0,offset:.7},{transform:ntMap(Fr,Pr),opacity:0}],opt);
+  a2.onfinish=()=>{ a2.cancel(); f.classList.remove("show"); f.style.transformOrigin=o0; f.style.transition=""; try{ rvReopen(); }catch(_){} popNote(); try{ renderFlightBar(); }catch(_){} };
+  return true;
+}
+function mbPillOpen(quiet){ quiet=quiet===true; if(!quiet&&seqOpen("pill",mbPillOpen)) return; try{gisPanelToggle(false);}catch(_){} const p=document.getElementById("mbPill"); clearTimeout(p._ct); p._closing=false; p.style.opacity=""; p.style.transition="none"; p.style.transform=""; p.classList.remove("open"); const cw=p.offsetWidth, ch=p.offsetHeight; p.classList.add("open"); document.getElementById("mbox").classList.add("pill-o"); { const fcx=document.querySelector(".fam-ctl"); if(fcx) fcx.classList.add("lp-hid"); } try{ mbPillFit(); }catch(_){} try{ prioTick(); }catch(_){} const fw=p.offsetWidth, fh=p.offsetHeight; if(cw&&ch&&fw&&fh&&quiet){ p.style.transformOrigin="100% 100%"; p._cs=[cw/fw,ch/fh]; p.style.transition=""; }
+  else if(cw&&ch&&fw&&fh){ p.style.transformOrigin="100% 100%"; p._cs=[cw/fw,ch/fh]; p.style.transform="scale("+(cw/fw).toFixed(4)+","+(ch/fh).toFixed(4)+")"; p.style.opacity="0"; void p.offsetWidth; p.style.transition=""; requestAnimationFrame(()=>{ p.style.transform="none"; p.style.opacity=""; }); } requestAnimationFrame(()=>{ try{lpCueUpd();}catch(_){} }); document.getElementById("mpCl").setAttribute("aria-expanded","true"); mbPillArm(); }
 function mbPillClose(){ clearTimeout(MP_T); const p=document.getElementById("mbPill"); if(!p) return; if(p._closing) return;
   const fin=()=>{ p._closing=false; p.style.transition="none"; p.style.opacity="0"; p.style.transform=""; if(p.classList.contains("open")) popNote(); p.classList.remove("open"); document.getElementById("mbox").classList.remove("pill-o"); p.style.removeProperty("height"); document.getElementById("mpCl").setAttribute("aria-expanded","false"); try{ if(FAM_CTL) famPlace(); }catch(_){} try{lpCueUpd();}catch(_){} void p.offsetWidth; p.style.transition="opacity .2s ease"; p.style.opacity=""; clearTimeout(p._ft); p._ft=setTimeout(()=>{ p.style.transition=""; },230); };   // v1.10.046: the closed button fades back in instead of popping
   if(!p.classList.contains("open")){ fin(); return; }
@@ -7791,7 +7833,7 @@ function mbSync(){
   q("mi4").hidden=!ins; q("mi4").textContent="חיבור לא מאובטח - ייתכן שהמידע אינו מעודכן";
   if(timeMode==="flight"&&!flightValid(FLIGHT)){ renderFlightBar(); try{render();}catch(_){} }   // v1.08.023: a custom range ends when the planned landing has passed
   const H=winH(); q("mbTimeT").textContent= timeMode==="flight"? "CUSTOM" : H===0? "ALL" : H+" HR";
-  { const pt=q("mpTimeT"); if(pt) pt.textContent=mpTimeTxt(q("mbTimeT").textContent);  }
+  { const pt=q("mpTimeT"); if(pt){ const L=q("mbTimeT").textContent, m=/^(\d+) HR$/.exec(L); pt.textContent=mpTimeTxt(m? "NEXT "+m[1]+" HR" : L==="ALL"? "ANY TIME" : L); }  }
   [["hz","mbF_hz"],["cvfr","mbF_cvfr"],["apt","mbF_apt"],["hel","mbF_hel"],["ins","mbF_ins"]].forEach(([k,id])=>{ const v=FAMC[k]; q(id).classList.toggle("on",v!==0); q(id).classList.remove("fd"); q(id).setAttribute("aria-pressed",v?"true":"false"); const f=document.getElementById("mpf_"+k); if(f){ f.classList.toggle("o",!v); f.classList.toggle("f",v===2); } });
   q("mbPill").classList.toggle("faded",FAM_VIEW==="faded"); q("mbPill").classList.toggle("solid",FAM_VIEW!=="faded");
   { const dn=arDown(); if(dn&&!famAllOff()) mbNotamAll(false);   // v1.11.002: no autorouter = NOTAMs off, the button is grey
