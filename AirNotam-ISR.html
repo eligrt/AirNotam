@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.004 · built by eligrt
+     AirNotam-ISR · v1.12.006 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1427,6 +1427,9 @@ body.wide .spl{position:fixed}
 }
 *{overscroll-behavior:none;}                            
 html,body{overscroll-behavior:none;}
+/* v1.12.005: PC (narrow window): the mouse wheel did not scroll the Finder (same cause as the pop-up) */
+#fnd,#fnd *{overscroll-behavior:auto;}
+#fnRes{overscroll-behavior:contain;}
 /* v1.12.004: PC: the old LIST button in the NOTAM panel showed as a small circle under the panel; the list opens and closes with its edge handle */
 #mkNrow #dkList{display:none !important;}
 /* v1.12.003: the NOTAM panel: the last row (review) no longer sticks out of the rounded bottom corners, and has a little room under it */
@@ -3046,7 +3049,7 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
 .fn-empty{text-align:center;padding:40px 10px;font:700 14px var(--font-ui);color:#5a4a3a;}
 #fnBtn{left:72px;top:var(--col-top,12px);z-index:5;}
 #fnBtn .mk-l{background:#1c3d6e;}
-#fnBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;}
+#fnBtn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 html.fn-nw #mbList,html.fn-nw #mkNrow #dkList{display:none !important;}
 #fnRet{position:fixed;right:12px;top:90px;z-index:5100;height:38px;padding:0 14px 0 12px;border-radius:14px;border:1px solid rgba(28,61,110,.35);background:rgba(251,246,232,.94);color:#1c3d6e;font:600 12.5px var(--font-ui);display:none;align-items:center;gap:6px;direction:rtl;box-shadow:0 2px 8px rgba(0,0,0,.16);cursor:pointer;}
 #fnRet svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
@@ -3090,7 +3093,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.004 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.006 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3137,7 +3140,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.004 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.006 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7311,7 +7314,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.004 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.006 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -9468,7 +9471,7 @@ function back(){
 function addBtn(){
   const box=$("mbox"); if(!box||$("fnBtn")) return !!$("fnBtn");
   const b=document.createElement("button"); b.type="button"; b.id="fnBtn"; b.className="mk-b mb-m"; b.setAttribute("aria-label","Finder");
-  b.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="mk-l">FINDER</span>';
+  b.innerHTML='<svg viewBox="0 0 24 24"><path d="M1.5 6l5-2.2 5 2.2 5-2.2 5 2.2v8M1.5 6v12.5l5-2.2M6.5 3.8v12.5M11.5 6v5M16.5 3.8v3" stroke-width="1.2" opacity=".55"/><circle cx="13.5" cy="13.5" r="6.5" fill="#fbf6e8"/><path d="M18.3 18.3L22.5 22.5"/><path d="M9.5 12.5a4.5 4.5 0 014-3" stroke="#c8a04a"/></svg><span class="mk-l">FINDER</span>';
   b.onclick=()=>open(); box.appendChild(b); return true;
 }
 /* ---- the review row in the NOTAM panel, and the count badge on the NOTAM button ---- */
