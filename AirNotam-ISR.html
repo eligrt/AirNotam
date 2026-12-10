@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.006 · built by eligrt
+     AirNotam-ISR · v1.12.008 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1427,6 +1427,13 @@ body.wide .spl{position:fixed}
 }
 *{overscroll-behavior:none;}                            
 html,body{overscroll-behavior:none;}
+/* v1.12.007: PC (wide window): the Finder lives inside the right-hand column and replaces the old search and list */
+body.wide #fnBtn{display:none !important;}
+html.full body.wide #fnBtn{display:flex !important;}   /* v1.12.008: PC full screen: the button opens the column with the Finder */
+#fnd.fnw{position:absolute;left:0;right:0;bottom:0;top:55px;transform:none !important;visibility:visible;padding-right:0;border-top:0;z-index:4;transition:none;}
+#fnd.fnw #fnHg,#fnd.fnw #fnTop{display:none;}
+#fnd.fnw .fn-sb{margin-top:12px;}
+body.rv-on #fnd.fnw{visibility:hidden;}
 /* v1.12.005: PC (narrow window): the mouse wheel did not scroll the Finder (same cause as the pop-up) */
 #fnd,#fnd *{overscroll-behavior:auto;}
 #fnRes{overscroll-behavior:contain;}
@@ -3093,7 +3100,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.006 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.008 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3140,7 +3147,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.006 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.008 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7314,7 +7321,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.006 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.008 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -9411,17 +9418,20 @@ async function load(){
 }
 function open(o){
   build(); o=o||{};
-  try{ closeCurtains(); }catch(_){}
+  if(!WIDE){ try{ closeCurtains(); }catch(_){} }
   if(typeof RV!=="undefined"&&RV.on) return;
   if(o.q!=null){ QS=o.q; $("fnQ").value=o.q; $("fnSb").classList.toggle("has",!!o.q); F.types=new Set(["n","p","b","a"]); F.st=new Set(["act","fut"]); F.gr=new Set(ORDER); }
-  chips(); $("fnd").style.top=top()+"px"; OPEN=null; render();
+  chips(); if(!WIDE) $("fnd").style.top=top()+"px"; OPEN=null; render();
   if(o.expand){ const i=SHOWN.findIndex(x=>x.k==="n"&&x.id===o.expand); if(i>=0){ OPEN=i; render(); } }
   requestAnimationFrame(()=>{ $("fnd").classList.add("show"); });
   load();
 }
 function close(){ const d=$("fnd"); if(d) d.classList.remove("show"); }
 /* ---- the temporary map view: only the pick is lit, everything else is pale ---- */
-let SAVE_IRR=null, PICK=null, PANES=[];
+let SAVE_IRR=null, PICK=null, PANES=[], VIEW0=null;
+function wideDone(){   /* PC: the pick stays lit only while its pop-up is open; nothing else is faded */
+  MAP.once("popupclose",()=>{ try{ PIN.clear(); if(SAVE_IRR!==null){ SHOW_IRR=SAVE_IRR; SAVE_IRR=null; } if(VIEW0&&VIEW0.lay){ MAP.removeLayer(VIEW0.lay); } VIEW0=null; render(); }catch(_){} });
+}
 function fade(keepId){
   try{ Object.keys(CIRCLES).forEach(k=>{ if(k!==keepId){ const c=CIRCLES[k]; try{ c.setStyle({opacity:.12,fillOpacity:.03}); }catch(_){} } });
     Object.values(GROUPS).forEach(g=>{ if(g.dot&&!(keepId&&g.ids.includes(keepId))){ try{ g.dot.setStyle({opacity:.12,fillOpacity:.12}); }catch(_){} } });
@@ -9430,28 +9440,30 @@ function fade(keepId){
 }
 function toMap(i){
   const it=SHOWN[i]; if(!it) return;
-  VIEW={k:it.k}; close();
+  VIEW={k:it.k};
+  if(!WIDE){ close();
   document.body.classList.add("fnd-v");
-  const r=$("fnRet"); r.style.top=(top()+10)+"px";
+  const r=$("fnRet"); r.style.top=(top()+10)+"px"; }
   try{ if(currentView!=="map") setView("map"); }catch(_){}
   const wait=(n)=>{ if((typeof MAP!=="undefined"&&MAP)||n<=0) return go(); setTimeout(()=>wait(n-1),150); };
   const go=()=>{
     if(!MAP) return back();
     try{ MAP.closePopup(); }catch(_){}
+    if(WIDE){ try{ PIN.clear(); if(VIEW0&&VIEW0.lay) MAP.removeLayer(VIEW0.lay); }catch(_){} VIEW0=VIEW; wideDone(); }
     if(it.k==="n"){
       PIN.clear(); PIN.add(it.id); SAVE_IRR=SHOW_IRR; if(offMap(it.id)) SHOW_IRR=true; render();
       setTimeout(()=>{ const c=CIRCLES[it.id]; if(!c) return;
         MAP.fitBounds(c.getBounds(),{padding:[50,50],maxZoom:13,animate:true});
-        setTimeout(()=>{ openAt(c.getLatLng(),it.id); fade(it.id); },450); },150);
+        setTimeout(()=>{ openAt(c.getLatLng(),it.id); if(WIDE) wideDone(); else fade(it.id); },450); },150);
     } else if(it.k==="p"){
-      try{ ptGo(it.p); }catch(_){} setTimeout(()=>fade(null),150);
+      try{ ptGo(it.p); }catch(_){} if(!WIDE) setTimeout(()=>fade(null),150);
     } else {
       const g=(it.k==="b"?it.b.geo:it.t.geo); const ll=g.coordinates[0].map(([lo,la])=>[la,lo]);
       if(!MAP.getPane("fnPick")){ const p=MAP.createPane("fnPick"); p.style.zIndex=640; }
       VIEW.lay=L.polygon(ll,{pane:"fnPick",color:it.k==="b"?"#1f7a6d":"#1f6f3f",weight:3,dashArray:"7 5",fillColor:it.k==="b"?"#1f7a6d":"#1f6f3f",fillOpacity:.2,interactive:false}).addTo(MAP);
       const nm=it.k==="b"?it.b.name:it.t.name;
       MAP.fitBounds(VIEW.lay.getBounds(),{padding:[50,50],maxZoom:12,animate:true});
-      setTimeout(()=>{ L.popup({pane:"popTop",maxWidth:240,closeButton:false}).setLatLng(VIEW.lay.getBounds().getCenter()).setContent('<div class="pu-wrap"><b dir="auto">'+esc(nm)+'</b></div>').openOn(MAP); fade(null); },450);
+      setTimeout(()=>{ L.popup({pane:"popTop",maxWidth:240,closeButton:false}).setLatLng(VIEW.lay.getBounds().getCenter()).setContent('<div class="pu-wrap"><b dir="auto">'+esc(nm)+'</b></div>').openOn(MAP); if(WIDE) wideDone(); else fade(null); },450);
     }
   };
   wait(8);
@@ -9472,7 +9484,7 @@ function addBtn(){
   const box=$("mbox"); if(!box||$("fnBtn")) return !!$("fnBtn");
   const b=document.createElement("button"); b.type="button"; b.id="fnBtn"; b.className="mk-b mb-m"; b.setAttribute("aria-label","Finder");
   b.innerHTML='<svg viewBox="0 0 24 24"><path d="M1.5 6l5-2.2 5 2.2 5-2.2 5 2.2v8M1.5 6v12.5l5-2.2M6.5 3.8v12.5M11.5 6v5M16.5 3.8v3" stroke-width="1.2" opacity=".55"/><circle cx="13.5" cy="13.5" r="6.5" fill="#fbf6e8"/><path d="M18.3 18.3L22.5 22.5"/><path d="M9.5 12.5a4.5 4.5 0 014-3" stroke="#c8a04a"/></svg><span class="mk-l">FINDER</span>';
-  b.onclick=()=>open(); box.appendChild(b); return true;
+  b.onclick=()=>{ if(WIDE){ try{ setFull(false); }catch(_){} setTimeout(()=>{ mount(); const q=$("fnQ"); if(q) q.focus(); },650); return; } open(); }; box.appendChild(b); return true;
 }
 /* ---- the review row in the NOTAM panel, and the count badge on the NOTAM button ---- */
 function rvRow(){
@@ -9484,8 +9496,19 @@ function rvRow(){
   row.addEventListener("click",()=>{ try{ slotReview(); }catch(_){} setTimeout(()=>{ try{ mbPillClose(); }catch(_){} },10); });
   const nr=$("mkNrow"); if(nr){ nr.style.cssText="display:block !important;height:3px !important;min-height:0 !important;padding:0 !important;border:0 !important;margin:0 !important;background:#fbf6e8;border-radius:0 0 19px 19px;overflow:hidden;"; }
 }
+function mount(){   /* PC: put the Finder into the right-hand column, always open; phone: back to its own curtain */
+  try{
+    const d=$("fnd"), bl=$("below");
+    if(WIDE){ if(!bl) return; build(); const d2=$("fnd"); if(d2.parentNode!==bl){ bl.appendChild(d2); }
+      const q=$("qbar"); d2.style.top=(q?q.offsetTop:55)+"px"; d2.classList.add("fnw","show"); if(!LOADED){ chips(); render(); load(); } }
+    else if(d&&d.classList.contains("fnw")){ d.classList.remove("fnw","show"); d.style.top=""; document.body.appendChild(d); }
+  }catch(_){}
+}
+let SIG="";
 function sync(){
-  try{ document.documentElement.classList.toggle("fn-nw",!WIDE); const b=$("fnBtn"); if(b) b.hidden=!!WIDE; }catch(_){}
+  mount();
+  try{ if(WIDE&&$("fnd")&&$("fnd").classList.contains("fnw")){ const sg=(typeof ENR!=="undefined"&&ENR?ENR.length+"|"+(ENR[0]&&ENR[0].id)+"|"+(ENR[ENR.length-1]&&ENR[ENR.length-1].id):"0")+"|"+DATA.pts.length+"|"+DATA.bub.length+"|"+DATA.trg.length; if(sg!==SIG){ SIG=sg; chips(); render(true); } } }catch(_){}
+  try{ document.documentElement.classList.toggle("fn-nw",!WIDE); }catch(_){}
   try{ const R=READY, t=$("fnRvT");
     if(t){ t.textContent= !R||!R.total? "ROUTE CHECK" : (R.done>=R.total? "ALL "+R.total+" CHECKED" : R.done+" OF "+R.total+" CHECKED"); }
     const pill=$("mbPill"); if(pill){ let bd=$("fnBd"); if(!bd){ bd=document.createElement("span"); bd.id="fnBd"; bd.className="fn-bd"; pill.appendChild(bd); }
@@ -9494,11 +9517,13 @@ function sync(){
 }
 /* ---- the list is gone on a phone: every old way to the list opens the Finder instead ---- */
 const _sv=window.setView; window.setView=function(v){ if(v==="list"&&!WIDE){ open(); return; } return _sv.apply(this,arguments); };
-const _fl=window.focusOnList; window.focusOnList=function(id){ if(!WIDE){ try{ MAP&&MAP.closePopup(); }catch(_){} open({q:id,expand:id}); return; } return _fl.apply(this,arguments); };
+const _fl=window.focusOnList; window.focusOnList=function(id){ try{ MAP&&MAP.closePopup(); }catch(_){} if(WIDE) mount(); open({q:id,expand:id}); };
+const _lj=window.listJump; window.listJump=function(id){ if(!WIDE) return _lj.apply(this,arguments); try{ mount(); const i=SHOWN.findIndex(x=>x.k==="n"&&x.id===id); if(i>=0){ OPEN=i; render(true); const row=$("fnRes").querySelector('.fn-row[data-i="'+i+'"]'); if(row) row.scrollIntoView({block:"nearest",behavior:"smooth"}); } }catch(_){} };
 const _ds=window.dkSync; if(_ds) window.dkSync=function(){ const r=_ds.apply(this,arguments); sync(); return r; };
 window.fnOpen=open; window.fnClose=close;
 let tries=0; const iv=setInterval(()=>{ tries++; const ok=addBtn(); rvRow(); sync(); if((ok&&$("mpRv"))||tries>40) clearInterval(iv); },300);
 window.addEventListener("resize",()=>{ sync(); });
+setInterval(()=>{ if(WIDE) sync(); },1500);
 })();
 </script>
 </body>
