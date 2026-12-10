@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.008 · built by eligrt
+     AirNotam-ISR · v1.12.010 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1429,7 +1429,7 @@ body.wide .spl{position:fixed}
 html,body{overscroll-behavior:none;}
 /* v1.12.007: PC (wide window): the Finder lives inside the right-hand column and replaces the old search and list */
 body.wide #fnBtn{display:none !important;}
-html.full body.wide #fnBtn{display:flex !important;}   /* v1.12.008: PC full screen: the button opens the column with the Finder */
+/* v1.12.010: on a wide screen (PC, tablet landscape) there is no FINDER button: the column is part of the normal view and full screen shows or hides it */
 #fnd.fnw{position:absolute;left:0;right:0;bottom:0;top:55px;transform:none !important;visibility:visible;padding-right:0;border-top:0;z-index:4;transition:none;}
 #fnd.fnw #fnHg,#fnd.fnw #fnTop{display:none;}
 #fnd.fnw .fn-sb{margin-top:12px;}
@@ -1979,7 +1979,7 @@ html.full body.wide #mbox .gps-chip.gps-f{left:auto !important;right:10px !impor
 #lsHd{display:none;position:fixed;top:50%;right:418px;width:10px;height:64px;margin-top:-32px;z-index:1100;background:transparent;border:0;border-radius:6px;padding:0;cursor:grab;touch-action:none;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;}
 #lsHd>i{width:4px;height:38px;border-radius:2px;background:var(--gold-lite);}
 #lsHd::before{content:"";position:absolute;left:-6px;right:-8px;top:-10px;bottom:-10px;}
-body.wide #lsHd{display:flex;}
+body.wide #lsHd{display:none !important;}   /* v1.12.010: no edge handle: full screen is the one control for the column */
 html.full #lsHd{right:5px;}
 
 
@@ -2708,7 +2708,7 @@ html.pm-pill #mbox #fpWrap.op,html.pm-thr #mbox #fpWrap.op{right:100px !importan
 .mkc{position:absolute;top:calc(12px + var(--al-sh2,0px));z-index:5;display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none;}
 .mkc>*{pointer-events:auto;}
 #mkL{left:10px;top:var(--col-top,12px);} #mkR{right:10px;top:var(--col-top,12px);}
-#mkB{left:10px;top:auto !important;bottom:calc(var(--dkb) + var(--ri-h,0px) + 17px);flex-direction:column;transition:bottom .32s cubic-bezier(.3,.8,.3,1);}
+#mkB{left:10px;top:auto !important;bottom:calc(var(--dkb) + var(--ri-p,var(--ri-h,0px)) + 17px);flex-direction:column;transition:bottom .32s cubic-bezier(.3,.8,.3,1);}
 :is(#app,#mapside) #mbox .mkc .mk-b,:is(#app,#mapside) #mbox .mkc #mbFull,html.full :is(#app,#mapside) #mbox .mkc #mbFull{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;margin:0 !important;transform:none !important;translate:none !important;width:52px !important;height:52px !important;flex:none;}
 :is(#app,#mapside) #mbox .mkc #mbFull{border-radius:50% !important;border:2.5px solid #1c3d6e !important;background:#fbf6e8 !important;color:#1c3d6e !important;box-shadow:0 1px 4px rgba(14,35,72,.25) !important;}
 :is(#app,#mapside) #mbox .mkc #mbFull svg{width:22px !important;height:22px !important;transform:translateY(-3px);}
@@ -2746,8 +2746,10 @@ html.full #app #mbox>#mbGear svg{width:24px !important;height:24px !important;st
 #fpHnd svg{transform:rotate(180deg);}
 #fpIn .rw .nm{font-size:17px !important;}
 #fpIn .st{font-size:17px !important;}
-#mbox #mbPill{bottom:calc(var(--dkb) + var(--ri-h,0px) + 14px) !important;transition:bottom .32s cubic-bezier(.3,.8,.3,1),transform .4s cubic-bezier(.22,1,.36,1),opacity .24s ease,border-radius .32s ease,background .25s;}   /* v1.10.046: no "important" on the transition, so the open and close motion set by the script works (it was ignored before: the popup popped) */
-:is(#stage.v-map,#mapside) #mbox #mbBell{bottom:calc(var(--dkb) + var(--ri-h,0px) + 14px + 68px) !important;}
+#mbox #mbPill{bottom:calc(var(--dkb) + var(--ri-p,var(--ri-h,0px)) + 14px) !important;transition:bottom .32s cubic-bezier(.3,.8,.3,1),transform .4s cubic-bezier(.22,1,.36,1),opacity .24s ease,border-radius .32s ease,background .25s;}   /* v1.10.046: no "important" on the transition, so the open and close motion set by the script works (it was ignored before: the popup popped) */
+:is(#stage.v-map,#mapside) #mbox #mbBell{bottom:calc(var(--dkb) + var(--ri-p,var(--ri-h,0px)) + 14px + 68px) !important;}
+/* v1.12.010: with room (map 600 px or wider) Route info sits centred between the two button columns and nothing is pushed up; on a phone it takes the width and pushes as before */
+:is(#app,#mapside) #mbox.rpc #fpWrap,:is(#app,#mapside) #mbox.rpc #fpWrap.op{left:74px !important;right:74px !important;max-width:620px;margin-left:auto !important;margin-right:auto !important;}
 .mbox:not(.rv) .mb-leg,.mbox.dk-c:not(.rv) .mb-leg{bottom:calc(var(--dkb) + var(--ri-h,0px) + 22px) !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;}
 #mbox #mbPill.open{z-index:9 !important;}
 body>.zoom-lbl{display:none !important;}
@@ -3100,7 +3102,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.008 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.010 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3147,7 +3149,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.008 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.010 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4497,7 +4499,8 @@ function renderMap(){
   nvUi();
   if(NVIS==="hide"){ const em=document.getElementById("mapEmpty"); if(em) em.style.display="none"; return; }
   LAST_ITEMS.forEach(e=>{
-    if(!e.geo||offMap(e.id)||!qMatch(e,QT)||!famPass(e)) return;
+    if(!e.geo||offMap(e.id)) return;
+    if(!PIN.has(e.id)&&(!qMatch(e,QT)||!famPass(e))) return;   // v1.12.009: a NOTAM picked in the Finder is drawn even when its group or the NOTAM layer is off
     const key=`${e.lat.toFixed(3)},${e.lon.toFixed(3)}`;   // ~100m bucket
     (GROUPS[key]=GROUPS[key]||{ids:[],lat:e.lat,lon:e.lon}).ids.push(e.id);
   });
@@ -7321,7 +7324,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.008 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.010 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -9145,6 +9148,7 @@ function demoTick(){
     const w=$("fpWrap"); let h=0;
     if(w&&w.style.display!=="none"&&!w.classList.contains("gone")) h= FPO.open? w.offsetHeight : 32;
     mb.style.setProperty("--ri-h",h+"px");
+    { const rpc=mb.clientWidth>=600, po=$("mbPill"); mb.classList.toggle("rpc",rpc); mb.style.setProperty("--ri-p",(rpc&&!(po&&po.classList.contains("open")))?"0px":h+"px"); }   // v1.12.010: the buttons only move up for Route info when the screen is narrow (or while the NOTAM panel is open over it)
     { const full=document.documentElement.classList.contains("full"), hr=mb.getBoundingClientRect(), g=$("mbGear"), ac=$("alCard"), ch=$("gpsChipF");
       if(g){ if(full&&g.parentNode!==mb) mb.appendChild(g); else if(!full&&g.parentNode===mb) $("app").appendChild(g); }
       if(g) g.style.removeProperty("top");   // v1.10.080: the gear and the GPS chip are placed by the style sheet, the same on every screen
@@ -9429,8 +9433,9 @@ function open(o){
 function close(){ const d=$("fnd"); if(d) d.classList.remove("show"); }
 /* ---- the temporary map view: only the pick is lit, everything else is pale ---- */
 let SAVE_IRR=null, PICK=null, PANES=[], VIEW0=null;
+const appRender=()=>{ try{ window.render(); }catch(_){} };   // the app's own redraw (the Finder has its own render)
 function wideDone(){   /* PC: the pick stays lit only while its pop-up is open; nothing else is faded */
-  MAP.once("popupclose",()=>{ try{ PIN.clear(); if(SAVE_IRR!==null){ SHOW_IRR=SAVE_IRR; SAVE_IRR=null; } if(VIEW0&&VIEW0.lay){ MAP.removeLayer(VIEW0.lay); } VIEW0=null; render(); }catch(_){} });
+  MAP.once("popupclose",()=>{ try{ PIN.clear(); if(SAVE_IRR!==null){ SHOW_IRR=SAVE_IRR; SAVE_IRR=null; } if(VIEW0&&VIEW0.lay){ MAP.removeLayer(VIEW0.lay); } VIEW0=null; appRender(); }catch(_){} });
 }
 function fade(keepId){
   try{ Object.keys(CIRCLES).forEach(k=>{ if(k!==keepId){ const c=CIRCLES[k]; try{ c.setStyle({opacity:.12,fillOpacity:.03}); }catch(_){} } });
@@ -9451,7 +9456,8 @@ function toMap(i){
     try{ MAP.closePopup(); }catch(_){}
     if(WIDE){ try{ PIN.clear(); if(VIEW0&&VIEW0.lay) MAP.removeLayer(VIEW0.lay); }catch(_){} VIEW0=VIEW; wideDone(); }
     if(it.k==="n"){
-      PIN.clear(); PIN.add(it.id); SAVE_IRR=SHOW_IRR; if(offMap(it.id)) SHOW_IRR=true; render();
+      PIN.clear(); PIN.add(it.id); SAVE_IRR=SHOW_IRR; if(offMap(it.id)) SHOW_IRR=true; appRender();
+      try{ const c0=CIRCLES[it.id]; if(c0) c0.setStyle(ST_STYLE[mapSt(it.e)]); }catch(_){}
       setTimeout(()=>{ const c=CIRCLES[it.id]; if(!c) return;
         MAP.fitBounds(c.getBounds(),{padding:[50,50],maxZoom:13,animate:true});
         setTimeout(()=>{ openAt(c.getLatLng(),it.id); if(WIDE) wideDone(); else fade(it.id); },450); },150);
@@ -9476,7 +9482,7 @@ function back(){
   try{ ptClear(); }catch(_){}
   if(SAVE_IRR!==null){ SHOW_IRR=SAVE_IRR; SAVE_IRR=null; }
   PIN.clear(); VIEW=null;
-  try{ render(); }catch(_){}
+  appRender();
   open();
 }
 /* ---- the button next to LAYERS ---- */
