@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.011 · built by eligrt
+     AirNotam-ISR · v1.12.012 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3075,6 +3075,30 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
 .mb-pill.open .fn-bd{display:none;}
 .fn-bd[hidden]{display:none;}
 </style>
+<style id="v112012">
+/* v1.12.012: the new button layout. Left: FINDER, then the MAP panel (LAYERS, LSA, CVFR, HEL, PATTERN). Right: FULL, then TOOLS (NORTH, COMPASS, RINGS, TERRAIN, AUTO). Lower left, from the top: DIRECT, DRAW, CENTER. */
+#mkG{--mh:403px;}
+.mkgrp .mkg-row{padding-top:0 !important;}
+.mkgrp .mkg-sc{display:flex;flex-direction:column;align-items:center;gap:16px;margin:0 -6px;padding:11px 6px 11px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain;touch-action:pan-y;max-height:calc(var(--mh) - 52px);box-sizing:border-box;}
+.mkgrp .mkg-sc::-webkit-scrollbar{width:0;height:0;}
+.mkgrp .mkg-sc>.mk-b{flex:none;}
+.mkgrp.col .mkg-sc{overflow:hidden;}
+#mbox.off #fnBtn,#mbox.off #mkPat{display:none !important;}
+#mkTer svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+:is(#app,#mapside) #mbox .mkc #mkTer svg{width:32px;height:32px;}
+/* the target in the middle of the map */
+#trTgt{position:absolute;left:50%;top:50%;width:0;height:0;z-index:650;pointer-events:none;display:none;}
+#trTgt.on{display:block;}
+#trTgt svg{position:absolute;left:-24px;top:-24px;width:48px;height:48px;overflow:visible;}
+#trTgt .n{stroke:#1c3d6e;stroke-width:2.6;fill:#1c3d6e;} #trTgt .w{stroke:#fff;stroke-width:6;fill:#fff;}
+#trTgt g .n{fill:none;} #trTgt g .w{fill:none;}
+#trTgt circle.n{stroke:none;} #trTgt circle.w{stroke:none;}
+#trTgt .tr-lb{position:absolute;left:15px;bottom:15px;width:86px;box-sizing:border-box;padding:4px 6px 5px;border-radius:9px;background:rgba(251,246,232,.94);border:1.5px solid #1c3d6e;box-shadow:0 1px 4px rgba(14,35,72,.28);text-align:center;direction:ltr;}
+#trTgt .tr-lb span{display:block;font:800 8.5px/1 var(--font-mono);letter-spacing:.09em;color:#8a7a52;}
+#trTgt .tr-lb b{display:block;margin-top:3px;font:800 15px/1.1 var(--font-mono);letter-spacing:0;color:#1c3d6e;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#trTgt .tr-lb b.nd{font-size:12.5px;color:#8a7a52;line-height:1.3;}
+.src-note{padding:2px 14px 11px;font:500 11.5px/1.5 var(--font-ui);color:#8a7a52;}
+</style>
 </head>
 <body>
 <div id="bootCover"></div>
@@ -3102,7 +3126,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.011 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.012 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3130,7 +3154,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <button type="button" class="sp-grip" id="spGrip" aria-label="סגור"><i></i><em class="cg-x"><b>×</b>סגור</em></button>
     <div class="sp-body"><div class="sp-ttl" id="setTtl">הגדרות</div>
       <div class="sp-grp g1">NOTAM</div>
-      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">autorouter נשאל לאחרונה: <span class="rtime" id="refreshTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b id="arRowT">autorouter: מחובר</b><small>ה-NOTAMים המוצגים באפליקציה מגיעים משירות autorouter, אליו ניתן להירשם בחינם.</small></span><button type="button" class="ar-out" id="arRowB" onclick="arRowAct()">התנתקות</button></div><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div class="src-cap">מפות</div><div id="srcBox" class="src-card"></div><div class="src-cap">תרשימי הקפה (Pattern)</div><div class="src-card" id="srcPatCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div>
+      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">autorouter נשאל לאחרונה: <span class="rtime" id="refreshTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b id="arRowT">autorouter: מחובר</b><small>ה-NOTAMים המוצגים באפליקציה מגיעים משירות autorouter, אליו ניתן להירשם בחינם.</small></span><button type="button" class="ar-out" id="arRowB" onclick="arRowAct()">התנתקות</button></div><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div class="src-cap">מפות</div><div id="srcBox" class="src-card"></div><div class="src-cap">תרשימי הקפה (Pattern)</div><div class="src-card" id="srcPatCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div><div class="src-cap">נתוני גובה (Terrain)</div><div class="src-card" id="srcTerCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcTer"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/></svg></span><span class="sp-tx"><b>נתוני גובה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div class="src-note">מקור: NASA SRTM, נתון ציבורי. הגובה משוער בלבד ואינו מדד גובה.</div></div>
       <div class="sp-grp">המטוס שלי</div>
       <div class="sp-two">
       <div class="sp-row sp-irow sp-static" id="rteSpdBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sp-tx"><b>מהירות שיוט</b><small id="spdSm" data-ok="לחישוב זמן הטיסה">לחישוב זמן הטיסה</small></span><div class="sp-num"><input type="text" inputmode="decimal" id="spdIn" aria-label="מהירות שיוט" placeholder="--"><div class="sl" id="uSpd" role="switch" aria-checked="false" tabindex="0" aria-label="יחידת מהירות: קשר או מייל לשעה"><em class="e0">KT</em><i></i><em class="e1">MPH</em></div></div></div>
@@ -3149,7 +3173,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.011 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.012 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6576,9 +6600,10 @@ async function lsaImport(file,k){
 const CHP={k:null,p:0};   // v1.10.061: which chart file is loading right now, and how far it is (0-100)
 function chProg(k,p){
   CHP.k=(p==null)?null:k; CHP.p=Math.max(0,Math.min(100,Math.round(p||0)));
-  ["lsa","cvfr","hel","pat"].forEach(c=>{ const b=document.getElementById(c==="pat"?"mkPat":"mkCh_"+c); if(!b) return; const ld=(c===CHP.k); b.classList.toggle("ldg",ld); b.style.setProperty("--p",ld?CHP.p:0); const l=b.querySelector(".mk-l"); if(l){ if(ld){ if(l.dataset.nm==null) l.dataset.nm=l.textContent; l.textContent=CHP.p+"%"; } else if(l.dataset.nm!=null){ l.textContent=l.dataset.nm; delete l.dataset.nm; } } });
-  const gm=document.querySelector("#mkG .mkg-mini"); if(gm){ const ld=!!CHP.k&&CHP.k!=="pat"; gm.classList.toggle("ldg",ld); gm.style.setProperty("--p",ld?CHP.p:0); }
-  ["lsa","cvfr","hel","pat"].forEach(c=>{ const r=document.getElementById(c==="pat"?"srcPat":"srcR_"+c); if(!r) return; const sm=r.querySelector("small"); if(!sm) return;
+  const BID=c=>c==="pat"?"mkPat":c==="ter"?"mkTer":"mkCh_"+c, RID=c=>c==="pat"?"srcPat":c==="ter"?"srcTer":"srcR_"+c;
+  ["lsa","cvfr","hel","pat","ter"].forEach(c=>{ const b=document.getElementById(BID(c)); if(!b) return; const ld=(c===CHP.k); b.classList.toggle("ldg",ld); b.style.setProperty("--p",ld?CHP.p:0); const l=b.querySelector(".mk-l"); if(l){ if(ld){ if(l.dataset.nm==null) l.dataset.nm=l.textContent; l.textContent=CHP.p+"%"; } else if(l.dataset.nm!=null){ l.textContent=l.dataset.nm; delete l.dataset.nm; } } });
+  [["#mkG .mkg-mini",CHP.k&&CHP.k!=="ter"],["#mkT .mkg-mini",CHP.k==="ter"]].forEach(([q,ld])=>{ const gm=document.querySelector(q); if(gm){ gm.classList.toggle("ldg",!!ld); gm.style.setProperty("--p",ld?CHP.p:0); } });
+  ["lsa","cvfr","hel","pat","ter"].forEach(c=>{ const r=document.getElementById(RID(c)); if(!r) return; const sm=r.querySelector("small"); if(!sm) return;
     if(c===CHP.k){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
     else if(sm.dataset.ld){ delete sm.dataset.ld; try{ window.srcRefresh&&window.srcRefresh(); }catch(_){} } });
 }
@@ -7324,7 +7349,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.011 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.012 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -9051,25 +9076,25 @@ function demoTick(){
 
   const L=document.createElement("div"); L.id="mkL"; L.className="mkc mb-m";
   const lyr=mk("mkLyr","LAYERS",IC_LYR); lyr.setAttribute("aria-label","שכבות"); lyr.onclick=()=>gisPanelToggle();
-  L.appendChild(lyr);
   const CHB={lsa:"lsaBtn",cvfr:"cpCvfr",hel:"cpHel"}, NM={lsa:"LSA",cvfr:"CVFR",hel:"HEL"};
   const grp=(id,title,key)=>{ const g=document.createElement("div"); g.id=id; g.className="mkgrp";
     const h=document.createElement("div"); h.className="mkg-hd"; h.textContent=title;
-    const r=document.createElement("div"); r.className="mkg-row"; const m=document.createElement("div"); m.className="mkg-mini";
-    g.append(h,r,m);
+    const row=document.createElement("div"); row.className="mkg-row"; const r=document.createElement("div"); r.className="mkg-sc"; row.appendChild(r); const m=document.createElement("div"); m.className="mkg-mini";   // v1.12.012: the buttons sit in an inner scroller, the frame stays still
+    g.append(h,row,m);
     const set=c=>{ g.classList.toggle("col",c); try{ localStorage.setItem(key,c?"1":"0"); }catch(_){} if(c) opHide(); };
     try{ if(localStorage.getItem(key)==="1") g.classList.add("col"); }catch(_){}
-    h.onclick=()=>set(!g.classList.contains("col")); m.onclick=()=>set(false); r.addEventListener("click",e=>{ if(e.target===r) set(true); });
+    h.onclick=()=>set(!g.classList.contains("col")); m.onclick=()=>set(false); row.addEventListener("click",e=>{ if(e.target===row||e.target===r) set(true); });
     return {g,r,m}; };
-  const CG=grp("mkG","CHARTS","mkgc"), G=CG.g, GR=CG.r, GM=CG.m;
+  const CG=grp("mkG","MAP","mkgc"), G=CG.g, GR=CG.r, GM=CG.m;
   Object.keys(CHB).forEach(k=>{
     const b=mk("mkCh_"+k,NM[k],IC[k],"ch"); b.setAttribute("aria-label","מפת "+NM[k]); b.insertAdjacentHTML("beforeend",'<i class="mk-pl">+</i>');
     b.onclick=()=>{ const o=$(CHB[k]); if(o) o.click(); setTimeout(()=>{ chSync(); if(LSA.k===k) opShow(); else opHide(); },60); };
     GR.appendChild(b);
   });
+  GR.insertBefore(lyr,GR.firstChild);   // v1.12.012: LAYERS is the first button of the MAP panel
   L.appendChild(G);
   const B=document.createElement("div"); B.id="mkB"; B.className="mkc mb-m";
-  ["dkDraw","fyNor","fyCen"].forEach(id=>{ const e=$(id); if(e) B.appendChild(e); });
+  ["fyDir","dkDraw","fyCen"].forEach(id=>{ const e=$(id); if(e) B.appendChild(e); });   // v1.12.012: lower left, from the top: DIRECT, DRAW, CENTER
   mb.appendChild(B);
   const zl=document.createElement("div"); zl.id="mkZ"; document.body.appendChild(zl);
   const zf=()=>{ const q=Math.round(MAP.getZoom()*2)/2; zl.textContent="Z"+(q%1?q.toFixed(1):String(q).padStart(2,"0")); }; zf(); MAP.on("zoom zoomend",zf);   // v1.10.043: shows half steps like Z12.5
@@ -9077,14 +9102,15 @@ function demoTick(){
 
   const R=document.createElement("div"); R.id="mkR"; R.className="mkc mb-m";
   const TG=grp("mkT","TOOLS","mktc"); R.appendChild($("mbFull")); R.appendChild(TG.g);
-  ["fyCmp","fyRng","fyDir","fyAut"].forEach(id=>{ const e=$(id); if(e) TG.r.appendChild(e); });
-  const PAT=mk("mkPat","PATTERN",SV('<g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:#1c3d6e;stroke:none"/><path d="M4.2 18.5H19.8" style="stroke:#fbf6e8;stroke-width:.8;stroke-dasharray:1.5 1.3;stroke-linecap:butt"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/></g>')); PAT.setAttribute("aria-label","מעגל תעבורה"); TG.r.appendChild(PAT);
+  const TER=mk("mkTer","TERRAIN",SV('<path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/>'),"ch"); TER.setAttribute("aria-label","גובה קרקע"); TER.insertAdjacentHTML("beforeend",'<i class="mk-pl">+</i>');
+  ["fyNor","fyCmp","fyRng"].forEach(id=>{ const e=$(id); if(e) TG.r.appendChild(e); }); TG.r.appendChild(TER); { const e=$("fyAut"); if(e) TG.r.appendChild(e); }   // v1.12.012: TOOLS = NORTH, COMPASS, RINGS, TERRAIN, AUTO
+  const PAT=mk("mkPat","PATTERN",SV('<g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:#1c3d6e;stroke:none"/><path d="M4.2 18.5H19.8" style="stroke:#fbf6e8;stroke-width:.8;stroke-dasharray:1.5 1.3;stroke-linecap:butt"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/></g>')); PAT.setAttribute("aria-label","מעגל תעבורה"); GR.appendChild(PAT);   // v1.12.012: PATTERN is the last button of the MAP panel
   TG.m.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
   mb.appendChild(R);
-  R.addEventListener("click",e=>{
+  [R,B].forEach(col=>col.addEventListener("click",e=>{
     const b=e.target.closest&&e.target.closest(".mk-b"); if(!b||!b.classList.contains("nofix")) return;
     e.stopPropagation(); e.preventDefault();
-  },true);
+  },true));
 
   const pill=$("mbPill"), op=$("mpOp");
   if(op){ const row=document.createElement("div"); row.className="mk-nrow"; row.id="mkNrow"; ["dkList","dkRv"].forEach(id=>{ const e=$(id); if(e) row.appendChild(e); }); op.appendChild(row);
@@ -9123,7 +9149,7 @@ function demoTick(){
   O.innerHTML='<i class="mko-n t">100</i><div class="tr"></div><div class="th"></div><i class="mko-n b">0</i>';
   mb.appendChild(O);
   let opT=null;
-  function opPlace(){ const bs=document.querySelectorAll("#mkG .mkg-row .mk-b"), a=bs[0], c=bs[bs.length-1]; if(!a||!c) return; const hr=mb.getBoundingClientRect(), ar=a.getBoundingClientRect(), cr=c.getBoundingClientRect(); O.style.top=Math.round(ar.top-hr.top)+"px"; O.style.height=Math.round(cr.bottom-ar.top)+"px"; O.style.left=Math.round(ar.right-hr.left+16)+"px"; }
+  function opPlace(){ const bs=document.querySelectorAll("#mkG .mkg-sc .mk-b.ch"), a=bs[0], c=bs[bs.length-1]; if(!a||!c) return; const hr=mb.getBoundingClientRect(), ar=a.getBoundingClientRect(), cr=c.getBoundingClientRect(); O.style.top=Math.round(ar.top-hr.top)+"px"; O.style.height=Math.round(cr.bottom-ar.top)+"px"; O.style.left=Math.round(ar.right-hr.left+16)+"px"; }
   function opDraw(){ const s=$("lsaOp"); if(!s) return; const v=+s.value, tr=O.querySelector(".tr"), th=O.querySelector(".th"); const H=tr.offsetHeight; th.style.top=(38+H*(1-v/100))+"px"; th.style.setProperty("--ta",Math.max(.12,v/100).toFixed(2)); }
   function opShow(){ opPlace(); opDraw(); O.classList.add("show"); clearTimeout(opT); opT=setTimeout(opHide,4000); }
   function opHide(){ clearTimeout(opT); O.classList.remove("show"); }
@@ -9160,8 +9186,11 @@ function demoTick(){
       { const tg=$("mkT"); if(tg&&tg.style.marginTop) tg.style.marginTop=""; }
       if(ac) ac.style.setProperty("top",(col+68)+"px","important");   // v1.10.080: the amber message has its own fixed place, level with the top of CHARTS and TOOLS, and never pushes a button
       mb.style.setProperty("--col-top",col+"px"); }
+    try{ const g=$("mkG"), bb=$("mkB"), hd=g&&g.querySelector(".mkg-hd");   // v1.12.012: the MAP panel only uses the room above the lower-left buttons; if the buttons do not fit it scrolls inside itself
+      if(g&&bb&&hd&&g.offsetHeight&&!g.classList.contains("col")){ const free=Math.floor(bb.getBoundingClientRect().top-g.getBoundingClientRect().top-hd.offsetHeight-16);
+        const mh=Math.max(183,Math.min(403,free)); if(g._mh!==mh){ g._mh=mh; g.style.setProperty("--mh",mh+"px"); } } }catch(_){}
     if(O.classList.contains("show")) opPlace();
-    { const m=$("meta"), full=document.documentElement.classList.contains("full"), g=$("mbGear"), ly=$("mkLyr"), onStrip=!WIDE&&!full&&!!(m&&m.offsetHeight);   // v1.11.002: the zoom number sits right above the top button of the left column, centred on it (the settings gear in full screen, LAYERS otherwise); on the phone's info strip only in normal mode
+    { const m=$("meta"), full=document.documentElement.classList.contains("full"), g=$("mbGear"), ly=($("fnBtn")&&$("fnBtn").offsetWidth?$("fnBtn"):document.querySelector("#mkG .mkg-hd")), onStrip=!WIDE&&!full&&!!(m&&m.offsetHeight);   // v1.11.002: the zoom number sits right above the top button of the left column, centred on it (the settings gear in full screen, LAYERS otherwise); on the phone's info strip only in normal mode
       const anc= full&&g&&g.offsetWidth? g : ly&&ly.offsetWidth? ly : null;
       if(!anc){ zl.style.display="none"; } else { const ar=anc.getBoundingClientRect(); zl.style.display="block"; zl.style.left=Math.round(ar.left+ar.width/2)+"px";
         let zy; if(onStrip){ const r=m.getBoundingClientRect(); zy=r.top+r.height/2; } else zy=ar.top-11;
@@ -9312,6 +9341,131 @@ function demoTick(){
   setInterval(()=>{ const sp=$("setp"); if(sp&&sp.classList.contains("show")) sync(); },300); sync(true);
 })();
 </script>
+<script id="terrainScript">
+/* v1.12.012: TERRAIN. The height of the ground under the middle of the map, from a file the pilot loads once onto the phone (Settings, "נתוני גובה"). Works with no signal. Approximate only. */
+(function terrainInit(){
+"use strict";
+const $=id=>document.getElementById(id);
+if(typeof MAP==="undefined"||!MAP||!$("srcTer")||!$("mkTer")||typeof lsaReadZip!=="function"){ terrainInit.n=(terrainInit.n||0)+1; if(terrainInit.n<80) setTimeout(terrainInit,300); return; }
+if(terrainInit.done) return; terrainInit.done=1;
+const DBN="airnotam_terrain", ST="t", INFO="airnotam_terrain_info", ONK="airnotam_terrain_on";
+const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg>';
+const ADD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M13 3l5 5v3"/><circle cx="17" cy="17" r="4.5"/><path d="M17 14.8v4.4M14.8 17h4.4"/></svg>';
+const DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.open(DBN,1); r.onupgradeneeded=()=>r.result.createObjectStore(ST); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }));
+const dbop=(mode,f)=>db().then(d=>new Promise((res,rej)=>{ const t=d.transaction(ST,mode); const q=f(t.objectStore(ST)); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }));
+const getInfo=()=>{ try{ const i=JSON.parse(localStorage.getItem(INFO)); return i&&i.rows&&i.cols&&i.tile?i:null; }catch(_){ return null; } };
+let on=false; try{ on=localStorage.getItem(ONK)==="1"&&!!getInfo(); }catch(_){}
+/* ---- reading one square of the file (each square is stored squeezed, and opened only when the map needs it) ---- */
+const cache=new Map(), pend=new Map(), KEEP=30;
+async function unsqueeze(buf){ const rs=new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))); return new Uint8Array(await rs.arrayBuffer()); }
+function tileGet(tr,tc){
+  const k=tr+"_"+tc;
+  if(cache.has(k)){ const v=cache.get(k); cache.delete(k); cache.set(k,v); return v; }
+  if(pend.has(k)) return pend.get(k);
+  const info=getInfo(); if(!info) return null;
+  const p=(async()=>{
+    let out=null;
+    try{
+      const rec=await dbop("readonly",s=>s.get(k));
+      if(rec){
+        const raw=await unsqueeze(rec), T=info.tile, th=Math.min(T+1,info.rows-tr*T), tw=Math.min(T+1,info.cols-tc*T), n=tw*th;
+        if(raw.length>=2*n){ out={w:tw,h:th,v:new Int16Array(n)};
+          for(let r=0;r<th;r++){ let a=0; const o=r*tw; for(let c=0;c<tw;c++){ const z=raw[o+c]|(raw[n+o+c]<<8); a+=(z>>>1)^-(z&1); out.v[o+c]=a; } } }
+      }
+    }catch(_){ out=null; }
+    cache.set(k,out); pend.delete(k);
+    while(cache.size>KEEP){ cache.delete(cache.keys().next().value); }
+    return out;
+  })();
+  pend.set(k,p); return p;
+}
+async function heightAt(lat,lon){   // metres, or null = NO DATA
+  const info=getInfo(); if(!info) return null;
+  const fr=(info.north-lat)/info.step, fc=(lon-info.west)/info.step;
+  if(!(fr>=0&&fc>=0&&fr<=info.rows-1&&fc<=info.cols-1)) return null;
+  const r0=Math.floor(fr), c0=Math.floor(fc), dr=fr-r0, dc=fc-c0;
+  const T=info.tile, tr=Math.min(Math.floor(r0/T),Math.floor((info.rows-1)/T)), tc=Math.min(Math.floor(c0/T),Math.floor((info.cols-1)/T));
+  const t=await tileGet(tr,tc); if(!t) return null;
+  const at=(r,c)=>{ r=Math.min(r,info.rows-1); c=Math.min(c,info.cols-1); const lr=r-tr*T, lc=c-tc*T; if(lr<0||lc<0||lr>=t.h||lc>=t.w) return info.nodata; return t.v[lr*t.w+lc]; };
+  const a=at(r0,c0), b=at(r0,c0+1), c=at(r0+1,c0), d=at(r0+1,c0+1), nd=info.nodata;
+  const near=at(r0+(dr>=.5?1:0),c0+(dc>=.5?1:0)); if(near===nd) return null;
+  if(a===nd||b===nd||c===nd||d===nd) return near;
+  return (a*(1-dc)+b*dc)*(1-dr)+(c*(1-dc)+d*dc)*dr;
+}
+window.terrainHeight=heightAt;
+/* ---- the target in the middle of the map, and its label ---- */
+const TG=document.createElement("div"); TG.id="trTgt"; TG.setAttribute("aria-hidden","true");
+TG.innerHTML='<svg viewBox="-24 -24 48 48"><g fill="none" stroke-linecap="round"><path class="w" d="M0-8V-16M0 8V16M-8 0H-16M8 0H16"/><path class="n" d="M0-8V-16M0 8V16M-8 0H-16M8 0H16"/></g><circle class="w" r="4.2"/><circle class="n" r="2.4"/></svg><div class="tr-lb"><span>TERRAIN</span><b id="trVal">--</b></div>';
+MAP.getContainer().appendChild(TG);
+const VAL=$("trVal"); let tok=0, raf=0;
+function show(m){ VAL.textContent= m==null? "NO DATA" : Math.round(m*3.28084)+" FT"; VAL.classList.toggle("nd",m==null); }
+function upd(){ if(!on) return; const my=++tok, c=MAP.getCenter(); heightAt(c.lat,c.lng).then(m=>{ if(my===tok&&on) show(m); },()=>{ if(my===tok&&on) show(null); }); }
+function kick(){ if(!on||raf) return; raf=requestAnimationFrame(()=>{ raf=0; upd(); }); }
+MAP.on("move zoom moveend zoomend resize",kick);
+function paint(){
+  const has=!!getInfo(), btn=$("mkTer"); if(!has) on=false;
+  btn.classList.toggle("emp",!has); btn.classList.toggle("on",on&&has); TG.classList.toggle("on",on&&has);
+  if(on&&has) upd();
+}
+$("mkTer").onclick=()=>{
+  if(!getInfo()){ openSettings(); setTimeout(()=>spFocus("srcTer"),380); return; }   // no terrain file yet = open Settings at the terrain line, glowing
+  on=!on; try{ localStorage.setItem(ONK,on?"1":"0"); }catch(_){} paint();
+};
+/* ---- the line in Settings, under Information sources ---- */
+const row=$("srcTer"), sm=row.querySelector("small"), bt=row.querySelector(".src-bt"); let busy=false, sig="";
+function sync(force){
+  const info=getInfo(), s=JSON.stringify(info)+busy; if(s===sig&&!force) return; sig=s;
+  sm.className=info?"":"no"; sm.textContent=info?("ישראל, 30 מטר, \u2066"+Math.max(1,Math.round((info.bytes||0)/1e6))+" MB\u2069"):"לא נטען"; delete sm.dataset.ld;
+  if(CHP.k==="ter"){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
+  row.classList.toggle("busy",busy);
+  bt.innerHTML=info?'<button type="button" class="src-b" data-a="rep" aria-label="החלף נתוני גובה">'+UP+'</button><button type="button" class="src-b del" data-a="del" aria-label="מחק נתוני גובה">'+DEL+'</button>'
+                   :'<button type="button" class="src-b" data-a="load" aria-label="טען נתוני גובה">'+ADD+'</button><button type="button" class="src-b del" data-a="del" disabled aria-label="מחק נתוני גובה">'+DEL+'</button>';
+}
+const fi=document.createElement("input"); fi.type="file"; fi.accept=".zip,application/zip,application/x-zip-compressed"; fi.style.display="none"; document.body.appendChild(fi);
+async function load(f){
+  busy=true; sync(true); lsaStatus(""); chProg("ter",0);
+  try{
+    if(typeof DecompressionStream!=="function") throw new Error("old phone");
+    const ents=await lsaReadZip(f);
+    if(ents.some(e=>e.method!==0)) throw new Error("compressed zip");
+    const ie=ents.find(e=>/(^|\/)terrain-info\.json$/i.test(e.name)); if(!ie) throw new Error("not terrain");
+    const man=JSON.parse(new TextDecoder().decode(await lsaReadEntry(f,ie)));
+    if(man.format!=="an-terrain-1"||!(man.rows>0)||!(man.cols>0)||!(man.tile>0)||!(man.step>0)) throw new Error("not terrain");
+    const tl=ents.filter(e=>/(^|\/)(\d+)_(\d+)\.bin$/i.test(e.name)); if(!tl.length) throw new Error("not terrain");
+    try{ localStorage.removeItem(INFO); }catch(_){}
+    cache.clear(); pend.clear();
+    await dbop("readwrite",s=>s.clear());
+    for(let i=0;i<tl.length;i+=24){
+      const part=tl.slice(i,i+24);
+      const items=await Promise.all(part.map(e=>{ const m=e.name.match(/(\d+)_(\d+)\.bin$/i); return lsaReadEntry(f,e).then(b=>[m[1]+"_"+m[2],b]); }));
+      await dbop("readwrite",s=>{ items.forEach(it=>s.put(it[1],it[0])); });
+      chProg("ter",Math.min(100,(i+24)/tl.length*100));
+    }
+    localStorage.setItem(INFO,JSON.stringify({rows:man.rows,cols:man.cols,tile:man.tile,north:man.north,west:man.west,step:man.step,nodata:man.nodata,bytes:f.size,tiles:tl.length,v:String(man.version||"1")}));
+    alog("terrain zip imported: "+tl.length+" squares");
+    busy=false; chProg("ter",null); on=true; try{ localStorage.setItem(ONK,"1"); }catch(_){} paint(); sync(true); lsaStatus("מוכן, נשמר רק במכשיר שלך",false,2500);
+  }catch(e){
+    busy=false; chProg("ter",null); alog("terrain zip import FAILED "+(e&&e.message)); cache.clear(); paint(); sync(true);
+    lsaStatus(e&&e.message==="compressed zip"?"הקובץ דחוס, שמור אותו בלי דחיסה":(e&&e.message==="not terrain"?"זה לא קובץ נתוני גובה":(e&&e.message==="old phone"?"הטלפון הזה לא תומך בקובץ הזה":"לא נטען, נסה שוב")),true);
+  }
+}
+fi.addEventListener("change",()=>{ const f=fi.files&&fi.files[0]; if(f) load(f); fi.value=""; });
+row.addEventListener("click",async e=>{
+  const b=e.target.closest&&e.target.closest(".src-b"); if(!b||busy||LSA.busy) return;
+  if(b.dataset.a==="load"||b.dataset.a==="rep"){ lsaStatus("בחר את קובץ ה-zip של נתוני הגובה"); fi.value=""; fi.click(); }
+  else if(b.dataset.a==="del"){
+    const ok=await appConfirm({title:"למחוק את נתוני הגובה?",text:"הקובץ יימחק מהמכשיר. אפשר לטעון אותו שוב בכל עת.",ok:"מחק"}); if(!ok) return;
+    try{ await dbop("readwrite",s=>s.clear()); }catch(_){}
+    try{ localStorage.removeItem(INFO); }catch(_){}
+    cache.clear(); on=false; try{ localStorage.setItem(ONK,"0"); }catch(_){} paint(); alog("terrain deleted from device"); sync(true);
+  }
+});
+paint(); sync(true);
+setInterval(()=>{ const sp=$("setp"); if(sp&&sp.classList.contains("show")) sync(); },300);
+})();
+</script>
+
 <script id="fnScript">
 /* v1.12.001: Finder. The map is never filtered: searching and filtering live here. */
 (function(){
@@ -9489,10 +9643,10 @@ function back(){
 }
 /* ---- the button next to LAYERS ---- */
 function addBtn(){
-  const box=$("mbox"); if(!box||$("fnBtn")) return !!$("fnBtn");
+  const box=$("mkL"); if($("fnBtn")) return true; if(!box) return false;   // v1.12.012: FINDER is the top button of the left column
   const b=document.createElement("button"); b.type="button"; b.id="fnBtn"; b.className="mk-b mb-m"; b.setAttribute("aria-label","Finder");
   b.innerHTML='<svg viewBox="0 0 24 24"><path d="M1.5 6l5-2.2 5 2.2 5-2.2 5 2.2v8M1.5 6v12.5l5-2.2M6.5 3.8v12.5M11.5 6v5M16.5 3.8v3" stroke-width="1.2" opacity=".55"/><circle cx="13.5" cy="13.5" r="6.5" fill="#fbf6e8"/><path d="M18.3 18.3L22.5 22.5"/><path d="M9.5 12.5a4.5 4.5 0 014-3" stroke="#c8a04a"/></svg><span class="mk-l">FINDER</span>';
-  b.onclick=()=>{ if(WIDE){ try{ setFull(false); }catch(_){} setTimeout(()=>{ mount(); const q=$("fnQ"); if(q) q.focus(); },650); return; } open(); }; box.appendChild(b); return true;
+  b.onclick=()=>{ if(WIDE){ try{ setFull(false); }catch(_){} setTimeout(()=>{ mount(); const q=$("fnQ"); if(q) q.focus(); },650); return; } open(); }; box.insertBefore(b,box.firstChild); return true;
 }
 /* ---- the review row in the NOTAM panel, and the count badge on the NOTAM button ---- */
 function rvRow(){
