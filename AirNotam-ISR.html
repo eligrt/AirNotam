@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.013 · built by eligrt
+     AirNotam-ISR · v1.12.014 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2772,7 +2772,7 @@ body>.zoom-lbl{display:none !important;}
 
 
 #mkR{transition:opacity .25s ease;}
-#mbox.pl-open #mkR{opacity:0;pointer-events:none;}
+/* v1.12.014: FULL and TOOLS no longer vanish when LAYERS or CHARTS open; the priority rule hides them only if the popup really covers them */
 
 
 #meta{padding-right:14px !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}
@@ -3112,6 +3112,27 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
 .src-card .src-head{background:none;}
 .src-ex{background:#fcf6e8;}
 </style>
+<style id="v112014">
+/* v1.12.014: Route info between the buttons (admin option, phone only) */
+:is(#app,#mapside) #mbox.rim #fpWrap,:is(#app,#mapside) #mbox.rim #fpWrap.op{left:68px !important;right:70px !important;bottom:calc(var(--dkb) + 17px) !important;max-width:none !important;margin:0 !important;}
+#mbox.rim #fpIn{padding:3px 7px 5px !important;}
+#mbox.rim #fpIn .st{font-size:14px !important;padding:2px 0 3px;flex-wrap:nowrap;}
+#mbox.rim #fpIn .st b{font-size:14px;margin-right:3px;}
+#mbox.rim #fpIn .st .tg svg{display:none;}
+#mbox.rim #fpIn .st .trg{gap:16px;}
+#mbox.rim #fpIn .st .trg .tg:nth-child(1) small{font-size:1em !important;}
+#mbox.rim #fpIn .rw{display:flex;align-items:center;gap:8px !important;min-height:0 !important;padding:3px 0;}
+#mbox.rim #fpIn .rw .nm{display:none !important;}
+#mbox.rim #fpIn .cn,#mbox.rim #fpIn .cf{width:30px;height:30px;font-size:15px;flex:none;}
+#mbox.rim #fpIn .rw.dr .pl{flex:none;width:30px !important;height:30px;border-radius:50%;border:2px dashed #7d1c33;font-size:0 !important;padding:0 !important;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d1c33' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12h11M11 7l5 5-5 5M20 5v14'/></svg>") center/17px no-repeat;}
+#mbox.rim #fpIn .rw .vl{flex:1;margin-left:0 !important;display:grid !important;grid-template-columns:1fr 1fr;grid-template-areas:"d t" "b f";gap:0 6px !important;font-size:16px !important;justify-content:stretch;}
+#mbox.rim #fpIn .rw .vl .v{min-width:0 !important;justify-content:flex-start;}
+#mbox.rim #fpIn .rw .vl .v:nth-child(1){grid-area:b;}
+#mbox.rim #fpIn .rw .vl .v:nth-child(2){grid-area:d;}
+#mbox.rim #fpIn .rw .vl .v:nth-child(3){grid-area:t;}
+#mbox.rim #fpIn .rw .vl .v:nth-child(4){grid-area:f;}
+.src-note:empty{display:none;}
+</style>
 </head>
 <body>
 <div id="bootCover"></div>
@@ -3139,7 +3160,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.013 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.014 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3167,7 +3188,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <button type="button" class="sp-grip" id="spGrip" aria-label="סגור"><i></i><em class="cg-x"><b>×</b>סגור</em></button>
     <div class="sp-body"><div class="sp-ttl" id="setTtl">הגדרות</div>
       <div class="sp-grp g1">NOTAM</div>
-      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">autorouter נשאל לאחרונה: <span class="rtime" id="refreshTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b id="arRowT">autorouter: מחובר</b><small>ה-NOTAMים המוצגים באפליקציה מגיעים משירות autorouter, אליו ניתן להירשם בחינם.</small></span><button type="button" class="ar-out" id="arRowB" onclick="arRowAct()">התנתקות</button></div><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div class="src-cap">מפות</div><div id="srcBox" class="src-card"></div><div class="src-cap">תרשימי הקפה (Pattern)</div><div class="src-card" id="srcPatCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div><div class="src-cap">נתוני גובה קרקע (Terrain)</div><div class="src-card" id="srcTerCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcTer"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/></svg></span><span class="sp-tx"><b>נתוני גובה קרקע</b><small>לא נטען</small></span><span class="src-bt"></span></div><div class="src-note">מקור: NASA SRTM, דיוק משוער כ-30 מטר</div></div>
+      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">autorouter נשאל לאחרונה: <span class="rtime" id="refreshTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b id="arRowT">autorouter: מחובר</b><small>ה-NOTAMים המוצגים באפליקציה מגיעים משירות autorouter, אליו ניתן להירשם בחינם.</small></span><button type="button" class="ar-out" id="arRowB" onclick="arRowAct()">התנתקות</button></div><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div class="src-cap">מפות</div><div id="srcBox" class="src-card"></div><div class="src-cap">תרשימי הקפה (Pattern)</div><div class="src-card" id="srcPatCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div><div class="src-cap">נתוני גובה קרקע (Terrain)</div><div class="src-card" id="srcTerCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcTer"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/></svg></span><span class="sp-tx"><b>נתוני גובה קרקע</b><small>לא נטען</small></span><span class="src-bt"></span></div><div class="src-note"></div></div>
       <div class="sp-grp">המטוס שלי</div>
       <div class="sp-two">
       <div class="sp-row sp-irow sp-static" id="rteSpdBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sp-tx"><b>מהירות שיוט</b><small id="spdSm" data-ok="לחישוב זמן הטיסה">לחישוב זמן הטיסה</small></span><div class="sp-num"><input type="text" inputmode="decimal" id="spdIn" aria-label="מהירות שיוט" placeholder="--"><div class="sl" id="uSpd" role="switch" aria-checked="false" tabindex="0" aria-label="יחידת מהירות: קשר או מייל לשעה"><em class="e0">KT</em><i></i><em class="e1">MPH</em></div></div></div>
@@ -3186,7 +3207,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.013 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.014 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6861,7 +6882,7 @@ function lyrSet(w){
   if(w===LP_OPEN) return;
   if(w){ if(seqOpen(w,()=>lyrSet(w))) return; try{closeCurtains();}catch(_){} if(MAP) MAP.closePopup(); }   // v1.08.074: the open popup fades out first
   if(LP_OPEN&&LP_OPEN!==w) popNote();
-  LP_OPEN=w; try{ document.body.classList.toggle("lyr-open",w==="layers"); }catch(_){} if(w==="layers") lpArm(); else clearTimeout(LP_TM); try{ lpCueUpd(); setTimeout(lpCueUpd,80); setTimeout(lpCueUpd,420); }catch(_){}   // v1.09.003: the scroll chevron follows the panel (gone the moment it closes)
+  LP_OPEN=w; try{ flyPills(); }catch(_){} try{ document.body.classList.toggle("lyr-open",w==="layers"); }catch(_){} if(w==="layers") lpArm(); else clearTimeout(LP_TM); try{ lpCueUpd(); setTimeout(lpCueUpd,80); setTimeout(lpCueUpd,420); }catch(_){}   // v1.09.003: the scroll chevron follows the panel (gone the moment it closes)
   const L1=lpEl("lpL"), C1=lpEl("lpC"); lpFadeSet(L1,w==="layers"); const A1=lpEl("lpArr"); lpFadeSet(A1,w==="layers"); try{ lpFadeSet(lpBiteEl(),w==="layers"); }catch(_){} lpFadeSet(C1,w==="charts");
   const mb=lpEl("mbox"); if(mb) mb.classList.toggle("pl-open",!!w);
   try{ flyPills(); }catch(_){}   // v1.09.041: the Route info pill fades out together with the panel opening (and back in when it closes); the columns glide with it
@@ -7362,7 +7383,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.013 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.014 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8783,7 +8804,7 @@ function fpTime(h){ if(h==null) return "--"; const m=Math.round(h*60); return m<
 function fpFuel(h){ return (h==null||!BURN_LH)? "" : "≈"+fuelFmt(h*BURN_LH)+(U_FUEL==="gal"?"gal":"L"); }
 const FPO={open:false};
 const FP_FLAG='<svg class="cf" viewBox="0 0 28 28" aria-hidden="true"><defs><clipPath id="fpcp"><circle cx="14" cy="14" r="12"/></clipPath></defs><g clip-path="url(#fpcp)"><rect width="28" height="28" fill="#fff"/><g fill="#0e2348"><rect x="2" y="2" width="6" height="6"/><rect x="14" y="2" width="6" height="6"/><rect x="8" y="8" width="6" height="6"/><rect x="20" y="8" width="6" height="6"/><rect x="2" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/><rect x="8" y="20" width="6" height="6"/><rect x="20" y="20" width="6" height="6"/></g></g><circle cx="14" cy="14" r="12" fill="none" stroke="#0e2348" stroke-width="2"/></svg>';
-function fpToggle(){ FPO.open=!FPO.open; try{ flyPills(); }catch(_){} try{ railSync(); }catch(_){} }
+function fpToggle(){ FPO._lp=false; FPO.open=!FPO.open; try{ flyPills(); }catch(_){} try{ railSync(); }catch(_){} }
 (function(){   // v1.10.055: a swipe down anywhere on the open Route info closes it (it does not scroll, so the whole box acts as the handle)
   let y0=null, sw=false, tsw=0;
   document.addEventListener("pointerdown",e=>{ const o=e.target&&e.target.closest&&e.target.closest("#fpOpen"); y0=(o&&FPO.open)? e.clientY : null; sw=false; },true);
@@ -8801,7 +8822,11 @@ function flyPills(){
   const on=modeIsFly()&&GP.pos;   // v1.09.041: an open layers panel no longer removes the pill; it fades out (and back in) with the panel
   const showD=on&&DIR.on&&!!DIR.tgt, showR=on&&rtGood(), wait=modeIsFly()&&!GP.pos&&rtGood();   // v1.09.061: with no GPS fix the pill still shows, with a waiting note
   if(!(showD||showR||wait)){ w.style.display="none"; fpEx(0); return; }
-  w.style.display="flex"; w.classList.toggle("op",FPO.open); w.classList.toggle("gone",!!LP_OPEN);
+  w.style.display="flex";
+  { const narrow=!mb.classList.contains("rpc");   // v1.12.014: on the phone the ROUTE INFO tab stays when LAYERS opens; an open Route info folds to the tab and comes back when LAYERS closes
+    if(narrow&&LP_OPEN&&FPO.open&&!FPO._lp){ FPO._lp=true; FPO.open=false; }
+    if(!LP_OPEN&&FPO._lp){ FPO._lp=false; FPO.open=true; }
+    w.classList.toggle("op",FPO.open); w.classList.toggle("gone",!!LP_OPEN&&!narrow); }
   const P=GP.pos, vi=(ic,x)=>'<span class="v">'+FP_IC[ic]+'<bdi>'+x+'</bdi></span>', vl=(br,dist,h,fuel)=>'<span class="vl">'+vi("brg",br)+vi("dst",fpDist(dist))+vi("clk",fpTime(h))+(fuel?vi("fuel",fuel):'<span class="v"></span>')+'</span>';
   let h="";
   if(showR){
@@ -8893,6 +8918,7 @@ function prioTick(){
       if(T.classList.contains("yld")!==yl) T.classList.toggle("yld",yl);
     }
   }
+  { const F=document.getElementById("mbFull"); if(F){ const r=F.getBoundingClientRect(), yl=r.width>0&&cover(r); if(F.classList.contains("yld")!==yl) F.classList.toggle("yld",yl); } }   // v1.12.014: FULL hides only when covered
   // TUNE: never disappears; folds to its round button when the popup would cover the panel, hides only if the button would be covered too
   const P=document.getElementById("pvPanel"), B=document.getElementById("pvBtn");
   if(P&&B&&typeof TUNE_ON!=="undefined"&&TUNE_ON){
@@ -9035,6 +9061,7 @@ function demoTick(){
     <div class="adm-note">כלי פיתוח. לא מיועד לטייסים</div>
     <div class="adm-row"><span><b>מסנן צורות במפה</b><small>מופיע במפה בצד ימין למטה כשהוא פעיל</small></span><label class="adm-sw"><input type="checkbox" id="famSetA"><i></i></label></div>
     <div class="adm-row"><span><b>כיוונון זום אוטומטי</b><small>מציג את פס הכיוונון (DEV) בצד ימין למעלה</small></span><label class="adm-sw"><input type="checkbox" id="tuneSetA"><i></i></label></div>
+    <div class="adm-row"><span><b>מידע מסלול בין הכפתורים (בטלפון)</b><small>מידע המסלול יושב בין הכפתורים משמאל ל-NOTAM, ושום כפתור לא זז. כבוי: כמו קודם</small></span><label class="adm-sw"><input type="checkbox" id="rimSetA"><i></i></label></div>
     <div class="adm-row"><span><b>הצג טיפ NOTAM שוב</b><small>מציג שוב את הטיפ על כפתור NOTAM במפה</small></span><button type="button" class="adm-btn" id="admHint2" onclick="admHintAgain()">הצג</button></div>
     <div class="adm-row"><span><b>העתק יומן אירועים</b><small>200 האירועים האחרונים, להדבקה כשיש תקלה</small></span><button type="button" class="adm-btn" id="admCopy" onclick="admCopy()">העתק</button></div>
     <div class="adm-adv" id="admAdv">
@@ -9188,7 +9215,7 @@ function demoTick(){
     const w=$("fpWrap"); let h=0;
     if(w&&w.style.display!=="none"&&!w.classList.contains("gone")) h= FPO.open? w.offsetHeight : 32;
     mb.style.setProperty("--ri-h",h+"px");
-    { const rpc=mb.clientWidth>=600, po=$("mbPill"); mb.classList.toggle("rpc",rpc); mb.style.setProperty("--ri-p",(rpc&&!(po&&po.classList.contains("open")))?"0px":h+"px"); }   // v1.12.010: the buttons only move up for Route info when the screen is narrow (or while the NOTAM panel is open over it)
+    { const rpc=mb.clientWidth>=600, rim=!!window.RIM_ON&&!rpc, po=$("mbPill"); mb.classList.toggle("rpc",rpc); mb.classList.toggle("rim",rim); mb.style.setProperty("--ri-p",((rpc||rim)&&!(po&&po.classList.contains("open")))?"0px":h+"px"); }   // v1.12.010: the buttons only move up for Route info when the screen is narrow (or while the NOTAM panel is open over it)
     { const full=document.documentElement.classList.contains("full"), hr=mb.getBoundingClientRect(), g=$("mbGear"), ac=$("alCard"), ch=$("gpsChipF");
       if(g){ if(full&&g.parentNode!==mb) mb.appendChild(g); else if(!full&&g.parentNode===mb) $("app").appendChild(g); }
       if(g) g.style.removeProperty("top");   // v1.10.080: the gear and the GPS chip are placed by the style sheet, the same on every screen
@@ -9357,6 +9384,16 @@ function demoTick(){
   setInterval(()=>{ const sp=$("setp"); if(sp&&sp.classList.contains("show")) sync(); },300); sync(true);
 })();
 </script>
+<script id="rimScript">
+/* v1.12.014 - admin option: Route info between the left buttons and NOTAM on the phone (nothing moves). Off = as before. */
+window.RIM_ON=false; try{ window.RIM_ON=localStorage.getItem("airnotam_rim")==="1"; }catch(_){}
+(function(){
+  const cb=document.getElementById("rimSetA"); if(!cb) return;
+  cb.checked=window.RIM_ON;
+  cb.addEventListener("change",()=>{ window.RIM_ON=cb.checked; try{ localStorage.setItem("airnotam_rim",cb.checked?"1":"0"); }catch(_){} try{ alog("Route info between buttons: "+(cb.checked?"on":"off")); }catch(_){} try{ flyPills(); }catch(_){} });
+})();
+</script>
+
 <script id="terrainScript">
 /* v1.12.013: TERRAIN. The height of the ground under the middle of the map, from a file the pilot loads once onto the phone (Settings, "נתוני גובה קרקע"). Works with no signal. Approximate only. */
 (function terrainInit(){
@@ -9433,6 +9470,7 @@ const row=$("srcTer"), sm=row.querySelector("small"), bt=row.querySelector(".src
 function sync(force){
   const info=getInfo(), s=JSON.stringify(info)+busy; if(s===sig&&!force) return; sig=s;
   sm.className=info?"":"no"; sm.textContent=info?(info.d?"עודכנו ל-\u2066"+info.d+"\u2069":"נטענו"):"לא נטען"; delete sm.dataset.ld;
+  { const nt=document.querySelector("#srcTerCard .src-note"); if(nt) nt.textContent=info?(info.s?"מקור: "+info.s+(info.a?", דיוק משוער כ-"+info.a+" מטר":""):"מקור: NASA SRTM, דיוק משוער כ-30 מטר"):""; }   // v1.12.014: the line follows the zip
   if(CHP.k==="ter"){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
   row.classList.toggle("busy",busy);
   bt.innerHTML=info?'<button type="button" class="src-b" data-a="rep" aria-label="החלף נתוני גובה קרקע">'+UP+'</button><button type="button" class="src-b del" data-a="del" aria-label="מחק נתוני גובה קרקע">'+DEL+'</button>'
@@ -9459,7 +9497,7 @@ async function load(f){
       await dbop("readwrite",s=>{ items.forEach(it=>s.put(it[1],it[0])); });
       chProg("ter",Math.min(100,(i+24)/tl.length*100));
     }
-    localStorage.setItem(INFO,JSON.stringify({rows:man.rows,cols:man.cols,tile:man.tile,north:man.north,west:man.west,step:man.step,nodata:man.nodata,bytes:f.size,tiles:tl.length,v:String(man.version||"1"),d:man.date?String(man.date).slice(0,24):""}));
+    localStorage.setItem(INFO,JSON.stringify({rows:man.rows,cols:man.cols,tile:man.tile,north:man.north,west:man.west,step:man.step,nodata:man.nodata,bytes:f.size,tiles:tl.length,v:String(man.version||"1"),d:man.date?String(man.date).slice(0,24):"",s:man.source_short?String(man.source_short).slice(0,40):"",a:man.accuracy_m?String(Math.round(+man.accuracy_m)).slice(0,5):""}));
     alog("terrain zip imported: "+tl.length+" squares");
     busy=false; chProg("ter",null); on=true; try{ localStorage.setItem(ONK,"1"); }catch(_){} paint(); sync(true); lsaStatus("מוכן, נשמר רק במכשיר שלך",false,2500);
   }catch(e){
