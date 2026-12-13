@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.016 · built by eligrt
+     AirNotam-ISR · v1.12.017 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2559,9 +2559,6 @@ html.full #mbox .gps-chip.gps-f.fix{background:#c9f2d6 !important;border-color:#
 .metabar.hdr-meta{padding-right:106px !important;}
 .metabar.hdr-meta .mb-txt{white-space:nowrap;}
 .strip .gps-chip{position:absolute !important;right:60px !important;left:auto !important;transform:translate(50%,-50%) !important;margin:0 !important;}
-#pfNotch{position:absolute;right:0;top:calc(var(--hb,84px) - 31px);pointer-events:none;z-index:1099;}
-#pfNotch path{fill:var(--paper-hi);}
-html.full #pfNotch{display:none;}
 
 #app>#mbMode{position:absolute !important;left:auto !important;bottom:auto !important;right:34px !important;top:calc(var(--hb,84px) - 26px) !important;width:52px !important;height:52px !important;z-index:1100;pointer-events:none !important;transition:none !important;margin:0 !important;}
 #app>#mbMode svg{width:32px;height:32px;stroke-width:1.3;transform:translateY(-1px);}
@@ -2597,12 +2594,9 @@ html #mbox #mbFull,html.full #mbox #mbFull{left:19px !important;right:auto !impo
 #alCard .al-t{font-size:14px;} #alCard .al-l{font-size:11.5px;} #alCard svg{width:20px;height:20px;}
 html.full #mbox #alCard{top:calc(var(--pill-top,60px) - 34px);left:68px;right:100px;}
 
-#pfSw{position:absolute;left:12px;top:58%;width:70px;height:140px;margin-top:-70px;padding:0;border:0;border-radius:0;box-shadow:none;background:none;transform:scale(.8);transform-origin:0 50%;z-index:6;-webkit-tap-highlight-color:transparent;cursor:pointer;font:inherit;display:block;}
-#pfSw svg{width:70px;height:140px;display:block;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 3px rgba(14,35,72,.35));}
 
 
 
-html.pf-peek #pfNotch{display:none;}
 
 
 
@@ -2630,7 +2624,6 @@ html.pm-pill #app>#pfCtl,html.pm-thr #app>#pfCtl{display:block;}
 #app:has(#stage:not(.v-map)) > #pfCtl{display:none !important;}
 #pfCtl svg{width:70px;height:146px;display:block;overflow:visible;pointer-events:none;}
 html.full #app>#pfCtl{top:calc(env(safe-area-inset-top,0px) + 14px);}
-html.pm-pill #pfSw,html.pm-thr #pfSw{display:none !important;}
 html.pm-pill #app>#mbMode,html.pm-thr #app>#mbMode{display:none !important;}
 html.pm-pill #mbox #fpWrap.op,html.pm-thr #mbox #fpWrap.op{right:100px !important;}
  
@@ -2694,7 +2687,7 @@ html.pm-pill #mbox #fpWrap.op,html.pm-thr #mbox #fpWrap.op{right:100px !importan
 <style id="one-mode-layout">
 
 
-#pfSw,#app>#pfCtl,#app>#mbMode,#mbDock,#mbDockF,#dkHnd,#mdWash,#dkPrev,.leaflet-control.lyr-ctl,#lpBite,#cpOp{display:none !important;}
+#app>#pfCtl,#app>#mbMode,#mbDock,#mbDockF,#dkHnd,#mdWash,#dkPrev,.leaflet-control.lyr-ctl,#lpBite,#cpOp{display:none !important;}
 #app>#mbMode{visibility:hidden !important;}
 
 .mkc{position:absolute;top:calc(12px + var(--al-sh2,0px));z-index:5;display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none;}
@@ -2718,7 +2711,6 @@ html.pm-pill #mbox #fpWrap.op,html.pm-thr #mbox #fpWrap.op{right:100px !importan
 #mkOp{position:absolute;left:74px;width:52px;box-sizing:border-box;border:2.5px solid #1c3d6e;border-radius:26px;box-shadow:0 1px 4px rgba(14,35,72,.25);z-index:6;opacity:0;pointer-events:none;transform:scale(.9);transform-origin:0 50%;transition:opacity .25s ease,transform .3s cubic-bezier(.3,.8,.3,1),top var(--glide,.32s ease);touch-action:none;}
 #mkOp.show{opacity:1;pointer-events:auto;transform:none;}
 
-#pfNotch{display:none !important;}
 #app>#mbGear .mk-l,#mbGear .mk-l{display:none !important;}
 html.full #app #mbox>#mbGear{position:absolute !important;left:calc(50% - 84px) !important;right:auto !important;top:calc(env(safe-area-inset-top,0px) + 0px) !important;bottom:auto !important;width:40px !important;height:40px !important;margin:0 !important;transform:none !important;translate:none !important;z-index:1100;background:#fbf6e8 !important;border:2.5px solid #1c3d6e !important;color:#1c3d6e !important;box-shadow:0 1px 4px rgba(14,35,72,.25) !important;border-radius:50% !important;}
 html.full #app #mbox>#mbGear svg{width:24px !important;height:24px !important;stroke:#1c3d6e !important;transform:none !important;}
@@ -3095,11 +3087,14 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
 <style id="v112014">
 :is(#app,#mapside) #mbox.rim #fpWrap,:is(#app,#mapside) #mbox.rim #fpWrap.op{left:70px !important;right:76px !important;bottom:calc(var(--dkb) + 17px) !important;max-width:none !important;margin:0 !important;}
 #mbox.rim #fpIn{padding:3px 7px 5px !important;}
-#mbox.rim #fpIn .st{font-size:13px !important;padding:2px 0 3px;flex-wrap:nowrap;white-space:nowrap;}
+#mbox.rim #fpIn .st{font-size:14px !important;padding:2px 0 3px;flex-wrap:nowrap;white-space:nowrap;}
 #mbox.rim #fpIn .st *{white-space:nowrap;}
-#mbox.rim #fpIn .st b{font-size:13px;margin-right:3px;}
+#mbox.rim #fpIn .st b{font-size:14px;margin-right:3px;}
 #mbox.rim #fpIn .st .tg svg{display:none;}
-#mbox.rim #fpIn .st .trg{gap:10px;}
+#mbox.rim #fpIn .st .trg{gap:16px;}
+@media (max-width:389px){#mbox.rim #fpIn .st{font-size:13px !important;}#mbox.rim #fpIn .st b{font-size:13px;}#mbox.rim #fpIn .st .trg{gap:10px;}}
+@media (max-width:369px){#mbox.rim #fpIn .st{font-size:12px !important;}#mbox.rim #fpIn .st b{font-size:12px;}#mbox.rim #fpIn .st .trg{gap:8px;}}
+@media (max-width:349px){#mbox.rim #fpIn .st{font-size:11px !important;}#mbox.rim #fpIn .st b{font-size:11px;}#mbox.rim #fpIn .st .trg{gap:6px;}}
 #mbox.rim #fpIn .st .trg .tg:nth-child(1) small{font-size:1em !important;}
 #mbox.rim #fpIn .rw{display:flex;align-items:center;gap:8px !important;min-height:0 !important;padding:3px 0;}
 #mbox.rim #fpIn .rw .nm{display:none !important;}
@@ -3140,7 +3135,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.016 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.017 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3187,7 +3182,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.016 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.017 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3199,7 +3194,6 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     </div>
   </div>
   <div class="metabar hdr-meta" id="meta">טוען…</div>
-  <svg id="pfNotch" width="120" height="31.5" viewBox="0 0 120 31.5" aria-hidden="true"><path d="M18.71 31.00A12 12 0 0 0 30.23 22.35A31 31 0 0 1 89.77 22.35A12 12 0 0 0 101.29 31.00V31.50H18.71Z"/></svg>
 
 
   <div class="below" id="below">
@@ -7319,7 +7313,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.016 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.017 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
