@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.021 · built by eligrt
+     AirNotam-ISR · v1.12.022 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3024,18 +3024,18 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
 @media (max-width:369px){#mbox.rim #fpIn .st{font-size:12px !important;}#mbox.rim #fpIn .st b{font-size:12px;}#mbox.rim #fpIn .st .trg{gap:8px;}}
 @media (max-width:349px){#mbox.rim #fpIn .st{font-size:11px !important;}#mbox.rim #fpIn .st b{font-size:11px;}#mbox.rim #fpIn .st .trg{gap:6px;}}
 #fpIn .st em.tv{font-style:normal;}
-#fpIn .st .so{display:none;}
-#mbox.rim #fpIn .st .sw{display:none;}
-#mbox.rim #fpIn .st .so{display:inline;}
-#mbox.rim #fpIn .st{--tvf:16px;font-size:13px !important;}
-#mbox.rim #fpIn .st b{font-size:13px;}
+#fpIn .st .sh{display:none;}
+#mbox.rim #fpIn .st .lr{display:none;}
+#mbox.rim #fpIn .st .sh{display:inline;}
+#mbox.rim #fpIn .st{--rvs:18px;font-size:var(--rvs) !important;font-weight:800;}
+#mbox.rim #fpIn .st b{font-size:var(--rvs);margin-right:5px;}
 #mbox.rim #fpIn .st .tg small{font-size:11px !important;}
 #mbox.rim #fpIn .st .tg small.un{display:none;}
-#mbox.rim #fpIn .st em.tv{font-size:var(--tvf);font-weight:800;}
+#mbox.rim #fpIn .st em.tv{font-size:var(--rvs);font-weight:800;}
 #mbox.rim #fpIn .st .trg{gap:9px;}
-@media (max-width:389px){#mbox.rim #fpIn .st{--tvf:15px;font-size:12px !important;}#mbox.rim #fpIn .st b{font-size:12px;}#mbox.rim #fpIn .st .trg{gap:7px;}}
-@media (max-width:369px){#mbox.rim #fpIn .st{--tvf:14px;font-size:11px !important;}#mbox.rim #fpIn .st b{font-size:11px;}#mbox.rim #fpIn .st .tg small{font-size:10px !important;}}
-@media (max-width:349px){#mbox.rim #fpIn .st{--tvf:12px;font-size:10px !important;}#mbox.rim #fpIn .st b{font-size:10px;}#mbox.rim #fpIn .st .trg{gap:5px;}}
+@media (max-width:389px){#mbox.rim #fpIn .st{--rvs:17px;}#mbox.rim #fpIn .st .trg{gap:7px;}}
+@media (max-width:369px){#mbox.rim #fpIn .st{--rvs:16px;}#mbox.rim #fpIn .st .tg small{font-size:10px !important;}}
+@media (max-width:349px){#mbox.rim #fpIn .st{--rvs:14px;}#mbox.rim #fpIn .st .trg{gap:5px;}}
 #mbox.rim #fpIn .rw{display:grid;grid-template-columns:50px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:6px !important;row-gap:0 !important;min-height:0 !important;padding:3px 0;}
 #mbox.rim #fpIn .rw .cn,#mbox.rim #fpIn .rw .cf,#mbox.rim #fpIn .rw.dr .pl{grid-column:1;grid-row:1;justify-self:center;}
 #mbox.rim #fpIn .rw .nm{display:block !important;grid-column:1;grid-row:2;justify-self:center;font-size:11px !important;line-height:1.1;font-weight:700;letter-spacing:.02em;margin-top:1px;white-space:nowrap;}
@@ -3085,7 +3085,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.021 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.022 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3132,7 +3132,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.021 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.022 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7221,7 +7221,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.021 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.022 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8622,7 +8622,7 @@ function flyPills(){
     const trkRot=(()=>{ try{ return gpsMoving()? Math.round(GP.trk) : 0; }catch(_){ return 0; } })();
     const trkTxt=(()=>{ try{ return gpsMoving()? String(Math.round(GP.trk)%360).padStart(3,"0")+"\u00b0" : "---"; }catch(_){ return "---"; } })();
     let dot="#2fa65f", txt="On route";
-    if(b){ const t=b.d/CORR_NM; dot= t<=0.3? "#2fa65f" : t<=1? "#f0a51e" : "#e24646"; txt= b.d<0.1? "On route" : (b.d<10? b.d.toFixed(1) : String(Math.round(b.d)))+" NM "+'<span class="sw">'+(b.side>0?"right":"left")+' of</span><span class="so">off</span> route'; }
+    if(b){ const t=b.d/CORR_NM; dot= t<=0.3? "#2fa65f" : t<=1? "#f0a51e" : "#e24646"; txt= b.d<0.1? '<span class="lr">On route</span><span class="sh">0.0 NM</span>' : (b.d<10? b.d.toFixed(1) : String(Math.round(b.d)))+" NM"+'<span class="lr"> '+(b.side>0?"right":"left")+' of route</span>'; }
     h+='<div class="st"><span><b style="color:'+dot+'">●</b>'+txt+'</span><span class="trg"><span class="tg"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate('+trkRot+'deg)"><path d="M12 4v16M6 10l6-6 6 6"/></svg><small>TRK</small> <em class="tv">'+trkTxt+'</em></span><span class="tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg><small>GS</small> <em class="tv">'+(gs=="--"?gs:Math.round(spdU(gs)))+'</em> <small class="un">'+spdUnit()+'</small></span></span></div><div class="dv"></div>';
     if(i>=n) h+='<div class="dn">Route complete</div>';
     else {
