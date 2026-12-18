@@ -786,7 +786,7 @@ mark.qh{background:#f1d98a;color:inherit;border-radius:2px;padding:0 1px;}
 .lsearch svg{position:absolute;right:24px;top:50%;margin-top:-4px;width:16px;height:16px;fill:none;stroke:var(--ink-faint);stroke-width:2;stroke-linecap:round;pointer-events:none;}
 .rp-m svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));}
 
-.wp-loupe{position:absolute;top:60px;right:8px;width:132px;height:132px;z-index:720;pointer-events:none;display:none;border:3px solid #0e2348;border-radius:14px;overflow:hidden;background:#dfe6ee;box-shadow:0 3px 12px rgba(0,0,0,.45);}
+.wp-loupe{position:absolute;left:0;top:0;width:132px;height:132px;z-index:720;pointer-events:none;display:none;border:3px solid #0e2348;border-radius:14px;overflow:hidden;background:#dfe6ee;box-shadow:0 3px 12px rgba(0,0,0,.45);}
 .wp-loupe .lp-map{position:absolute;inset:0;}
 .wp-loupe .lp-x{position:absolute;inset:0;width:100%;height:100%;z-index:1000;}
 .wp-loupe .lp-z{position:absolute;right:5px;bottom:4px;z-index:1001;font:700 11px/1 var(--font-mono,monospace);color:#fff;background:#0e2348;padding:2px 5px;border-radius:6px;}
@@ -3099,7 +3099,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">LOUPE TEST · based on v1.12.023</div></div>
+    <div class="sp-ver" id="splVer">LOUPE TEST 2 · based on v1.12.023</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3146,7 +3146,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">LOUPE TEST · v1.12.023</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">LOUPE TEST 2 · v1.12.023</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3904,8 +3904,14 @@ function wpLoupe(){
     L.polyline(all,{color:"#f5c518",weight:3.5,opacity:1,interactive:false,lineCap:"round",lineJoin:"round"}).addTo(LP.route);
   }
   all.forEach((q,i)=>{ if(i!==w.i) L.circleMarker(q,{radius:6,color:"#0e2348",weight:2,fillColor:"#f5c518",fillOpacity:1,interactive:false}).addTo(LP.route); });
-  const W=MAP.getContainer().clientWidth, near=(w.fx>W-190&&w.fy<200);
-  LP.el.style.right=near?"auto":"8px"; LP.el.style.left=near?"72px":"auto";
+  const W=MAP.getContainer().clientWidth, H=MAP.getContainer().clientHeight, S=132, B=6;
+  let x=w.fx+26, y=w.fy-S-40;
+  if(x+S>W-B) x=w.fx-26-S;
+  if(x<B) x=B;
+  if(y<B) y=w.fy+70;
+  if(y+S>H-B) y=H-S-B;
+  LP.el.style.left=x+"px"; LP.el.style.top=y+"px";
+  if(WP_HINT) WP_HINT.style.display="none";
 }
 function wpLoupeHide(){ if(LP){ LP.on=false; LP.el.style.display="none"; } }
 function wpInit(){
