@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.023 · built by eligrt
+     AirNotam-ISR · v1.12.024 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -785,6 +785,10 @@ mark.qh{background:#f1d98a;color:inherit;border-radius:2px;padding:0 1px;}
 .lsearch .lq-x:active svg{stroke:var(--ink);}
 .lsearch svg{position:absolute;right:24px;top:50%;margin-top:-4px;width:16px;height:16px;fill:none;stroke:var(--ink-faint);stroke-width:2;stroke-linecap:round;pointer-events:none;}
 .rp-m svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));}
+.wp-loupe{position:absolute;left:0;top:0;width:132px;height:132px;z-index:720;pointer-events:none;display:none;border:3px solid #0e2348;border-radius:14px;overflow:hidden;background:#dfe6ee;box-shadow:0 3px 12px rgba(0,0,0,.45);}
+.wp-loupe .lp-map{position:absolute;inset:0;}
+.wp-loupe .lp-x{position:absolute;inset:0;width:100%;height:100%;z-index:1000;}
+.wp-loupe .lp-z{position:absolute;right:5px;bottom:4px;z-index:1001;font:700 11px/1 var(--font-mono,monospace);color:#fff;background:#0e2348;padding:2px 5px;border-radius:6px;}
 .wp-ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:700;overflow:visible;display:none;}
 .wp-ov.on{display:block;}
 .wp-ov .wp-ring{fill:rgba(255,255,255,.28);stroke:#1f6fd0;stroke-width:3;}
@@ -2984,7 +2988,8 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
 .mkgrp .mkg-sc::-webkit-scrollbar{width:0;height:0;}
 .mkgrp .mkg-sc>.mk-b{flex:none;}
 .mkgrp.col .mkg-sc{overflow:hidden;}
-#mbox.off #fnBtn,#mbox.off #mkPat{display:none !important;}
+#mbox.off #mkPat{display:none !important;}
+#mbox.off #fnBtn{visibility:hidden;pointer-events:none;}
 #mkTer svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 :is(#app,#mapside) #mbox .mkc #mkTer svg{width:32px;height:32px;}
 /* the target in the middle of the map */
@@ -3094,7 +3099,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.023 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.024 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3141,7 +3146,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.023 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.024 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3831,7 +3836,7 @@ function wpLegChip(lg){
   MAP.getContainer().appendChild(d); WP_CHIP={el:d,i:-1,j:lg.j,x:lg.x,y:lg.y};
   const s=wpOv(); s.setAttribute("class","wp-ov on sel"); s.querySelector(".wp-r").setAttribute("transform","translate("+lg.x+","+lg.y+")");
 }
-const WP_OFF=70;   // touch: the ring rides this many pixels above the finger
+const WP_OFF=0;   // touch: the ring rides this many pixels above the finger
 function wpHit(cx,cy){
   let best=-1, bd=1e9;
   ROUTE.forEach((p,i)=>{ const q=MAP.latLngToContainerPoint([p[0],p[1]]);
@@ -3854,10 +3859,10 @@ function wpDraw(){
   s.querySelector(".wp-r").setAttribute("transform","translate("+t.x+","+t.y+")");
   const g=s.querySelector(".wp-ghost"); g.setAttribute("cx",o.x); g.setAttribute("cy",o.y);
   const c=s.querySelector(".wp-conn");
-  if(w.touch){ c.setAttribute("x1",t.x); c.setAttribute("y1",t.y+22); c.setAttribute("x2",w.fx); c.setAttribute("y2",w.fy); c.style.display=""; } else c.style.display="none";
-  WP_HINT.style.left=t.x+"px"; WP_HINT.style.top=(t.y+30)+"px"; WP_HINT.style.display="block";
+  if(w.touch&&WP_OFF>0){ c.setAttribute("x1",t.x); c.setAttribute("y1",t.y+22); c.setAttribute("x2",w.fx); c.setAttribute("y2",w.fy); c.style.display=""; } else c.style.display="none";
+  WP_HINT.style.left=t.x+"px"; WP_HINT.style.top=(t.y-62)+"px"; WP_HINT.style.display="block";
 }
-function wpOvHide(){ if(WP_OV){ WP_OV.setAttribute("class","wp-ov"); } if(WP_HINT) WP_HINT.style.display="none"; }
+function wpOvHide(){ if(WP_OV){ WP_OV.setAttribute("class","wp-ov"); } if(WP_HINT) WP_HINT.style.display="none"; wpLoupeHide(); }
 function wpChipHide(){
   if(WP_CHIP){ WP_CHIP.el.remove(); WP_CHIP=null; wpOvHide(); }
 }
@@ -3871,6 +3876,40 @@ function wpChipShow(i){
   MAP.getContainer().appendChild(d); WP_CHIP={el:d,i};
   const s=wpOv(); s.setAttribute("class","wp-ov on sel"); s.querySelector(".wp-r").setAttribute("transform","translate("+q.x+","+(q.y-22)+")");
 }
+
+/* zoomed-in window above the finger while a waypoint is dragged (touch only) */
+let LPE=null;
+function wpLoupeBuild(){
+  if(!LPE){
+    const d=document.createElement("div"); d.className="wp-loupe";
+    d.innerHTML='<div class="lp-map"></div><svg class="lp-x" viewBox="0 0 100 100"><circle cx="50" cy="50" r="15" fill="rgba(255,255,255,.25)" stroke="#1f6fd0" stroke-width="3"/><path d="M50 8V92M8 50H92" stroke="#1f6fd0" stroke-width="1.5"/><circle cx="50" cy="50" r="3" fill="#1f6fd0"/></svg><span class="lp-z">x4</span>';
+    MAP.getContainer().appendChild(d);
+    const m=L.map(d.querySelector(".lp-map"),{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,tap:false,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,center:[31.5,35],zoom:12});
+    LPE={el:d,map:m,lay:[],route:L.layerGroup().addTo(m)};
+  }
+  const m=LPE.map; LPE.lay.forEach(l=>{ try{ m.removeLayer(l); }catch(_){} }); LPE.lay=[];
+  try{ const b=MAP_BASES[MAP_BASE]; if(b){ const t=L.tileLayer(b._url,b.options); t.addTo(m); LPE.lay.push(t); } }catch(_){}
+  try{ if(CH_CLASS) CHK.forEach(k=>{ const C=CH[k]; if(C&&C.chart&&MAP.hasLayer(C.chart)){ if(!m.getPane(C.pane)){ const pn=m.createPane(C.pane); pn.style.zIndex=C.z; } const t=new CH_CLASS("",Object.assign({},C.chart.options,{pane:C.pane})); t.addTo(m); LPE.lay.push(t); } }); }catch(_){}
+}
+function wpLoupe(){
+  const w=WP; if(!w||!w.touch||!w.moved||!MAP) return;
+  if(!LPE||!LPE.on){ wpLoupeBuild(); LPE.on=true; LPE.el.style.display="block"; }
+  const m=LPE.map, p=ROUTE[w.i], ll=L.latLng(p[0],p[1]);
+  m.invalidateSize(false);
+  m.setView(ll,Math.min(19,MAP.getZoom()+2),{animate:false});
+  LPE.route.clearLayers();
+  const all=ROUTE.map(q=>L.latLng(q[0],q[1]));
+  if(all.length>=2){
+    L.polyline(all,{color:"#0e2348",weight:7,opacity:1,interactive:false,lineCap:"round",lineJoin:"round"}).addTo(LPE.route);
+    L.polyline(all,{color:"#f5c518",weight:3.5,opacity:1,interactive:false,lineCap:"round",lineJoin:"round"}).addTo(LPE.route);
+  }
+  all.forEach((q,i)=>{ if(i!==w.i) L.circleMarker(q,{radius:6,color:"#0e2348",weight:2,fillColor:"#f5c518",fillOpacity:1,interactive:false}).addTo(LPE.route); });
+  if(WP_HINT) WP_HINT.style.display="none";
+  const C=MAP.getContainer(), W=C.clientWidth, H=C.clientHeight, S=132, B=6;
+  LPE.el.style.left=Math.max(B,Math.min(W-S-B,w.fx-S/2+40))+"px";
+  LPE.el.style.top=Math.max(B,Math.min(H-S-B,w.fy-S-40))+"px";
+}
+function wpLoupeHide(){ if(LPE){ LPE.on=false; LPE.el.style.display="none"; } }
 function wpInit(){
   const el=MAP.getContainer();
   el.addEventListener("pointerdown",e=>{
@@ -3893,7 +3932,7 @@ function wpInit(){
     const sn= MAP.getZoom()>=9? snapNearest(ll) : null;
     ROUTE[w.i]= sn? [+sn.lat.toFixed(5),+sn.lon.toFixed(5),sn.name] : [+ll.lat.toFixed(5),+ll.lng.toFixed(5)];
     w.snap=!!sn; w.fx=fx; w.fy=fy;
-    if(!w.raf) w.raf=requestAnimationFrame(()=>{ w.raf=0; if(WP===w){ drawRoute(); wpDraw(); } });
+    if(!w.raf) w.raf=requestAnimationFrame(()=>{ w.raf=0; if(WP===w){ drawRoute(); wpDraw(); wpLoupe(); } });
   });
   const up=e=>{
     if(LEGP&&e.pointerId===LEGP.id){ const lg=LEGP; LEGP=null; if(e.type==="pointerup"&&!lg.moved&&!WP){ WP_BLOCK=Date.now()+450; wpLegChip(lg.leg); } return; }
@@ -7230,7 +7269,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.023 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.024 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7477,13 +7516,31 @@ function rvNav(d){   // previous / next without marking
   const j=rvNextPending(RV.i); if(j>=0) rvGo(j); else rvDoneShow();
 }
 
+function rvRouteNear(ll){   // the point of the route closest to a place (null when there is no route)
+  if(!ROUTE||!ROUTE.length) return null;
+  const k=Math.cos(ll.lat*Math.PI/180); let best=null, bd=Infinity;
+  const P=ROUTE.map(q=>[q[1]*k,q[0]]), t=[ll.lng*k,ll.lat];
+  for(let i=0;i<P.length;i++){
+    let a=P[i], b2=P[Math.min(i+1,P.length-1)], dx=b2[0]-a[0], dy=b2[1]-a[1], L2=dx*dx+dy*dy;
+    let u=L2? Math.max(0,Math.min(1,((t[0]-a[0])*dx+(t[1]-a[1])*dy)/L2)) : 0;
+    const x=a[0]+u*dx, y=a[1]+u*dy, d=(x-t[0])*(x-t[0])+(y-t[1])*(y-t[1]);
+    if(d<bd){ bd=d; best=L.latLng(y,x/k); }
+  }
+  return best;
+}
 function rvTarget(c){
   const b=c.getBounds(), cur=MAP.getZoom(), ms=MAP.getSize(), bot=rvBotPx();
   let padV=bot/2+50, padV2=bot/2+30, dy=bot/2;
   if(RV.slim){ const F=ms.y-bot, f=.62, hh=Math.max(36,(1-f)*F-24);
     padV=Math.max(20,(ms.y-2*hh)/2); padV2=Math.max(10,padV-20); dy=ms.y/2-f*F; }
   let z=Math.min(13,Math.max(8,MAP.getBoundsZoom(b,false,L.point(60,padV))));
-  if(cur>=9 && cur<=14 && MAP.getBoundsZoom(b,false,L.point(40,padV2))>=cur) z=cur;
+  const freeMin=Math.max(100,Math.min(ms.x,ms.y-bot)), sw=MAP.project(b.getSouthWest(),cur), ne=MAP.project(b.getNorthEast(),cur);
+  const smallNow=Math.max(Math.abs(ne.x-sw.x),Math.abs(ne.y-sw.y))<0.22*freeMin;   // a small NOTAM at the current zoom is only a dot: zoom in on it
+  if(cur>=9 && cur<=14 && !smallNow && MAP.getBoundsZoom(b,false,L.point(40,padV2))>=cur) z=cur;
+  if(smallNow && z>cur){   // zoom in, but keep the nearest part of the route in view so it is clear where the NOTAM sits
+    const rn=rvRouteNear(b.getCenter()), step=MAP.options.zoomSnap||1, floorZ=Math.max(10,cur);
+    if(rn) while(z>floorZ){ const pc=MAP.project(b.getCenter(),z), pr=MAP.project(rn,z);
+      if(Math.abs(pr.x-pc.x)<ms.x*0.42 && Math.abs(pr.y-pc.y)<(ms.y-bot)*0.42) break; z-=step; }  }
   const bc=MAP.project(b.getCenter(),z), cen=MAP.unproject(L.point(bc.x,bc.y+dy),z);   // the shape sits in the middle of the free part
   const now=MAP.latLngToContainerPoint(cen), mid=ms.divideBy(2);
   return {c:cen,z,same: z===cur && now.distanceTo(mid)<4};
@@ -9015,7 +9072,7 @@ function demoTick(){
       if(ac) ac.style.setProperty("top",(col+68)+"px","important");
       mb.style.setProperty("--col-top",col+"px"); }
     try{ const g=$("mkG"), bb=$("mkB"), hd=g&&g.querySelector(".mkg-hd");
-      if(g&&bb&&hd&&g.offsetHeight&&!g.classList.contains("col")){ let pr=$("mkBprobe"); if(!pr){ pr=document.createElement("div"); pr.id="mkBprobe"; pr.setAttribute("aria-hidden","true"); pr.style.cssText="position:absolute;left:0;width:1px;height:0;visibility:hidden;pointer-events:none;bottom:calc(var(--dkb) + var(--ri-p,var(--ri-h,0px)) + 17px)"; bb.parentNode.appendChild(pr); }
+      if(g&&bb&&hd&&g.offsetHeight&&bb.offsetHeight&&!g.classList.contains("col")){ let pr=$("mkBprobe"); if(!pr){ pr=document.createElement("div"); pr.id="mkBprobe"; pr.setAttribute("aria-hidden","true"); pr.style.cssText="position:absolute;left:0;width:1px;height:0;visibility:hidden;pointer-events:none;bottom:calc(var(--dkb) + var(--ri-p,var(--ri-h,0px)) + 17px)"; bb.parentNode.appendChild(pr); }
         const free=Math.floor(pr.getBoundingClientRect().top-bb.offsetHeight-g.getBoundingClientRect().top-hd.offsetHeight-16);
         const mh=Math.max(183,Math.min(403,free)); if(g._mh!==mh){ g._mh=mh; g.style.setProperty("--mh",mh+"px"); } } }catch(_){}
     try{ const F=window.mkFadeSet||(window.mkFadeSet=sc=>{ const mx=sc.scrollHeight-sc.clientHeight; if(mx>3&&!sc.closest(".mkgrp.col")){ sc.classList.add("fad"); sc.style.setProperty("--fu",Math.min(22,Math.max(0,sc.scrollTop))+"px"); sc.style.setProperty("--fd",Math.min(22,Math.max(0,mx-sc.scrollTop))+"px"); } else sc.classList.remove("fad"); });
