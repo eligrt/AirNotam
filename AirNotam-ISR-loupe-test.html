@@ -787,7 +787,6 @@ mark.qh{background:#f1d98a;color:inherit;border-radius:2px;padding:0 1px;}
 .rp-m svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));}
 
 .wp-loupe{position:absolute;left:0;top:0;width:132px;height:132px;z-index:720;pointer-events:none;display:none;border:3px solid #0e2348;border-radius:14px;overflow:hidden;background:#dfe6ee;box-shadow:0 3px 12px rgba(0,0,0,.45);}
-.wp-loupe.glide{transition:left .5s ease-out,top .5s ease-out;}
 .wp-loupe .lp-map{position:absolute;inset:0;}
 .wp-loupe .lp-x{position:absolute;inset:0;width:100%;height:100%;z-index:1000;}
 .wp-loupe .lp-z{position:absolute;right:5px;bottom:4px;z-index:1001;font:700 11px/1 var(--font-mono,monospace);color:#fff;background:#0e2348;padding:2px 5px;border-radius:6px;}
@@ -3100,7 +3099,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">LOUPE TEST 4 · based on v1.12.023</div></div>
+    <div class="sp-ver" id="splVer">LOUPE TEST 5 · based on v1.12.023</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3147,7 +3146,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">LOUPE TEST 4 · v1.12.023</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">LOUPE TEST 5 · v1.12.023</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3905,19 +3904,24 @@ function wpLoupe(){
     L.polyline(all,{color:"#f5c518",weight:3.5,opacity:1,interactive:false,lineCap:"round",lineJoin:"round"}).addTo(LP.route);
   }
   all.forEach((q,i)=>{ if(i!==w.i) L.circleMarker(q,{radius:6,color:"#0e2348",weight:2,fillColor:"#f5c518",fillOpacity:1,interactive:false}).addTo(LP.route); });
-  const W=MAP.getContainer().clientWidth, H=MAP.getContainer().clientHeight, S=132, B=6;
-  let x=w.fx+26, y=w.fy-S-40, fl=0, fb=0;
-  if(x+S>W-B){ x=w.fx-26-S; fl=1; }
-  if(x<B) x=B;
-  if(y<B){ y=w.fy+70; fb=1; }
-  if(y+S>H-B) y=H-S-B;
-  const side=fl+"/"+fb;
-  if(LP.side!==undefined&&LP.side!==side){ LP.el.classList.add("glide"); clearTimeout(LP.gt); LP.gt=setTimeout(()=>{ LP.el.classList.remove("glide"); },560); }
-  LP.side=side;
-  LP.el.style.left=x+"px"; LP.el.style.top=y+"px";
   if(WP_HINT) WP_HINT.style.display="none";
+  if(!LP.raf){ LP.t0=performance.now(); LP.init=true; LP.raf=requestAnimationFrame(loupePlace); }
 }
-function wpLoupeHide(){ if(LP){ LP.on=false; LP.side=undefined; LP.el.classList.remove("glide"); LP.el.style.display="none"; } }
+function loupePlace(now){
+  LP.raf=0; const w=WP; if(!w||!LP||!LP.on) return;
+  const C=MAP.getContainer(), W=C.clientWidth, H=C.clientHeight, S=132, B=6, M=30;
+  if(!LP.fl){ if(w.fx+26+S>W-B) LP.fl=1; } else if(w.fx+26+S<W-B-M) LP.fl=0;
+  if(!LP.fb){ if(w.fy-S-40<B) LP.fb=1; } else if(w.fy-S-40>B+M) LP.fb=0;
+  const tx=LP.fl?-26-S:26, ty=LP.fb?70:-S-40;
+  const dt=Math.min(0.05,Math.max(0.001,(now-LP.t0)/1000)); LP.t0=now;
+  if(LP.init){ LP.ox=tx; LP.oy=ty; LP.init=false; }
+  else { const k=1-Math.exp(-dt/0.16); LP.ox+=(tx-LP.ox)*k; LP.oy+=(ty-LP.oy)*k; }
+  let x=w.fx+LP.ox, y=w.fy+LP.oy;
+  x=Math.max(B,Math.min(W-S-B,x)); y=Math.max(B,Math.min(H-S-B,y));
+  LP.el.style.left=x+"px"; LP.el.style.top=y+"px";
+  LP.raf=requestAnimationFrame(loupePlace);
+}
+function wpLoupeHide(){ if(LP){ LP.on=false; LP.fl=0; LP.fb=0; LP.init=true; if(LP.raf){ cancelAnimationFrame(LP.raf); LP.raf=0; } LP.el.style.display="none"; } }
 function wpInit(){
   const el=MAP.getContainer();
   el.addEventListener("pointerdown",e=>{
