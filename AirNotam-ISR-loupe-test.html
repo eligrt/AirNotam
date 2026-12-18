@@ -3099,7 +3099,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">LOUPE TEST 7 · based on v1.12.023</div></div>
+    <div class="sp-ver" id="splVer">LOUPE TEST 8 · based on v1.12.023</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3146,7 +3146,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">LOUPE TEST 7 · v1.12.023</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">LOUPE TEST 8 · v1.12.023</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3906,7 +3906,7 @@ function wpLoupe(){
   all.forEach((q,i)=>{ if(i!==w.i) L.circleMarker(q,{radius:6,color:"#0e2348",weight:2,fillColor:"#f5c518",fillOpacity:1,interactive:false}).addTo(LP.route); });
   if(WP_HINT) WP_HINT.style.display="none";
   const C=MAP.getContainer(), W=C.clientWidth, H=C.clientHeight, S=132, B=6;
-  const x=Math.max(B,Math.min(W-S-B,w.fx-S/2)), y=Math.max(B,Math.min(H-S-B,w.fy-S-40));
+  const x=Math.max(B,Math.min(W-S-B,w.fx-S/2+40)), y=Math.max(B,Math.min(H-S-B,w.fy-S-40));
   LP.el.style.left=x+"px"; LP.el.style.top=y+"px";
 }
 function wpLoupeHide(){ if(LP){ LP.on=false; LP.el.style.display="none"; } }
