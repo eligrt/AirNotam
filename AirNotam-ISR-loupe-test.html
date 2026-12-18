@@ -3099,7 +3099,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">LOUPE TEST 5 · based on v1.12.023</div></div>
+    <div class="sp-ver" id="splVer">LOUPE TEST 7 · based on v1.12.023</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3146,7 +3146,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">LOUPE TEST 5 · v1.12.023</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">LOUPE TEST 7 · v1.12.023</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3905,23 +3905,11 @@ function wpLoupe(){
   }
   all.forEach((q,i)=>{ if(i!==w.i) L.circleMarker(q,{radius:6,color:"#0e2348",weight:2,fillColor:"#f5c518",fillOpacity:1,interactive:false}).addTo(LP.route); });
   if(WP_HINT) WP_HINT.style.display="none";
-  if(!LP.raf){ LP.t0=performance.now(); LP.init=true; LP.raf=requestAnimationFrame(loupePlace); }
-}
-function loupePlace(now){
-  LP.raf=0; const w=WP; if(!w||!LP||!LP.on) return;
-  const C=MAP.getContainer(), W=C.clientWidth, H=C.clientHeight, S=132, B=6, M=30;
-  if(!LP.fl){ if(w.fx+26+S>W-B) LP.fl=1; } else if(w.fx+26+S<W-B-M) LP.fl=0;
-  if(!LP.fb){ if(w.fy-S-40<B) LP.fb=1; } else if(w.fy-S-40>B+M) LP.fb=0;
-  const tx=LP.fl?-26-S:26, ty=LP.fb?70:-S-40;
-  const dt=Math.min(0.05,Math.max(0.001,(now-LP.t0)/1000)); LP.t0=now;
-  if(LP.init){ LP.ox=tx; LP.oy=ty; LP.init=false; }
-  else { const k=1-Math.exp(-dt/0.16); LP.ox+=(tx-LP.ox)*k; LP.oy+=(ty-LP.oy)*k; }
-  let x=w.fx+LP.ox, y=w.fy+LP.oy;
-  x=Math.max(B,Math.min(W-S-B,x)); y=Math.max(B,Math.min(H-S-B,y));
+  const C=MAP.getContainer(), W=C.clientWidth, H=C.clientHeight, S=132, B=6;
+  const x=Math.max(B,Math.min(W-S-B,w.fx-S/2)), y=Math.max(B,Math.min(H-S-B,w.fy-S-40));
   LP.el.style.left=x+"px"; LP.el.style.top=y+"px";
-  LP.raf=requestAnimationFrame(loupePlace);
 }
-function wpLoupeHide(){ if(LP){ LP.on=false; LP.fl=0; LP.fb=0; LP.init=true; if(LP.raf){ cancelAnimationFrame(LP.raf); LP.raf=0; } LP.el.style.display="none"; } }
+function wpLoupeHide(){ if(LP){ LP.on=false; LP.el.style.display="none"; } }
 function wpInit(){
   const el=MAP.getContainer();
   el.addEventListener("pointerdown",e=>{
