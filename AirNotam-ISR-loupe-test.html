@@ -787,7 +787,7 @@ mark.qh{background:#f1d98a;color:inherit;border-radius:2px;padding:0 1px;}
 .rp-m svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));}
 
 .wp-loupe{position:absolute;left:0;top:0;width:132px;height:132px;z-index:720;pointer-events:none;display:none;border:3px solid #0e2348;border-radius:14px;overflow:hidden;background:#dfe6ee;box-shadow:0 3px 12px rgba(0,0,0,.45);}
-.wp-loupe.glide{transition:left .22s ease-out,top .22s ease-out;}
+.wp-loupe.glide{transition:left .5s ease-out,top .5s ease-out;}
 .wp-loupe .lp-map{position:absolute;inset:0;}
 .wp-loupe .lp-x{position:absolute;inset:0;width:100%;height:100%;z-index:1000;}
 .wp-loupe .lp-z{position:absolute;right:5px;bottom:4px;z-index:1001;font:700 11px/1 var(--font-mono,monospace);color:#fff;background:#0e2348;padding:2px 5px;border-radius:6px;}
@@ -3100,7 +3100,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">LOUPE TEST 3 · based on v1.12.023</div></div>
+    <div class="sp-ver" id="splVer">LOUPE TEST 4 · based on v1.12.023</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3147,7 +3147,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">LOUPE TEST 3 · v1.12.023</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">LOUPE TEST 4 · v1.12.023</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3912,7 +3912,7 @@ function wpLoupe(){
   if(y<B){ y=w.fy+70; fb=1; }
   if(y+S>H-B) y=H-S-B;
   const side=fl+"/"+fb;
-  if(LP.side!==undefined&&LP.side!==side){ LP.el.classList.add("glide"); clearTimeout(LP.gt); LP.gt=setTimeout(()=>{ LP.el.classList.remove("glide"); },260); }
+  if(LP.side!==undefined&&LP.side!==side){ LP.el.classList.add("glide"); clearTimeout(LP.gt); LP.gt=setTimeout(()=>{ LP.el.classList.remove("glide"); },560); }
   LP.side=side;
   LP.el.style.left=x+"px"; LP.el.style.top=y+"px";
   if(WP_HINT) WP_HINT.style.display="none";
