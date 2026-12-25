@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1c3d6e">
-<title>שמות בשטח v1.00.002</title>
+<title>שמות בשטח v1.00.003</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
 <style>/* required styles */
 
@@ -718,6 +718,10 @@ button{font-family:inherit;}
 .ts{display:flex;gap:8px;padding:0 12px;flex:none;}
 .tt{flex:1;border:1.3px solid #d3cbb6;background:transparent;border-radius:12px;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:#a39d88;cursor:pointer;white-space:nowrap;}
 .tt.on{font-weight:700;color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);}
+.ch{display:none;gap:7px;padding:10px 12px 0;overflow-x:auto;flex:none;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;--a:0px;--b:0px;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--a),#000 calc(100% - var(--b)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--a),#000 calc(100% - var(--b)),transparent);}
+.ch.show{display:flex;} .ch::-webkit-scrollbar{display:none;}
+.ch button{flex:none;height:36px;border:1.3px solid #d3cbb6;background:transparent;color:var(--ink-muted);border-radius:18px;padding:0 13px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;}
+.ch button.on{color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);font-weight:700;}
 .nt{margin:12px 22px 4px;font-size:11.5px;font-weight:600;color:var(--ink-muted);flex:none;}
 #fnRes{flex:1;overflow-y:auto;padding:0 12px calc(16px + var(--sab));overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
 .row{border:1.5px solid rgba(28,61,110,.28);background:#fffdf6;border-radius:11px;margin:6px 0;display:flex;align-items:center;gap:9px;padding:8px 9px;min-height:54px;cursor:pointer;}
@@ -743,7 +747,7 @@ button{font-family:inherit;}
 <div id="lay"><div id="layIn"></div><div class="cue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
 <div id="fnd"><div id="fnHg"><i></i></div><button id="fnX"><b>&times;</b>סגור</button>
   <div class="sb" id="fnSb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="fnQ" placeholder="נחל, הר, אתר, יישוב" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="fnCl" aria-label="נקה">&times;</button></div>
-  <div class="ts" id="fnT"></div><div class="nt" id="fnN"></div><div id="fnRes"></div></div>
+  <div class="ts" id="fnT"></div><div class="ch" id="fnC"></div><div class="nt" id="fnN"></div><div id="fnRes"></div></div>
 <button id="ret">חזרה לחיפוש</button>
 <div id="dim"><div class="card"><h1>שמות בשטח</h1><p>מה רואים למטה: נחלים, הרים, אתרים ויישובים.</p><p class="w">להנאה בלבד. לא לניווט ולא מידע על מכשולים.</p><p id="cTxt"></p><div id="steps"></div><button class="go" id="cGo">הורד נתונים</button><button class="lnk" id="cFile">טען מקובץ שמור</button><button class="lnk" id="cMap" style="display:none">למפה</button></div></div>
 <div id="toast"></div>
@@ -756,7 +760,7 @@ button{font-family:inherit;}
 </script>
 <script>
 "use strict";
-const VER="v1.00.002", DATA_FILE="landmarks.json";
+const VER="v1.00.003", DATA_FILE="landmarks.json";
 // The data sits on GitHub with the other map files. The second address is used when the page is opened from a computer folder.
 const DATA_URLS=["gis/manual/"+DATA_FILE,"https://raw.githubusercontent.com/eligrt/AirNotam/main/gis/manual/"+DATA_FILE];
 const OSM_TOOL=/[?&]osm=1/.test(location.search);   // only for refreshing the data file: open the page with ?osm=1
@@ -771,11 +775,28 @@ const ICON={
   m:'<path d="M2.5 19L9 7l4 7 2.5-4 6 9z"/>',
   o:'<path d="M4 20V9h4v3h2V5h4v5h3v3h3v7z"/>',
   y:'<path d="M4 20V11l5-4 5 4v9zM14 20v-7h6v7M8 20v-4h2v4"/>'};
+const KICON={   // one picture for each type
+  stream:ICON.s,
+  spring:'<path d="M12 3c4 5 6 7.6 6 11a6 6 0 01-12 0c0-3.4 2-6 6-11z"/><path d="M9.5 14.5a2.6 2.6 0 002.5 2.5"/>',
+  water:'<ellipse cx="12" cy="12.5" rx="9.5" ry="6.5"/><path d="M7 11.5c1.6-1.5 3.3 1.5 5 0s3.4 1.5 5 0M9.5 15c1.2-1.1 2.3 1.1 3.5 0"/>',
+  dam:'<path d="M9 5h4l4 15H9z"/><path d="M2 9c1.2-1.1 2.3 1.1 3.5 0S7.800 8.500 9 9M2 14c1.200-1.100 2.300 1.100 3.500 0S7.800 13.500 9 14M17 20h5"/>',
+  peak:ICON.m,
+  ridge:'<path d="M1.500 17l4.500-8 3.500 5 3.500-7 3.500 6 2-3 4 7"/>',
+  valley:'<path d="M2 6l5 1 4 10h2l4-10 5-1"/>',
+  ruin:ICON.o,
+  arch:'<path d="M5 5h14M7 8h10M8.500 8v9M12 8v9M15.500 8v9M6 20h12"/>',
+  fort:'<path d="M5 20V5h3v2.500h2.500V5h3v2.500H16V5h3v15z"/><path d="M10 20v-4.500a2 2 0 014 0V20"/>',
+  monk:'<path d="M12 2.500v6M9.800 4.700h4.400M5 20.500v-7l7-5 7 5v7zM10.300 20.500v-4h3.400v4"/>',
+  light:'<path d="M9.500 9.500h5l1.500 11H8zM9.500 9.500V6l2.500-2 2.500 2v3.500M8.700 15h6.600M17.500 6l3.500-1.500M17.500 8.500L21 10M6.500 6L3 4.500M6.500 8.500L3 10"/>',
+  quarry:'<path d="M4 8.500C8.500 3.500 15.500 3.500 20 8.500M12 5v15.500"/>',
+  city:'<path d="M3 20.500V9h6v11.500M9 20.500V3.500h6.500v17M15.500 20.500V11H21v9.500M2 20.500h20M12.200 7.500v.01M12.200 11v.01M12.200 14.500v.01"/>',
+  town:ICON.y,
+  village:'<path d="M4.500 20.500V11.500L12 5l7.500 6.500v9zM10 20.500v-5h4v5"/>'};
 const CAT={
   stream:{f:"s",n:"נחלים",one:"נחל",c:"#1f63a3",pr:20},
-  spring:{f:"o",n:"מעיינות",one:"מעיין",c:"#1f7f9c",z:13,pr:70,ic:"drop"},
-  water:{f:"o",n:"מאגרים ואגמים",one:"מאגר או אגם",c:"#1f63a3",z:12,pr:45,ic:"drop"},
-  dam:{f:"o",n:"סכרים",one:"סכר",c:"#44505c",z:13,pr:72,ic:"dot"},
+  spring:{f:"s",n:"מעיינות",one:"מעיין",c:"#1f7f9c",z:13,pr:70,ic:"drop"},
+  water:{f:"s",n:"מאגרים ואגמים",one:"מאגר או אגם",c:"#1f63a3",z:12,pr:45,ic:"drop"},
+  dam:{f:"s",n:"סכרים",one:"סכר",c:"#44505c",z:13,pr:72,ic:"dot"},
   peak:{f:"m",n:"פסגות",one:"פסגה",c:"#7a5c20",z:11,pr:40,ic:"tri"},
   ridge:{f:"m",n:"רכסים",one:"רכס",c:"#7a5c20",z:10,pr:30},
   valley:{f:"m",n:"עמקים",one:"עמק",c:"#4d6b2f",z:10,pr:31},
@@ -1030,11 +1051,11 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>LAYER.red
 
 /* ── Layers panel ── */
 const num=n=>n.toLocaleString("en");
-const svg=(f,c,s)=>'<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICON[f]+'</svg>';
+const svg=(k,c,s)=>'<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+KICON[k]+'</svg>';
 function panel(){
   const have={}; ITEMS.forEach(i=>have[i.k]=(have[i.k]||0)+1);
   let h=""; Object.keys(FAM).forEach(f=>{ h+='<div class="hd">'+FAM[f].n+'</div>'; KEYS.filter(k=>CAT[k].f===f).forEach(k=>{ const c=COUNTS[k], no=c?c[0]-c[1]:0;
-    h+='<div class="li'+(ON[k]?" on":"")+'" data-k="'+k+'">'+svg(f,CAT[k].c,20)+'<span class="nm">'+CAT[k].n+'<small>'+(c?(have[k]===1?"שם אחד":num(have[k]||0)+" שמות")+(no?" · "+num(no)+(k==="stream"?" קטעים":"")+" ללא שם":""):"לא נטען")+'</small></span><span class="tg"></span></div>'; }); });
+    h+='<div class="li'+(ON[k]?" on":"")+'" data-k="'+k+'">'+svg(k,CAT[k].c,20)+'<span class="nm">'+CAT[k].n+'<small>'+(c?(have[k]===1?"שם אחד":num(have[k]||0)+" שמות")+(no?" · "+num(no)+(k==="stream"?" קטעים":"")+" ללא שם":""):"לא נטען")+'</small></span><span class="tg"></span></div>'; }); });
   h+='<div class="hd">רקע</div><div class="bases">'+Object.keys(BASES).map(b=>'<button data-b="'+b+'"'+(b===BASE?' class="on"':"")+'>'+BASES[b].n+'</button>').join("")+'</div><div class="hd">נתונים</div>';
   if(D){ const kb=new Blob([JSON.stringify(D)]).size/1048576; h+='<div class="dt">'+SRC+'<br>מקור: OSM, '+new Date(D.date).toLocaleDateString("he-IL")+' · '+kb.toFixed(1)+' MB</div>'; if(OSM_TOOL) h+='<button class="lnk" id="pSave">שמור קובץ נתונים</button>'; }
   if(OSM_TOOL) h+='<button class="lnk" id="pNew">'+(D&&!complete(D)?"השלם נתונים חסרים":"הורד מחדש")+'</button>';
@@ -1051,23 +1072,35 @@ function layers(on){ $("lay").classList.toggle("show",on); $("btnLay").classList
 $("btnLay").onclick=()=>layers(!$("lay").classList.contains("show"));
 
 /* ── FINDER ── */
-const FT=new Set(Object.keys(FAM)); let HITS=[];
+let HITS=[], FSEL="", KSEL="";   // chosen family and type; empty = everything
 const norm=s=>String(s||"").toLowerCase().replace(/["'׳״`\u0591-\u05c7\s-]/g,"");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function tiles(){ $("fnT").innerHTML=Object.keys(FAM).map(f=>'<button class="tt'+(FT.has(f)?" on":"")+'" style="--c:'+FAM[f].c+'" data-f="'+f+'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICON[f]+'</svg>'+FAM[f].n+'</button>').join(""); }
+function tiles(){ $("fnT").innerHTML=Object.keys(FAM).map(f=>'<button class="tt'+(!FSEL||FSEL===f?" on":"")+'" style="--c:'+FAM[f].c+'" data-f="'+f+'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICON[f]+'</svg>'+FAM[f].n+'</button>').join(""); }
 function find(){
   const q=norm($("fnQ").value); $("fnSb").classList.toggle("has",!!q);
-  HITS=ITEMS.filter(i=>FT.has(CAT[i.k].f)&&(!q||norm(i.n).includes(q)));
+  const fam=ITEMS.filter(i=>(!FSEL||CAT[i.k].f===FSEL)&&(!q||norm(i.n).includes(q)));
+  chips(fam); HITS=KSEL?fam.filter(i=>i.k===KSEL):fam;
   if(q) HITS.sort((a,b)=>score(a,q)-score(b,q)||rank(a)-rank(b));
   $("fnN").textContent=!ITEMS.length?"":HITS.length===1?"תוצאה אחת":num(HITS.length)+" תוצאות"+(HITS.length>200?", מוצגות 200 הראשונות":"");
-  $("fnRes").innerHTML=HITS.slice(0,200).map((i,x)=>'<div class="row" data-i="'+x+'"><span class="tag">'+svg(CAT[i.k].f,CAT[i.k].c,22)+'</span><div class="rm"><b>'+esc(i.n)+'</b><small>'+CAT[i.k].one+(i.km>=1?" · "+Math.round(i.km)+' ק"מ':"")+(i.e?" · גובה "+i.e+" מ'":"")+'</small></div><span class="mb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span></div>').join("")||'<div class="empty">לא נמצא כלום</div>';
+  $("fnRes").innerHTML=HITS.slice(0,200).map((i,x)=>'<div class="row" data-i="'+x+'"><span class="tag">'+svg(i.k,CAT[i.k].c,22)+'</span><div class="rm"><b>'+esc(i.n)+'</b><small>'+CAT[i.k].one+(i.km>=1?" · "+Math.round(i.km)+' ק"מ':"")+(i.e?" · גובה "+i.e+" מ'":"")+'</small></div><span class="mb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span></div>').join("")||'<div class="empty">לא נמצא כלום</div>';
 }
+function chips(fam){   // second row: the types of the chosen family, with how many of each
+  const e=$("fnC"); e.classList.toggle("show",!!FSEL); if(!FSEL) return;
+  const n={}; fam.forEach(i=>n[i.k]=(n[i.k]||0)+1);
+  const b=(k,t)=>'<button data-k="'+k+'"'+(KSEL===k?' class="on"':"")+' style="--c:'+FAM[FSEL].c+'">'+t+'</button>';
+  e.innerHTML=b("","הכל")+KEYS.filter(k=>CAT[k].f===FSEL).map(k=>b(k,CAT[k].n+" ("+num(n[k]||0)+")")).join(""); edges();
+}
+function edges(){ const e=$("fnC"), x=Math.abs(e.scrollLeft), m=e.scrollWidth-e.clientWidth; e.style.setProperty("--b",x>4?"30px":"0px"); e.style.setProperty("--a",m-x>4?"30px":"0px"); }   // soft edge only where more is hidden
 const score=(i,q)=>{ const n=norm(i.n); return n===q?0:n.startsWith(q)?1:n.endsWith(q)?2:3; };
 function finder(on){ $("fnd").classList.toggle("show",on); if(on){ layers(false); $("ret").classList.remove("show"); } else $("fnQ").blur(); }
 let QT=0; $("fnQ").addEventListener("input",()=>{ clearTimeout(QT); QT=setTimeout(()=>{ find(); $("fnRes").scrollTop=0; },120); });
 $("fnQ").addEventListener("keydown",e=>{ if(e.key==="Enter") $("fnQ").blur(); });
 $("fnCl").onclick=()=>{ $("fnQ").value=""; find(); $("fnQ").focus(); };
-$("fnT").onclick=e=>{ const b=e.target.closest("[data-f]"); if(!b) return; const f=b.dataset.f; FT.has(f)?FT.delete(f):FT.add(f); tiles(); find(); };
+$("fnT").onclick=e=>{ const b=e.target.closest("[data-f]"); if(!b) return; const f=b.dataset.f; FSEL=FSEL===f?"":f; KSEL=""; tiles(); find(); $("fnC").scrollLeft=0; edges(); $("fnRes").scrollTop=0; };
+$("fnC").onclick=e=>{ const b=e.target.closest("[data-k]"); if(!b) return; const k=b.dataset.k; KSEL=KSEL===k?"":k; find(); $("fnRes").scrollTop=0;
+  const o=$("fnC").querySelector(".on"), c=$("fnC").getBoundingClientRect(), r=o.getBoundingClientRect(); if(r.left<c.left+34) $("fnC").scrollLeft+=r.left-c.left-34; else if(r.right>c.right-34) $("fnC").scrollLeft+=r.right-c.right+34; };
+$("fnC").addEventListener("scroll",edges,{passive:true}); addEventListener("resize",edges);
+$("fnC").addEventListener("wheel",e=>{ const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:-e.deltaY; $("fnC").scrollLeft+=d; e.preventDefault(); },{passive:false});
 $("fnRes").onclick=e=>{ const r=e.target.closest(".row"); if(r) goTo(HITS[+r.dataset.i]); };
 function goTo(it){ PICK=it; finder(false); $("ret").classList.add("show");
   if(it.l){ const b=L.latLngBounds(it.l.flat()); MAP.flyToBounds(b,{padding:[46,70],maxZoom:14,duration:.8}); } else MAP.flyTo(it.p,Math.max(13,Math.min(15,MAP.getZoom())),{duration:.8});
