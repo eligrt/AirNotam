@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.027 · built by eligrt
+     AirNotam-ISR · v1.12.028 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3134,6 +3134,31 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
 .fn-nd{margin:30px 22px;text-align:center;font:600 15px/1.5 var(--font-ui);color:#5a4a3a;}
 .fn-nd button{display:block;margin:16px auto 0;height:44px;padding:0 24px;border:0;border-radius:12px;background:#1c3d6e;color:#fbf6e8;font:700 15px var(--font-ui);cursor:pointer;}
 </style>
+<style id="v112028">
+.fn-row .fn-rh{cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.fn-ds{flex:none;min-width:48px;text-align:center;font:700 12.5px var(--font-mono);color:#1c3d6e;direction:ltr;white-space:nowrap;}
+.fn-ds:empty{display:none;}
+.fn-ds small{font-size:9.5px;font-weight:700;margin-left:2px;color:#5a4a3a;}
+.fn-ch{width:18px;}
+#fnTiles .tt.t-l{white-space:normal;line-height:1.15;justify-content:center;padding:6px 2px 5px;}
+#fnTiles .tt.t-l span{display:flex;align-items:center;min-height:28px;text-align:center;}
+#fnTiles .tt.t-l:disabled{opacity:.45;cursor:default;}
+#fnd.land #fnTiles{gap:6px;}
+.fn-mm{direction:rtl;padding-top:9px;}
+.fn-mm a{display:inline-flex;align-items:center;gap:7px;min-height:40px;font:700 14px var(--font-ui);color:#1c3d6e;text-decoration:none;border-bottom:1.5px dashed #1c3d6e;}
+.fn-mm a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.fn-mm p{font:600 13px var(--font-ui);color:#5a4a3a;}
+.fn-pop{display:flex;align-items:center;gap:12px;padding:1px 0;}
+.fn-pop b{flex:1;}
+.fn-dir{position:relative;flex:none;width:44px;height:44px;margin-bottom:5px;border-radius:50%;border:2.5px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.fn-dir svg{width:22px;height:22px;transform:translateY(-3px);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.fn-dir i{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:#1c3d6e;color:#f4ecdc;font:800 8.5px/1 var(--font-mono);border-radius:8px;padding:3px 5px;letter-spacing:.02em;}
+.fn-dir:disabled{opacity:.4;}
+#trTgt .tr-lb i{display:block;margin-top:3px;font:700 9.5px/1 var(--font-mono);color:#5a4a3a;white-space:nowrap;}
+#trTgt .tr-lb i:empty{display:none;}
+.lcur #ldFam .lp-nm small,#lpL #ldFam .lp-nm small{display:block !important;font:500 11px/1.2 var(--font-ui);color:#5a4a3a;}
+#ldFam .lp-li.nomm{opacity:.45;pointer-events:none;}
+</style>
 </head>
 <body>
 <div id="bootCover"></div>
@@ -3161,7 +3186,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.027 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.028 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3208,7 +3233,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.027 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.028 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6870,7 +6895,7 @@ function gisPanel(){
       +item("ifr",'<i class="gsw dsh" style="border-color:#4d5a1f;border-style:dotted"></i>',"IFR")
       +item("rwy",'<i class="gsw ln" style="border-color:#1a1308"></i>',"מסלולי נחיתה")+'<div class="lp-div"></div>'
       +item("land",'<i class="gsw gsw-ld"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19L9 7l4 7 2.5-4 6 9z"/></svg></i>',"שטח וקרקע").replace('<span class="lp-tg">','<button type="button" class="ld-ar" aria-label="הצג סוגים" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="lp-tg">')
-      +'<div id="ldFam"><label class="lp-li"><input type="checkbox" id="ldf_s"><i class="ld-ic" style="color:#1f63a3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c3-3 6 3 9 0s6 3 9 0M3 12.5c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/></svg></i><span class="lp-nm">מים</span><span class="lp-tg"></span></label><label class="lp-li"><input type="checkbox" id="ldf_m"><i class="ld-ic" style="color:#7a5c20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19L9 7l4 7 2.5-4 6 9z"/></svg></i><span class="lp-nm">הרים ועמקים</span><span class="lp-tg"></span></label><label class="lp-li"><input type="checkbox" id="ldf_o"><i class="ld-ic" style="color:#a23f31"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9h4v3h2V5h4v5h3v3h3v7z"/></svg></i><span class="lp-nm">אתרים</span><span class="lp-tg"></span></label><label class="lp-li"><input type="checkbox" id="ldf_y"><i class="ld-ic" style="color:#0e2348"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11l5-4 5 4v9zM14 20v-7h6v7M8 20v-4h2v4"/></svg></i><span class="lp-nm">יישובים</span><span class="lp-tg"></span></label></div>'
+      +'<div id="ldFam"><label class="lp-li"><input type="checkbox" id="ldf_s"><i class="ld-ic" style="color:#1f63a3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c3-3 6 3 9 0s6 3 9 0M3 12.5c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/></svg></i><span class="lp-nm">מים</span><span class="lp-tg"></span></label><label class="lp-li"><input type="checkbox" id="ldf_m"><i class="ld-ic" style="color:#7a5c20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19L9 7l4 7 2.5-4 6 9z"/></svg></i><span class="lp-nm">הרים ועמקים</span><span class="lp-tg"></span></label><label class="lp-li"><input type="checkbox" id="ldf_o"><i class="ld-ic" style="color:#a23f31"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9h4v3h2V5h4v5h3v3h3v7z"/></svg></i><span class="lp-nm">אתרים</span><span class="lp-tg"></span></label><label class="lp-li"><input type="checkbox" id="ldf_y"><i class="ld-ic" style="color:#0e2348"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11l5-4 5 4v9zM14 20v-7h6v7M8 20v-4h2v4"/></svg></i><span class="lp-nm">יישובים</span><span class="lp-tg"></span></label><label class="lp-li nomm" id="ldr_k"><input type="checkbox" id="ldf_k"><i class="ld-ic" style="color:#8a6a2a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s-7-6-7-11.500a7 7 0 0114 0c0 5.500-7 11.500-7 11.500z"/><path d="M12 6.300l1.150 2.350 2.550.350-1.850 1.800.45 2.550-2.300-1.200-2.300 1.200.45-2.550-1.850-1.800 2.550-.350z"/></svg></i><span class="lp-nm">מראה מקום<small>האגודה לתעופה ספורטיבית</small></span><span class="lp-tg"></span></label></div>'
     +'</div><i class="lp-arr mb-m" id="lpArr"></i>';   // the status line floats under the popup, so the popup never changes size
   const bo=BASE_LIST.map(b=>'<div class="lp-bo'+(b.k===MAP_BASE?' on':'')+'" role="button" data-b="'+b.k+'"><span class="lp-bsw '+b.k+'"></span>'+b.n+'</div>').join("");
   const bcur=BASE_LIST.find(x=>x.k===MAP_BASE)||BASE_LIST[0];
@@ -7333,7 +7358,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.027 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.028 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -9356,11 +9381,13 @@ async function heightAt(lat,lon){   // metres, or null = NO DATA
 window.terrainHeight=heightAt;
 /* ---- the target in the middle of the map, and its label ---- */
 const TG=document.createElement("div"); TG.id="trTgt"; TG.setAttribute("aria-hidden","true");
-TG.innerHTML='<svg viewBox="-24 -24 48 48"><g fill="none" stroke-linecap="round"><path class="w" d="M0-8V-16M0 8V16M-8 0H-16M8 0H16"/><path class="n" d="M0-8V-16M0 8V16M-8 0H-16M8 0H16"/></g><circle class="w" r="4.2"/><circle class="n" r="2.4"/></svg><div class="tr-lb"><span>TERRAIN</span><b id="trVal">--</b></div>';
+TG.innerHTML='<svg viewBox="-24 -24 48 48"><g fill="none" stroke-linecap="round"><path class="w" d="M0-8V-16M0 8V16M-8 0H-16M8 0H16"/><path class="n" d="M0-8V-16M0 8V16M-8 0H-16M8 0H16"/></g><circle class="w" r="4.2"/><circle class="n" r="2.4"/></svg><div class="tr-lb"><span>TERRAIN</span><b id="trVal">--</b><i id="trDst"></i></div>';
 MAP.getContainer().appendChild(TG);
 const VAL=$("trVal"); let tok=0, raf=0;
 function show(m){ VAL.textContent= m==null? "NO DATA" : Math.round(m*3.28084)+" FT"; VAL.classList.toggle("nd",m==null); }
-function upd(){ if(!on) return; const my=++tok, c=MAP.getCenter(); heightAt(c.lat,c.lng).then(m=>{ if(my===tok&&on) show(m); },()=>{ if(my===tok&&on) show(null); }); }
+function dst(){ const e=$("trDst"); if(!e||!on) return; const P=GP.on&&GP.pos; if(!P){ e.textContent=""; return; } const c=MAP.getCenter(), d=gpsDist(P.lat,P.lon,c.lat,c.lng)/1852; e.textContent=(d<10?d.toFixed(1):Math.round(d))+" NM"; }   // how far the target is from the pilot
+setInterval(dst,1000);
+function upd(){ if(!on) return; dst(); const my=++tok, c=MAP.getCenter(); heightAt(c.lat,c.lng).then(m=>{ if(my===tok&&on) show(m); },()=>{ if(my===tok&&on) show(null); }); }
 function kick(){ if(!on||raf) return; raf=requestAnimationFrame(()=>{ raf=0; upd(); }); }
 MAP.on("move zoom moveend zoomend resize",kick);
 function paint(){
@@ -9441,13 +9468,15 @@ const CHEV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="
 const TL=[["n","NOTAM"],["p","נקודות"],["b","בועות"],["a","אזורים"]];
 const HEB=[["Haifa","חיפה"],["Megiddo","מגידו"],["Rosh Pina","ראש פינה"],["Har Berech","הר ברך"],["Herzliya","הרצליה"],["Rishon","ראשון לציון"],["Beer Sheva","באר שבע"],["Eilat","אילת"]];
 const F={types:new Set(["n","p","b","a"]),st:new Set(["act","fut"]),gr:new Set(ORDER)};
-const LF={s:{n:"מים",c:"#1f63a3"},m:{n:"הרים ועמקים",c:"#7a5c20"},o:{n:"אתרים",c:"#a23f31"},y:{n:"יישובים",c:"#0e2348"}};
+const LF={s:{n:"מים",c:"#1f63a3"},m:{n:"הרים ועמקים",c:"#7a5c20"},o:{n:"אתרים",c:"#a23f31"},y:{n:"יישובים",c:"#0e2348"},k:{n:"מראה מקום",c:"#8a6a2a"}};
 const LI={
+  k:'<path d="M12 21.500s-7-6-7-11.500a7 7 0 0114 0c0 5.500-7 11.500-7 11.500z"/><path d="M12 6.300l1.150 2.350 2.550.350-1.850 1.800.45 2.550-2.300-1.200-2.300 1.200.45-2.550-1.850-1.800 2.550-.350z"/>',
   s:'<path d="M3 7c3-3 6 3 9 0s6 3 9 0M3 12.5c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/>',
   m:'<path d="M2.5 19L9 7l4 7 2.5-4 6 9z"/>',
   o:'<path d="M4 20V9h4v3h2V5h4v5h3v3h3v7z"/>',
   y:'<path d="M4 20V11l5-4 5 4v9zM14 20v-7h6v7M8 20v-4h2v4"/>'};
-const LK={   // one picture for each type
+const LK={
+  mm:LI.k,   // one picture for each type
   stream:LI.s,
   spring:'<path d="M12 3c4 5 6 7.6 6 11a6 6 0 01-12 0c0-3.4 2-6 6-11z"/><path d="M9.5 14.5a2.6 2.6 0 002.5 2.5"/>',
   water:'<ellipse cx="12" cy="12.5" rx="9.5" ry="6.5"/><path d="M7 11.5c1.6-1.5 3.3 1.5 5 0s3.4 1.5 5 0M9.5 15c1.2-1.1 2.3 1.1 3.5 0"/>',
@@ -9464,7 +9493,7 @@ const LK={   // one picture for each type
   city:'<path d="M3 20.500V9h6v11.500M9 20.500V3.500h6.500v17M15.500 20.500V11H21v9.500M2 20.500h20M12.200 7.500v.01M12.200 11v.01M12.200 14.500v.01"/>',
   town:LI.y,
   village:'<path d="M4.500 20.500V11.500L12 5l7.500 6.500v9zM10 20.500v-5h4v5"/>'};
-const LC={stream:{f:"s",n:"נחלים",one:"נחל",c:"#1f63a3"},spring:{f:"s",n:"מעיינות",one:"מעיין",c:"#1f7f9c"},water:{f:"s",n:"מאגרים ואגמים",one:"מאגר או אגם",c:"#1f63a3"},dam:{f:"s",n:"סכרים",one:"סכר",c:"#44505c"},peak:{f:"m",n:"פסגות",one:"פסגה",c:"#7a5c20"},ridge:{f:"m",n:"רכסים",one:"רכס",c:"#7a5c20"},valley:{f:"m",n:"עמקים",one:"עמק",c:"#4d6b2f"},ruin:{f:"o",n:"חורבות",one:"חורבה",c:"#a23f31"},arch:{f:"o",n:"אתרי עתיקות",one:"אתר עתיקות",c:"#a23f31"},fort:{f:"o",n:"מבצרים",one:"מבצר",c:"#8a2f5a"},monk:{f:"o",n:"מנזרים",one:"מנזר",c:"#6a3fa0"},light:{f:"o",n:"מגדלורים",one:"מגדלור",c:"#b05a00"},quarry:{f:"o",n:"מחצבות",one:"מחצבה",c:"#6b5d44"},city:{f:"y",n:"ערים",one:"עיר",c:"#0e2348"},town:{f:"y",n:"עיירות",one:"עיירה",c:"#0e2348"},village:{f:"y",n:"כפרים ויישובים",one:"יישוב",c:"#0e2348"}};
+const LC={stream:{f:"s",n:"נחלים",one:"נחל",c:"#1f63a3"},spring:{f:"s",n:"מעיינות",one:"מעיין",c:"#1f7f9c"},water:{f:"s",n:"מאגרים ואגמים",one:"מאגר או אגם",c:"#1f63a3"},dam:{f:"s",n:"סכרים",one:"סכר",c:"#44505c"},peak:{f:"m",n:"פסגות",one:"פסגה",c:"#7a5c20"},ridge:{f:"m",n:"רכסים",one:"רכס",c:"#7a5c20"},valley:{f:"m",n:"עמקים",one:"עמק",c:"#4d6b2f"},ruin:{f:"o",n:"חורבות",one:"חורבה",c:"#a23f31"},arch:{f:"o",n:"אתרי עתיקות",one:"אתר עתיקות",c:"#a23f31"},fort:{f:"o",n:"מבצרים",one:"מבצר",c:"#8a2f5a"},monk:{f:"o",n:"מנזרים",one:"מנזר",c:"#6a3fa0"},light:{f:"o",n:"מגדלורים",one:"מגדלור",c:"#b05a00"},quarry:{f:"o",n:"מחצבות",one:"מחצבה",c:"#6b5d44"},city:{f:"y",n:"ערים",one:"עיר",c:"#0e2348"},town:{f:"y",n:"עיירות",one:"עיירה",c:"#0e2348"},village:{f:"y",n:"כפרים ויישובים",one:"יישוב",c:"#0e2348"},mm:{f:"k",n:"מראה מקום",one:"מראה מקום",c:"#8a6a2a"}};
 let PART="a", LFS="", LKS="";   // a = aviation, l = landmarks; the chosen family and type (empty = everything)
 let QS="", OPEN=null, SHOWN=[], DATA={pts:[],bub:[],trg:[]}, LOADED=false, BUILT=false, ADV=false, VIEW=null;
 const norm=s=>String(s||"").toUpperCase().replace(/["'׳״\s-]/g,"");
@@ -9479,7 +9508,7 @@ function build(){
    +'<div id="fnSeg"></div><div id="fnTiles"></div><div id="fnKinds"></div><div class="fn-adv"><button type="button" id="fnAdvB">סינון NOTAM מתקדם<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="fnAdv"></div></div>'
    +'<div class="fn-note"><span id="fnCnt"></span></div><div id="fnRes"></div>';
   document.body.appendChild(d);
-  const r=document.createElement("button"); r.type="button"; r.id="fnRet"; r.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>חזרה לתפריט חיפוש'; r.onclick=back; document.body.appendChild(r);
+  const r=document.createElement("button"); r.type="button"; r.id="fnRet"; r.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>חזרה לתפריט חיפוש'; r.onclick=()=>back(); document.body.appendChild(r);
   $("fnX").onclick=()=>close();
   $("fnQ").addEventListener("input",e=>{ QS=e.target.value; $("fnSb").classList.toggle("has",!!QS); OPEN=null; render(); });
   $("fnCl").onclick=()=>{ $("fnQ").value=""; QS=""; $("fnSb").classList.remove("has"); OPEN=null; render(); $("fnQ").focus(); };
@@ -9499,6 +9528,7 @@ function build(){
     if(e.target.closest("[data-dl]")){ if(!WIDE) close(); openSettings(); setTimeout(()=>spFocus("srcLand"),380); return; }
     const m=e.target.closest(".fn-mb"); if(m){ e.stopPropagation(); if(!m.disabled) toMap(+m.dataset.i); return; }
     if(e.target.closest(".fn-det")) return;
+    const go=e.target.closest(".fn-rh:not(.x)"); if(go){ toMap(+go.dataset.i); return; }   // a row with nothing to read goes straight to the map
     const h=e.target.closest(".fn-rh.x"); if(h){ const i=+h.dataset.i; OPEN=(OPEN===i?null:i); render(true); const row=$("fnRes").querySelector('.fn-row[data-i="'+i+'"]'); if(OPEN!==null&&row) row.scrollIntoView({block:"nearest",behavior:"smooth"}); }
   });
   /* drag the handle (or the top row) to the left to close */
@@ -9510,7 +9540,10 @@ function build(){
     z.addEventListener("pointerup",end); z.addEventListener("pointercancel",end);
   });
 }
-function tg(set,k){ const s=F[set]; s.has(k)?s.delete(k):s.add(k); OPEN=null; chips(); render(); }
+const ALLT=["n","p","b","a"];
+function tg(set,k){ const s=F[set];
+  if(set==="types") F.types=new Set(s.size===1&&s.has(k)?ALLT:[k]);   // one at a time; the same one again = back to everything
+  else s.has(k)?s.delete(k):s.add(k); OPEN=null; chips(); render(); }
 const lsv=(p,c)=>'<svg viewBox="0 0 24 24" fill="none" stroke="'+(c||"currentColor")+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const num=n=>Number(n).toLocaleString("en-US");
 const lhas=()=>!!(window.LAND&&LAND.has());
@@ -9519,32 +9552,53 @@ function seg(a,l){   // the two parts; while searching, each one shows how many 
   const q=!!norm(QS), n=v=>q&&v!=null?'<em dir="ltr">('+num(v)+')</em>':"";
   $("fnSeg").innerHTML='<button type="button" data-p="a"'+(PART==="a"?' class="on"':"")+' aria-pressed="'+(PART==="a")+'">'+lsv('<path d="M12 3v18M3 13l9-4 9 4M9 20.500l3-1.500 3 1.500"/>')+'<span>תעופה</span>'+n(a)+'</button><button type="button" data-p="l"'+(PART==="l"?' class="on"':"")+' aria-pressed="'+(PART==="l")+'">'+lsv(LI.m)+'<span>שטח וקרקע</span>'+n(l)+'</button>';
 }
+/* ---- how far from the pilot ---- */
+let RP=null;
+const here=()=>{ try{ return GP.on&&GP.pos&&Date.now()-GP.pos.t<600000? GP.pos : null; }catch(_){ return null; } };
+const box0=g=>{ let a=90,b=-90,c=180,d=-180; g.coordinates[0].forEach(q=>{ a=Math.min(a,q[1]); b=Math.max(b,q[1]); c=Math.min(c,q[0]); d=Math.max(d,q[0]); }); return [(a+b)/2,(c+d)/2]; };
+function lineD(l,P){   // the closest point of a stream or a ridge
+  const kx=Math.cos(P.lat*Math.PI/180)*60, ky=60; let m=1e9;
+  l.forEach(s=>{ for(let i=0;i<s.length;i++){ const x=(s[i][1]-P.lon)*kx, y=(s[i][0]-P.lat)*ky; if(!i){ m=Math.min(m,x*x+y*y); continue; }
+    const X=(s[i-1][1]-P.lon)*kx, Y=(s[i-1][0]-P.lat)*ky, dx=x-X, dy=y-Y, L2=dx*dx+dy*dy, u=L2?Math.max(0,Math.min(1,-(X*dx+Y*dy)/L2)):0, a=X+u*dx, b=Y+u*dy; m=Math.min(m,a*a+b*b); } });
+  return Math.sqrt(m); }
+function dist(it,P){   // nautical miles; null when the item has no place
+  if(!P) return null; const pt=(a,b)=>gpsDist(P.lat,P.lon,a,b)/1852;
+  if(it.k==="l") return it.g.l? lineD(it.g.l,P) : pt(it.g.p[0],it.g.p[1]);
+  if(it.k==="p") return pt(it.p.lat,it.p.lon);
+  if(it.k==="n"){ const a=it.e.lat,b=it.e.lon; return typeof a==="number"&&typeof b==="number"&&isFinite(a)&&isFinite(b)? pt(a,b) : null; }
+  const o=it.k==="b"?it.b:it.t; o.c=o.c||box0(o.geo); return pt(o.c[0],o.c[1]); }
+const dHtml=d=>'<span class="fn-ds">'+(d==null?"":(d<10?d.toFixed(1):Math.round(d))+"<small>NM</small>")+'</span>';
+function near(L,P,sc){   // the nearest first (after the closest name, when there is a search in the landmarks)
+  if(P) L.forEach(it=>{ it.d=dist(it,P); });
+  if(!P&&!sc) return L;
+  return L.map((it,x)=>[sc?sc(it):0,P?(it.d==null?1e9:it.d):0,x,it]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]).map(a=>a[3]); }
 function land(all){   // the landmarks that match the search (and the chosen family, unless all)
   if(!lhas()||!LAND.open()) return null;
   const T=QS.split(",").map(norm).filter(Boolean);
-  return LAND.list().filter(i=>LC[i.k]&&(all||!LFS||LC[i.k].f===LFS)&&(!T.length||T.some(t=>(i.h||(i.h=norm(i.n))).includes(t))));
+  return LAND.list().filter(i=>LC[i.k]&&(all||!LFS?!i.tw:LC[i.k].f===LFS)&&(!T.length||T.some(t=>(i.h||(i.h=norm(i.n))).includes(t))));
 }
 function landRender(keep){
   const res=$("fnRes"), K=$("fnKinds"), st=keep?res.scrollTop:0; SHOWN=[];
   if(!lhas()){ K.classList.remove("show"); $("fnCnt").textContent=""; res.innerHTML='<div class="fn-nd">נתוני שטח וקרקע לא נטענו<button type="button" data-dl="1">להורדה בהגדרות</button></div>'; return; }
   const L0=land(false);
-  if(!L0){ K.classList.remove("show"); $("fnCnt").textContent="טוען…"; res.innerHTML=""; LAND.ready().then(()=>render()).catch(()=>{ $("fnCnt").textContent="לא נטען, נסה שוב"; }); return; }
-  K.classList.toggle("show",!!LFS);
-  if(LFS){ const n={}; L0.forEach(i=>n[i.k]=(n[i.k]||0)+1); const b=(k,x)=>'<button type="button" data-k="'+k+'"'+(LKS===k?' class="on"':"")+' style="--c:'+LF[LFS].c+'">'+x+'</button>';
+  if(!L0){ K.classList.remove("show"); $("fnCnt").textContent="טוען…"; res.innerHTML=""; LAND.ready().then(()=>{ chips(); render(); }).catch(()=>{ $("fnCnt").textContent="לא נטען, נסה שוב"; }); return; }
+  const kr=!!LFS&&LFS!=="k"; K.classList.toggle("show",kr);
+  if(kr){ const n={}; L0.forEach(i=>n[i.k]=(n[i.k]||0)+1); const b=(k,x)=>'<button type="button" data-k="'+k+'"'+(LKS===k?' class="on"':"")+' style="--c:'+LF[LFS].c+'">'+x+'</button>';
     K.innerHTML=b("","הכל")+Object.keys(LC).filter(k=>LC[k].f===LFS).map(k=>b(k,LC[k].n+" ("+num(n[k]||0)+")")).join(""); edges(); }
   let L=LKS?L0.filter(i=>i.k===LKS):L0;
-  const q=norm(QS); if(q){ const sc=i=>i.h===q?0:i.h.startsWith(q)?1:i.h.endsWith(q)?2:3; L=L.map((i,x)=>[sc(i),x,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2]); }   // the closest name first
-  SHOWN=L.slice(0,200).map(i=>({k:"l",g:i}));
+  const q=norm(QS), sc=q?(it=>{ const h=it.g.h||(it.g.h=norm(it.g.n)); return h===q?0:h.startsWith(q)?1:h.endsWith(q)?2:3; }):null; RP=here();
+  SHOWN=near(L.map(i=>({k:"l",g:i})),RP,sc).slice(0,200);
   $("fnCnt").textContent=(L.length===1?"תוצאה אחת":num(L.length)+" תוצאות")+(L.length>200?", מוצגות 200 הראשונות":"");
   if(!L.length){ res.innerHTML='<div class="fn-empty">לא נמצא כלום</div>'; return; }
-  res.innerHTML=SHOWN.map((it,i)=>{ const g=it.g, c=LC[g.k];
-    return '<div class="fn-row" data-i="'+i+'"><div class="fn-rh" data-i="'+i+'"><span class="fn-tag" style="color:'+c.c+'">'+lsv(LK[g.k])+'<em style="font-style:normal">'+(g.k==="water"?"מאגר":c.one)+'</em></span><div class="fn-rm"><b class="he" dir="auto" style="text-align:right">'+esc(g.n)+'</b><small><span class="he">'+c.one+(g.km>=1?" · "+Math.round(g.km)+' ק"מ':"")+(g.e?" · גובה "+g.e+" מ'":"")+'</span></small></div>'
-      +'<button type="button" class="fn-mb" data-i="'+i+'" aria-label="הצג במפה">'+MAP_IC+'</button><span class="fn-ch"></span></div></div>'; }).join("");
+  res.innerHTML=SHOWN.map((it,i)=>{ const g=it.g, c=LC[g.k], mm=g.k==="mm", op=mm&&OPEN===i;
+    return '<div class="fn-row'+(op?" open":"")+'" data-i="'+i+'"><div class="fn-rh'+(mm?" x":"")+'" data-i="'+i+'"><span class="fn-tag" style="color:'+c.c+'">'+lsv(LK[g.k])+'<em style="font-style:normal">'+(g.k==="water"?"מאגר":c.one)+'</em></span><div class="fn-rm"><b class="he" dir="auto" style="text-align:right">'+esc(g.n)+'</b><small><span class="he">'+(mm?"האגודה לתעופה ספורטיבית":c.one)+(g.km>=1?" · "+Math.round(g.km)+' ק"מ':"")+(g.e?" · גובה "+g.e+" מ'":"")+'</span></small></div>'+dHtml(it.d)
+      +'<button type="button" class="fn-mb" data-i="'+i+'" aria-label="הצג במפה">'+MAP_IC+'</button><span class="fn-ch">'+(mm?CHEV:"")+'</span></div>'
+      +(mm?'<div class="fn-det"><div class="fn-mm">'+(g.u?'<a href="'+esc(encodeURI(g.u))+'" target="_blank" rel="noopener">לכתבה באתר האגודה<svg viewBox="0 0 24 24"><path d="M9 5H5v14h14v-4M13 5h6v6M19 5l-9 9"/></svg></a>':'<p>אין עדיין קישור לכתבה</p>')+'</div></div>':"")+'</div>'; }).join("");
   res.scrollTop=st;
 }
 function chips(){
   $("fnd").classList.toggle("land",PART==="l");
-  if(PART==="l"){ $("fnTiles").style.display=lhas()?"":"none"; $("fnTiles").innerHTML=Object.keys(LF).map(f=>'<button type="button" class="tt t-l'+(!LFS||LFS===f?" on":"")+'" style="--c:'+LF[f].c+'" data-lf="'+f+'">'+lsv(LI[f])+'<span>'+LF[f].n+'</span></button>').join(""); return; }
+  if(PART==="l"){ $("fnTiles").style.display=lhas()?"":"none"; $("fnTiles").innerHTML=Object.keys(LF).map(f=>'<button type="button" class="tt t-l'+(!LFS||LFS===f?" on":"")+'" style="--c:'+LF[f].c+'" data-lf="'+f+'"'+(f==="k"&&LAND.open()&&!LAND.mm()?" disabled":"")+'>'+lsv(LI[f])+'<span>'+LF[f].n+'</span></button>').join(""); return; }
   $("fnTiles").style.display=""; $("fnKinds").classList.remove("show");
   $("fnTiles").innerHTML=TL.map(([k,l])=>'<button type="button" class="tt '+KC[k]+(F.types.has(k)?" on":"")+'" data-t="'+k+'">'+tic(k)+'<span>'+l+'</span></button>').join("");
   const on=k=>F.gr.has(k), sOn=k=>F.st.has(k);
@@ -9583,7 +9637,7 @@ function render(keep){
   if(norm(QS)&&lhas()&&!LAND.open()) LAND.ready().then(()=>{ if(norm(QS)&&PART==="a") render(true); }).catch(()=>{});   // so the other part can show its count
   const L=list(), LA=norm(QS)?land(true):null; seg(L.length,LA&&LA.length);
   if(PART==="l"){ landRender(keep); return; }
-  SHOWN=L.slice(0,200);
+  RP=here(); SHOWN=near(L,RP,null).slice(0,200);
   $("fnCnt").textContent=L.length+" תוצאות";
   const res=$("fnRes"), st=keep?res.scrollTop:0;
   if(!L.length){ res.innerHTML='<div class="fn-empty">לא נמצא כלום</div>'; return; }
@@ -9594,7 +9648,7 @@ function render(keep){
     else if(it.k==="a"){ nm='<b class="he" dir="ltr" style="text-align:right">'+esc(it.t.name)+'</b>'; sub='<span>אזור אימונים · '+esc(it.t.notam||it.t.id)+'</span>'; }
     else { nm='<b class="he">'+esc(it.p.name)+'</b>'; sub='<span>נקודת דיווח · '+esc(it.p.code)+'</span>'; }
     const open=it.k==="n"&&OPEN===i;
-    return '<div class="fn-row'+(open?" open":"")+'" data-i="'+i+'"><div class="fn-rh'+(it.k==="n"?" x":"")+'" data-i="'+i+'"><span class="fn-tag '+KC[it.k]+'">'+tic(it.k)+'<em style="font-style:normal">'+KT[it.k]+'</em></span><div class="fn-rm">'+nm+'<small>'+sub+'</small></div>'
+    return '<div class="fn-row'+(open?" open":"")+'" data-i="'+i+'"><div class="fn-rh'+(it.k==="n"?" x":"")+'" data-i="'+i+'"><span class="fn-tag '+KC[it.k]+'">'+tic(it.k)+'<em style="font-style:normal">'+KT[it.k]+'</em></span><div class="fn-rm">'+nm+'<small>'+sub+'</small></div>'+dHtml(it.d)
       +'<button type="button" class="fn-mb" data-i="'+i+'" aria-label="הצג במפה"'+(hasMap?"":" disabled")+'>'+MAP_IC+'</button><span class="fn-ch">'+(it.k==="n"?CHEV:"")+'</span></div>'
       +(it.k==="n"?'<div class="fn-det">'+detHtml(it.e)+'</div>':"")+'</div>';
   }).join("");
@@ -9649,25 +9703,33 @@ function toMap(i){
       setTimeout(()=>{ const c=CIRCLES[it.id]; if(!c) return;
         MAP.fitBounds(c.getBounds(),{padding:[50,50],maxZoom:13,animate:true});
         setTimeout(()=>{ openAt(c.getLatLng(),it.id); if(WIDE) wideDone(); else fade(it.id); },450); },150);
-    } else if(it.k==="p"){
-      try{ ptGo(it.p); }catch(_){} if(!WIDE) setTimeout(()=>fade(null),150);
-    } else if(it.k==="l"){
-      const g=it.g; if(!MAP.getPane("fnPick")){ const p=MAP.createPane("fnPick"); p.style.zIndex=640; }
+    } else if(it.k==="l"||it.k==="p"){
+      const g=it.k==="p"? {k:"pt",n:it.p.name,p:[it.p.lat,it.p.lon]} : it.g; if(!MAP.getPane("fnPick")){ const p=MAP.createPane("fnPick"); p.style.zIndex=640; }
       if(g.l){ VIEW.lay=L.layerGroup([L.polyline(g.l,{pane:"fnPick",color:"#fff",weight:8,opacity:.9,interactive:false}),L.polyline(g.l,{pane:"fnPick",color:LC[g.k].c,weight:4.5,interactive:false})]).addTo(MAP); MAP.fitBounds(L.polyline(g.l).getBounds(),{padding:[50,50],maxZoom:13,animate:true}); }
-      else { VIEW.lay=L.layerGroup([L.circleMarker(g.p,{pane:"fnPick",radius:15,color:"#fff",weight:7,fill:false,interactive:false}),L.circleMarker(g.p,{pane:"fnPick",radius:15,color:"#e0a63a",weight:4,fill:false,interactive:false})]).addTo(MAP); MAP.setView(g.p,g.k==="city"?11:13,{animate:true}); }
-      setTimeout(()=>{ L.popup({pane:"popTop",maxWidth:240,closeButton:false,offset:[0,g.l?0:-12]}).setLatLng(g.p).setContent('<div class="pu-wrap"><b dir="auto">'+esc(g.n)+'</b></div>').openOn(MAP); if(WIDE) wideDone(); else fade(null); },450);
+      else { VIEW.lay=L.layerGroup([L.circleMarker(g.p,{pane:"fnPick",radius:15,color:"#fff",weight:7,fill:false,interactive:false}),L.circleMarker(g.p,{pane:"fnPick",radius:15,color:"#e0a63a",weight:4,fill:false,interactive:false})]).addTo(MAP); MAP.setView(g.p,g.k==="city"?11:g.k==="pt"?Math.max(MAP.getZoom(),12):13,{animate:true}); }
+      setTimeout(()=>{ label(g.p,g.n,g.l?0:-12,g.k==="pt"); if(WIDE) wideDone(); else fade(null); },450);
     } else {
       const g=(it.k==="b"?it.b.geo:it.t.geo); const ll=g.coordinates[0].map(([lo,la])=>[la,lo]);
       if(!MAP.getPane("fnPick")){ const p=MAP.createPane("fnPick"); p.style.zIndex=640; }
       VIEW.lay=L.polygon(ll,{pane:"fnPick",color:it.k==="b"?"#1f7a6d":"#1f6f3f",weight:3,dashArray:"7 5",fillColor:it.k==="b"?"#1f7a6d":"#1f6f3f",fillOpacity:.2,interactive:false}).addTo(MAP);
       const nm=it.k==="b"?it.b.name:it.t.name;
       MAP.fitBounds(VIEW.lay.getBounds(),{padding:[50,50],maxZoom:12,animate:true});
-      setTimeout(()=>{ L.popup({pane:"popTop",maxWidth:240,closeButton:false}).setLatLng(VIEW.lay.getBounds().getCenter()).setContent('<div class="pu-wrap"><b dir="auto">'+esc(nm)+'</b></div>').openOn(MAP); if(WIDE) wideDone(); else fade(null); },450);
+      setTimeout(()=>{ label(VIEW.lay.getBounds().getCenter(),nm); if(WIDE) wideDone(); else fade(null); },450);
     }
   };
   wait(8);
 }
-function back(){
+const DIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13"/><path d="M12.5 6.5L18 12l-5.5 5.5"/><path d="M20.5 5v14"/></svg><i>DIRECT</i>';
+function label(ll,name,off,snap){   // the name on the map, with the DIRECT icon: DIRECT goes to where the name sits
+  ll=L.latLng(ll); const fix=!!GP.pos&&GP.on, pp=L.popup({pane:"popTop",maxWidth:260,closeButton:false,offset:[0,off||0]}).setLatLng(ll).setContent('<div class="pu-wrap fn-pop"><b dir="auto">'+esc(name)+'</b><button type="button" class="fn-dir" aria-label="ישר ליעד"'+(fix?"":" disabled")+'>'+DIC+'</button></div>').openOn(MAP);
+  const b=pp.getElement()&&pp.getElement().querySelector(".fn-dir"); if(b) b.addEventListener("click",()=>{
+    DIR.on=true; try{ localStorage.setItem("fy_dir","1"); }catch(_){} DIR.tgt={lat:ll.lat,lon:ll.lng,name,snapped:!!snap};
+    if(WIDE) MAP.closePopup(); else back(true);
+    dirUi(); cmpDraw(); try{ flyPills(); }catch(_){}
+    if(GP.pos) MAP.fitBounds(L.latLngBounds([[GP.pos.lat,GP.pos.lon],ll]),{padding:[WIDE?90:100,120],maxZoom:13,animate:true});
+  });
+}
+function back(stay){
   document.body.classList.remove("fnd-v");
   try{ if(MAP) MAP.closePopup(); }catch(_){}
   try{ PANES.forEach(k=>{ const p=MAP.getPane(k); if(p){ p.style.opacity=p.dataset.fo||""; } }); }catch(_){} PANES=[];
@@ -9676,7 +9738,7 @@ function back(){
   if(SAVE_IRR!==null){ SHOW_IRR=SAVE_IRR; SAVE_IRR=null; }
   PIN.clear(); VIEW=null;
   appRender();
-  open();
+  if(stay!==true) open();
 }
 /* ---- the button next to LAYERS ---- */
 function addBtn(){
@@ -9723,7 +9785,8 @@ const _ds=window.dkSync; if(_ds) window.dkSync=function(){ const r=_ds.apply(thi
 window.fnOpen=open; window.fnClose=close;
 let tries=0; const iv=setInterval(()=>{ tries++; const ok=addBtn(); rvRow(); sync(); if((ok&&$("mpRv"))||tries>40) clearInterval(iv); },300);
 window.addEventListener("resize",()=>{ sync(); });
-setInterval(()=>{ if(WIDE) sync(); },1500);
+setInterval(()=>{ if(WIDE) sync();
+  try{ const d=$("fnd"), P=here(); if(P&&d&&d.classList.contains("show")&&OPEN===null&&(!RP||(WIDE&&gpsDist(RP.lat,RP.lon,P.lat,P.lon)>1852))) render(true); }catch(_){} },1500);
 })();
 </script>
 <script id="landScript">
@@ -9754,9 +9817,10 @@ const CAT={
   quarry:{f:"o",c:"#6b5d44",z:12,pr:62,ic:"dot"},
   city:{f:"y",c:"#0e2348",z:7,pr:1,fs:17},
   town:{f:"y",c:"#0e2348",z:9,pr:10,fs:15},
-  village:{f:"y",c:"#0e2348",z:11,pr:50}
+  village:{f:"y",c:"#0e2348",z:11,pr:50},
+  mm:{f:"k",c:"#8a6a2a",z:10,pr:15,ic:"mm"}   // מראה מקום, from its own small file
 };
-const FAMS=["s","m","o","y"], FDEF={s:1,m:1,o:1,y:0};
+const FAMS=["s","m","o","y","k"], FDEF={s:1,m:1,o:1,y:0,k:1};
 const FON=(()=>{ let s={}; try{ s=JSON.parse(localStorage.getItem(FAMK)||"{}")||{}; }catch(_){} const o={}; FAMS.forEach(k=>o[k]= k in s? !!s[k] : !!FDEF[k]); return o; })();
 const heb=s=>/[\u05d0-\u05ea]/.test(s||"");
 const KM=(a,b)=>{ const dy=(a[0]-b[0])*111.2, dx=(a[1]-b[1])*111.2*Math.cos(a[0]*Math.PI/180); return Math.hypot(dx,dy); };
@@ -9803,7 +9867,7 @@ const Names=L.Renderer.extend({
     const g=this._ctx, sz=this._bounds.getSize(), W=sz.x, H=sz.y, z=this._map.getZoom(), k=Math.pow(2,z), o=this._map.getPixelOrigin().add(this._bounds.min), zi=Math.round(z);
     g.clearRect(0,0,W,H); g.lineJoin=g.lineCap="round"; g.direction="rtl";
     const dark=darkMap(), vis=[];
-    for(const it of ITEMS){ if(!FON[CAT[it.k].f]||zi<it.mz) continue;
+    for(const it of ITEMS){ if(!FON[CAT[it.k].f]||zi<it.mz||it.tw&&FON.k) continue;
       if(it.b){ if(it.b[2]*k-o.x<-20||it.b[0]*k-o.x>W+20||it.b[3]*k-o.y<-20||it.b[1]*k-o.y>H+20) continue; }
       else { const x=it.x*k-o.x,y=it.y*k-o.y; if(x<-60||x>W+60||y<-20||y>H+20) continue; }
       vis.push(it); }
@@ -9830,7 +9894,8 @@ const Names=L.Renderer.extend({
     vis.forEach(it=>it._s=null); this.shown=shown;
   },
   icon(g,C,x,y){ g.save(); g.translate(x,y); g.beginPath();
-    if(C.ic==="tri"){ g.moveTo(-5.5,5); g.lineTo(0,-5.5); g.lineTo(5.5,5); g.closePath(); }
+    if(C.ic==="mm"){ g.moveTo(0,-7); g.lineTo(6,0); g.lineTo(0,7); g.lineTo(-6,0); g.closePath(); }
+    else if(C.ic==="tri"){ g.moveTo(-5.5,5); g.lineTo(0,-5.5); g.lineTo(5.5,5); g.closePath(); }
     else if(C.ic==="ruin"){ [[-5.5,5],[-5.5,-1.5],[-3,-1.5],[-3,.5],[-1.2,.5],[-1.2,-5],[1.5,-5],[1.5,-1.5],[3,-1.5],[3,.5],[5.5,.5],[5.5,5]].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); }
     else if(C.ic==="cross"){ g.rect(-1.4,-6,2.8,12); g.rect(-4.6,-2.8,9.2,2.8); }
     else if(C.ic==="drop"){ g.moveTo(0,-6); g.bezierCurveTo(6,1,4,5.5,0,5.5); g.bezierCurveTo(-4,5.5,-6,1,0,-6); }
@@ -9860,9 +9925,21 @@ let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.
 const dbop=(mode,f)=>db().then(d=>new Promise((res,rej)=>{ const t=d.transaction(ST,mode); const q=f(t.objectStore(ST)); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }));
 const getInfo=()=>{ try{ const i=JSON.parse(localStorage.getItem(INFO)); return i&&i.n>0?i:null; }catch(_){ return null; } };
 const isOn=()=>gisOn("land")&&!!getInfo();
-function use(list){ list.forEach(i=>{ prep(i); i.mz=minZoom(i); }); list.sort((a,b)=>rank(a)-rank(b)); ITEMS=list; }
-function ready(){   // the names are opened from the device only when the layer is first shown
-  if(!READYP) READYP=dbop("readonly",s=>s.get("items")).then(t=>{ const l=JSON.parse(t||"[]"); if(!l.length) throw new Error("empty"); use(l); }).catch(e=>{ READYP=null; throw e; });
+let LAND0=[], MM=[], MMT="";
+const heads=s=>String(s).replace(/["'׳״\s-]/g,"");
+function use(list){ if(list) LAND0=list; const by={}; MM.forEach(i=>(by[heads(i.n)]=by[heads(i.n)]||[]).push(i.p));
+  ITEMS=LAND0.concat(MM); ITEMS.forEach(i=>{ prep(i); i.mz=minZoom(i); i.tw=i.k!=="mm"&&!i.l&&(by[heads(i.n)]||[]).some(p=>KM(p,i.p)<1.5); });   // tw = the same place is also in מראה מקום
+  ITEMS.sort((a,b)=>rank(a)-rank(b)); const r=$("ldr_k"); if(r) r.classList.toggle("nomm",!MM.length); }
+function mmRead(x){ const d=JSON.parse(x); if(d.app!=="mareh-makom"||!Array.isArray(d.items)) throw new Error("not mareh-makom");
+  return d.items.filter(i=>i.n&&Array.isArray(i.p)&&isFinite(i.p[0])&&isFinite(i.p[1])).map(i=>({k:"mm",n:String(i.n),p:i.p,u:/^https:\/\/www\.lsa\.org\.il\//.test(i.u||"")?i.u:""})); }
+async function mmGet(){   // a small file that changes every few weeks: checked at every start, so new points arrive by themselves
+  for(const u of [...new Set(URLS)].map(u=>u.replace("landmarks.json","mareh-makom.json"))){ const ab=new AbortController(), to=setTimeout(()=>ab.abort(),15000);
+    try{ const r=await fetch(u,{cache:"no-cache",signal:ab.signal}); if(!r.ok) throw new Error("HTTP "+r.status); const x=await r.text(); if(x===MMT) return false; const l=mmRead(x); if(!l.length) return false;
+      await dbop("readwrite",s=>s.put(x,"mm")); MM=l; MMT=x; alog("mareh makom: "+l.length+" points"); return true; }catch(e){ if(e&&e.name==="AbortError") break; } finally{ clearTimeout(to); } }
+  return false;
+}
+function ready(){   // the names are opened from the device only when they are first needed
+  if(!READYP) READYP=Promise.all([dbop("readonly",s=>s.get("items")),dbop("readonly",s=>s.get("mm")).catch(()=>"")]).then(([t,m])=>{ const l=JSON.parse(t||"[]"); if(!l.length) throw new Error("empty"); if(m){ try{ MM=mmRead(m); MMT=m; }catch(_){} } use(l); }).catch(e=>{ READYP=null; throw e; });
   return READYP;
 }
 /* ---- the row in LAYERS ---- */
@@ -9899,11 +9976,11 @@ function flist(){
   if(FL) return FL; const by=new Map(), out=[];
   ITEMS.forEach(i=>{ if(!i.l){ out.push(i); return; } const k=i.k+i.n, g=by.get(k); if(g) g.push(i); else by.set(k,[i]); });
   by.forEach(g=>{ const left=g.slice(); while(left.length){ const a=left.shift(), grp=[a]; let more=true;
-    while(more){ more=false; for(let j=left.length-1;j>=0;j--){ const c=left[j]; if(grp.some(x=>gap(x,c)<=Math.max(3,Math.min(25,Math.max(x.km||0,c.km||0)*.25)))){ grp.push(c); left.splice(j,1); more=true; } } }
+    while(more){ more=false; for(let j=left.length-1;j>=0;j--){ const c=left[j]; if(grp.some(x=>gap(x,c)<=Math.max(10,Math.min(25,Math.max(x.km||0,c.km||0)*.25)))){ grp.push(c); left.splice(j,1); more=true; } } }
     if(grp.length===1) out.push(a); else { const big=grp.reduce((x,y)=>(y.km||0)>(x.km||0)?y:x); out.push(Object.assign({},big,{l:grp.flatMap(x=>x.l),km:grp.reduce((s,x)=>s+(x.km||0),0)})); } } });
   return FL=out.sort((a,b)=>rank(a)-rank(b));
 }
-window.LAND={has:()=>!!getInfo(),open:()=>!!ITEMS.length,ready,list:flist};
+window.LAND={mm:()=>MM.length,has:()=>!!getInfo(),open:()=>!!ITEMS.length,ready,list:flist};
 const tell=()=>{ FL=null; document.dispatchEvent(new Event("landdata")); };
 window.landOn=()=>MAP.hasLayer(LAYER);
 window.landRedraw=()=>{ if(MAP.hasLayer(LAYER)) LAYER.redraw(); };
@@ -9937,7 +10014,7 @@ async function load(){
     await dbop("readwrite",s=>s.put(JSON.stringify(l),"items"));
     const t=new Date(d.date), p2=n=>String(n).padStart(2,"0");
     localStorage.setItem(INFO,JSON.stringify({n:l.length,d:isNaN(t)?"":p2(t.getDate())+"."+p2(t.getMonth()+1)+"."+t.getFullYear()}));
-    use(l); READYP=Promise.resolve(); alog("landmarks downloaded: "+l.length+" names");
+    await mmGet(); use(l); READYP=Promise.resolve(); alog("landmarks downloaded: "+l.length+" names");
     busy=false; sync(true); tell(); if(!FAMS.some(k=>FON[k])){ FAMS.forEach(k=>FON[k]=!!FDEF[k]); saveF(); } setOn(true); lsaStatus("מוכן, נשמר רק במכשיר שלך",false,2500);
   }catch(e){ busy=false; alog("landmarks download FAILED "+(e&&(e.message||e.name))); bad=true; sync(true); if(getInfo()) setTimeout(()=>{ bad=false; sync(); },5000); }
 }
@@ -9946,11 +10023,12 @@ row.addEventListener("click",async e=>{
   if(b.dataset.a==="load"){ load(); return; }
   const ok=await appConfirm({title:"למחוק את נתוני שטח וקרקע?",text:"הנתונים יימחקו מהמכשיר. אפשר להוריד אותם שוב בכל עת.",ok:"מחק"}); if(!ok) return;
   try{ localStorage.removeItem(INFO); }catch(_){}
-  bad=false; setOn(false); ITEMS=[]; READYP=null; try{ await dbop("readwrite",s=>s.clear()); }catch(_){}
+  bad=false; setOn(false); ITEMS=[]; LAND0=[]; MM=[]; MMT=""; READYP=null; try{ await dbop("readwrite",s=>s.clear()); }catch(_){}
   alog("landmarks deleted from device"); sync(true); tell();
 });
 setInterval(()=>{ const sp=$("setp"); if(sp&&sp.classList.contains("show")) sync(); },300);
 sync(true); show();
+if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ use(); tell(); landRedraw(); } }).catch(()=>{}); },4000);
 })();
 </script>
 
