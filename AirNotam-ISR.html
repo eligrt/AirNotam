@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.029 · built by eligrt
+     AirNotam-ISR · v1.12.030 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -1584,7 +1584,6 @@ body.lv #list{padding-top:62px;}
 
 
 
-.lp-bp{cursor:pointer;gap:8px;padding:0 12px 0 5px;}
 .lp-bsw{width:30px;height:30px;border-radius:50%;border:1.5px solid #44505c;flex:none;box-sizing:border-box;display:block;}
 .lp-bsw.std{background:linear-gradient(112deg,#a9cfe3 0 25%,transparent 25%),#f1ede2;}
 .lp-bsw.sat{background:radial-gradient(circle at 30% 30%,#55683f 0 20%,transparent 21%),radial-gradient(circle at 70% 70%,#6b5f43 0 25%,transparent 26%),#3b4a32;}
@@ -1592,18 +1591,6 @@ body.lv #list{padding-top:62px;}
 .lp-bsw.estreet{background:linear-gradient(112deg,#a9cfe3 0 25%,transparent 25%),#f1ede2;}
 .lp-bsw.topo{background:repeating-radial-gradient(circle at 65% 40%,transparent 0 5px,#b9a97a 5px 6px),linear-gradient(112deg,#b9d7ea 0 25%,transparent 25%),#dfe8c8;}
 .lp-bsw.shade{background:radial-gradient(ellipse at 35% 30%,#fff 0 12%,transparent 40%),radial-gradient(ellipse at 70% 65%,#6d6d6d 0 10%,transparent 45%),linear-gradient(135deg,#d8d8d2,#a9a9a2);}
-.lp-bnm{flex:1;min-width:0;direction:rtl;text-align:right;}
-.lp-bnm i{display:block;font:700 10px var(--font-ui);color:#44505c;font-style:normal;line-height:1.1;}
-.lp-bnm b{display:block;font:700 14px var(--font-ui);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.lp-bp>svg{width:20px;height:20px;fill:none;stroke:#44505c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;}
-.lp-bp .lp-bi .b{display:none;} .lp-bp.open .lp-bi .a{display:none;} .lp-bp.open .lp-bi .b{display:block;}
-.lp-bp.open{background:#d6e3f5;}
-.lp-bpop{position:absolute;left:50%;transform:translateX(-50%);bottom:56px;width:252px;display:none;grid-template-columns:1fr 1fr;gap:8px;background:var(--paper-hi);border:2px solid var(--ink);border-radius:14px;box-shadow:0 4px 16px rgba(14,35,72,.4);padding:6px;z-index:6;direction:rtl;}
-.lp-bpop.show{display:grid;}
-.lp-bo{text-align:center;font:700 12.5px var(--font-ui);line-height:1.15;color:var(--ink);padding:3px;border-radius:12px;cursor:pointer;direction:rtl;}
-.lp-bo.on{background:var(--gold-lite);color:var(--ink-dark);}
-.lp-bo .lp-bsw{width:100%;height:54px;border-radius:10px;border-width:1px;margin-bottom:3px;}
-.lp-bo.on .lp-bsw{border:3px solid #44505c;}
 
 
 .lp-st{display:none;width:216px;box-sizing:border-box;background:rgba(251,246,232,.96);border:1px solid var(--ink);border-radius:14px;padding:5px 11px;font-size:12px;color:var(--ink);text-align:center;direction:rtl;flex:none;box-shadow:0 1px 4px rgba(14,35,72,.25);}
@@ -2163,9 +2150,6 @@ body.wide .rvc{padding-bottom:calc(36px + max(0px,calc(env(safe-area-inset-botto
 .lcur .lp-chw{display:flex;flex-direction:column;gap:8px;margin-bottom:2px;}
 .lcur .lp-chw .lp-row,.lcur .lp-chw .lp-pill,.lcur .lp-chw .lp-st{width:100% !important;}
 .lcur .lp-chw .lp-st{margin:0;}
-.lcur .lp-chw .lp-bp{height:auto !important;min-height:50px;flex-wrap:wrap;padding:10px 14px !important;border:2px solid #1c3d6e;border-radius:25px;background:#fff;box-shadow:none;position:relative;}
-.lcur .lp-chw .lp-bp.open{background:#dfe8f6;}
-.lcur .lp-chw .lp-bpop{position:static !important;transform:none !important;width:100% !important;flex:0 0 100%;margin:8px 0 0;box-shadow:none;border:2px solid #cfc3a5;border-radius:14px;background:#fff;}
 .lcur .lp-chw .lp-pill{height:auto;flex-wrap:wrap;gap:8px;padding:0;border:0;background:none;box-shadow:none;border-radius:0;}
 .lcur .lp-chw .lp-ck{flex:1 1 calc(33.333% - 6px);min-width:0;height:38px;border-radius:19px;border:2px solid #cfc3a5;background:#efe6cf;color:#8a7a52;font:700 14px var(--font-mono);}
 .lcur .lp-chw .lp-ck.on{background:#1c3d6e;border-color:#1c3d6e;color:#fbf6e8;}
@@ -3215,6 +3199,18 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
 #drTip{position:fixed;z-index:1500;transform:translate(-50%,-100%);padding:9px 14px;border-radius:14px;background:#1c3d6e;color:#fbf6e8;font:700 14px/1.2 var(--font-ui);direction:rtl;white-space:nowrap;box-shadow:0 3px 10px rgba(14,35,72,.35);pointer-events:none;opacity:0;transition:opacity .2s;}
 #drTip.on{opacity:1;}
 </style>
+<style id="v112030">
+/* BASE MAP: six round buttons that are always there, one tap each */
+.bm-g{direction:rtl;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 0;justify-items:center;width:100%;box-sizing:border-box;padding:5px 0 11px;}
+.bm-o{all:unset;position:relative;box-sizing:border-box;width:52px;height:52px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.bm-o::before{content:"";position:absolute;inset:-7px -14px -9px;}
+.bm-o .lp-bsw{position:relative;width:52px;height:52px;border:2.5px solid #1c3d6e;}
+.bm-o .lp-bsw.estreet{background:linear-gradient(62deg,transparent 0 44%,#e8a33a 44% 54%,transparent 54%),linear-gradient(-28deg,transparent 0 60%,#d9d2c0 60% 68%,transparent 68%),#f7f3e8;}
+.bm-o i{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);direction:ltr;font:700 9.5px/1 var(--font-mono);font-style:normal;letter-spacing:.02em;white-space:nowrap;padding:3.5px 7px;border-radius:8px;background:#fbf6e8;color:#1c3d6e;box-shadow:inset 0 0 0 1.2px #1c3d6e;}
+.bm-o.on .lp-bsw{box-shadow:0 0 0 2px #fbf6e8,0 0 0 4.5px #1c3d6e;}
+.bm-o.on i{background:#1c3d6e;color:#fbf6e8;}
+.bm-o:active .lp-bsw{filter:brightness(.92);} .bm-o:focus-visible .lp-bsw{outline:2px solid #c8a04a;outline-offset:5px;}
+</style>
 </head>
 <body>
 <div id="bootCover"></div>
@@ -3242,7 +3238,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.029 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.030 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3289,7 +3285,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.029 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.030 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4279,12 +4275,12 @@ function listIrr(id){markIrrelevant(id);render();}
 let MAP_BASES=null, MAP_BASE=null;
 const ESRI_URL="https://server.arcgisonline.com/ArcGIS/rest/services/";
 const BASE_LIST=[
- {k:"std",n:"רחובות (OSM)",u:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",z:19,a:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'},
- {k:"sat",n:"לוויין",u:ESRI_URL+"World_Imagery/MapServer/tile/{z}/{y}/{x}",z:19,a:"Imagery © Esri and its data providers"},
- {k:"sat2",n:"לוויין 2",u:"https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg",z:14,a:"Sentinel-2 cloudless by EOX"},
- {k:"estreet",n:"כבישים (Esri)",u:ESRI_URL+"World_Street_Map/MapServer/tile/{z}/{y}/{x}",z:19,a:"Tiles © Esri"},
- {k:"topo",n:"טופוגרפית",u:ESRI_URL+"World_Topo_Map/MapServer/tile/{z}/{y}/{x}",z:19,a:"Tiles © Esri"},
- {k:"shade",n:"טופוגרפית עם הצללה",u:ESRI_URL+"World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}",z:13,a:"Tiles © Esri"}
+ {k:"std",l:"OSM",n:"רחובות (OSM)",u:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",z:19,a:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'},
+ {k:"sat",l:"SAT",n:"לוויין",u:ESRI_URL+"World_Imagery/MapServer/tile/{z}/{y}/{x}",z:19,a:"Imagery © Esri and its data providers"},
+ {k:"sat2",l:"SAT 2",n:"לוויין 2",u:"https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg",z:14,a:"Sentinel-2 cloudless by EOX"},
+ {k:"estreet",l:"ROADS",n:"כבישים (Esri)",u:ESRI_URL+"World_Street_Map/MapServer/tile/{z}/{y}/{x}",z:19,a:"Tiles © Esri"},
+ {k:"topo",l:"TOPO",n:"טופוגרפית",u:ESRI_URL+"World_Topo_Map/MapServer/tile/{z}/{y}/{x}",z:19,a:"Tiles © Esri"},
+ {k:"shade",l:"SHADE",n:"טופוגרפית עם הצללה",u:ESRI_URL+"World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}",z:13,a:"Tiles © Esri"}
 ];
 let MAP=null, MAP_LAYER=null, currentView="map";
 let MAP_INDEX={}, CIRCLES={}, GROUPS={};
@@ -6935,17 +6931,14 @@ function lyrSet(w){
   const mb=lpEl("mbox"); if(mb) mb.classList.toggle("pl-open",!!w);
   try{ flyPills(); }catch(_){}
   if(w==="layers") lpPlace();
-  if(w!=="charts") cpPopSet(false);
   alog("panel "+(w||"closed")); try{mbSync();}catch(_){}
 }
-function cpPopSet(on){ const p=lpEl("cpPop"), b=lpEl("cpBase"); if(p) p.classList.toggle("show",!!on); if(b) b.classList.toggle("open",!!on); }
 function lyrPanel(w){ lyrSet(LP_OPEN===w?null:w); }
 function lpSetBase(k){
   if(!MAP_BASES||!MAP_BASES[k]||k===MAP_BASE) return;
   MAP.removeLayer(MAP_BASES[MAP_BASE]); MAP_BASE=k; MAP_BASES[k].addTo(MAP); MAP_BASES[k].bringToBack(); setTimeout(zoomRoLift,150); try{ landRedraw(); }catch(_){}
   try{localStorage.setItem("airnotam_base3",k);}catch(e){}
-  const b=BASE_LIST.find(x=>x.k===k), s=lpEl("cpBsw"), tx=lpEl("cpBnm"); if(s) s.className="lp-bsw "+k; if(tx&&b) tx.textContent=b.n;
-  document.querySelectorAll("#cpPop .lp-bo").forEach(o=>o.classList.toggle("on",o.getAttribute("data-b")===k));
+  document.querySelectorAll("#cpBase .bm-o").forEach(o=>{ const on=o.getAttribute("data-b")===k; o.classList.toggle("on",on); o.setAttribute("aria-checked",on); });
 }
 function gisPanel(){
   const host=lpEl("mbox"); if(!host) return;
@@ -6967,12 +6960,10 @@ function gisPanel(){
       +item("land",'<i class="gsw gsw-ld"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19L9 7l4 7 2.5-4 6 9z"/></svg></i>',"שטח וקרקע").replace('<span class="lp-tg">','<button type="button" class="ld-ar" aria-label="הצג סוגים" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="lp-tg">')
       +'<div id="ldFam"><label class="lp-li"><input type="checkbox" id="ldf_s"><i class="ld-ic" style="color:#1f63a3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c3-3 6 3 9 0s6 3 9 0M3 12.5c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/></svg></i><span class="lp-nm">מים</span><span class="lp-tg"></span></label><label class="lp-li"><input type="checkbox" id="ldf_m"><i class="ld-ic" style="color:#7a5c20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19L9 7l4 7 2.5-4 6 9z"/></svg></i><span class="lp-nm">הרים ועמקים</span><span class="lp-tg"></span></label><label class="lp-li"><input type="checkbox" id="ldf_o"><i class="ld-ic" style="color:#a23f31"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9h4v3h2V5h4v5h3v3h3v7z"/></svg></i><span class="lp-nm">אתרים</span><span class="lp-tg"></span></label><label class="lp-li"><input type="checkbox" id="ldf_y"><i class="ld-ic" style="color:#0e2348"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11l5-4 5 4v9zM14 20v-7h6v7M8 20v-4h2v4"/></svg></i><span class="lp-nm">יישובים</span><span class="lp-tg"></span></label><label class="lp-li nomm" id="ldr_k"><input type="checkbox" id="ldf_k"><i class="ld-ic" style="color:#8a6a2a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s-7-6-7-11.500a7 7 0 0114 0c0 5.500-7 11.500-7 11.500z"/><path d="M12 6.300l1.150 2.350 2.550.350-1.850 1.800.45 2.550-2.300-1.200-2.300 1.200.45-2.550-1.850-1.800 2.550-.350z"/></svg></i><span class="lp-nm">מראה מקום<small>האגודה לתעופה ספורטיבית</small></span><span class="lp-tg"></span></label></div>'
     +'</div><i class="lp-arr mb-m" id="lpArr"></i>';   // the status line floats under the popup, so the popup never changes size
-  const bo=BASE_LIST.map(b=>'<div class="lp-bo'+(b.k===MAP_BASE?' on':'')+'" role="button" data-b="'+b.k+'"><span class="lp-bsw '+b.k+'"></span>'+b.n+'</div>').join("");
-  const bcur=BASE_LIST.find(x=>x.k===MAP_BASE)||BASE_LIST[0];
+  const bo=BASE_LIST.map(b=>'<button type="button" class="bm-o'+(b.k===MAP_BASE?' on':'')+'" role="radio" aria-checked="'+(b.k===MAP_BASE)+'" aria-label="'+b.n+'" data-b="'+b.k+'"><span class="lp-bsw '+b.k+'"></span><i>'+b.l+'</i></button>').join("");
   const icMap='<svg class="lp-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>';
   const cha='<div class="lp mb-m" id="lpC" style="--pc:#1c3d6e">'
-    +'<div class="lp-row lp-bp" id="cpBase" role="button" tabindex="0" style="--pc:#44505c" aria-label="מפת רקע"><span class="lp-bsw '+bcur.k+'" id="cpBsw"></span><span class="lp-bnm"><i>מפת רקע</i><b id="cpBnm">'+bcur.n+'</b></span>'
-      +'<svg class="lp-bi" viewBox="0 0 24 24" aria-hidden="true"><g class="a"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></g><g class="b"><path d="M6 6l12 12M18 6L6 18"/></g></svg><div class="lp-bpop" id="cpPop">'+bo+'</div></div>'
+    +'<div class="bm-g" id="cpBase" role="radiogroup" aria-label="מפת רקע">'+bo+'</div>'
     +'<div class="lp-pill" id="cpOp"><button type="button" class="lp-ck emp" id="lsaBtn">LSA</button><button type="button" class="lp-ck emp" id="cpCvfr">CVFR</button><button type="button" class="lp-ck emp" id="cpHel">HEL</button>'
       +'<input type="range" class="lp-rs" id="lsaOp" min="0" max="100" value="100" data-rgb="28,61,110" aria-label="שקיפות המפה"><span id="lsaOpv" hidden></span>'+icMap+'</div>'
     
@@ -6981,7 +6972,7 @@ function gisPanel(){
   RT_IDS.forEach(id=>{ const o=lpEl("lp_o_"+id);
     o.addEventListener("input",()=>{ GIS_OP[id]=o.value/100; try{localStorage.setItem("airnotam_gis_op",JSON.stringify(GIS_OP));}catch(_){} lpFade(o); gisRouteOpApply(id); try{ snapShow(); }catch(_){} });
   });
-  lpEl("cpBase").addEventListener("click",e=>{ const o=e.target.closest&&e.target.closest(".lp-bo"); if(o){ lpSetBase(o.getAttribute("data-b")); return; } cpPopSet(!lpEl("cpPop").classList.contains("show")); });
+  lpEl("cpBase").addEventListener("click",e=>{ const o=e.target.closest&&e.target.closest(".bm-o"); if(o) lpSetBase(o.getAttribute("data-b")); });
   window.addEventListener("resize",()=>{ if(LP_OPEN) lpFit(); });
   gisInitUi(); lpSync(); lpFade(lpEl("lsaOp"));
   try{ lpMerge(); }catch(e){ alog("merge fail "+e); }
@@ -7429,7 +7420,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.029 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.030 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -9185,7 +9176,7 @@ function demoTick(){
   const R=document.createElement("div"); R.id="mkR"; R.className="mkc mb-m";
   const TG=grp("mkT","TOOLS","mktc"); R.appendChild($("mbFull")); R.appendChild(TG.g);
   const TER=mk("mkTer","TERRAIN",SV('<path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/>'),"ch"); TER.setAttribute("aria-label","גובה קרקע"); TER.insertAdjacentHTML("beforeend",'<i class="mk-pl">+</i>');
-  ["fyDir","fyNor","fyCmp","fyRng"].forEach(id=>{ const e=$(id); if(e) TG.r.appendChild(e); }); TG.r.appendChild(TER); { const e=$("fyAut"); if(e) TG.r.appendChild(e); }
+  ["fyDir","fyAut","fyRng"].forEach(id=>{ const e=$(id); if(e) TG.r.appendChild(e); }); TG.r.appendChild(TER); ["fyNor","fyCmp"].forEach(id=>{ const e=$(id); if(e) TG.r.appendChild(e); });
   const PAT=mk("mkPat","PATTERN",SV('<g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:#1c3d6e;stroke:none"/><path d="M4.2 18.5H19.8" style="stroke:#fbf6e8;stroke-width:.8;stroke-dasharray:1.5 1.3;stroke-linecap:butt"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/></g>')); PAT.setAttribute("aria-label","מעגל תעבורה"); GR.appendChild(PAT);
   TG.m.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
   mb.appendChild(R);
@@ -10190,8 +10181,11 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
   sync(); setInterval(sync,1000);
   /* TOOLS shrinks and scrolls inside, like the MAP panel, so it never touches the star button */
   const fit=()=>{ const g=document.getElementById("mkT"); if(!g||p.classList.contains("open")||!p.offsetWidth||g.classList.contains("col")) return; const hd=g.querySelector(".mkg-hd"), hr=host.getBoundingClientRect(); if(!hd) return;
-    const top=hr.bottom-parseFloat(getComputedStyle(p).bottom)-p.offsetHeight, mh=Math.max(183,Math.min(398,Math.floor(top-g.getBoundingClientRect().top-hd.offsetHeight-16))); if(g._mh!==mh){ g._mh=mh; g._oh=0; g.style.setProperty("--mh",mh+"px");
-      const n=g.querySelectorAll(".mkg-sc>.mk-b").length, h=mh-52-11; let best=16, bd=9; if(n*52+(n-1)*16+11>h) for(let q=9;q<=18;q+=.5){ const f=((h%(52+q))/52), x=Math.abs(f-.5); if(x<bd-.02){ bd=x; best=q; } } g.style.setProperty("--tg",best+"px"); } };   // the gap is chosen so that the last button always shows by half: there is more below
+    const top=hr.bottom-parseFloat(getComputedStyle(p).bottom)-p.offsetHeight, room=Math.floor(top-g.getBoundingClientRect().top-hd.offsetHeight-16); if(g._room===room) return; g._room=room; g._oh=0;
+    const n=g.querySelectorAll(".mkg-sc>.mk-b").length, base=52*n+22+52, gm=(room-base)/(n-1); let mh, gap;
+    if(gm>=11){ gap=Math.min(16,Math.floor(gm*2)/2); mh=Math.ceil(base+gap*(n-1)); }   // enough room: all the buttons show, no scroll
+    else{ mh=Math.max(183,Math.min(398,room)); const h=mh-52-11; let bd=9; gap=16; for(let q=9;q<=18;q+=.5){ const f=((h%(52+q))/52), x=Math.abs(f-.5); if(x<bd-.02){ bd=x; gap=q; } } }   // not enough: the last button shows by half, so it is clear there is more below
+    g.style.setProperty("--mh",mh+"px"); g.style.setProperty("--tg",gap+"px"); };
   setInterval(fit,300); window.addEventListener("resize",fit); fit();
 })();
 </script>
