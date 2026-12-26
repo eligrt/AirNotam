@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.028 · built by eligrt
+     AirNotam-ISR · v1.12.029 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3159,6 +3159,62 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
 .lcur #ldFam .lp-nm small,#lpL #ldFam .lp-nm small{display:block !important;font:500 11px/1.2 var(--font-ui);color:#5a4a3a;}
 #ldFam .lp-li.nomm{opacity:.45;pointer-events:none;}
 </style>
+<style id="v112029">
+/* the pop-ups: one look. Cream card, navy frame, navy strip at the bottom (always 48px) */
+.leaflet-popup-content-wrapper{padding:0;border-radius:16px;background:#fbf6e8;color:#0e2348;border:1.5px solid #1c3d6e;overflow:hidden;box-shadow:0 5px 12px rgba(14,35,72,.32) !important;}
+.leaflet-popup-content{margin:0;}
+.leaflet-popup-tip{background:#fbf6e8;border:1.5px solid #1c3d6e;box-shadow:none;}
+.leaflet-popup:has(.pu-wrap>:last-child.pu-item) .leaflet-popup-tip,.leaflet-popup:has(.dr-pop) .leaflet-popup-tip{background:#1c3d6e;}
+.leaflet-popup .leaflet-popup-close-button{display:none;}
+.leaflet-popup .pu-wrap{padding:0 !important;}
+.leaflet-popup .pu-wrap.more{-webkit-mask-image:none;mask-image:none;}
+.leaflet-popup .pu-cnt{margin:0;padding:9px 16px 0;font-size:12px;text-align:right;}
+.leaflet-popup .pu-item{padding:0;border-top:0;overflow:visible;}
+.leaflet-popup .pu-item.pu-gone,.leaflet-popup .pu-item.pu-fade{overflow:hidden;}
+.pu-bd{padding:11px 16px 12px;}
+.pu-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;direction:ltr;}
+.pu-hd .pu-id{font:700 20px/1.2 var(--font-ui);color:#0e2348;white-space:nowrap;}
+.pu-hd .pu-ty{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:4px;direction:rtl;text-align:right;}
+.pu-tl{display:flex;align-items:center;gap:5px;font:600 12.5px/1.25 var(--font-ui);}
+.pu-tl svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.pu-item .pu-tl{color:#b94a3a;}
+.pu-ds{margin-top:2px;font:700 12px/1.35 var(--font-mono);color:#5a4a3a;direction:ltr;text-align:left;}
+.leaflet-popup .pu-txt{margin-top:8px;font-size:13px;color:#0e2348;}
+.pu-ft{position:sticky;bottom:0;z-index:1;display:flex;align-items:stretch;justify-content:space-between;height:48px;box-sizing:border-box;background:#1c3d6e;color:#fbf6e8;direction:ltr;}
+.pu-wrap.more .pu-ft::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:26px;background:linear-gradient(to bottom,rgba(251,246,232,0),#fbf6e8);pointer-events:none;}
+.pu-tm{display:flex;flex-direction:column;justify-content:center;gap:4px;padding-left:16px;font:700 12px/1.15 var(--font-mono);white-space:nowrap;}
+.pu-ft .cpy{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:88px;height:100%;padding:0 14px;border:0;border-left:1.5px solid rgba(251,246,232,.35);font:700 12px/1 var(--font-mono);letter-spacing:0;color:#fbf6e8;text-transform:uppercase;}
+.pu-ft .cpy svg{width:18px;height:18px;}
+.pu-ft .cpy.ok,.pu-ft .cpy.bad{color:#fbf6e8;border-bottom:0;}
+.pu-gis{padding:10px 16px 11px;text-align:right;}
+.leaflet-popup .pu-rt{display:block;text-align:right;}
+.pu-gis>.pu-gdiv:first-child{border-top:none;margin-top:0;padding-top:0;}
+.dr-pop{width:230px;box-sizing:border-box;}
+.dr-pop .dr-in{padding:10px 16px 11px;display:flex;flex-direction:column;gap:2px;align-items:flex-start;direction:rtl;}
+.dr-pop b{font:700 20px/1.2 var(--font-ui);color:#0e2348;text-align:right;overflow-wrap:anywhere;}
+.dr-pop .pu-ds:empty{display:none;}
+.dr-go{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;direction:ltr;background:#1c3d6e;color:#fbf6e8;font:700 16px/1 var(--font-mono);letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.dr-go:active{background:#2b5590;} .dr-go:focus-visible{outline:2px solid #c8a04a;outline-offset:-4px;}
+.dr-go svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.dr-go:disabled{color:rgba(251,246,232,.45);cursor:default;}
+/* the target of TERRAIN: the distance is easier to read, and it steps aside for a pop-up */
+#trTgt .tr-lb{width:94px;} #trTgt .tr-lb i{font-size:11.5px;margin-top:4px;}
+body.pu-open #trTgt{display:none;}
+body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
+/* four corner buttons of one size */
+:is(#app,#mapside) #mbox #mkB.mkc .mk-b{width:58px !important;height:58px !important;border-width:3px;}
+:is(#app,#mapside) #mbox #mkB.mkc .mk-b svg{width:27px;height:27px;}
+#mkB{gap:14px;bottom:calc(var(--dkb) + var(--ri-p,var(--ri-h,0px)) + 14px);}
+#mkT .mkg-sc{gap:var(--tg,16px);}
+/* hold on the map: a ring grows under the finger */
+#drHold{position:fixed;z-index:1500;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;opacity:0;transition:opacity .12s;}
+#drHold.on{opacity:1;}
+#drHold svg{width:100%;height:100%;transform:rotate(-90deg);fill:none;}
+#drHold .a{stroke:#fbf6e8;stroke-width:9;opacity:.85;} #drHold .b{stroke:#7d1c33;stroke-width:5;stroke-linecap:round;stroke-dasharray:252;stroke-dashoffset:252;}
+#drHold.on .b{stroke-dashoffset:0;transition:stroke-dashoffset .4s linear;}
+#drTip{position:fixed;z-index:1500;transform:translate(-50%,-100%);padding:9px 14px;border-radius:14px;background:#1c3d6e;color:#fbf6e8;font:700 14px/1.2 var(--font-ui);direction:rtl;white-space:nowrap;box-shadow:0 3px 10px rgba(14,35,72,.35);pointer-events:none;opacity:0;transition:opacity .2s;}
+#drTip.on{opacity:1;}
+</style>
 </head>
 <body>
 <div id="bootCover"></div>
@@ -3186,7 +3242,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.028 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.029 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3233,7 +3289,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.028 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.029 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4678,16 +4734,28 @@ function puItem(e){
   const acts = st==="ok"  ? lnk("puUnreview","בטל סימון")+lst+lnk("puIrr","סמן כלא רלוונטי")
              : st==="irr" ? lnk("puUnreview","בטל סימון")+lst+lnk("puReview","סמן כנקרא")
              : `<button class="c-act c-ok" onclick="puReview('${id}',event)">✓ קראתי</button>`+lst+`<button class="c-act c-hide" onclick="puIrr('${id}',event)">לא רלוונטי לי</button>`;
-  return `<div class="pu-item pu-s-${st}" data-nid="${id}">
-    <div class="pu-top"><b class="pu-id">${id}</b>${pillHtml(e,st,"pu-st")}</div>
-    <div class="pu-meta">${esc(catLabel(e.cat))} · ${esc(altTxt(e))}${e.radiusNm!=null?` · r=${e.radiusNm}NM`:""}</div>
+  return `<div class="pu-item pu-s-${st}" data-nid="${id}"><div class="pu-bd">
+    ${puHead(e,st,e.radiusNm!=null?` · ${e.radiusNm} NM`:"")}
     ${routeTag(e)?`<span class="pu-rt">${routeTag(e)}</span>`:""}
     ${e.shape&&e.shape.diversionNames?`<div class="pu-div">נתיב חלופי: ${esc(e.shape.diversionNames.join(" - "))}</div>`:""}
     ${mismHtml(e)}${admFlagStrip(e)}
     <div class="pu-txt">${esc(txt)}</div>
-    <div class="pu-when">${fmtUTC(e.start)} → ${fmtUTC(e.end)}</div>${cpyHtml(e.id)}
-    ${st==="chg"?`<div class="pu-upd">הנוטאם עודכן מאז שסימנת אותו. קרא שוב ובדוק שהסימון עדיין נכון</div>`:""}
+    ${st==="chg"?`<div class="pu-upd">הנוטאם עודכן מאז שסימנת אותו. קרא שוב ובדוק שהסימון עדיין נכון</div>`:""}</div>
+    <div class="pu-ft"><span class="pu-tm">${puWhen(e)}</span><button type="button" class="cpy" aria-label="Copy NOTAM details" onclick="ntCopy('${id}',event)">${CPY_IC}<span>Copy</span></button></div>
   </div>`;
+}
+const PU_WARN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L21.5 20h-19z"/><path d="M12 10v4.5M12 17.3v.01"/></svg>';
+function puHead(e,st,more){   // number and heights on the left, the Hebrew type (and the status) on the right
+  return `<div class="pu-hd"><b class="pu-id">${esc(e.id)}</b><span class="pu-ty"><span class="pu-tl">${PU_WARN}${esc(catLabel(e.cat))}</span>${pillHtml(e,st,"pu-st")}</span></div><div class="pu-ds">${esc(altTxt(e))}${more||""}</div>`;
+}
+function puWhen(e){   // one line on the same day, two lines when it runs over days; the year only when it is not this year
+  const M=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"], Y=new Date().getUTCFullYear(), ok=d=>d&&!isNaN(d), p=n=>String(n).padStart(2,"0");
+  const yr=(ok(e.start)&&e.start.getUTCFullYear()!==Y)||(ok(e.end)&&e.end.getUTCFullYear()!==Y);
+  const D=d=>p(d.getUTCDate())+" "+M[d.getUTCMonth()]+(yr?" "+d.getUTCFullYear():""), T=d=>p(d.getUTCHours())+":"+p(d.getUTCMinutes());
+  const a=ok(e.start)?D(e.start)+" "+T(e.start):"?";
+  if(!ok(e.end)) return "<span>"+a+" UTC</span><span>NO END TIME</span>";
+  if(ok(e.start)&&D(e.start)===D(e.end)) return "<span>"+a+" - "+T(e.end)+" UTC</span>";
+  return "<span>"+a+" -</span><span>"+D(e.end)+" "+T(e.end)+" UTC</span>";
 }
 let POP_IDS=[];
 function idsAt(ll){
@@ -4712,9 +4780,11 @@ function openAt(ll,firstId){
   POP_IDS=ids;
   const node=document.createElement("div"); node.innerHTML=popupHtml(ids,gh);   // a live node, so update() keeps our in-place edits
   const mr=MAP.getContainer().getBoundingClientRect();
-  const top2=popTop2(mr);
-  const w=node.querySelector(".pu-wrap"); if(w) w.style.maxHeight=Math.max(180,Math.min(340,mr.height-top2-90))+"px";
-  const small=!ids.length&&GIS._bubOnly; L.popup({pane:"popTop",maxWidth:small?240:310,minWidth:small?0:260,autoPanPaddingTopLeft:[20,top2],autoPanPaddingBottomRight:[20,70]}).setLatLng(ll).setContent(node).openOn(MAP);
+  let top2=popTop2(mr), bot2=70;
+  if(!WIDE){ const g=document.getElementById("mkG"), k=document.getElementById("mkB"), a=g&&g.getBoundingClientRect(), c=k&&k.getBoundingClientRect();   // clear of the folded panels above and the corner buttons below
+    if(a&&a.width) top2=Math.max(top2,Math.round(a.top-mr.top)+100); if(c&&c.width) bot2=Math.max(70,Math.min(Math.round(mr.height-top2-215),Math.round(mr.bottom-c.top)+4)); }
+  const w=node.querySelector(".pu-wrap"); if(w) w.style.maxHeight=Math.max(180,Math.min(340,mr.height-top2-bot2-20))+"px";
+  const small=!ids.length&&GIS._bubOnly; L.popup({pane:"popTop",maxWidth:small?240:310,minWidth:small?0:(ids.length?310:260),autoPanPaddingTopLeft:[20,top2],autoPanPaddingBottomRight:[20,bot2]}).setLatLng(ll).setContent(node).openOn(MAP);
   const hl=ids.map(id=>CIRCLES[id]).filter(c=>c&&c._shape&&c._shape.parts.length>1);
   hl.forEach(c=>c._shapes.forEach(l=>{ l._w0=l.options.weight; l.setStyle({weight:(l.options.weight||2.5)+2.5}); }));
   if(hl.length) MAP.once("popupclose",()=>hl.forEach(c=>c._shapes.forEach(l=>l.setStyle({weight:l._w0}))));
@@ -4723,7 +4793,7 @@ function openAt(ll,firstId){
 }
 function popupHtml(ids,gh){
   return `<div class="pu-wrap">${ids.length>1?`<div class="pu-cnt">${ids.length} NOTAMים בנקודה זו</div>`:""}`
-    + ids.map(id=>puItem(ENR_BY_ID[id])).join("") + (gh||"") + `</div>`;
+    + ids.map(id=>puItem(ENR_BY_ID[id])).join("") + (gh?`<div class="pu-gis">${gh}</div>`:"") + `</div>`;
 }
 function popPending(){ return POP_IDS.filter(x=>!offMap(x)&&isPending(ENR_BY_ID[x])).length; }
 function popCount(){
@@ -6929,6 +6999,7 @@ function gisInitMap(){
   gisCredit();
   MAP.on("zoomend",()=>{ gisPts(); gisFill(); });
   MAP.on("click",ev=>{ if(gisPanelOpen()){ gisPanelToggle(false); return; } if(!DRAWING){ try{ if(directTap(ev.latlng)) return; }catch(_){} openAt(ev.latlng); } });
+  try{ dirHoldInit(); popFoldInit(); }catch(e){ try{ alog("hold: "+e.message); }catch(_){} }
   gisPanel(); gisFill();
   lsaInit();
   GIS_IDS.forEach(gisApply);
@@ -7358,7 +7429,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.028 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.029 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -7474,10 +7545,9 @@ function rvPopClose(){ if(RV.pop){ try{ MAP.closePopup(RV.pop); }catch(_){} RV.p
 function rvPopHtml(e){
   const st=statusOf(e), id=esc(e.id), loc=e.loc?esc(e.loc)+(e.airfield?" · "+esc(e.airfield):""):"";
   return `<div class="pu-wrap"><div class="pu-item pu-s-${st}" data-nid="${id}">`
-    +`<div class="pu-top"><b class="pu-id">${id}</b>${pillHtml(e,st,"pu-st")}</div>`
-    +`<div class="pu-meta">${loc?loc+" · ":""}${esc(altTxt(e))}</div>`
+    +`<div class="pu-bd">${puHead(e,st,loc?" · "+loc:"")}`
     +(routeTag(e)?`<span class="pu-rt">${routeTag(e)}</span>`:"")
-    +`<div class="pu-txt">${esc(e.text||"")}</div><div class="pu-when">${fmtUTC(e.start)} → ${fmtUTC(e.end)}</div></div></div>`;
+    +`<div class="pu-txt">${esc(e.text||"")}</div></div><div class="pu-ft"><span class="pu-tm">${puWhen(e)}</span></div></div></div>`;
 }
 function rvPopOpen(id){   // the NOTAM text in the standard white popup, above the shape (text only, the buttons are in the curtain)
   rvPopClose(); if(!RV.slim||!MAP) return;
@@ -7485,12 +7555,12 @@ function rvPopOpen(id){   // the NOTAM text in the standard white popup, above t
   const ll=c.getBounds().getCenter(), mr=MAP.getContainer().getBoundingClientRect(), top2=popTop2(mr), y=MAP.latLngToContainerPoint(ll).y;
   const node=document.createElement("div"); node.innerHTML=rvPopHtml(e);
   const w=node.querySelector(".pu-wrap"); w.style.maxHeight=Math.max(110,Math.min(340,y-top2-64))+"px";
-  RV.pop=L.popup({pane:"popTop",className:"pu-rv",maxWidth:310,minWidth:260,autoPan:false,closeButton:false,closeOnClick:false}).setLatLng(ll).setContent(node).openOn(MAP);
+  RV.pop=L.popup({pane:"popTop",className:"pu-rv",maxWidth:310,minWidth:310,autoPan:false,closeButton:false,closeOnClick:false}).setLatLng(ll).setContent(node).openOn(MAP);
   const f=()=>w.classList.toggle("more", w.scrollTop+w.clientHeight < w.scrollHeight-4); w.addEventListener("scroll",f,{passive:true}); requestAnimationFrame(f);
 }
 function rvPopRefresh(id){   // the status chip follows the answer
   const el=RV.pop&&RV.pop.getElement&&RV.pop.getElement(), it=el&&el.querySelector(".pu-item"), e=ENR_BY_ID[id]; if(!it||!e) return;
-  const st=statusOf(e); it.className="pu-item pu-s-"+st; pillSet(it,".pu-st",e,st,"pu-st",".pu-top");
+  const st=statusOf(e); it.className="pu-item pu-s-"+st; pillSet(it,".pu-st",e,st,"pu-st",".pu-ty");
 }
 function rvBotPx(){   // height of the panel that covers the bottom of the map (a wide screen keeps the map beside it, nothing covered)
   const r=document.getElementById("rvc"); if(!r||!RV.on||WIDE) return 0;
@@ -8576,12 +8646,50 @@ function flyDirect(){
   DIR.on=!DIR.on; try{ localStorage.setItem("fy_dir",DIR.on?"1":"0"); }catch(_){}
   dirUi(); cmpDraw();
 }
-function directTap(ll){   // in Fly, with DIRECT on: a tap on a reporting point or on empty map sets the target; a tap on a NOTAM area still opens its popup
+function dirTo(ll,name,snapped){ DIR.tgt={lat:ll.lat,lon:ll.lng!=null?ll.lng:ll.lon,name,snapped:!!snapped}; dirUi(); cmpDraw(); }
+function directTap(ll){   // DIRECT on and no target yet: a tap on a reporting point or on empty map sets it. Once there is a target a tap only shows information; a hold moves it
   if(!modeIsFly()||!DIR.on) return false;
+  const busy=()=>idsAt(ll).length||gisHtml(ll);
+  if(DIR.tgt){ if(!busy()&&!DH.pop) dirTip(ll); return false; }
   const o= MAP.getZoom()>=9? snapNearest(ll) : null;
-  if(o) DIR.tgt={lat:o.lat,lon:o.lon,name:o.name,snapped:true};
-  else { if(idsAt(ll).length||gisHtml(ll)) return false; DIR.tgt={lat:ll.lat,lon:ll.lng,name:"Point",snapped:false}; }
-  dirUi(); cmpDraw(); return true;
+  if(o) dirTo(o,o.name,true); else { if(busy()) return false; dirTo(ll,"Point",false); }
+  return true;
+}
+const DH={t:0,t0:0,id:null,x:0,y:0,held:false,pop:false,up:0,ux:0,uy:0};
+function dirTip(ll){   // the short hint, next to the finger
+  let e=document.getElementById("drTip"); if(!e){ e=document.createElement("div"); e.id="drTip"; e.setAttribute("role","status"); document.body.appendChild(e); }
+  e.textContent="לחיצה ארוכה לשינוי היעד"; const w=e.offsetWidth/2+8;
+  e.style.left=Math.max(w,Math.min(window.innerWidth-w,DH.x))+"px"; e.style.top=Math.max(130,DH.y-34)+"px"; e.classList.add("on"); clearTimeout(dirTip.t); dirTip.t=setTimeout(()=>e.classList.remove("on"),2200);
+}
+function dirHoldInit(){
+  const el=MAP.getContainer(), g=document.createElement("div"); g.id="drHold"; g.setAttribute("aria-hidden","true"); g.innerHTML='<svg viewBox="0 0 96 96"><circle class="a" cx="48" cy="48" r="40"/><circle class="b" cx="48" cy="48" r="40"/></svg>'; document.body.appendChild(g);
+  const n=new Set(), stop=()=>{ clearTimeout(DH.t); clearTimeout(DH.t0); DH.id=null; g.classList.remove("on"); };
+  document.addEventListener("pointerdown",()=>{ DH.held=false; const e=document.getElementById("drTip"); if(e) e.classList.remove("on"); },true);
+  el.addEventListener("pointerdown",e=>{
+    DH.pop=!!(MAP._popup&&MAP._popup.isOpen()); DH.x=e.clientX; DH.y=e.clientY; n.add(e.pointerId);
+    if(n.size>1||!e.isPrimary||e.button>0){ stop(); if(e.isPrimary){ n.clear(); n.add(e.pointerId); } if(e.button>0||!e.isPrimary) return; }
+    if(!modeIsFly()||!DIR.on||DRAWING||RV.on||gisPanelOpen()) return;
+    if(e.target.closest&&e.target.closest("button,input,a,.leaflet-popup,.leaflet-control,.mkc")) return;
+    if(Date.now()-DH.up<320&&Math.hypot(e.clientX-DH.ux,e.clientY-DH.uy)<40) return;   // the second tap belongs to the zoom
+    DH.id=e.pointerId; g.style.left=e.clientX+"px"; g.style.top=e.clientY+"px";
+    const ev={clientX:e.clientX,clientY:e.clientY};
+    DH.t0=setTimeout(()=>g.classList.add("on"),150);
+    DH.t=setTimeout(()=>{ stop(); DH.held=true; const ll=MAP.mouseEventToLatLng(ev), o=MAP.getZoom()>=9? snapNearest(ll):null;
+      try{ MAP.closePopup(); }catch(_){} dirTo(o||ll,o?o.name:"Point",!!o); try{ flyPills(); }catch(_){} try{ navigator.vibrate&&navigator.vibrate(20); }catch(_){} },550);
+  },true);
+  el.addEventListener("pointermove",e=>{ if(e.pointerId===DH.id&&Math.hypot(e.clientX-DH.x,e.clientY-DH.y)>10) stop(); },true);
+  const up=e=>{ n.delete(e.pointerId); if(e.type==="pointerup"){ DH.up=Date.now(); DH.ux=e.clientX; DH.uy=e.clientY; } if(DH.id===e.pointerId) stop(); };
+  document.addEventListener("pointerup",up,true); document.addEventListener("pointercancel",up,true);
+  el.addEventListener("contextmenu",e=>{ if(DH.id!==null||DH.held) e.preventDefault(); });
+  el.addEventListener("click",e=>{ if(DH.held){ DH.held=false; e.stopPropagation(); e.preventDefault(); } },true);   // lifting the finger after a hold is not a tap
+}
+/* a pop-up is open: MAP and TOOLS fold (phone only) and open again when it closes */
+function popFoldInit(){
+  let on=false, t=0;
+  const set=v=>{ if(v===on) return; on=v; document.body.classList.toggle("pu-open",v); if(WIDE&&v) return;
+    [["mkG","mkgc"],["mkT","mktc"]].forEach(([id,key])=>{ const g=document.getElementById(id); if(!g) return; let c=false; try{ c=localStorage.getItem(key)==="1"; }catch(_){} g.classList.toggle("col",v||c); }); };
+  MAP.on("popupopen",()=>{ clearTimeout(t); set(true); });
+  MAP.on("popupclose",()=>{ clearTimeout(t); t=setTimeout(()=>{ if(!(MAP._popup&&MAP._popup.isOpen())) set(false); },120); });
 }
 const SYM={
   paper:{vb:"-20 -20 40 40",pv:"-24 -24 48 48",pv2:"-24 -24 48 48",m:"0 0",ps:1,c:"0 0",body:'<path d="M0 -19 L14 15 L3 10 L0 18 L-3 10 L-14 15Z" fill="#1c3d6e" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M0 -15 L0 9" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',al:"מטוס נייר"},
@@ -9068,7 +9176,7 @@ function demoTick(){
   GR.insertBefore(lyr,GR.firstChild);
   L.appendChild(G);
   const B=document.createElement("div"); B.id="mkB"; B.className="mkc mb-m";
-  ["fyDir","dkDraw","fyCen"].forEach(id=>{ const e=$(id); if(e) B.appendChild(e); });
+  ["dkDraw","fyCen"].forEach(id=>{ const e=$(id); if(e) B.appendChild(e); });
   mb.appendChild(B);
   const zl=document.createElement("div"); zl.id="mkZ"; document.body.appendChild(zl);
   const zf=()=>{ const q=Math.round(MAP.getZoom()*2)/2; zl.textContent="Z"+(q%1?q.toFixed(1):String(q).padStart(2,"0")); }; zf(); MAP.on("zoom zoomend",zf);
@@ -9077,7 +9185,7 @@ function demoTick(){
   const R=document.createElement("div"); R.id="mkR"; R.className="mkc mb-m";
   const TG=grp("mkT","TOOLS","mktc"); R.appendChild($("mbFull")); R.appendChild(TG.g);
   const TER=mk("mkTer","TERRAIN",SV('<path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/>'),"ch"); TER.setAttribute("aria-label","גובה קרקע"); TER.insertAdjacentHTML("beforeend",'<i class="mk-pl">+</i>');
-  ["fyNor","fyCmp","fyRng"].forEach(id=>{ const e=$(id); if(e) TG.r.appendChild(e); }); TG.r.appendChild(TER); { const e=$("fyAut"); if(e) TG.r.appendChild(e); }
+  ["fyDir","fyNor","fyCmp","fyRng"].forEach(id=>{ const e=$(id); if(e) TG.r.appendChild(e); }); TG.r.appendChild(TER); { const e=$("fyAut"); if(e) TG.r.appendChild(e); }
   const PAT=mk("mkPat","PATTERN",SV('<g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:#1c3d6e;stroke:none"/><path d="M4.2 18.5H19.8" style="stroke:#fbf6e8;stroke-width:.8;stroke-dasharray:1.5 1.3;stroke-linecap:butt"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/></g>')); PAT.setAttribute("aria-label","מעגל תעבורה"); GR.appendChild(PAT);
   TG.m.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
   mb.appendChild(R);
@@ -9162,10 +9270,10 @@ function demoTick(){
       if(ac) ac.style.setProperty("top",(col+68)+"px","important");
       mb.style.setProperty("--col-top",col+"px"); }
     try{ const g=$("mkG"), bb=$("mkB"), hd=g&&g.querySelector(".mkg-hd");
-      if(g&&bb&&hd&&g.offsetHeight&&bb.offsetHeight&&!g.classList.contains("col")){ let pr=$("mkBprobe"); if(!pr){ pr=document.createElement("div"); pr.id="mkBprobe"; pr.setAttribute("aria-hidden","true"); pr.style.cssText="position:absolute;left:0;width:1px;height:0;visibility:hidden;pointer-events:none;bottom:calc(var(--dkb) + var(--ri-p,var(--ri-h,0px)) + 17px)"; bb.parentNode.appendChild(pr); }
+      if(g&&bb&&hd&&g.offsetHeight&&bb.offsetHeight&&!g.classList.contains("col")){ let pr=$("mkBprobe"); if(!pr){ pr=document.createElement("div"); pr.id="mkBprobe"; pr.setAttribute("aria-hidden","true"); pr.style.cssText="position:absolute;left:0;width:1px;height:0;visibility:hidden;pointer-events:none;bottom:calc(var(--dkb) + var(--ri-p,var(--ri-h,0px)) + 14px)"; bb.parentNode.appendChild(pr); }
         const free=Math.floor(pr.getBoundingClientRect().top-bb.offsetHeight-g.getBoundingClientRect().top-hd.offsetHeight-16);
         const mh=Math.max(183,Math.min(403,free)); if(g._mh!==mh){ g._mh=mh; g.style.setProperty("--mh",mh+"px"); } } }catch(_){}
-    try{ const F=window.mkFadeSet||(window.mkFadeSet=sc=>{ const mx=sc.scrollHeight-sc.clientHeight; if(mx>3&&!sc.closest(".mkgrp.col")){ sc.classList.add("fad"); sc.style.setProperty("--fu",Math.min(22,Math.max(0,sc.scrollTop))+"px"); sc.style.setProperty("--fd",Math.min(22,Math.max(0,mx-sc.scrollTop))+"px"); } else sc.classList.remove("fad"); });
+    try{ const F=window.mkFadeSet||(window.mkFadeSet=sc=>{ const mx=sc.scrollHeight-sc.clientHeight; if(mx>3&&!sc.closest(".mkgrp.col")){ sc.classList.add("fad"); sc.style.setProperty("--fu",Math.min(44,Math.max(0,sc.scrollTop))+"px"); sc.style.setProperty("--fd",Math.min(44,Math.max(0,mx-sc.scrollTop))+"px"); } else sc.classList.remove("fad"); });
       document.querySelectorAll(".mkg-sc").forEach(sc=>{ if(!sc._fd){ sc._fd=1; sc.addEventListener("scroll",()=>F(sc),{passive:true}); sc.addEventListener("transitionend",()=>F(sc)); } F(sc); }); }catch(_){}
     if(O.classList.contains("show")) opPlace();
     { const m=$("meta"), full=document.documentElement.classList.contains("full"), g=$("mbGear"), ly=($("fnBtn")&&$("fnBtn").offsetWidth?$("fnBtn"):document.querySelector("#mkG .mkg-hd")), onStrip=!WIDE&&!full&&!!(m&&m.offsetHeight);
@@ -9385,7 +9493,7 @@ TG.innerHTML='<svg viewBox="-24 -24 48 48"><g fill="none" stroke-linecap="round"
 MAP.getContainer().appendChild(TG);
 const VAL=$("trVal"); let tok=0, raf=0;
 function show(m){ VAL.textContent= m==null? "NO DATA" : Math.round(m*3.28084)+" FT"; VAL.classList.toggle("nd",m==null); }
-function dst(){ const e=$("trDst"); if(!e||!on) return; const P=GP.on&&GP.pos; if(!P){ e.textContent=""; return; } const c=MAP.getCenter(), d=gpsDist(P.lat,P.lon,c.lat,c.lng)/1852; e.textContent=(d<10?d.toFixed(1):Math.round(d))+" NM"; }   // how far the target is from the pilot
+function dst(){ const e=$("trDst"); if(!e||!on) return; const P=GP.on&&GP.pos; if(!P){ e.textContent=""; return; } const c=MAP.getCenter(), d=gpsDist(P.lat,P.lon,c.lat,c.lng)/1852; e.textContent=(d<10?d.toFixed(1):Math.round(d))+" NM AWAY"; }   // how far the target is from the pilot
 setInterval(dst,1000);
 function upd(){ if(!on) return; dst(); const my=++tok, c=MAP.getCenter(); heightAt(c.lat,c.lng).then(m=>{ if(my===tok&&on) show(m); },()=>{ if(my===tok&&on) show(null); }); }
 function kick(){ if(!on||raf) return; raf=requestAnimationFrame(()=>{ raf=0; upd(); }); }
@@ -9707,22 +9815,25 @@ function toMap(i){
       const g=it.k==="p"? {k:"pt",n:it.p.name,p:[it.p.lat,it.p.lon]} : it.g; if(!MAP.getPane("fnPick")){ const p=MAP.createPane("fnPick"); p.style.zIndex=640; }
       if(g.l){ VIEW.lay=L.layerGroup([L.polyline(g.l,{pane:"fnPick",color:"#fff",weight:8,opacity:.9,interactive:false}),L.polyline(g.l,{pane:"fnPick",color:LC[g.k].c,weight:4.5,interactive:false})]).addTo(MAP); MAP.fitBounds(L.polyline(g.l).getBounds(),{padding:[50,50],maxZoom:13,animate:true}); }
       else { VIEW.lay=L.layerGroup([L.circleMarker(g.p,{pane:"fnPick",radius:15,color:"#fff",weight:7,fill:false,interactive:false}),L.circleMarker(g.p,{pane:"fnPick",radius:15,color:"#e0a63a",weight:4,fill:false,interactive:false})]).addTo(MAP); MAP.setView(g.p,g.k==="city"?11:g.k==="pt"?Math.max(MAP.getZoom(),12):13,{animate:true}); }
-      setTimeout(()=>{ label(g.p,g.n,g.l?0:-12,g.k==="pt"); if(WIDE) wideDone(); else fade(null); },450);
+      setTimeout(()=>{ label(g.p,g.n,g.l?0:-12,g.k==="pt",g.k==="pt"?{n:"נקודת דיווח",c:"#8a6a2a",i:tic("p")}:{n:g.k==="water"?"מאגר":LC[g.k].one,c:LC[g.k].c,i:lsv(LK[g.k])}); if(WIDE) wideDone(); else fade(null); },450);
     } else {
       const g=(it.k==="b"?it.b.geo:it.t.geo); const ll=g.coordinates[0].map(([lo,la])=>[la,lo]);
       if(!MAP.getPane("fnPick")){ const p=MAP.createPane("fnPick"); p.style.zIndex=640; }
       VIEW.lay=L.polygon(ll,{pane:"fnPick",color:it.k==="b"?"#1f7a6d":"#1f6f3f",weight:3,dashArray:"7 5",fillColor:it.k==="b"?"#1f7a6d":"#1f6f3f",fillOpacity:.2,interactive:false}).addTo(MAP);
       const nm=it.k==="b"?it.b.name:it.t.name;
       MAP.fitBounds(VIEW.lay.getBounds(),{padding:[50,50],maxZoom:12,animate:true});
-      setTimeout(()=>{ label(VIEW.lay.getBounds().getCenter(),nm); if(WIDE) wideDone(); else fade(null); },450);
+      setTimeout(()=>{ label(VIEW.lay.getBounds().getCenter(),nm,0,false,it.k==="b"?{n:"בועה",c:"#1f7a6d",i:tic("b")}:{n:"אזור אימונים",c:"#1f6f3f",i:tic("a")}); if(WIDE) wideDone(); else fade(null); },450);
     }
   };
   wait(8);
 }
-const DIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13"/><path d="M12.5 6.5L18 12l-5.5 5.5"/><path d="M20.5 5v14"/></svg><i>DIRECT</i>';
-function label(ll,name,off,snap){   // the name on the map, with the DIRECT icon: DIRECT goes to where the name sits
-  ll=L.latLng(ll); const fix=!!GP.pos&&GP.on, pp=L.popup({pane:"popTop",maxWidth:260,closeButton:false,offset:[0,off||0]}).setLatLng(ll).setContent('<div class="pu-wrap fn-pop"><b dir="auto">'+esc(name)+'</b><button type="button" class="fn-dir" aria-label="ישר ליעד"'+(fix?"":" disabled")+'>'+DIC+'</button></div>').openOn(MAP);
-  const b=pp.getElement()&&pp.getElement().querySelector(".fn-dir"); if(b) b.addEventListener("click",()=>{
+const DIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13"/><path d="M12.5 6.5L18 12l-5.5 5.5"/><path d="M20.5 5v14"/></svg>DIRECT';
+function label(ll,name,off,snap,ty){   // the name on the map; the whole navy strip is the DIRECT button, and it goes to where the name sits
+  ll=L.latLng(ll); const nd=document.createElement("div"), pp=L.popup({pane:"popTop",minWidth:230,maxWidth:230,closeButton:false,offset:[0,(off||0)+7]}); nd.innerHTML='<div class="dr-pop"><div class="dr-in"><span class="pu-tl" style="color:'+ty.c+'">'+ty.i+esc(ty.n)+'</span><b dir="auto">'+esc(name)+'</b><span class="pu-ds"></span></div><button type="button" class="dr-go" aria-label="ישר ליעד">'+DIC+'</button></div>'; pp.setLatLng(ll).setContent(nd).openOn(MAP);
+  const b=nd.querySelector(".dr-go"), ds=nd.querySelector(".pu-ds");
+  const upd=()=>{ if(!pp.isOpen()){ clearInterval(iv); return; } const P=GP.on&&GP.pos; b.disabled=!P; const d=P?gpsDist(P.lat,P.lon,ll.lat,ll.lng)/1852:0, x=P?(d<10?d.toFixed(1):Math.round(d))+" NM AWAY":""; if(ds.textContent!==x) ds.textContent=x; };
+  const iv=b?setInterval(upd,1000):0; if(b){ upd(); pp.update(); }
+  if(b) b.addEventListener("click",()=>{
     DIR.on=true; try{ localStorage.setItem("fy_dir","1"); }catch(_){} DIR.tgt={lat:ll.lat,lon:ll.lng,name,snapped:!!snap};
     if(WIDE) MAP.closePopup(); else back(true);
     dirUi(); cmpDraw(); try{ flyPills(); }catch(_){}
@@ -10079,7 +10190,8 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
   sync(); setInterval(sync,1000);
   /* TOOLS shrinks and scrolls inside, like the MAP panel, so it never touches the star button */
   const fit=()=>{ const g=document.getElementById("mkT"); if(!g||p.classList.contains("open")||!p.offsetWidth||g.classList.contains("col")) return; const hd=g.querySelector(".mkg-hd"), hr=host.getBoundingClientRect(); if(!hd) return;
-    const top=hr.bottom-parseFloat(getComputedStyle(p).bottom)-p.offsetHeight, mh=Math.max(150,Math.min(403,Math.floor(top-g.getBoundingClientRect().top-hd.offsetHeight-8))); if(g._mh!==mh){ g._mh=mh; g._oh=0; g.style.setProperty("--mh",mh+"px"); } };
+    const top=hr.bottom-parseFloat(getComputedStyle(p).bottom)-p.offsetHeight, mh=Math.max(183,Math.min(398,Math.floor(top-g.getBoundingClientRect().top-hd.offsetHeight-16))); if(g._mh!==mh){ g._mh=mh; g._oh=0; g.style.setProperty("--mh",mh+"px");
+      const n=g.querySelectorAll(".mkg-sc>.mk-b").length, h=mh-52-11; let best=16, bd=9; if(n*52+(n-1)*16+11>h) for(let q=9;q<=18;q+=.5){ const f=((h%(52+q))/52), x=Math.abs(f-.5); if(x<bd-.02){ bd=x; best=q; } } g.style.setProperty("--tg",best+"px"); } };   // the gap is chosen so that the last button always shows by half: there is more below
   setInterval(fit,300); window.addEventListener("resize",fit); fit();
 })();
 </script>
