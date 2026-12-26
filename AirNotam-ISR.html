@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.030 · built by eligrt
+     AirNotam-ISR · v1.12.031 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3190,14 +3190,13 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
 :is(#app,#mapside) #mbox #mkB.mkc .mk-b svg{width:27px;height:27px;}
 #mkB{gap:14px;bottom:calc(var(--dkb) + var(--ri-p,var(--ri-h,0px)) + 14px);}
 #mkT .mkg-sc{gap:var(--tg,16px);}
-/* hold on the map: a ring grows under the finger */
-#drHold{position:fixed;z-index:1500;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;opacity:0;transition:opacity .12s;}
-#drHold.on{opacity:1;}
-#drHold svg{width:100%;height:100%;transform:rotate(-90deg);fill:none;}
-#drHold .a{stroke:#fbf6e8;stroke-width:9;opacity:.85;} #drHold .b{stroke:#7d1c33;stroke-width:5;stroke-linecap:round;stroke-dasharray:252;stroke-dashoffset:252;}
-#drHold.on .b{stroke-dashoffset:0;transition:stroke-dashoffset .4s linear;}
-#drTip{position:fixed;z-index:1500;transform:translate(-50%,-100%);padding:9px 14px;border-radius:14px;background:#1c3d6e;color:#fbf6e8;font:700 14px/1.2 var(--font-ui);direction:rtl;white-space:nowrap;box-shadow:0 3px 10px rgba(14,35,72,.35);pointer-events:none;opacity:0;transition:opacity .2s;}
-#drTip.on{opacity:1;}
+/* hold on the map: the new target pin stands in a ring above the finger, both fill, then the pin drops on the spot */
+#drHold{position:fixed;left:0;top:0;width:0;height:0;z-index:1500;pointer-events:none;visibility:hidden;}
+#drHold.on{visibility:visible;}
+#drHold.off{visibility:hidden;opacity:0;transition:opacity .13s,visibility 0s .13s;}
+#drHold svg{position:absolute;left:-60px;top:-80px;width:120px;height:120px;overflow:visible;}
+#drHold.drop .rg{display:none;}
+.dr-old{opacity:var(--dro,1);}
 </style>
 <style id="v112030">
 /* BASE MAP: six round buttons that are always there, one tap each */
@@ -3238,7 +3237,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.030 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.031 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3285,7 +3284,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.030 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.031 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7420,7 +7419,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.030 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.031 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8559,15 +8558,17 @@ function cmpDraw(){
   }
   if(DIR.on&&DIR.tgt){
     const T=cmpScreenLL(DIR.tgt.lat,DIR.tgt.lon), dx=T.x-P.x, dy=T.y-P.y, len=Math.hypot(dx,dy);
+    o+='<g class="dr-old">';
     if(len>24){
       const a=n360(Math.atan2(dx,-dy)/RADc), s=st(a), f=v=>v.toFixed(1);
       o+='<line x1="'+f(s[0])+'" y1="'+f(s[1])+'" x2="'+f(T.x)+'" y2="'+f(T.y)+'" stroke="#fff" stroke-opacity=".85" stroke-width="6" stroke-linecap="round"/><line x1="'+f(s[0])+'" y1="'+f(s[1])+'" x2="'+f(T.x)+'" y2="'+f(T.y)+'" stroke="'+WINE+'" stroke-width="2.6" stroke-linecap="round"/>';
       const brg=gpsBrg(GP.pos.lat,GP.pos.lon,DIR.tgt.lat,DIR.tgt.lon), txt="DIRECT "+String(Math.round(brg)%360).padStart(3,"0")+"\u00b0", wl=Math.round((txt.length*7.1+4*4.6+4+20)/2), pinExt=DIR.tgt.snapped? 12 : 33+4;
       const dmax=Math.min(len-wl-pinExt-3, cmpEdge(P.x,P.y,a,W,H)-wl-8);
-      if(dmax>=50) pills+=cmpPlace(P,a,dmax,50,dmax,txt,"TRUE",WINE,BL,W,H);
+      if(dmax>=50) pills+='<g class="dr-old">'+cmpPlace(P,a,dmax,50,dmax,txt,"TRUE",WINE,BL,W,H)+"</g>";
     }
     if(DIR.tgt.snapped) o+='<circle cx="'+T.x.toFixed(1)+'" cy="'+T.y.toFixed(1)+'" r="11" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="5.5"/><circle cx="'+T.x.toFixed(1)+'" cy="'+T.y.toFixed(1)+'" r="11" fill="none" stroke="'+WINE+'" stroke-width="3"/>';
     else o+='<path transform="translate('+T.x.toFixed(1)+' '+T.y.toFixed(1)+')" d="M0 0 c-9 -12 -11 -16 -11 -21 a11 11 0 1 1 22 0 c0 5 -2 9 -11 21z" fill="'+WINE+'" stroke="#fff" stroke-width="1.5"/><circle cx="'+T.x.toFixed(1)+'" cy="'+(T.y-21).toFixed(1)+'" r="4" fill="#fff"/>';
+    o+="</g>";
   }
   const DR=driftDraw(P,BL), RG=ringsDraw(P,BL,W,H);
   sv.innerHTML=RG.o+o+DR+pills+RG.p;
@@ -8641,32 +8642,42 @@ function dirTo(ll,name,snapped){ DIR.tgt={lat:ll.lat,lon:ll.lng!=null?ll.lng:ll.
 function directTap(ll){   // DIRECT on and no target yet: a tap on a reporting point or on empty map sets it. Once there is a target a tap only shows information; a hold moves it
   if(!modeIsFly()||!DIR.on) return false;
   const busy=()=>idsAt(ll).length||gisHtml(ll);
-  if(DIR.tgt){ if(!busy()&&!DH.pop) dirTip(ll); return false; }
+  if(DIR.tgt) return false;
   const o= MAP.getZoom()>=9? snapNearest(ll) : null;
   if(o) dirTo(o,o.name,true); else { if(busy()) return false; dirTo(ll,"Point",false); }
   return true;
 }
-const DH={t:0,t0:0,id:null,x:0,y:0,held:false,pop:false,up:0,ux:0,uy:0};
-function dirTip(ll){   // the short hint, next to the finger
-  let e=document.getElementById("drTip"); if(!e){ e=document.createElement("div"); e.id="drTip"; e.setAttribute("role","status"); document.body.appendChild(e); }
-  e.textContent="לחיצה ארוכה לשינוי היעד"; const w=e.offsetWidth/2+8;
-  e.style.left=Math.max(w,Math.min(window.innerWidth-w,DH.x))+"px"; e.style.top=Math.max(130,DH.y-34)+"px"; e.classList.add("on"); clearTimeout(dirTip.t); dirTip.t=setTimeout(()=>e.classList.remove("on"),2200);
-}
+const DH={raf:0,id:null,x:0,y:0,held:false,up:0,ux:0,uy:0}, DH_T=800, DH_W=180;   // how long to hold; nothing shows before DH_W, so a short tap leaves no mark
 function dirHoldInit(){
-  const el=MAP.getContainer(), g=document.createElement("div"); g.id="drHold"; g.setAttribute("aria-hidden","true"); g.innerHTML='<svg viewBox="0 0 96 96"><circle class="a" cx="48" cy="48" r="40"/><circle class="b" cx="48" cy="48" r="40"/></svg>'; document.body.appendChild(g);
-  const n=new Set(), stop=()=>{ clearTimeout(DH.t); clearTimeout(DH.t0); DH.id=null; g.classList.remove("on"); };
-  document.addEventListener("pointerdown",()=>{ DH.held=false; const e=document.getElementById("drTip"); if(e) e.classList.remove("on"); },true);
+  const WN="#7d1c33", PN="M0 0 c-9 -12 -11 -16 -11 -21 a11 11 0 1 1 22 0 c0 5 -2 9 -11 21z", RC=2*Math.PI*33;
+  const el=MAP.getContainer(), g=document.createElement("div"); g.id="drHold"; g.setAttribute("aria-hidden","true");
+  g.innerHTML='<svg viewBox="-60 -80 120 120"><defs><clipPath id="drClip"><rect x="-14" y="-33" width="28" height="0"/></clipPath></defs><g class="rg"><circle cy="-20" r="33" fill="#fbf6e8" fill-opacity=".93" stroke="#d9cfb4" stroke-width="6"/><circle class="fl" r="33" transform="translate(0 -20) rotate(-90)" fill="none" stroke="'+WN+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+RC+'"/></g><g class="pn"><path d="'+PN+'" fill="#fbf6e8" stroke="#fbf6e8" stroke-width="5" stroke-linejoin="round"/><path d="'+PN+'" fill="#fbf6e8" stroke="'+WN+'" stroke-width="1.8"/><path d="'+PN+'" fill="'+WN+'" clip-path="url(#drClip)"/><circle cy="-21" r="4" fill="#fff" stroke="'+WN+'" stroke-width="1"/></g></svg>';
+  document.body.appendChild(g);
+  const fl=g.querySelector(".fl"), rc=g.querySelector("#drClip rect"), pn=g.querySelector(".pn"), root=document.documentElement.style;
+  const at=(x,y,k)=>{ g.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px)"; pn.setAttribute("transform","scale("+k.toFixed(3)+")"); };
+  const fill=f=>{ fl.setAttribute("stroke-dashoffset",(RC*(1-f)).toFixed(1)); rc.setAttribute("height",(33.5*f).toFixed(1)); };
+  const stop=()=>{ cancelAnimationFrame(DH.raf); DH.id=null; if(g.classList.contains("on")) g.className="off"; root.removeProperty("--dro"); };
+  const n=new Set();
+  document.addEventListener("pointerdown",()=>{ DH.held=false; },true);
   el.addEventListener("pointerdown",e=>{
-    DH.pop=!!(MAP._popup&&MAP._popup.isOpen()); DH.x=e.clientX; DH.y=e.clientY; n.add(e.pointerId);
+    DH.x=e.clientX; DH.y=e.clientY; n.add(e.pointerId);
     if(n.size>1||!e.isPrimary||e.button>0){ stop(); if(e.isPrimary){ n.clear(); n.add(e.pointerId); } if(e.button>0||!e.isPrimary) return; }
     if(!modeIsFly()||!DIR.on||DRAWING||RV.on||gisPanelOpen()) return;
     if(e.target.closest&&e.target.closest("button,input,a,.leaflet-popup,.leaflet-control,.mkc")) return;
     if(Date.now()-DH.up<320&&Math.hypot(e.clientX-DH.ux,e.clientY-DH.uy)<40) return;   // the second tap belongs to the zoom
-    DH.id=e.pointerId; g.style.left=e.clientX+"px"; g.style.top=e.clientY+"px";
-    const ev={clientX:e.clientX,clientY:e.clientY};
-    DH.t0=setTimeout(()=>g.classList.add("on"),150);
-    DH.t=setTimeout(()=>{ stop(); DH.held=true; const ll=MAP.mouseEventToLatLng(ev), o=MAP.getZoom()>=9? snapNearest(ll):null;
-      try{ MAP.closePopup(); }catch(_){} dirTo(o||ll,o?o.name:"Point",!!o); try{ flyPills(); }catch(_){} try{ navigator.vibrate&&navigator.vibrate(20); }catch(_){} },550);
+    stop(); DH.id=e.pointerId; const X=e.clientX, Y=e.clientY, t0=performance.now(), K=1.2;
+    const mr=el.getBoundingClientRect(), side=Y-122<mr.top;   // no room above the finger: beside it, toward the middle of the map
+    const px=side? X+(X>mr.left+mr.width/2? -90:90) : Math.max(mr.left+42,Math.min(mr.right-42,X)), py=side? Math.max(Y+20,mr.top+64) : Y-62;
+    const step=()=>{ if(DH.id===null) return; const d=performance.now()-t0;
+      if(d>=DH_W){ const f=Math.min(1,(d-DH_W)/(DH_T-DH_W)); if(!g.classList.contains("on")){ g.className="on"; at(px,py,K); } fill(f); root.setProperty("--dro",(1-.65*f).toFixed(2)); }
+      if(d<DH_T){ DH.raf=requestAnimationFrame(step); return; }
+      DH.id=null; DH.held=true; fill(1); g.className="on drop"; root.setProperty("--dro","0");
+      const ll=MAP.mouseEventToLatLng({clientX:X,clientY:Y}), o=MAP.getZoom()>=9? snapNearest(ll):null;
+      try{ MAP.closePopup(); }catch(_){} dirTo(o||ll,o?o.name:"Point",!!o); try{ flyPills(); }catch(_){} try{ navigator.vibrate&&navigator.vibrate(20); }catch(_){}
+      let tx=X, ty=Y; try{ if(DIR.tgt.snapped){ const q=cmpScreenLL(DIR.tgt.lat,DIR.tgt.lon), m=document.getElementById("mbox").getBoundingClientRect(); tx=m.left+q.x; ty=m.top+q.y; } }catch(_){}
+      const t1=performance.now(), drop=()=>{ if(!g.classList.contains("drop")) return; const k=Math.min(1,(performance.now()-t1)/200), q=k*k; at(px+(tx-px)*q,py+(ty-py)*q,K+(1-K)*q); if(k<1){ DH.raf=requestAnimationFrame(drop); return; } g.className=""; root.removeProperty("--dro"); };
+      DH.raf=requestAnimationFrame(drop); };
+    DH.raf=requestAnimationFrame(step);
   },true);
   el.addEventListener("pointermove",e=>{ if(e.pointerId===DH.id&&Math.hypot(e.clientX-DH.x,e.clientY-DH.y)>10) stop(); },true);
   const up=e=>{ n.delete(e.pointerId); if(e.type==="pointerup"){ DH.up=Date.now(); DH.ux=e.clientX; DH.uy=e.clientY; } if(DH.id===e.pointerId) stop(); };
