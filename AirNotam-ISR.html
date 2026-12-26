@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.025 · built by eligrt
+     AirNotam-ISR · v1.12.026 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3071,6 +3071,50 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
 #mbox.rim #fpIn .rw .vl .v:nth-child(4){grid-area:f;}
 .src-note:empty{display:none;}
 </style>
+<style id="v112026">
+/* the star button: one chosen layer, on and off. Same frame as the NOTAM button, navy like the others */
+#csPill{position:absolute;right:10px;width:58px;height:58px;border-radius:29px;box-sizing:border-box;border:3px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;box-shadow:0 1px 5px rgba(14,35,72,.3);font-family:var(--font-ui);
+  bottom:calc(var(--dkb) + var(--ri-p,var(--ri-h,0px)) + 14px + 72px);
+  transition:bottom .32s cubic-bezier(.3,.8,.3,1),transform .4s cubic-bezier(.22,1,.36,1),opacity .24s ease,background .25s;}
+#csPill.on{background:#dfe8f6;}
+#csPill.pressing{box-shadow:0 0 0 5px rgba(200,160,74,.55),0 1px 5px rgba(14,35,72,.3);}
+#csPill .cs-tap{position:absolute;inset:0;border:0;background:none;padding:0;border-radius:50%;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+#csPill .cs-tap svg{width:28px;height:28px;transform:translateY(-3px);fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;pointer-events:none;}
+#csPill .cs-tag{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#1c3d6e;color:#f4ecdc;font:800 9px var(--font-mono);border-radius:8px;padding:1px 5px;letter-spacing:.02em;pointer-events:none;z-index:2;}
+#csPill .cs-op{display:none;}
+#csPill.open{width:204px;height:auto;border-radius:22px;background:#fbf6e8;z-index:9;overflow:hidden;display:flex;flex-direction:column;}
+#csPill.open .cs-tap,#csPill.open .cs-tag{display:none;}
+#csPill.open .cs-op{display:flex;flex-direction:column;min-height:0;direction:rtl;}
+.cs-hd{height:26px;flex:none;border:0;background:none;color:#1c3d6e;border-bottom:1.5px solid rgba(28,61,110,.3);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;}
+.cs-hd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+.cs-cap{flex:none;font:800 9px/1 var(--font-mono);letter-spacing:.08em;color:#8a7a52;text-align:center;padding:8px 0 7px;direction:ltr;}
+.cs-ls{overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:none;}
+.cs-ls::-webkit-scrollbar{width:0;}
+.cs-it{width:100%;height:42px;border:0;border-top:1px solid #e3d9bf;background:none;display:flex;align-items:center;gap:10px;padding:0 13px;color:var(--ink);font:600 15px var(--font-ui);cursor:pointer;text-align:right;-webkit-tap-highlight-color:transparent;}
+.cs-it .gsw{margin:0;flex:none;}
+.cs-it span{flex:1;} .cs-it b{width:18px;font:800 16px/1 var(--font-ui);color:#1c3d6e;visibility:hidden;}
+.cs-it.sel{background:#dfe8f6;} .cs-it.sel b{visibility:visible;}
+.cs-it.none{color:#6b7485;}
+#mbox.pill-o #csPill{opacity:0;pointer-events:none;}
+#mbox.off #csPill,#mbox.rv #csPill{display:none;}
+#mbox.cs-o #mbPill{opacity:0;pointer-events:none;}
+/* landmarks: the last row in LAYERS, with a small arrow that opens the families */
+.gsw.gsw-ld{border:0;background:none;width:20px;height:20px;display:inline-grid;place-items:center;}
+.gsw-ld svg,.ld-ic svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.gsw-ld{color:#1c3d6e;}
+.ld-ar{flex:none;width:44px;height:44px;margin:0 -10px;border:0;background:none;padding:0;color:#1c3d6e;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.ld-ar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s;}
+#gc_land.op .ld-ar svg{transform:rotate(180deg);}
+.lcur #gc_land{border-bottom:0;}
+#ldFam{display:none;background:rgba(28,61,110,.05);border-radius:12px;margin:0 0 6px;padding:2px 9px;}
+#ldFam.op{display:block;}
+.lcur #ldFam .lp-nm{font-weight:500;}
+#ldFam .lp-li:last-child{border-bottom:0;}
+#ldFam .lp-tg{transform:scale(.82);}
+#ldFam.dim .lp-li{opacity:.5;}
+.ld-ic{flex:none;opacity:.45;} .lp-li:has(input:checked) .ld-ic{opacity:1;}
+.land-cv{pointer-events:none;}
+</style>
 </head>
 <body>
 <div id="bootCover"></div>
@@ -3098,7 +3142,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.025 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.026 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3126,7 +3170,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <button type="button" class="sp-grip" id="spGrip" aria-label="סגור"><i></i><em class="cg-x"><b>×</b>סגור</em></button>
     <div class="sp-body"><div class="sp-ttl" id="setTtl">הגדרות</div>
       <div class="sp-grp g1">NOTAM</div>
-      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">autorouter נשאל לאחרונה: <span class="rtime" id="refreshTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b id="arRowT">autorouter: מחובר</b><small>ה-NOTAMים המוצגים באפליקציה מגיעים משירות autorouter, אליו ניתן להירשם בחינם.</small></span><button type="button" class="ar-out" id="arRowB" onclick="arRowAct()">התנתקות</button></div><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div class="src-cap">מפות</div><div id="srcBox" class="src-card"></div><div class="src-cap">תרשימי הקפה (Pattern)</div><div class="src-card" id="srcPatCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div><div class="src-cap">נתוני גובה קרקע (Terrain)</div><div class="src-card" id="srcTerCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcTer"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/></svg></span><span class="sp-tx"><b>נתוני גובה קרקע</b><small>לא נטען</small></span><span class="src-bt"></span></div><div class="src-note"></div></div>
+      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">autorouter נשאל לאחרונה: <span class="rtime" id="refreshTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b id="arRowT">autorouter: מחובר</b><small>ה-NOTAMים המוצגים באפליקציה מגיעים משירות autorouter, אליו ניתן להירשם בחינם.</small></span><button type="button" class="ar-out" id="arRowB" onclick="arRowAct()">התנתקות</button></div><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div class="src-cap">מפות</div><div id="srcBox" class="src-card"></div><div class="src-cap">תרשימי הקפה (Pattern)</div><div class="src-card" id="srcPatCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div><div class="src-cap">נתוני גובה קרקע (Terrain)</div><div class="src-card" id="srcTerCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcTer"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/></svg></span><span class="sp-tx"><b>נתוני גובה קרקע</b><small>לא נטען</small></span><span class="src-bt"></span></div><div class="src-note"></div></div><div class="src-cap">שטח וקרקע (Landmarks)</div><div class="src-card" id="srcLandCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcLand"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9h4v3h2V5h4v5h3v3h3v7z"/></svg></span><span class="sp-tx"><b>שטח וקרקע</b><small class="no">לא נטען</small></span><span class="src-bt"></span></div></div>
       <div class="sp-grp">המטוס שלי</div>
       <div class="sp-two">
       <div class="sp-row sp-irow sp-static" id="rteSpdBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sp-tx"><b>מהירות שיוט</b><small id="spdSm" data-ok="לחישוב זמן הטיסה">לחישוב זמן הטיסה</small></span><div class="sp-num"><input type="text" inputmode="decimal" id="spdIn" aria-label="מהירות שיוט" placeholder="--"><div class="sl" id="uSpd" role="switch" aria-checked="false" tabindex="0" aria-label="יחידת מהירות: קשר או מייל לשעה"><em class="e0">KT</em><i></i><em class="e1">MPH</em></div></div></div>
@@ -3145,7 +3189,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.025 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.026 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6784,7 +6828,7 @@ function cpPopSet(on){ const p=lpEl("cpPop"), b=lpEl("cpBase"); if(p) p.classLis
 function lyrPanel(w){ lyrSet(LP_OPEN===w?null:w); }
 function lpSetBase(k){
   if(!MAP_BASES||!MAP_BASES[k]||k===MAP_BASE) return;
-  MAP.removeLayer(MAP_BASES[MAP_BASE]); MAP_BASE=k; MAP_BASES[k].addTo(MAP); MAP_BASES[k].bringToBack(); setTimeout(zoomRoLift,150);
+  MAP.removeLayer(MAP_BASES[MAP_BASE]); MAP_BASE=k; MAP_BASES[k].addTo(MAP); MAP_BASES[k].bringToBack(); setTimeout(zoomRoLift,150); try{ landRedraw(); }catch(_){}
   try{localStorage.setItem("airnotam_base3",k);}catch(e){}
   const b=BASE_LIST.find(x=>x.k===k), s=lpEl("cpBsw"), tx=lpEl("cpBnm"); if(s) s.className="lp-bsw "+k; if(tx&&b) tx.textContent=b.n;
   document.querySelectorAll("#cpPop .lp-bo").forEach(o=>o.classList.toggle("on",o.getAttribute("data-b")===k));
@@ -6805,7 +6849,9 @@ function gisPanel(){
       +item("prd",'<i class="gsw" style="background:#c0267e22;border-color:#c0267e"></i>',"P/R/D")
       +item("ratag",'<i class="gsw" style="background:#7cb34255;border-color:#5d8f2f"></i>',"שמורות טבע")
       +item("ifr",'<i class="gsw dsh" style="border-color:#4d5a1f;border-style:dotted"></i>',"IFR")
-      +item("rwy",'<i class="gsw ln" style="border-color:#1a1308"></i>',"מסלולי נחיתה")
+      +item("rwy",'<i class="gsw ln" style="border-color:#1a1308"></i>',"מסלולי נחיתה")+'<div class="lp-div"></div>'
+      +item("land",'<i class="gsw gsw-ld"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19L9 7l4 7 2.5-4 6 9z"/></svg></i>',"שטח וקרקע").replace('<span class="lp-tg">','<button type="button" class="ld-ar" aria-label="הצג סוגים" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="lp-tg">')
+      +'<div id="ldFam"><label class="lp-li"><input type="checkbox" id="ldf_s"><i class="ld-ic" style="color:#1f63a3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c3-3 6 3 9 0s6 3 9 0M3 12.5c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/></svg></i><span class="lp-nm">מים</span><span class="lp-tg"></span></label><label class="lp-li"><input type="checkbox" id="ldf_m"><i class="ld-ic" style="color:#7a5c20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19L9 7l4 7 2.5-4 6 9z"/></svg></i><span class="lp-nm">הרים ועמקים</span><span class="lp-tg"></span></label><label class="lp-li"><input type="checkbox" id="ldf_o"><i class="ld-ic" style="color:#a23f31"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9h4v3h2V5h4v5h3v3h3v7z"/></svg></i><span class="lp-nm">אתרים</span><span class="lp-tg"></span></label><label class="lp-li"><input type="checkbox" id="ldf_y"><i class="ld-ic" style="color:#0e2348"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11l5-4 5 4v9zM14 20v-7h6v7M8 20v-4h2v4"/></svg></i><span class="lp-nm">יישובים</span><span class="lp-tg"></span></label></div>'
     +'</div><i class="lp-arr mb-m" id="lpArr"></i>';   // the status line floats under the popup, so the popup never changes size
   const bo=BASE_LIST.map(b=>'<div class="lp-bo'+(b.k===MAP_BASE?' on':'')+'" role="button" data-b="'+b.k+'"><span class="lp-bsw '+b.k+'"></span>'+b.n+'</div>').join("");
   const bcur=BASE_LIST.find(x=>x.k===MAP_BASE)||BASE_LIST[0];
@@ -6846,8 +6892,8 @@ function gisInitMap(){
 let _gisCr="";
 function gisCredit(){
   if(!MAP||!MAP.attributionControl) return;
-  const on=!!(GIS.lay&&GIS.lay.borders&&MAP.hasLayer(GIS.lay.borders)&&gisOn("borders"));
-  const want='<span dir="rtl" style="white-space:nowrap">שכבות: רת"א GIS'+(on?', OSM':'')+'</span>';
+  const on=!!(GIS.lay&&GIS.lay.borders&&MAP.hasLayer(GIS.lay.borders)&&gisOn("borders")), ld=!!(window.landOn&&landOn());
+  const want='<span dir="rtl" style="white-space:nowrap">שכבות: רת"א GIS'+(on&&!ld?', OSM':'')+'</span>'+(ld?' | <span dir="ltr" style="white-space:nowrap">© OpenStreetMap</span>':'');
   if(want===_gisCr) return;
   if(_gisCr) MAP.attributionControl.removeAttribution(_gisCr);
   MAP.attributionControl.addAttribution(want); _gisCr=want;
@@ -7268,7 +7314,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.025 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.026 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -9021,6 +9067,7 @@ function demoTick(){
     const h=$("mbox"), c=$("lpL"), b=$("mkLyr"); if(!h||!c||!b) return;
     const hr=h.getBoundingClientRect(), r=b.getBoundingClientRect(), top=Math.max(8,Math.round(r.top-hr.top-6));
     c.style.top=top+"px"; c.style.maxHeight=Math.max(150,Math.min(580,Math.round(hr.height-top-150)))+"px";
+    { const s=$("csPill"); if(s&&s.offsetWidth&&!s.classList.contains("open")){ const sr=s.getBoundingClientRect(), mh=Math.floor(sr.top-hr.top-top-6); if(hr.left+c.offsetLeft+c.offsetWidth>sr.left-4&&mh<parseFloat(c.style.maxHeight)) c.style.maxHeight=Math.max(200,mh)+"px"; } }   // ends above the star button
     const ar=$("lpArr"); if(ar) ar.style.top=Math.round(r.top-hr.top+r.height/2-10)+"px";
   };
 
@@ -9582,6 +9629,272 @@ window.fnOpen=open; window.fnClose=close;
 let tries=0; const iv=setInterval(()=>{ tries++; const ok=addBtn(); rvRow(); sync(); if((ok&&$("mpRv"))||tries>40) clearInterval(iv); },300);
 window.addEventListener("resize",()=>{ sync(); });
 setInterval(()=>{ if(WIDE) sync(); },1500);
+})();
+</script>
+<script id="landScript">
+/* ---- landmarks (שטח וקרקע): names on the ground. Downloaded once from Settings and kept on the device ---- */
+(function landInit(){
+"use strict";
+const $=id=>document.getElementById(id);
+if(typeof MAP==="undefined"||!MAP||!$("srcLand")||!$("gis_land")){ landInit.n=(landInit.n||0)+1; if(landInit.n<80) setTimeout(landInit,300); return; }
+if(landInit.done) return; landInit.done=1;
+const DBN="airnotam_land", ST="l", INFO="airnotam_land_info", FAMK="airnotam_land_fam", RAW=5755398;
+const URLS=[GIS_BASE+"manual/landmarks.json","https://raw.githubusercontent.com/eligrt/AirNotam/main/gis/manual/landmarks.json"];
+const DOWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>';
+const DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+/* f = family, z = zoom where names start, pr = who wins when names collide (low wins) */
+const CAT={
+  stream:{f:"s",c:"#1f63a3",pr:20},
+  spring:{f:"s",c:"#1f7f9c",z:13,pr:70,ic:"drop"},
+  water:{f:"s",c:"#1f63a3",z:12,pr:45,ic:"drop"},
+  dam:{f:"s",c:"#44505c",z:13,pr:72,ic:"dot"},
+  peak:{f:"m",c:"#7a5c20",z:11,pr:40,ic:"tri"},
+  ridge:{f:"m",c:"#7a5c20",z:10,pr:30},
+  valley:{f:"m",c:"#4d6b2f",z:10,pr:31},
+  ruin:{f:"o",c:"#a23f31",z:12,pr:60,ic:"ruin"},
+  arch:{f:"o",c:"#a23f31",z:12,pr:58,ic:"ruin"},
+  fort:{f:"o",c:"#8a2f5a",z:11,pr:44,ic:"ruin"},
+  monk:{f:"o",c:"#6a3fa0",z:11,pr:43,ic:"cross"},
+  light:{f:"o",c:"#b05a00",z:10,pr:42,ic:"dot"},
+  quarry:{f:"o",c:"#6b5d44",z:12,pr:62,ic:"dot"},
+  city:{f:"y",c:"#0e2348",z:7,pr:1,fs:17},
+  town:{f:"y",c:"#0e2348",z:9,pr:10,fs:15},
+  village:{f:"y",c:"#0e2348",z:11,pr:50}
+};
+const FAMS=["s","m","o","y"], FDEF={s:1,m:1,o:1,y:0};
+const FON=(()=>{ let s={}; try{ s=JSON.parse(localStorage.getItem(FAMK)||"{}")||{}; }catch(_){} const o={}; FAMS.forEach(k=>o[k]= k in s? !!s[k] : !!FDEF[k]); return o; })();
+const heb=s=>/[\u05d0-\u05ea]/.test(s||"");
+const KM=(a,b)=>{ const dy=(a[0]-b[0])*111.2, dx=(a[1]-b[1])*111.2*Math.cos(a[0]*Math.PI/180); return Math.hypot(dx,dy); };
+const BIG=["ירושלים","תל אביב-יפו","חיפה","באר שבע","אילת","אשדוד","נתניה","טבריה","עזה","חברון","שכם","ראשון לציון","פתח תקווה","אשקלון","חדרה","נצרת","רמאללה","עפולה","נהריה","קרית שמונה","דימונה","כרמיאל","בית שמש","מודיעין-מכבים-רעות","רחובות","הרצליה","כפר סבא","חולון","רמת גן","בני ברק","בת ים"];
+function clean(list){
+  const out=[], seen=new Map();
+  list.forEach(o=>{ const i=Object.assign({},o); i.n=i.n.replace(/[\u2013\u2014]/g,"-");
+    if(i.k==="city"||i.k==="town"){ const b=BIG.indexOf(i.n); i.k=b<0?"town":"city"; if(b>=0) i.big=b; }
+    if(i.k==="fort"){ if(!heb(i.n)) return; if(/^מנזר/.test(i.n)) i.k="monk"; else if(/^חו?רבת/.test(i.n)) i.k="ruin"; }   // most "castles" without a Hebrew name are private houses
+    else if((i.k==="ruin"||i.k==="arch")&&(/^(מבצר|מצודת) /.test(i.n)||i.n==="כוכב הירדן")) i.k="fort";
+    if(i.k==="stream"&&i.n==="נהר הירדן"&&i.l) i.l=i.l.flatMap(l=>{ const p=[[l[0]]]; for(let j=1;j<l.length;j++){ const a=l[j-1],b=l[j]; if(KM(a,b)>10&&a[0]>32.6&&b[0]<32.95&&b[0]>32.6&&a[0]<32.95) p.push([b]); else p[p.length-1].push(b); } return p.filter(q=>q.length>1); });   // no line across the Kinneret
+    if(i.k==="light"&&!heb(i.n)) return;   // a company listed as a lighthouse
+    if(!i.l){ const f=/^(ruin|arch|fort)$/.test(i.k)?"site":/^(city|town|village)$/.test(i.k)?"place":i.k, key=f+i.n, same=seen.get(key)||[]; if(same.some(p=>KM(p,i.p)<1.5)) return; same.push(i.p); seen.set(key,same); }   // the same place listed twice
+    out.push(i); });
+  return out;
+}
+
+const mx=lon=>256*(lon/360+.5), my=lat=>{ const s=Math.sin(lat*Math.PI/180); return 256*(.5-Math.log((1+s)/(1-s))/(4*Math.PI)); };
+function prep(it){   // positions in map units, once
+  it.x=mx(it.p[1]); it.y=my(it.p[0]);
+  if(it.l){ it.b=[1e9,1e9,-1e9,-1e9]; it.m=it.l.map(l=>{ const a=new Float64Array(l.length*2); l.forEach((p,i)=>{ const x=a[i*2]=mx(p[1]), y=a[i*2+1]=my(p[0]); if(x<it.b[0])it.b[0]=x; if(y<it.b[1])it.b[1]=y; if(x>it.b[2])it.b[2]=x; if(y>it.b[3])it.b[3]=y; }); return a; }); }
+}
+const rank=i=>i.big!=null?i.big:CAT[i.k].pr*1000-(i.km?Math.min(900,i.km*5):i.sz?Math.min(900,i.sz*40):i.e?Math.min(900,i.e*.6):0);
+function minZoom(i){   // big things show their name earlier
+  if(i.k==="city") return i.big<12?7:8;
+  if(i.k==="stream") return i.km>60?8:i.km>30?9:i.km>15?10:i.km>6?11:i.km>2?12:13;
+  if(i.k==="water") return i.sz>10?8:i.sz>1.5?11:i.sz>.6?12:13;
+  if(i.k==="peak") return i.e>900?10:i.e>450?11:12;
+  if(i.k==="ridge"||i.k==="valley") return i.km>15||i.sz>15?9:10;
+  return CAT[i.k].z;
+}
+
+const darkMap=()=>{ try{ return (MAP_BASE==="sat"||MAP_BASE==="sat2")&&!CHK.some(chShown); }catch(_){ return false; } };
+let ITEMS=[], READYP=null;
+const Names=L.Renderer.extend({
+  options:{padding:.25},
+  _initContainer(){ this._container=document.createElement("canvas"); this._ctx=this._container.getContext("2d"); this._container.classList.add("land-cv"); },
+  _destroyContainer(){ L.DomUtil.remove(this._container); delete this._container; delete this._ctx; },
+  _update(){ if(this._map._animatingZoom&&this._bounds) return; L.Renderer.prototype._update.call(this);
+    const b=this._bounds, c=this._container, s=b.getSize(), r=Math.min(2,window.devicePixelRatio||1); L.DomUtil.setPosition(c,b.min);
+    c.width=s.x*r; c.height=s.y*r; c.style.width=s.x+"px"; c.style.height=s.y+"px"; this._ctx.setTransform(r,0,0,r,0,0); this.paint(); },
+  redraw(){ if(this._map) this._update(); },
+  paint(){
+    const g=this._ctx, sz=this._bounds.getSize(), W=sz.x, H=sz.y, z=this._map.getZoom(), k=Math.pow(2,z), o=this._map.getPixelOrigin().add(this._bounds.min), zi=Math.round(z);
+    g.clearRect(0,0,W,H); g.lineJoin=g.lineCap="round"; g.direction="rtl";
+    const dark=darkMap(), vis=[];
+    for(const it of ITEMS){ if(!FON[CAT[it.k].f]||zi<it.mz) continue;
+      if(it.b){ if(it.b[2]*k-o.x<-20||it.b[0]*k-o.x>W+20||it.b[3]*k-o.y<-20||it.b[1]*k-o.y>H+20) continue; }
+      else { const x=it.x*k-o.x,y=it.y*k-o.y; if(x<-60||x>W+60||y<-20||y>H+20) continue; }
+      vis.push(it); }
+    // stream lines first, names after
+    const px=it=>it._s||(it._s=it.m.map(a=>{ const q=[]; let lx=1e9,ly=1e9; for(let i=0;i<a.length;i+=2){ const x=a[i]*k-o.x,y=a[i+1]*k-o.y; if(i===a.length-2||Math.abs(x-lx)+Math.abs(y-ly)>1.5){ q.push([x,y]); lx=x; ly=y; } } return q; }));
+    vis.forEach(it=>it._s=null);
+    const trace=it=>{ g.beginPath(); px(it).forEach(q=>q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]))); };
+    const st=vis.filter(i=>i.k==="stream"&&i.m);
+    st.forEach(it=>{ const w=it.km>40?3:it.km>12?2.5:1.9; trace(it); g.strokeStyle="rgba(255,255,255,.75)"; g.lineWidth=w+2.6; g.stroke(); });
+    st.forEach(it=>{ const w=it.km>40?3:it.km>12?2.5:1.9; trace(it); g.strokeStyle=dark?"#6fc0ff":"#2f7fc4"; g.lineWidth=w; g.stroke(); });
+    const boxes=[], free=b=>{ for(const c of boxes) if(b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]) return false; return true; };
+    const text=(t,x,y,c)=>{ g.strokeStyle="rgba(255,255,255,.95)"; g.lineWidth=3.6; g.strokeText(t,x,y); g.fillStyle=c; g.fillText(t,x,y); };
+    let shown=0;
+    for(const it of vis){ if(shown>450) break;
+      const C=CAT[it.k], big=it.k==="stream"||C.fs, fs=C.fs||(it.k==="stream"?(it.km>30?15:13.5):it.k==="village"?13:12.5), force=false;
+      g.font=(big?700:600)+" "+fs+'px "IBM Plex Sans Hebrew",Heebo,-apple-system,system-ui,sans-serif'; const w=g.measureText(it.n).width;
+      if(it.m){ const s=this.spot(px(it),w,W,H,it.k==="stream"?8+fs*.1:0,boxes,free,fs,force); if(!s) continue;
+        boxes.push(...s.b); g.save(); g.translate(s.x,s.y); g.rotate(s.a); g.textAlign="center"; g.textBaseline="middle"; text(it.n,0,0,C.c); g.restore(); shown++; continue; }
+      const x=it.x*k-o.x, y=it.y*k-o.y; g.textBaseline="middle";
+      if(!C.ic||it.sz>4&&it.k==="water"){ const b=[x-w/2-4,y-fs*.65,x+w/2+4,y+fs*.65]; if(!force&&!free(b)) continue; boxes.push(b); g.textAlign="center"; text(it.n,x,y,C.c); }
+      else { const lab=it.n+(it.e&&zi>=12?" "+it.e:""), w2=g.measureText(lab).width; let b=[x-w2/2-3,y-8,x+w2/2+3,y+9+fs]; if(!force&&!free(b)) continue; boxes.push(b); this.icon(g,C,x,y); g.textAlign="center"; text(it.n,x,y+8+fs*.55,C.c); }
+      shown++;
+    }
+    vis.forEach(it=>it._s=null); this.shown=shown;
+  },
+  icon(g,C,x,y){ g.save(); g.translate(x,y); g.beginPath();
+    if(C.ic==="tri"){ g.moveTo(-5.5,5); g.lineTo(0,-5.5); g.lineTo(5.5,5); g.closePath(); }
+    else if(C.ic==="ruin"){ [[-5.5,5],[-5.5,-1.5],[-3,-1.5],[-3,.5],[-1.2,.5],[-1.2,-5],[1.5,-5],[1.5,-1.5],[3,-1.5],[3,.5],[5.5,.5],[5.5,5]].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); }
+    else if(C.ic==="cross"){ g.rect(-1.4,-6,2.8,12); g.rect(-4.6,-2.8,9.2,2.8); }
+    else if(C.ic==="drop"){ g.moveTo(0,-6); g.bezierCurveTo(6,1,4,5.5,0,5.5); g.bezierCurveTo(-4,5.5,-6,1,0,-6); }
+    else g.arc(0,0,4,0,7);
+    g.strokeStyle="#fff"; g.lineWidth=3; g.stroke(); g.fillStyle=C.c; g.fill(); g.restore(); },
+  spot(parts,w,W,H,off,boxes,free,fs,force){   // the straightest free stretch of the line, close to the middle of the screen
+    let best=null; const cx=W/2, cy=H/2;
+    for(const q of parts){ if(q.length<2) continue; const cum=[0]; for(let i=1;i<q.length;i++) cum.push(cum[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1])); const T=cum[cum.length-1]; if(T<w*(force?.4:.75)) continue;
+      const at=d=>{ d=Math.max(0,Math.min(T,d)); let lo=0,hi=cum.length-1; while(hi-lo>1){ const m=lo+hi>>1; cum[m]<=d?lo=m:hi=m; } const s=cum[hi]-cum[lo]||1,t=(d-cum[lo])/s; return [q[lo][0]+(q[hi][0]-q[lo][0])*t,q[lo][1]+(q[hi][1]-q[lo][1])*t]; };
+      const step=Math.max(12,T/120), span=Math.min(T,w*1.15);
+      for(let d=0;d<=T-span+.1;d+=step){ const a=at(d), b=at(d+span), m=at(d+span/2), ch=Math.hypot(b[0]-a[0],b[1]-a[1]); const x=m[0],y=m[1]; if(x<20||x>W-20||y<14||y>H-14) continue;
+        const str=ch/span; if(str<(force?.3:.72)) continue; let an=Math.atan2(b[1]-a[1],b[0]-a[0]); if(an>Math.PI/2) an-=Math.PI; if(an<-Math.PI/2) an+=Math.PI;
+        const sc=(1-str)*900+Math.hypot(x-cx,y-cy)*.35+Math.abs(an)*40; if(best&&sc>=best.sc) continue;
+        // keep the name beside the line, not on it
+        let up=0; const nx=Math.sin(an), ny=-Math.cos(an), mid=[(a[0]+b[0])/2,(a[1]+b[1])/2]; if(off) for(let j=0;j<=8;j++){ const p=at(d+span*j/8); up=Math.max(up,(p[0]-mid[0])*nx+(p[1]-mid[1])*ny); }
+        const X=mid[0]+nx*(off?off+up:0), Y=mid[1]+ny*(off?off+up:0), bs=[], n=Math.max(1,Math.ceil(w/14)), h=fs*.6;
+        for(let j=0;j<n;j++){ const t=(j+.5)/n*w-w/2, bx=X+Math.cos(an)*t, by=Y+Math.sin(an)*t; bs.push([bx-h,by-h,bx+h,by+h]); }
+        if(!force&&!bs.every(free)) continue; best={x:X,y:Y,a:an,b:bs,sc}; } }
+    return best; }
+});
+
+
+{ const pn=MAP.createPane("g_land"); pn.style.zIndex=347; pn.style.pointerEvents="none"; }
+const LAYER=new Names({pane:"g_land"});
+/* ---- the copy on the device ---- */
+let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.open(DBN,1); r.onupgradeneeded=()=>r.result.createObjectStore(ST); r.onsuccess=()=>{ const d=r.result; d.onclose=d.onversionchange=()=>{ try{ d.close(); }catch(_){} dbp=null; }; res(d); }; r.onerror=()=>{ dbp=null; rej(r.error); }; }));
+const dbop=(mode,f)=>db().then(d=>new Promise((res,rej)=>{ const t=d.transaction(ST,mode); const q=f(t.objectStore(ST)); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }));
+const getInfo=()=>{ try{ const i=JSON.parse(localStorage.getItem(INFO)); return i&&i.n>0?i:null; }catch(_){ return null; } };
+const isOn=()=>gisOn("land")&&!!getInfo();
+function use(list){ list.forEach(i=>{ prep(i); i.mz=minZoom(i); }); list.sort((a,b)=>rank(a)-rank(b)); ITEMS=list; }
+function ready(){   // the names are opened from the device only when the layer is first shown
+  if(!READYP) READYP=dbop("readonly",s=>s.get("items")).then(t=>{ const l=JSON.parse(t||"[]"); if(!l.length) throw new Error("empty"); use(l); }).catch(e=>{ READYP=null; throw e; });
+  return READYP;
+}
+/* ---- the row in LAYERS ---- */
+const cb=$("gis_land"), li=$("gc_land"), fam=$("ldFam"), ar=li.querySelector(".ld-ar");
+const setOn=v=>{ GIS_ON.land=v; gisSave(); if(cb.checked!==v){ cb.checked=v; } show(); document.dispatchEvent(new Event("landsync")); };
+function show(){
+  const on=isOn(); cb.checked=on; fam.classList.toggle("dim",!on);
+  FAMS.forEach(k=>{ $("ldf_"+k).checked=FON[k]; });
+  if(!on){ if(MAP.hasLayer(LAYER)) MAP.removeLayer(LAYER); gisCredit(); return; }
+  gisStatus("land",ITEMS.length?"":"טוען…");
+  ready().then(()=>{ gisStatus("land",""); if(!isOn()) return; if(!MAP.hasLayer(LAYER)) LAYER.addTo(MAP); else LAYER.redraw(); gisCredit(); })
+    .catch(e=>{ alog("landmarks open FAILED "+(e&&(e.message||e.name))); gisStatus("land","");
+      if(e&&e.message==="empty"){ try{ localStorage.removeItem(INFO); }catch(_){} setOn(false); sync(true); } });   // the phone cleared the copy: back to "not loaded"
+}
+const toSettings=()=>{ cb.checked=false; try{ gisPanelToggle(false); }catch(_){} openSettings(); setTimeout(()=>spFocus("srcLand"),380); };   // nothing downloaded yet = open Settings at the landmarks line, glowing
+const saveF=()=>{ try{ localStorage.setItem(FAMK,JSON.stringify(FON)); }catch(_){} };
+cb.addEventListener("change",()=>{
+  if(cb.checked&&!getInfo()){ toSettings(); return; }
+  if(cb.checked&&!FAMS.some(k=>FON[k])){ FAMS.forEach(k=>FON[k]=!!FDEF[k]); saveF(); }
+  setOn(cb.checked);
+});
+ar.addEventListener("click",e=>{ e.preventDefault(); e.stopPropagation(); const op=!li.classList.contains("op"); li.classList.toggle("op",op); fam.classList.toggle("op",op); ar.setAttribute("aria-expanded",op); 
+  if(op){ const p=$("lpL"); p.scrollTo({top:p.scrollHeight,behavior:"smooth"}); } });
+FAMS.forEach(k=>$("ldf_"+k).addEventListener("change",e=>{
+  if(!getInfo()){ e.target.checked=FON[k]; toSettings(); return; }
+  const was=isOn(); FON[k]=e.target.checked;
+  if(!was&&!FON[k]){ FON[k]=true; }   // the whole layer is off: a tap on a family shows it
+  saveF(); setOn(FAMS.some(x=>FON[x]));
+}));
+window.landOn=()=>MAP.hasLayer(LAYER);
+window.landRedraw=()=>{ if(MAP.hasLayer(LAYER)) LAYER.redraw(); };
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(landRedraw);
+/* ---- the line in Settings, under Information sources ---- */
+const row=$("srcLand"), sm=row.querySelector("small"), bt=row.querySelector(".src-bt"); let busy=false, pct=0, bad=false, sig="";
+function sync(force){
+  const i=getInfo(), s=JSON.stringify(i)+busy+pct+bad; if(s===sig&&!force) return; sig=s;
+  sm.className=busy?"ldt":i&&!bad?"":"no"; sm.textContent=busy?"טוען "+pct+"%":bad?"לא נטען, נסה שוב":i?(i.d?"עודכנו ל-\u2066"+i.d+"\u2069":"נטענו"):"לא נטען";
+  row.classList.toggle("busy",busy);
+  bt.innerHTML='<button type="button" class="src-b" data-a="load" aria-label="הורד נתוני שטח וקרקע">'+DOWN+'</button><button type="button" class="src-b del" data-a="del"'+(i?"":" disabled")+' aria-label="מחק נתוני שטח וקרקע">'+DEL+'</button>';
+}
+async function grab(u){
+  const ab=new AbortController(); let to=setTimeout(()=>ab.abort(),30000);
+  try{
+    const r=await fetch(u,{cache:"no-cache",signal:ab.signal}); if(!r.ok) throw new Error("HTTP "+r.status);
+    if(!r.body||!r.body.getReader) return await r.text();
+    const rd=r.body.getReader(), td=new TextDecoder(); let got=0, out="";
+    for(;;){ const {done,value}=await rd.read(); if(done) break; clearTimeout(to); to=setTimeout(()=>ab.abort(),30000); got+=value.length; out+=td.decode(value,{stream:true}); const p=Math.min(99,Math.round(got/RAW*100)); if(p!==pct){ pct=p; sync(); } }
+    return out+td.decode();
+  }finally{ clearTimeout(to); }
+}
+async function load(){
+  busy=true; bad=false; pct=0; sync(true); lsaStatus("");
+  try{
+    let d=null, err=null;
+    for(const u of [...new Set(URLS)]){ try{ const j=JSON.parse(await grab(u)); if(j.app!=="ground-names"||!j.steps) throw new Error("not landmarks"); d=j; break; }catch(e){ err=e; } }
+    if(!d) throw err;
+    let l=[]; Object.values(d.steps).forEach(s=>{ l=l.concat(s.items||[]); });
+    l=clean(l.filter(i=>CAT[i.k])); if(!l.length) throw new Error("not landmarks");
+    await dbop("readwrite",s=>s.put(JSON.stringify(l),"items"));
+    const t=new Date(d.date), p2=n=>String(n).padStart(2,"0");
+    localStorage.setItem(INFO,JSON.stringify({n:l.length,d:isNaN(t)?"":p2(t.getDate())+"."+p2(t.getMonth()+1)+"."+t.getFullYear()}));
+    use(l); READYP=Promise.resolve(); alog("landmarks downloaded: "+l.length+" names");
+    busy=false; sync(true); if(!FAMS.some(k=>FON[k])){ FAMS.forEach(k=>FON[k]=!!FDEF[k]); saveF(); } setOn(true); lsaStatus("מוכן, נשמר רק במכשיר שלך",false,2500);
+  }catch(e){ busy=false; alog("landmarks download FAILED "+(e&&(e.message||e.name))); bad=true; sync(true); if(getInfo()) setTimeout(()=>{ bad=false; sync(); },5000); }
+}
+row.addEventListener("click",async e=>{
+  const b=e.target.closest&&e.target.closest(".src-b"); if(!b||busy||LSA.busy) return;
+  if(b.dataset.a==="load"){ load(); return; }
+  const ok=await appConfirm({title:"למחוק את נתוני שטח וקרקע?",text:"הנתונים יימחקו מהמכשיר. אפשר להוריד אותם שוב בכל עת.",ok:"מחק"}); if(!ok) return;
+  try{ localStorage.removeItem(INFO); }catch(_){}
+  bad=false; setOn(false); ITEMS=[]; READYP=null; try{ await dbop("readwrite",s=>s.clear()); }catch(_){}
+  alog("landmarks deleted from device"); sync(true);
+});
+setInterval(()=>{ const sp=$("setp"); if(sp&&sp.classList.contains("show")) sync(); },300);
+sync(true); show();
+})();
+</script>
+
+<script id="starScript">
+/* ---- the star button above NOTAM: tap = the chosen layer on or off, tap and hold = choose another layer ---- */
+(function csInit(){
+  const LAY=[["cvfr","CVFR"],["sport","LSA"],["bubbles","BUBBLES"],["trg","TRAINING"],["borders","BORDERS"],["ctr","CTR"],["tma","TMA"],["prd","P/R/D"],["ratag","NATURE"],["ifr","IFR"],["rwy","RUNWAYS"],["land","LAND"]];
+  const TAG=Object.fromEntries(LAY), KEY="airnotam_custom_layer";
+  const host=document.getElementById("mbox"), cb=id=>document.getElementById("gis_"+id);
+  if(!host||!cb("land")){ csInit.n=(csInit.n||0)+1; if(csInit.n<80) setTimeout(csInit,300); return; }
+  let sel="", held=false, hT=null, aT=null; try{ sel=localStorage.getItem(KEY)||""; }catch(_){} if(!TAG[sel]) sel="";
+  const p=document.createElement("div"); p.id="csPill"; p.className="mb-m"; p.setAttribute("role","group");
+  p.innerHTML='<button type="button" class="cs-tap" aria-label="שכבה לבחירתך"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4-5.7-3.1-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><span class="cs-tag"></span>'
+    +'<div class="cs-op"><button type="button" class="cs-hd" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="cs-cap">CHOOSE LAYER</div><div class="cs-ls"></div></div>';
+  host.appendChild(p);
+  const ls=p.querySelector(".cs-ls"), tap=p.querySelector(".cs-tap");
+  LAY.forEach(([id])=>{ const li=document.getElementById("gc_"+id), b=document.createElement("button"); b.type="button"; b.className="cs-it"; b.dataset.id=id;
+    b.innerHTML=li.querySelector(".gsw").outerHTML+"<span>"+li.querySelector(".lp-nm").innerHTML+"</span><b>✓</b>"; ls.appendChild(b); });
+  ls.insertAdjacentHTML("beforeend",'<button type="button" class="cs-it none" data-id=""><span>ללא</span><b>✓</b></button>');
+  const sync=()=>{ const on=!!sel&&cb(sel).checked; p.classList.toggle("on",on); tap.setAttribute("aria-pressed",on); p.querySelector(".cs-tag").textContent=sel?TAG[sel]:"CUSTOM";
+    ls.querySelectorAll(".cs-it").forEach(b=>b.classList.toggle("sel",!!sel&&b.dataset.id===sel)); };
+  const set=(id,v)=>{ const c=cb(id); if(c&&c.checked!==v){ c.checked=v; c.dispatchEvent(new Event("change",{bubbles:true})); } };
+  const arm=()=>{ clearTimeout(aT); aT=setTimeout(close,7000); };
+  function open(){
+    if(p.classList.contains("open")||p._closing) return; if(seqOpen("cs",open)) return; if(MAP) MAP.closePopup();
+    const cw=p.offsetWidth, ch=p.offsetHeight; p.style.transition="none"; p.classList.add("open"); host.classList.add("cs-o");
+    /* the popup grows upward from the NOTAM button's place, like the NOTAM popup */
+    const hr=host.getBoundingClientRect(), nb=document.getElementById("mbPill").getBoundingClientRect();
+    p.style.bottom=Math.round(hr.bottom-nb.bottom)+"px"; p.style.maxHeight=Math.max(220,Math.round(nb.bottom-hr.top-70))+"px";
+    const s=ls.querySelector(".sel"); ls.scrollTop=s?Math.max(0,s.offsetTop-ls.offsetTop-84):0;
+    const fw=p.offsetWidth, fh=p.offsetHeight; p._cs=[cw/fw,ch/fh]; p.style.transformOrigin="100% calc(100% - 72px)"; p.style.transform="scale("+p._cs+")"; p.style.opacity="0"; void p.offsetWidth; p.style.transition="";
+    requestAnimationFrame(()=>{ p.style.transform="none"; p.style.opacity=""; }); try{ prioTick(); }catch(_){} arm(); }
+  function close(){ clearTimeout(aT); if(!p.classList.contains("open")||p._closing) return; p._closing=true; try{ prioTick(); }catch(_){}
+    p.style.transition="opacity .22s ease,transform .3s cubic-bezier(.4,0,.2,1)"; p.style.transform="scale("+p._cs+")"; p.style.opacity="0";
+    setTimeout(()=>{ p.style.transition="none"; p.style.transform=p.style.bottom=p.style.maxHeight=""; p.classList.remove("open"); host.classList.remove("cs-o"); popNote(); void p.offsetWidth; p.style.transition="opacity .2s ease"; p.style.opacity=""; p._closing=false; setTimeout(()=>{ p.style.transition=""; },230); },310); }
+  tap.addEventListener("pointerdown",e=>{ if(e.button>0) return; held=false; p.classList.add("pressing"); clearTimeout(hT); hT=setTimeout(()=>{ held=true; p.classList.remove("pressing"); try{ navigator.vibrate&&navigator.vibrate(12); }catch(_){} open(); },450); });
+  ["pointerup","pointercancel","pointerleave"].forEach(v=>tap.addEventListener(v,()=>{ clearTimeout(hT); p.classList.remove("pressing"); }));
+  tap.addEventListener("contextmenu",e=>e.preventDefault());
+  tap.addEventListener("click",()=>{ if(held){ held=false; return; } if(!sel){ open(); return; } set(sel,!cb(sel).checked); sync(); });
+  p.querySelector(".cs-hd").addEventListener("click",close);
+  ls.addEventListener("scroll",arm);
+  ls.addEventListener("click",e=>{ const b=e.target.closest(".cs-it"); if(!b||p._closing) return; const id=b.dataset.id;
+    sel=id; try{ localStorage.setItem(KEY,sel); }catch(_){} if(sel) set(sel,true); sync(); setTimeout(close,220); });
+  document.addEventListener("click",e=>{ if(p.classList.contains("open")&&!p.contains(e.target)&&!held) close(); held=false; },true);
+  document.addEventListener("change",e=>{ if(/^gis_/.test(e.target.id||"")) sync(); });
+  document.addEventListener("landsync",sync);
+  PRIO_POP.push(["#csPill.open",true]);
+  sync(); setInterval(sync,1000);
+  /* TOOLS shrinks and scrolls inside, like the MAP panel, so it never touches the star button */
+  const fit=()=>{ const g=document.getElementById("mkT"); if(!g||p.classList.contains("open")||!p.offsetWidth||g.classList.contains("col")) return; const hd=g.querySelector(".mkg-hd"), hr=host.getBoundingClientRect(); if(!hd) return;
+    const top=hr.bottom-parseFloat(getComputedStyle(p).bottom)-p.offsetHeight, mh=Math.max(150,Math.min(403,Math.floor(top-g.getBoundingClientRect().top-hd.offsetHeight-8))); if(g._mh!==mh){ g._mh=mh; g._oh=0; g.style.setProperty("--mh",mh+"px"); } };
+  setInterval(fit,300); window.addEventListener("resize",fit); fit();
 })();
 </script>
 </body>
