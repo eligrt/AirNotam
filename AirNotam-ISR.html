@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.026 · built by eligrt
+     AirNotam-ISR · v1.12.027 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3115,6 +3115,25 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
 .ld-ic{flex:none;opacity:.45;} .lp-li:has(input:checked) .ld-ic{opacity:1;}
 .land-cv{pointer-events:none;}
 </style>
+<style id="v112027">
+#fnSeg{margin:0 12px 9px;display:flex;border:1.5px solid #1c3d6e;border-radius:12px;overflow:hidden;flex:none;direction:rtl;}
+#fnSeg button{flex:1;min-width:0;height:40px;border:0;background:transparent;color:#1c3d6e;font:700 14.5px var(--font-ui);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 4px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+#fnSeg button.on{background:#1c3d6e;color:#fbf6e8;}
+#fnSeg svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+#fnSeg em{font:700 12px var(--font-mono);opacity:.85;}
+#fnTiles .tt.t-l.on{color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);}
+#fnTiles .tt.t-l{white-space:nowrap;min-width:0;}
+#fnd.fnw #fnTiles .tt.t-l{font-size:11px;}
+@media (max-width:389px){#fnTiles .tt.t-l{font-size:11px;}}
+#fnKinds{display:none;gap:7px;padding:10px 12px 0;overflow-x:auto;flex:none;direction:rtl;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;--a:0px;--b:0px;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--a),#000 calc(100% - var(--b)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--a),#000 calc(100% - var(--b)),transparent);}
+#fnKinds.show{display:flex;} #fnKinds::-webkit-scrollbar{display:none;}
+#fnKinds button{flex:none;height:36px;border:1.3px solid #d3cbb6;background:transparent;color:#5a4a3a;border-radius:18px;padding:0 13px;font:600 13px var(--font-ui);white-space:nowrap;cursor:pointer;}
+#fnKinds button.on{color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);font-weight:700;}
+#fnd.land .fn-adv{display:none;}
+.fn-rm small span.he{direction:rtl;}
+.fn-nd{margin:30px 22px;text-align:center;font:600 15px/1.5 var(--font-ui);color:#5a4a3a;}
+.fn-nd button{display:block;margin:16px auto 0;height:44px;padding:0 24px;border:0;border-radius:12px;background:#1c3d6e;color:#fbf6e8;font:700 15px var(--font-ui);cursor:pointer;}
+</style>
 </head>
 <body>
 <div id="bootCover"></div>
@@ -3142,7 +3161,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.026 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.027 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3189,7 +3208,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.026 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.027 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7314,7 +7333,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.026 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.027 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -9422,6 +9441,31 @@ const CHEV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="
 const TL=[["n","NOTAM"],["p","נקודות"],["b","בועות"],["a","אזורים"]];
 const HEB=[["Haifa","חיפה"],["Megiddo","מגידו"],["Rosh Pina","ראש פינה"],["Har Berech","הר ברך"],["Herzliya","הרצליה"],["Rishon","ראשון לציון"],["Beer Sheva","באר שבע"],["Eilat","אילת"]];
 const F={types:new Set(["n","p","b","a"]),st:new Set(["act","fut"]),gr:new Set(ORDER)};
+const LF={s:{n:"מים",c:"#1f63a3"},m:{n:"הרים ועמקים",c:"#7a5c20"},o:{n:"אתרים",c:"#a23f31"},y:{n:"יישובים",c:"#0e2348"}};
+const LI={
+  s:'<path d="M3 7c3-3 6 3 9 0s6 3 9 0M3 12.5c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/>',
+  m:'<path d="M2.5 19L9 7l4 7 2.5-4 6 9z"/>',
+  o:'<path d="M4 20V9h4v3h2V5h4v5h3v3h3v7z"/>',
+  y:'<path d="M4 20V11l5-4 5 4v9zM14 20v-7h6v7M8 20v-4h2v4"/>'};
+const LK={   // one picture for each type
+  stream:LI.s,
+  spring:'<path d="M12 3c4 5 6 7.6 6 11a6 6 0 01-12 0c0-3.4 2-6 6-11z"/><path d="M9.5 14.5a2.6 2.6 0 002.5 2.5"/>',
+  water:'<ellipse cx="12" cy="12.5" rx="9.5" ry="6.5"/><path d="M7 11.5c1.6-1.5 3.3 1.5 5 0s3.4 1.5 5 0M9.5 15c1.2-1.1 2.3 1.1 3.5 0"/>',
+  dam:'<path d="M9 5h4l4 15H9z"/><path d="M2 9c1.2-1.1 2.3 1.1 3.5 0S7.800 8.500 9 9M2 14c1.200-1.100 2.300 1.100 3.500 0S7.800 13.500 9 14M17 20h5"/>',
+  peak:LI.m,
+  ridge:'<path d="M1.500 17l4.500-8 3.500 5 3.500-7 3.500 6 2-3 4 7"/>',
+  valley:'<path d="M2 6l5 1 4 10h2l4-10 5-1"/>',
+  ruin:LI.o,
+  arch:'<path d="M5 5h14M7 8h10M8.500 8v9M12 8v9M15.500 8v9M6 20h12"/>',
+  fort:'<path d="M5 20V5h3v2.500h2.500V5h3v2.500H16V5h3v15z"/><path d="M10 20v-4.500a2 2 0 014 0V20"/>',
+  monk:'<path d="M12 2.500v6M9.800 4.700h4.400M5 20.500v-7l7-5 7 5v7zM10.300 20.500v-4h3.400v4"/>',
+  light:'<path d="M9.500 9.500h5l1.500 11H8zM9.500 9.500V6l2.500-2 2.500 2v3.500M8.700 15h6.600M17.500 6l3.500-1.500M17.500 8.500L21 10M6.500 6L3 4.500M6.500 8.500L3 10"/>',
+  quarry:'<path d="M4 8.500C8.500 3.500 15.500 3.500 20 8.500M12 5v15.500"/>',
+  city:'<path d="M3 20.500V9h6v11.500M9 20.500V3.500h6.500v17M15.500 20.500V11H21v9.500M2 20.500h20M12.200 7.500v.01M12.200 11v.01M12.200 14.500v.01"/>',
+  town:LI.y,
+  village:'<path d="M4.500 20.500V11.500L12 5l7.500 6.500v9zM10 20.500v-5h4v5"/>'};
+const LC={stream:{f:"s",n:"נחלים",one:"נחל",c:"#1f63a3"},spring:{f:"s",n:"מעיינות",one:"מעיין",c:"#1f7f9c"},water:{f:"s",n:"מאגרים ואגמים",one:"מאגר או אגם",c:"#1f63a3"},dam:{f:"s",n:"סכרים",one:"סכר",c:"#44505c"},peak:{f:"m",n:"פסגות",one:"פסגה",c:"#7a5c20"},ridge:{f:"m",n:"רכסים",one:"רכס",c:"#7a5c20"},valley:{f:"m",n:"עמקים",one:"עמק",c:"#4d6b2f"},ruin:{f:"o",n:"חורבות",one:"חורבה",c:"#a23f31"},arch:{f:"o",n:"אתרי עתיקות",one:"אתר עתיקות",c:"#a23f31"},fort:{f:"o",n:"מבצרים",one:"מבצר",c:"#8a2f5a"},monk:{f:"o",n:"מנזרים",one:"מנזר",c:"#6a3fa0"},light:{f:"o",n:"מגדלורים",one:"מגדלור",c:"#b05a00"},quarry:{f:"o",n:"מחצבות",one:"מחצבה",c:"#6b5d44"},city:{f:"y",n:"ערים",one:"עיר",c:"#0e2348"},town:{f:"y",n:"עיירות",one:"עיירה",c:"#0e2348"},village:{f:"y",n:"כפרים ויישובים",one:"יישוב",c:"#0e2348"}};
+let PART="a", LFS="", LKS="";   // a = aviation, l = landmarks; the chosen family and type (empty = everything)
 let QS="", OPEN=null, SHOWN=[], DATA={pts:[],bub:[],trg:[]}, LOADED=false, BUILT=false, ADV=false, VIEW=null;
 const norm=s=>String(s||"").toUpperCase().replace(/["'׳״\s-]/g,"");
 const gsvg=(k,sz)=>GI[k].svg.replace("<svg ",'<svg width="'+sz+'" height="'+sz+'" ');
@@ -9431,8 +9475,8 @@ function build(){
   if(BUILT) return; BUILT=true;
   const d=document.createElement("div"); d.id="fnd"; d.setAttribute("dir","rtl");
   d.innerHTML='<div id="fnHg"><i></i></div><div id="fnTop"><button type="button" id="fnX"><b>&times;</b>סגור</button></div>'
-   +'<div class="fn-sb" id="fnSb"><svg class="mg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="fnQ" placeholder="NOTAM, נקודה, בועה, אזור אימונים" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="cl" id="fnCl" aria-label="נקה">&times;</button></div>'
-   +'<div id="fnTiles"></div><div class="fn-adv"><button type="button" id="fnAdvB">סינון NOTAM מתקדם<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="fnAdv"></div></div>'
+   +'<div class="fn-sb" id="fnSb"><svg class="mg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="fnQ" placeholder="NOTAM, נקודה, נחל, יישוב" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="cl" id="fnCl" aria-label="נקה">&times;</button></div>'
+   +'<div id="fnSeg"></div><div id="fnTiles"></div><div id="fnKinds"></div><div class="fn-adv"><button type="button" id="fnAdvB">סינון NOTAM מתקדם<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="fnAdv"></div></div>'
    +'<div class="fn-note"><span id="fnCnt"></span></div><div id="fnRes"></div>';
   document.body.appendChild(d);
   const r=document.createElement("button"); r.type="button"; r.id="fnRet"; r.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>חזרה לתפריט חיפוש'; r.onclick=back; document.body.appendChild(r);
@@ -9441,9 +9485,18 @@ function build(){
   $("fnCl").onclick=()=>{ $("fnQ").value=""; QS=""; $("fnSb").classList.remove("has"); OPEN=null; render(); $("fnQ").focus(); };
   $("fnQ").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); $("fnQ").blur(); } });
   $("fnAdvB").onclick=()=>{ ADV=!ADV; $("fnAdv").classList.toggle("open",ADV); $("fnAdvB").classList.toggle("open",ADV); };
-  $("fnTiles").addEventListener("click",e=>{ const b=e.target.closest("[data-t]"); if(!b) return; tg("types",b.dataset.t); });
+  $("fnTiles").addEventListener("click",e=>{ const l=e.target.closest("[data-lf]"); if(l){ const f=l.dataset.lf; LFS=LFS===f?"":f; LKS=""; chips(); render(); $("fnKinds").scrollLeft=0; edges(); return; }
+    const b=e.target.closest("[data-t]"); if(!b) return; tg("types",b.dataset.t); });
+  $("fnSeg").addEventListener("click",e=>{ const b=e.target.closest("[data-p]"); if(!b||b.dataset.p===PART) return; PART=b.dataset.p; OPEN=null; chips(); render(); });
+  { const K=$("fnKinds");
+    K.addEventListener("click",e=>{ const b=e.target.closest("[data-k]"); if(!b) return; const k=b.dataset.k; LKS=LKS===k?"":k; render();
+      const o=K.querySelector(".on"), c=K.getBoundingClientRect(), r=o.getBoundingClientRect(); if(r.left<c.left+34) K.scrollLeft+=r.left-c.left-34; else if(r.right>c.right-34) K.scrollLeft+=r.right-c.right+34; });
+    K.addEventListener("scroll",edges,{passive:true}); window.addEventListener("resize",edges);
+    K.addEventListener("wheel",e=>{ K.scrollLeft+=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:-e.deltaY; e.preventDefault(); },{passive:false}); }
+  document.addEventListener("landdata",()=>{ chips(); render(true); });
   $("fnAdv").addEventListener("click",e=>{ const b=e.target.closest("[data-s],[data-g]"); if(!b) return; if(b.dataset.s) tg("st",b.dataset.s); else tg("gr",b.dataset.g); });
   $("fnRes").addEventListener("click",e=>{
+    if(e.target.closest("[data-dl]")){ if(!WIDE) close(); openSettings(); setTimeout(()=>spFocus("srcLand"),380); return; }
     const m=e.target.closest(".fn-mb"); if(m){ e.stopPropagation(); if(!m.disabled) toMap(+m.dataset.i); return; }
     if(e.target.closest(".fn-det")) return;
     const h=e.target.closest(".fn-rh.x"); if(h){ const i=+h.dataset.i; OPEN=(OPEN===i?null:i); render(true); const row=$("fnRes").querySelector('.fn-row[data-i="'+i+'"]'); if(OPEN!==null&&row) row.scrollIntoView({block:"nearest",behavior:"smooth"}); }
@@ -9458,7 +9511,41 @@ function build(){
   });
 }
 function tg(set,k){ const s=F[set]; s.has(k)?s.delete(k):s.add(k); OPEN=null; chips(); render(); }
+const lsv=(p,c)=>'<svg viewBox="0 0 24 24" fill="none" stroke="'+(c||"currentColor")+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const num=n=>Number(n).toLocaleString("en-US");
+const lhas=()=>!!(window.LAND&&LAND.has());
+function edges(){ const e=$("fnKinds"), x=Math.abs(e.scrollLeft), m=e.scrollWidth-e.clientWidth; e.style.setProperty("--b",x>4?"30px":"0px"); e.style.setProperty("--a",m-x>4?"30px":"0px"); }   // soft edge only where more is hidden
+function seg(a,l){   // the two parts; while searching, each one shows how many it found
+  const q=!!norm(QS), n=v=>q&&v!=null?'<em dir="ltr">('+num(v)+')</em>':"";
+  $("fnSeg").innerHTML='<button type="button" data-p="a"'+(PART==="a"?' class="on"':"")+' aria-pressed="'+(PART==="a")+'">'+lsv('<path d="M12 3v18M3 13l9-4 9 4M9 20.500l3-1.500 3 1.500"/>')+'<span>תעופה</span>'+n(a)+'</button><button type="button" data-p="l"'+(PART==="l"?' class="on"':"")+' aria-pressed="'+(PART==="l")+'">'+lsv(LI.m)+'<span>שטח וקרקע</span>'+n(l)+'</button>';
+}
+function land(all){   // the landmarks that match the search (and the chosen family, unless all)
+  if(!lhas()||!LAND.open()) return null;
+  const T=QS.split(",").map(norm).filter(Boolean);
+  return LAND.list().filter(i=>LC[i.k]&&(all||!LFS||LC[i.k].f===LFS)&&(!T.length||T.some(t=>(i.h||(i.h=norm(i.n))).includes(t))));
+}
+function landRender(keep){
+  const res=$("fnRes"), K=$("fnKinds"), st=keep?res.scrollTop:0; SHOWN=[];
+  if(!lhas()){ K.classList.remove("show"); $("fnCnt").textContent=""; res.innerHTML='<div class="fn-nd">נתוני שטח וקרקע לא נטענו<button type="button" data-dl="1">להורדה בהגדרות</button></div>'; return; }
+  const L0=land(false);
+  if(!L0){ K.classList.remove("show"); $("fnCnt").textContent="טוען…"; res.innerHTML=""; LAND.ready().then(()=>render()).catch(()=>{ $("fnCnt").textContent="לא נטען, נסה שוב"; }); return; }
+  K.classList.toggle("show",!!LFS);
+  if(LFS){ const n={}; L0.forEach(i=>n[i.k]=(n[i.k]||0)+1); const b=(k,x)=>'<button type="button" data-k="'+k+'"'+(LKS===k?' class="on"':"")+' style="--c:'+LF[LFS].c+'">'+x+'</button>';
+    K.innerHTML=b("","הכל")+Object.keys(LC).filter(k=>LC[k].f===LFS).map(k=>b(k,LC[k].n+" ("+num(n[k]||0)+")")).join(""); edges(); }
+  let L=LKS?L0.filter(i=>i.k===LKS):L0;
+  const q=norm(QS); if(q){ const sc=i=>i.h===q?0:i.h.startsWith(q)?1:i.h.endsWith(q)?2:3; L=L.map((i,x)=>[sc(i),x,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2]); }   // the closest name first
+  SHOWN=L.slice(0,200).map(i=>({k:"l",g:i}));
+  $("fnCnt").textContent=(L.length===1?"תוצאה אחת":num(L.length)+" תוצאות")+(L.length>200?", מוצגות 200 הראשונות":"");
+  if(!L.length){ res.innerHTML='<div class="fn-empty">לא נמצא כלום</div>'; return; }
+  res.innerHTML=SHOWN.map((it,i)=>{ const g=it.g, c=LC[g.k];
+    return '<div class="fn-row" data-i="'+i+'"><div class="fn-rh" data-i="'+i+'"><span class="fn-tag" style="color:'+c.c+'">'+lsv(LK[g.k])+'<em style="font-style:normal">'+(g.k==="water"?"מאגר":c.one)+'</em></span><div class="fn-rm"><b class="he" dir="auto" style="text-align:right">'+esc(g.n)+'</b><small><span class="he">'+c.one+(g.km>=1?" · "+Math.round(g.km)+' ק"מ':"")+(g.e?" · גובה "+g.e+" מ'":"")+'</span></small></div>'
+      +'<button type="button" class="fn-mb" data-i="'+i+'" aria-label="הצג במפה">'+MAP_IC+'</button><span class="fn-ch"></span></div></div>'; }).join("");
+  res.scrollTop=st;
+}
 function chips(){
+  $("fnd").classList.toggle("land",PART==="l");
+  if(PART==="l"){ $("fnTiles").style.display=lhas()?"":"none"; $("fnTiles").innerHTML=Object.keys(LF).map(f=>'<button type="button" class="tt t-l'+(!LFS||LFS===f?" on":"")+'" style="--c:'+LF[f].c+'" data-lf="'+f+'">'+lsv(LI[f])+'<span>'+LF[f].n+'</span></button>').join(""); return; }
+  $("fnTiles").style.display=""; $("fnKinds").classList.remove("show");
   $("fnTiles").innerHTML=TL.map(([k,l])=>'<button type="button" class="tt '+KC[k]+(F.types.has(k)?" on":"")+'" data-t="'+k+'">'+tic(k)+'<span>'+l+'</span></button>').join("");
   const on=k=>F.gr.has(k), sOn=k=>F.st.has(k);
   $("fnAdv").innerHTML='<div class="lab">סטטוס</div><div class="ib"><div class="'+(sOn("fut")?"":"offl")+'" data-s="fut"><div class="rb st fut'+(sOn("fut")?" on":"")+'"><i class="dot"></i></div><span>עתידי</span></div><div class="'+(sOn("act")?"":"offl")+'" data-s="act"><div class="rb st act'+(sOn("act")?" on":"")+'"><i class="dot"></i></div><span>פעיל</span></div></div>'
@@ -9493,7 +9580,10 @@ function detHtml(e){
 }
 function render(keep){
   if(!BUILT) return;
-  const L=list(); SHOWN=L.slice(0,200);
+  if(norm(QS)&&lhas()&&!LAND.open()) LAND.ready().then(()=>{ if(norm(QS)&&PART==="a") render(true); }).catch(()=>{});   // so the other part can show its count
+  const L=list(), LA=norm(QS)?land(true):null; seg(L.length,LA&&LA.length);
+  if(PART==="l"){ landRender(keep); return; }
+  SHOWN=L.slice(0,200);
   $("fnCnt").textContent=L.length+" תוצאות";
   const res=$("fnRes"), st=keep?res.scrollTop:0;
   if(!L.length){ res.innerHTML='<div class="fn-empty">לא נמצא כלום</div>'; return; }
@@ -9521,7 +9611,7 @@ function open(o){
   build(); o=o||{};
   if(!WIDE){ try{ closeCurtains(); }catch(_){} }
   if(typeof RV!=="undefined"&&RV.on) return;
-  if(o.q!=null){ QS=o.q; $("fnQ").value=o.q; $("fnSb").classList.toggle("has",!!o.q); F.types=new Set(["n","p","b","a"]); F.st=new Set(["act","fut"]); F.gr=new Set(ORDER); }
+  if(o.q!=null){ PART="a"; QS=o.q; $("fnQ").value=o.q; $("fnSb").classList.toggle("has",!!o.q); F.types=new Set(["n","p","b","a"]); F.st=new Set(["act","fut"]); F.gr=new Set(ORDER); }
   chips(); if(!WIDE) $("fnd").style.top=top()+"px"; OPEN=null; render();
   if(o.expand){ const i=SHOWN.findIndex(x=>x.k==="n"&&x.id===o.expand); if(i>=0){ OPEN=i; render(); } }
   requestAnimationFrame(()=>{ $("fnd").classList.add("show"); });
@@ -9561,6 +9651,11 @@ function toMap(i){
         setTimeout(()=>{ openAt(c.getLatLng(),it.id); if(WIDE) wideDone(); else fade(it.id); },450); },150);
     } else if(it.k==="p"){
       try{ ptGo(it.p); }catch(_){} if(!WIDE) setTimeout(()=>fade(null),150);
+    } else if(it.k==="l"){
+      const g=it.g; if(!MAP.getPane("fnPick")){ const p=MAP.createPane("fnPick"); p.style.zIndex=640; }
+      if(g.l){ VIEW.lay=L.layerGroup([L.polyline(g.l,{pane:"fnPick",color:"#fff",weight:8,opacity:.9,interactive:false}),L.polyline(g.l,{pane:"fnPick",color:LC[g.k].c,weight:4.5,interactive:false})]).addTo(MAP); MAP.fitBounds(L.polyline(g.l).getBounds(),{padding:[50,50],maxZoom:13,animate:true}); }
+      else { VIEW.lay=L.layerGroup([L.circleMarker(g.p,{pane:"fnPick",radius:15,color:"#fff",weight:7,fill:false,interactive:false}),L.circleMarker(g.p,{pane:"fnPick",radius:15,color:"#e0a63a",weight:4,fill:false,interactive:false})]).addTo(MAP); MAP.setView(g.p,g.k==="city"?11:13,{animate:true}); }
+      setTimeout(()=>{ L.popup({pane:"popTop",maxWidth:240,closeButton:false,offset:[0,g.l?0:-12]}).setLatLng(g.p).setContent('<div class="pu-wrap"><b dir="auto">'+esc(g.n)+'</b></div>').openOn(MAP); if(WIDE) wideDone(); else fade(null); },450);
     } else {
       const g=(it.k==="b"?it.b.geo:it.t.geo); const ll=g.coordinates[0].map(([lo,la])=>[la,lo]);
       if(!MAP.getPane("fnPick")){ const p=MAP.createPane("fnPick"); p.style.zIndex=640; }
@@ -9780,7 +9875,7 @@ function show(){
   gisStatus("land",ITEMS.length?"":"טוען…");
   ready().then(()=>{ gisStatus("land",""); if(!isOn()) return; if(!MAP.hasLayer(LAYER)) LAYER.addTo(MAP); else LAYER.redraw(); gisCredit(); })
     .catch(e=>{ alog("landmarks open FAILED "+(e&&(e.message||e.name))); gisStatus("land","");
-      if(e&&e.message==="empty"){ try{ localStorage.removeItem(INFO); }catch(_){} setOn(false); sync(true); } });   // the phone cleared the copy: back to "not loaded"
+      if(e&&e.message==="empty"){ try{ localStorage.removeItem(INFO); }catch(_){} setOn(false); sync(true); tell(); } });   // the phone cleared the copy: back to "not loaded"
 }
 const toSettings=()=>{ cb.checked=false; try{ gisPanelToggle(false); }catch(_){} openSettings(); setTimeout(()=>spFocus("srcLand"),380); };   // nothing downloaded yet = open Settings at the landmarks line, glowing
 const saveF=()=>{ try{ localStorage.setItem(FAMK,JSON.stringify(FON)); }catch(_){} };
@@ -9797,6 +9892,19 @@ FAMS.forEach(k=>$("ldf_"+k).addEventListener("change",e=>{
   if(!was&&!FON[k]){ FON[k]=true; }   // the whole layer is off: a tap on a family shows it
   saveF(); setOn(FAMS.some(x=>FON[x]));
 }));
+/* for the Finder: pieces of the same river are one line in the list */
+let FL=null;
+const gap=(a,b)=>{ let m=1e9; a.l.forEach(x=>x.forEach((p,i)=>{ if(i%3&&i!==x.length-1) return; b.l.forEach(y=>y.forEach((q,j)=>{ if(j%3&&j!==y.length-1) return; const d=KM(p,q); if(d<m) m=d; })); })); return m; };
+function flist(){
+  if(FL) return FL; const by=new Map(), out=[];
+  ITEMS.forEach(i=>{ if(!i.l){ out.push(i); return; } const k=i.k+i.n, g=by.get(k); if(g) g.push(i); else by.set(k,[i]); });
+  by.forEach(g=>{ const left=g.slice(); while(left.length){ const a=left.shift(), grp=[a]; let more=true;
+    while(more){ more=false; for(let j=left.length-1;j>=0;j--){ const c=left[j]; if(grp.some(x=>gap(x,c)<=Math.max(3,Math.min(25,Math.max(x.km||0,c.km||0)*.25)))){ grp.push(c); left.splice(j,1); more=true; } } }
+    if(grp.length===1) out.push(a); else { const big=grp.reduce((x,y)=>(y.km||0)>(x.km||0)?y:x); out.push(Object.assign({},big,{l:grp.flatMap(x=>x.l),km:grp.reduce((s,x)=>s+(x.km||0),0)})); } } });
+  return FL=out.sort((a,b)=>rank(a)-rank(b));
+}
+window.LAND={has:()=>!!getInfo(),open:()=>!!ITEMS.length,ready,list:flist};
+const tell=()=>{ FL=null; document.dispatchEvent(new Event("landdata")); };
 window.landOn=()=>MAP.hasLayer(LAYER);
 window.landRedraw=()=>{ if(MAP.hasLayer(LAYER)) LAYER.redraw(); };
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(landRedraw);
@@ -9830,7 +9938,7 @@ async function load(){
     const t=new Date(d.date), p2=n=>String(n).padStart(2,"0");
     localStorage.setItem(INFO,JSON.stringify({n:l.length,d:isNaN(t)?"":p2(t.getDate())+"."+p2(t.getMonth()+1)+"."+t.getFullYear()}));
     use(l); READYP=Promise.resolve(); alog("landmarks downloaded: "+l.length+" names");
-    busy=false; sync(true); if(!FAMS.some(k=>FON[k])){ FAMS.forEach(k=>FON[k]=!!FDEF[k]); saveF(); } setOn(true); lsaStatus("מוכן, נשמר רק במכשיר שלך",false,2500);
+    busy=false; sync(true); tell(); if(!FAMS.some(k=>FON[k])){ FAMS.forEach(k=>FON[k]=!!FDEF[k]); saveF(); } setOn(true); lsaStatus("מוכן, נשמר רק במכשיר שלך",false,2500);
   }catch(e){ busy=false; alog("landmarks download FAILED "+(e&&(e.message||e.name))); bad=true; sync(true); if(getInfo()) setTimeout(()=>{ bad=false; sync(); },5000); }
 }
 row.addEventListener("click",async e=>{
@@ -9839,7 +9947,7 @@ row.addEventListener("click",async e=>{
   const ok=await appConfirm({title:"למחוק את נתוני שטח וקרקע?",text:"הנתונים יימחקו מהמכשיר. אפשר להוריד אותם שוב בכל עת.",ok:"מחק"}); if(!ok) return;
   try{ localStorage.removeItem(INFO); }catch(_){}
   bad=false; setOn(false); ITEMS=[]; READYP=null; try{ await dbop("readwrite",s=>s.clear()); }catch(_){}
-  alog("landmarks deleted from device"); sync(true);
+  alog("landmarks deleted from device"); sync(true); tell();
 });
 setInterval(()=>{ const sp=$("setp"); if(sp&&sp.classList.contains("show")) sync(); },300);
 sync(true); show();
