@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.038 · built by eligrt
+     AirNotam-ISR · v1.12.039 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3263,8 +3263,8 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
 /* wind values: a strong white outline, darker and slightly larger text */
 .wd b{color:#0e2348;font-size:15px;text-shadow:2.4px 0.0px 0 #fff,2.2px 0.9px 0 #fff,1.7px 1.7px 0 #fff,0.9px 2.2px 0 #fff,0.0px 2.4px 0 #fff,-0.9px 2.2px 0 #fff,-1.7px 1.7px 0 #fff,-2.2px 0.9px 0 #fff,-2.4px 0.0px 0 #fff,-2.2px -0.9px 0 #fff,-1.7px -1.7px 0 #fff,-0.9px -2.2px 0 #fff,-0.0px -2.4px 0 #fff,0.9px -2.2px 0 #fff,1.7px -1.7px 0 #fff,2.2px -0.9px 0 #fff,1.3px 0.0px 0 #fff,1.2px 0.5px 0 #fff,0.9px 0.9px 0 #fff,0.5px 1.2px 0 #fff,0.0px 1.3px 0 #fff,-0.5px 1.2px 0 #fff,-0.9px 0.9px 0 #fff,-1.2px 0.5px 0 #fff,-1.3px 0.0px 0 #fff,-1.2px -0.5px 0 #fff,-0.9px -0.9px 0 #fff,-0.5px -1.2px 0 #fff,-0.0px -1.3px 0 #fff,0.5px -1.2px 0 #fff,0.9px -0.9px 0 #fff,1.2px -0.5px 0 #fff;} .wd.old b{color:#55554e;} .wd.up b{top:-32px;}
 /* LAYERS: the base maps stay at the top when enough of the list is left under them */
-#lpPin.pin{position:sticky;top:calc(-1*var(--pt,0px));z-index:3;margin:calc(-1*var(--pt,0px)) calc(-1*var(--pr,0px)) 0 calc(-1*var(--pl,0px));padding:var(--pt,0px) var(--pr,0px) 0 var(--pl,0px);transition:background .2s ease;}
-#lpPin.pin.scr{background:#f3f1e4;}
+#lpL.pn{overflow:hidden!important;} #lpL.pn.open{display:flex!important;flex-direction:column;} #lpL.pn>#lpPin{flex:none;}
+#lpL.pn>#lpRows{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin:0 -14px -20px;padding:0 14px 20px;} #lpL.pn>#lpRows::-webkit-scrollbar{width:0;height:0;}
 </style>
 </head>
 <body>
@@ -3293,7 +3293,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.038 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.039 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3341,7 +3341,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.038 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.039 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7489,7 +7489,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.038 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.039 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8199,9 +8199,10 @@ function lpMerge(){
   L.insertBefore(sec("CHARTS"),first); L.insertBefore(box,first); L.insertBefore(dash,first); L.insertBefore(sec("LAYERS"),first);
   C.style.display="none"; L.addEventListener("scroll",lpCueUpd,{passive:true});
 }
+function lpScr(){ const L=lpEl("lpL"), R=lpEl("lpRows"); return R&&L.classList.contains("pn")?R:L; }   // the part of LAYERS that scrolls
 function lpCueUpd(){
   const c=lpEl("lpCue"), L=lpEl("lpL"); if(!c||!L) return;
-  const open=(LP_OPEN==="layers"), more=open&&L.offsetHeight>0&&(L.scrollTop+L.clientHeight<L.scrollHeight-4);
+  const open=(LP_OPEN==="layers"), S=lpScr(), more=open&&L.offsetHeight>0&&(S.scrollTop+S.clientHeight<S.scrollHeight-4);
   if(open&&L.offsetHeight){ c.style.left=(L.offsetLeft+3)+"px"; c.style.width=(L.offsetWidth-6)+"px"; c.style.top=(L.offsetTop+L.offsetHeight-56-3)+"px"; }
   c.classList.toggle("hide",!more);
   const fc=document.querySelector(".fam-ctl");
@@ -8212,7 +8213,7 @@ function lpCueUpd(){
     { if(!hide){ const pl=document.getElementById("mbPill"), os=[]; if(pl&&pl.classList.contains("open")) os.push(pl); document.querySelectorAll(".pp.show").forEach(e=>os.push(e)); const fr2=fc.getBoundingClientRect(); hide=fr2.width>0&&os.some(o=>{ const pr=o.getBoundingClientRect(); return fr2.left<pr.right&&fr2.right>pr.left&&fr2.top<pr.bottom&&fr2.bottom>pr.top; }); } }
     fc.classList.toggle("lp-hid",hide); }
 }
-(function(){ const L=lpEl("lpL"), b=lpEl("lpCueBtn"); if(L) L.addEventListener("scroll",lpCueUpd,{passive:true}); if(b) b.addEventListener("click",()=>{ const L2=lpEl("lpL"); if(L2) L2.scrollBy({top:Math.round(L2.clientHeight*.7),behavior:"smooth"}); });
+(function(){ const L=lpEl("lpL"), b=lpEl("lpCueBtn"); if(L) L.addEventListener("scroll",lpCueUpd,{passive:true}); if(b) b.addEventListener("click",()=>{ const L2=lpScr(); if(L2) L2.scrollBy({top:Math.round(L2.clientHeight*.7),behavior:"smooth"}); });
   window.addEventListener("resize",()=>setTimeout(lpCueUpd,60)); setInterval(lpCueUpd,250); })();
 (function(){ let n=0,t=null;
   document.addEventListener("click",e=>{
@@ -10212,7 +10213,7 @@ cb.addEventListener("change",()=>{
 });
 li.addEventListener("click",e=>{ if(e.target===cb||e.target.closest(".lp-tg")) return;   // the switch itself
   e.preventDefault(); const op=!li.classList.contains("op"); li.classList.toggle("op",op); fam.classList.toggle("op",op); ar.setAttribute("aria-expanded",op); 
-  if(op){ const p=$("lpL"); p.scrollTo({top:p.scrollHeight,behavior:"smooth"}); } });
+  if(op){ const p=lpScr(); p.scrollTo({top:p.scrollHeight,behavior:"smooth"}); } });
 FAMS.forEach(k=>$("ldf_"+k).addEventListener("change",e=>{
   if(!getInfo()){ e.target.checked=FON[k]; toSettings(); return; }
   const was=isOn(); FON[k]=e.target.checked;
@@ -10326,8 +10327,8 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
       if(Date.now()-META.t>7*864e5||!Object.keys(META.s).length) jobs.push(get("/stations_meta_data"));
       const [ws,wd,wg,me]=await Promise.all(jobs);
       if(me){ const o={}; me.forEach(m=>{ const la=num(m.latitude), lo=num(m.longitude); if(la&&lo&&m.Enviro_tag!=null) o[m.Enviro_tag]=[la,lo,String(m.Heb_name||m.Enviro_tag).trim().replace("חבד",'חב"ד')]; }); META={t:Date.now(),s:o}; wr(MKEY,META); }
-      const L1=[]; Object.keys(ws).forEach(k=>{ const m=META.s[k], x=ws[k]||{}, w=num(x.monWS), t=when(x.datetime); if(!m||w===null||w<0||!t) return; const d=wd[k]||{}, g=wg[k]||{};
-        L1.push({k,la:m[0],lo:m[1],n:m[2],w,a:when(d.datetime)===t?num(d.monWD):null,g:when(g.datetime)===t?num(g.monWSMax):null,t}); });
+      const near=(a,b)=>a>0&&Math.abs(a-b)<=10*6e4, L1=[]; Object.keys(ws).forEach(k=>{ const m=META.s[k], x=ws[k]||{}, w=num(x.monWS), t=when(x.datetime); if(!m||w===null||w<0||!t) return; const d=wd[k]||{}, g=wg[k]||{}, td=when(d.datetime), tg=when(g.datetime), a=near(td,t)?num(d.monWD):null, gu=near(tg,t)?num(g.monWSMax):null;
+        L1.push({k,la:m[0],lo:m[1],n:m[2],w,a,g:gu,t:Math.min(t,a===null?t:td,gu===null?t:tg)});   /* the time shown is the oldest of them */ });
       if(!L1.length) throw new Error("no wind values");
       D={t:Date.now(),s:L1}; wr(KEY,D); next=Date.now()+EVERY; alog("wind: "+L1.length+" stations in "+((Date.now()-t0)/1000).toFixed(1)+" s"); gisStatus("wind",""); busy=false; if(gisOn("wind")) draw();
     }catch(e){ busy=false; next=Date.now()+2*6e4; alog("wind FAILED "+(e&&(e.message||e.name)));
@@ -10363,14 +10364,21 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
 </script>
 
 <script id="pinScript">
+/* LAYERS: the base maps stay, only the list under them scrolls (when at least about four rows fit); on a small screen the whole panel scrolls */
 (function pinInit(){
   const L=document.getElementById("lpL"), d=L&&L.querySelector(".lp-dash");
   if(!d){ pinInit.n=(pinInit.n||0)+1; if(pinInit.n<80) setTimeout(pinInit,300); return; }
-  const P=document.createElement("div"); P.id="lpPin"; L.insertBefore(P,L.firstChild);
-  while(P.nextSibling&&!P.contains(d)) P.appendChild(P.nextSibling);
-  const upd=()=>{ if(!L.offsetHeight) return; const c=getComputedStyle(L); [["--pt","paddingTop"],["--pr","paddingRight"],["--pl","paddingLeft"]].forEach(a=>P.style.setProperty(a[0],c[a[1]]));
-    const pin=L.clientHeight-P.offsetHeight>=170, sc=pin&&L.scrollTop>2; if(P.classList.contains("pin")!==pin) P.classList.toggle("pin",pin); if(P.classList.contains("scr")!==sc) P.classList.toggle("scr",sc); };   /* at least about four rows of the list */
-  L.addEventListener("scroll",upd,{passive:true}); try{ const o=new ResizeObserver(upd); o.observe(L); o.observe(P); }catch(_){ setInterval(upd,500); } upd();
+  const P=document.createElement("div"), R=document.createElement("div"); P.id="lpPin"; R.id="lpRows";
+  while(L.firstChild&&!P.contains(d)) P.appendChild(L.firstChild);
+  while(L.firstChild) R.appendChild(L.firstChild);
+  L.append(P,R); let y=0, open=false;
+  const upd=()=>{ const o=L.offsetHeight>0; if(!o){ open=false; return; }
+    const pn=L.clientHeight-P.offsetHeight>=170;
+    if(L.classList.contains("pn")!==pn){ const S=lpScr(), v=S.scrollTop; L.classList.toggle("pn",pn); if(pn) L.scrollTop=0; lpScr().scrollTop=v; }
+    if(!open){ open=true; if(lpScr().scrollTop!==y) lpScr().scrollTop=y; } lpCueUpd(); };
+  const keep=()=>{ if(open) y=lpScr().scrollTop; };
+  L.addEventListener("scroll",keep,{passive:true}); R.addEventListener("scroll",()=>{ keep(); lpCueUpd(); },{passive:true});
+  try{ const o=new ResizeObserver(upd); o.observe(L); o.observe(P); }catch(_){ setInterval(upd,500); } upd();
 })();
 </script>
 
