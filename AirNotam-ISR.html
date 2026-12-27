@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.039 · built by eligrt
+     AirNotam-ISR · v1.12.040 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3081,7 +3081,6 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
 .cs-it.none{color:#6b7485;}
 #mbox.pill-o #csPill{opacity:0;pointer-events:none;}
 #mbox.off #csPill,#mbox.rv #csPill{display:none;}
-#mbox.cs-o #mbPill{opacity:0;pointer-events:none;}
 /* landmarks: the last row in LAYERS, with a small arrow that opens the families */
 .gsw.gsw-ld{border:0;background:none;width:20px;height:20px;display:inline-grid;place-items:center;}
 .gsw-ld svg,.ld-ic svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
@@ -3266,6 +3265,18 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
 #lpL.pn{overflow:hidden!important;} #lpL.pn.open{display:flex!important;flex-direction:column;} #lpL.pn>#lpPin{flex:none;}
 #lpL.pn>#lpRows{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin:0 -14px -20px;padding:0 14px 20px;} #lpL.pn>#lpRows::-webkit-scrollbar{width:0;height:0;}
 </style>
+<style id="v112040">
+/* LAYERS also scrolls while a route is being drawn */
+#mbox.off > #lpL.pn.open{display:flex !important;} #mbox.off > #lpCue{display:block !important;}
+/* on a phone LAYERS ends in line with the lower right buttons */
+@media (max-width:480px){#lpL.lcur{width:calc(100% - 84px) !important;}}
+/* the arrow of LAYERS stops at the line of the MAP panel */
+#lpArr{left:68px;width:8px;}
+#lpArr::before{clip-path:polygon(0 50%,8px 2px,8px 18px);} #lpArr::after{clip-path:polygon(2.8px 50%,8px 4.8px,8px 15.2px);}
+/* the list of the star button: fade and arrow while there is more below */
+#csPill .cs-cue{position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(to bottom,rgba(251,246,232,0),rgba(251,246,232,.92) 78%);pointer-events:none;opacity:1;transition:opacity .3s ease;}
+#csPill .cs-cue .scroll-btn{pointer-events:auto;bottom:8px;} #csPill .cs-cue.hide{opacity:0;} #csPill .cs-cue.hide .scroll-btn{pointer-events:none;}
+</style>
 </head>
 <body>
 <div id="bootCover"></div>
@@ -3293,7 +3304,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.039 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.040 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3341,7 +3352,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.039 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.040 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4332,10 +4343,10 @@ let MAP_BASES=null, MAP_BASE=null;
 const ESRI_URL="https://server.arcgisonline.com/ArcGIS/rest/services/";
 const BASE_LIST=[
  {k:"std",l:"OSM",n:"רחובות (OSM)",u:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",z:19,c:'© OpenStreetMap',f:'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>'},
- {k:"sat",l:"SAT",n:"לוויין",u:ESRI_URL+"World_Imagery/MapServer/tile/{z}/{y}/{x}",z:19,c:"Powered by Esri | Esri, Vantor, Earthstar Geographics, GIS User Community",f:"Powered by Esri<br>Esri, Vantor, Earthstar Geographics, and the GIS User Community"},
+ {k:"sat",l:"SAT",n:"לוויין",u:ESRI_URL+"World_Imagery/MapServer/tile/{z}/{y}/{x}",z:19,c:"Powered by Esri | Esri, Vantor…",f:"Powered by Esri<br>Esri, Vantor, Earthstar Geographics, and the GIS User Community"},
  {k:"sat2",l:"SAT 2",n:"לוויין 2",u:"https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg",z:14,c:'EOxCloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025)',f:'<a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> by <a href="https://eox.at" target="_blank" rel="noopener">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025)'},
- {k:"estreet",l:"ROADS",n:"כבישים (Esri)",u:ESRI_URL+"World_Street_Map/MapServer/tile/{z}/{y}/{x}",z:19,c:"Powered by Esri | Esri, HERE, Garmin, USGS…",f:"Powered by Esri<br>Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, © OpenStreetMap contributors, and the GIS User Community"},
- {k:"topo",l:"TOPO",n:"טופוגרפית",u:ESRI_URL+"World_Topo_Map/MapServer/tile/{z}/{y}/{x}",z:19,c:"Powered by Esri | Esri, HERE, Garmin, USGS…",f:"Powered by Esri<br>Esri, HERE, Garmin, Intermap, increment P Corp., GEBCO, USGS, FAO, NPS, NRCAN, GeoBase, IGN, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), © OpenStreetMap contributors, and the GIS User Community"},
+ {k:"estreet",l:"ROADS",n:"כבישים (Esri)",u:ESRI_URL+"World_Street_Map/MapServer/tile/{z}/{y}/{x}",z:19,c:"Powered by Esri | Esri, HERE…",f:"Powered by Esri<br>Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, © OpenStreetMap contributors, and the GIS User Community"},
+ {k:"topo",l:"TOPO",n:"טופוגרפית",u:ESRI_URL+"World_Topo_Map/MapServer/tile/{z}/{y}/{x}",z:19,c:"Powered by Esri | Esri, HERE…",f:"Powered by Esri<br>Esri, HERE, Garmin, Intermap, increment P Corp., GEBCO, USGS, FAO, NPS, NRCAN, GeoBase, IGN, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), © OpenStreetMap contributors, and the GIS User Community"},
  {k:"shade",l:"SHADE",n:"טופוגרפית עם הצללה",u:ESRI_URL+"World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}",z:13,c:"Powered by Esri | © 2014 Esri",f:"Powered by Esri<br>© 2014 Esri"}
 ];
 let MAP=null, MAP_LAYER=null, currentView="map";
@@ -7068,7 +7079,8 @@ function gisCredit(){
   if(!MAP||!MAP.attributionControl) return;
   const on=!!(GIS.lay&&GIS.lay.borders&&MAP.hasLayer(GIS.lay.borders)&&gisOn("borders")), ld=!!(window.landOn&&landOn());
   const b=BASE_LIST.find(x=>x.k===MAP_BASE)||{c:""}, osm=(on||ld)&&MAP_BASE!=="std";
-  const want='<bdi dir="ltr">'+b.c+'</bdi>'+(osm?' | <bdi dir="ltr">© OpenStreetMap</bdi>':'')+' | <bdi>רת"א</bdi>'+(window.windOn&&windOn()?' | <bdi>משרד החקלאות</bdi>':'');
+  /* maps with a long credit: OSM and the map itself, the rest is in the popup of the sources */
+  const want=MAP_BASE!=="std"?(osm?'<bdi dir="ltr">© OpenStreetMap</bdi> | ':'')+'<bdi dir="ltr">'+b.c+'</bdi>':'<bdi dir="ltr">'+b.c+'</bdi> | <bdi>רת"א</bdi>'+(window.windOn&&windOn()?' | <bdi>משרד החקלאות</bdi>':'');
   if(want===_gisCr) return;
   if(_gisCr) MAP.attributionControl.removeAttribution(_gisCr);
   MAP.attributionControl.addAttribution(want); _gisCr=want;
@@ -7489,7 +7501,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.039 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.040 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -9291,7 +9303,8 @@ function demoTick(){
     const h=$("mbox"), c=$("lpL"), b=$("mkLyr"); if(!h||!c||!b) return;
     const hr=h.getBoundingClientRect(), r=b.getBoundingClientRect(), top=Math.max(8,Math.round(r.top-hr.top-6));
     c.style.top=top+"px"; c.style.maxHeight=Math.max(150,Math.min(580,Math.round(hr.height-top-150)))+"px";
-    { const s=$("csPill"); if(s&&s.offsetWidth&&!s.classList.contains("open")){ const sr=s.getBoundingClientRect(), mh=Math.floor(sr.top-hr.top-top-6); if(hr.left+c.offsetLeft+c.offsetWidth>sr.left-4&&mh<parseFloat(c.style.maxHeight)) c.style.maxHeight=Math.max(200,mh)+"px"; } }   // ends above the star button
+    { const s=$("csPill"); if(s&&s.offsetWidth&&!s.classList.contains("open")){ const sr=s.getBoundingClientRect(), mh=Math.floor(sr.top-hr.top-top-10); if(hr.left+c.offsetLeft+c.offsetWidth>sr.left-4&&mh<parseFloat(c.style.maxHeight)) c.style.maxHeight=Math.max(200,mh)+"px"; } }   // ends above the star button
+    { const u=$("dbUndo"); if(u&&u.offsetWidth){ const ur=u.getBoundingClientRect(), mh=Math.floor(ur.top-hr.top-top-10); if(hr.left+c.offsetLeft+c.offsetWidth>ur.left-4&&mh<parseFloat(c.style.maxHeight)) c.style.maxHeight=Math.max(200,mh)+"px"; } }   // while drawing: above UNDO
     const ar=$("lpArr"); if(ar) ar.style.top=Math.round(r.top-hr.top+r.height/2-10)+"px";
   };
 
@@ -10399,7 +10412,7 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
   function open(){
     if(isOpen()||seqOpen("src",open)) return; MAP.closePopup();
     const b=BASE_LIST.find(x=>x.k===MAP_BASE)||BASE_LIST[0];
-    ls.innerHTML=[["מפת רקע",b.f,b.f.length>130&&b.k!=="std"],["NOTAM","autorouter"],["שכבות תעופה",'רת"א'],["מפות והקפות",'פמ"ת'],["רוח","משרד החקלאות ובטחון המזון"],["שטח, שבילים, גבולות",OSM],["מראה מקום","האגודה לתעופה ספורטיבית"],["גובה קרקע","NASA SRTM"]].map(r=>'<div><span>'+r[0]+'</span><b'+(r[2]?' class="src-sm"':'')+'><bdi>'+r[1]+'</bdi></b></div>').join("");
+    ls.innerHTML=[["מפת רקע",b.f,b.f.length>130&&b.k!=="std"],["NOTAM","autorouter"],["שכבות תעופה",'רת"א'],["מפות והקפות",'פמ"ת'],["רוח","משרד החקלאות ובטחון המזון"],["שטח וגבולות",OSM],["מראה מקום","האגודה לתעופה ספורטיבית"],["גובה קרקע","NASA SRTM"]].map(r=>'<div><span>'+r[0]+'</span><b'+(r[2]?' class="src-sm"':'')+'><bdi>'+r[1]+'</bdi></b></div>').join("");
     ls.scrollTop=0; place(); void p.offsetWidth; p.classList.add("show"); clearInterval(iv); iv=setInterval(place,300); }
   function close(){ if(!isOpen()) return; clearInterval(iv); p.classList.remove("show"); popNote(); host.querySelectorAll(".src-hid").forEach(e=>e.classList.remove("src-hid")); }
   at.setAttribute("role","button"); at.setAttribute("aria-label","מקורות המידע");
@@ -10424,7 +10437,7 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
   let sel="", held=false, upT=0, hT=null, aT=null; try{ sel=localStorage.getItem(KEY)||""; }catch(_){} if(!TAG[sel]) sel="";
   const p=document.createElement("div"); p.id="csPill"; p.className="mb-m"; p.setAttribute("role","group");
   p.innerHTML='<button type="button" class="cs-tap" aria-label="שכבה לבחירתך"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4-5.7-3.1-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button><span class="cs-tag"></span>'
-    +'<div class="cs-op"><button type="button" class="cs-hd" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="cs-cap">CHOOSE LAYER</div><div class="cs-ls"></div></div>';
+    +'<div class="cs-op"><button type="button" class="cs-hd" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="cs-cap">CHOOSE LAYER</div><div class="cs-ls"></div><div class="cs-cue hide"><button type="button" class="scroll-btn" aria-label="גלול למטה"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button></div></div>';
   host.appendChild(p);
   const ls=p.querySelector(".cs-ls"), tap=p.querySelector(".cs-tap");
   LAY.forEach(([id])=>{ const li=document.getElementById("gc_"+id), b=document.createElement("button"); b.type="button"; b.className="cs-it"+(["wind","bubbles","borders","land"].includes(id)?" gr":""); b.dataset.id=id;
@@ -10434,24 +10447,26 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
     ls.querySelectorAll(".cs-it").forEach(b=>b.classList.toggle("sel",b.dataset.id===sel)); };
   const set=(id,v)=>{ const c=cb(id); if(c&&c.checked!==v){ c.checked=v; c.dispatchEvent(new Event("change",{bubbles:true})); } };
   const arm=()=>{ clearTimeout(aT); aT=setTimeout(close,7000); };
+  const cu=p.querySelector(".cs-cue"), cue=()=>cu.classList.toggle("hide",ls.scrollTop+ls.clientHeight>=ls.scrollHeight-4);
+  cu.firstChild.addEventListener("click",()=>{ ls.scrollBy({top:Math.round(ls.clientHeight*.7),behavior:"smooth"}); arm(); });
   function open(){
     if(p.classList.contains("open")||p._closing) return; if(seqOpen("cs",open)) return; if(MAP) MAP.closePopup();
     const cw=p.offsetWidth, ch=p.offsetHeight; p.style.transition="none"; p.classList.add("open"); host.classList.add("cs-o");
-    /* the popup grows upward from the NOTAM button's place, like the NOTAM popup */
-    const hr=host.getBoundingClientRect(), nb=document.getElementById("mbPill").getBoundingClientRect();
-    p.style.bottom=Math.round(hr.bottom-nb.bottom)+"px"; p.style.maxHeight=Math.max(220,Math.round(nb.bottom-hr.top-70))+"px";
+    /* the list grows upward from the star button's own place, up to just under the folded TOOLS */
+    const hr=host.getBoundingClientRect(), tb=document.getElementById("mkT"), t0=tb&&tb.offsetWidth?tb.getBoundingClientRect().top-hr.top+100:70, by=hr.height-parseFloat(getComputedStyle(p).bottom);
+    p.style.maxHeight=Math.round(Math.min(by-8,Math.max(240,by-t0)))+"px";
     const s=sel&&ls.querySelector(".sel"); ls.scrollTop=s?Math.max(0,s.offsetTop-ls.offsetTop-84):0;
-    const fw=p.offsetWidth, fh=p.offsetHeight; p._cs=[cw/fw,ch/fh]; p.style.transformOrigin="100% calc(100% - 72px)"; p.style.transform="scale("+p._cs+")"; p.style.opacity="0"; void p.offsetWidth; p.style.transition="";
+    const fw=p.offsetWidth, fh=p.offsetHeight; p._cs=[cw/fw,ch/fh]; p.style.transformOrigin="100% 100%"; cue(); p.style.transform="scale("+p._cs+")"; p.style.opacity="0"; void p.offsetWidth; p.style.transition="";
     requestAnimationFrame(()=>{ p.style.transform="none"; p.style.opacity=""; }); try{ prioTick(); }catch(_){} arm(); }
   function close(){ clearTimeout(aT); if(!p.classList.contains("open")||p._closing) return; p._closing=true; try{ prioTick(); }catch(_){}
     p.style.transition="opacity .22s ease,transform .3s cubic-bezier(.4,0,.2,1)"; p.style.transform="scale("+p._cs+")"; p.style.opacity="0";
-    setTimeout(()=>{ p.style.transition="none"; p.style.transform=p.style.bottom=p.style.maxHeight=""; p.classList.remove("open"); host.classList.remove("cs-o"); popNote(); void p.offsetWidth; p.style.transition="opacity .2s ease"; p.style.opacity=""; p._closing=false; setTimeout(()=>{ p.style.transition=""; },230); },310); }
+    setTimeout(()=>{ p.style.transition="none"; p.style.transform=p.style.maxHeight=""; p.classList.remove("open"); host.classList.remove("cs-o"); popNote(); void p.offsetWidth; p.style.transition="opacity .2s ease"; p.style.opacity=""; p._closing=false; setTimeout(()=>{ p.style.transition=""; },230); },310); }
   tap.addEventListener("pointerdown",e=>{ if(e.button>0) return; held=false; p.classList.add("pressing"); clearTimeout(hT); hT=setTimeout(()=>{ held=true; p.classList.remove("pressing"); try{ navigator.vibrate&&navigator.vibrate(12); }catch(_){} open(); },450); });
   ["pointerup","pointercancel","pointerleave"].forEach(v=>tap.addEventListener(v,()=>{ clearTimeout(hT); p.classList.remove("pressing"); }));
   tap.addEventListener("contextmenu",e=>e.preventDefault());
   tap.addEventListener("click",()=>{ if(!sel){ open(); return; } set(sel,!cb(sel).checked); sync(); });
   p.querySelector(".cs-hd").addEventListener("click",close);
-  ls.addEventListener("scroll",arm);
+  ls.addEventListener("scroll",()=>{ arm(); cue(); });
   ls.addEventListener("click",e=>{ const b=e.target.closest(".cs-it"); if(!b||p._closing) return; const id=b.dataset.id;
     if(!id&&sel) set(sel,false);   // ללא: the layer that was here goes off too
     sel=id; try{ localStorage.setItem(KEY,sel); }catch(_){} if(sel) set(sel,true); sync(); setTimeout(close,220); });
