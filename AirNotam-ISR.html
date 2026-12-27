@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.037 · built by eligrt
+     AirNotam-ISR · v1.12.038 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3001,7 +3001,7 @@ body.fnd-v .leaflet-popup-content .c-act{display:none !important;}
 .src-ex{background:#fcf6e8;}
 </style>
 <style id="v112014">
-:is(#app,#mapside) #mbox.rim #fpWrap,:is(#app,#mapside) #mbox.rim #fpWrap.op{left:70px !important;right:76px !important;bottom:calc(var(--dkb) + 17px) !important;max-width:none !important;margin:0 !important;}
+:is(#app,#mapside) #mbox.rim #fpWrap,:is(#app,#mapside) #mbox.rim #fpWrap.op{left:73px !important;right:73px !important;bottom:calc(var(--dkb) + 17px) !important;max-width:none !important;margin:0 !important;}
 #mbox.rim #fpIn{padding:3px 7px 5px !important;}
 #mbox.rim #fpIn .st{font-size:14px !important;padding:2px 0 3px;flex-wrap:nowrap;white-space:nowrap;}
 #mbox.rim #fpIn .st *{white-space:nowrap;}
@@ -3255,6 +3255,17 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
 .wd-pop .pu-tl svg.wd-i{fill:none;stroke:#1c3d6e;stroke-width:1.2;} .wd-pop .pu-tl svg.wd-i path{stroke:#1c3d6e;}
 .wd-pop.old .wd-ft{background:#6f6f68;box-shadow:-2px 0 0 #6f6f68,2px 0 0 #6f6f68;} .leaflet-popup:has(.wd-pop.old) .leaflet-popup-tip{background:#6f6f68;}
 </style>
+<style id="v112038">
+/* the NOTAM curtain opens above ROUTE INFO with a clear gap; no other button moves */
+:is(#stage.v-map,#mapside,#app) #mbox.rim #mbPill.open{bottom:calc(var(--dkb) + 17px + var(--ri-h,0px) + 18px) !important;}
+:is(#stage.v-map,#mapside,#app) #mbox.rpc #mbPill.open{bottom:calc(var(--dkb) + var(--ri-h,0px) + 18px) !important;}
+#mbox.pill-o #csPill{opacity:0;pointer-events:none;}
+/* wind values: a strong white outline, darker and slightly larger text */
+.wd b{color:#0e2348;font-size:15px;text-shadow:2.4px 0.0px 0 #fff,2.2px 0.9px 0 #fff,1.7px 1.7px 0 #fff,0.9px 2.2px 0 #fff,0.0px 2.4px 0 #fff,-0.9px 2.2px 0 #fff,-1.7px 1.7px 0 #fff,-2.2px 0.9px 0 #fff,-2.4px 0.0px 0 #fff,-2.2px -0.9px 0 #fff,-1.7px -1.7px 0 #fff,-0.9px -2.2px 0 #fff,-0.0px -2.4px 0 #fff,0.9px -2.2px 0 #fff,1.7px -1.7px 0 #fff,2.2px -0.9px 0 #fff,1.3px 0.0px 0 #fff,1.2px 0.5px 0 #fff,0.9px 0.9px 0 #fff,0.5px 1.2px 0 #fff,0.0px 1.3px 0 #fff,-0.5px 1.2px 0 #fff,-0.9px 0.9px 0 #fff,-1.2px 0.5px 0 #fff,-1.3px 0.0px 0 #fff,-1.2px -0.5px 0 #fff,-0.9px -0.9px 0 #fff,-0.5px -1.2px 0 #fff,-0.0px -1.3px 0 #fff,0.5px -1.2px 0 #fff,0.9px -0.9px 0 #fff,1.2px -0.5px 0 #fff;} .wd.old b{color:#55554e;} .wd.up b{top:-32px;}
+/* LAYERS: the base maps stay at the top when enough of the list is left under them */
+#lpPin.pin{position:sticky;top:calc(-1*var(--pt,0px));z-index:3;margin:calc(-1*var(--pt,0px)) calc(-1*var(--pr,0px)) 0 calc(-1*var(--pl,0px));padding:var(--pt,0px) var(--pr,0px) 0 var(--pl,0px);transition:background .2s ease;}
+#lpPin.pin.scr{background:#f3f1e4;}
+</style>
 </head>
 <body>
 <div id="bootCover"></div>
@@ -3282,7 +3293,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.037 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.038 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3330,7 +3341,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.037 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.038 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7478,7 +7489,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.037 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.038 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -9318,7 +9329,7 @@ function demoTick(){
     const w=$("fpWrap"); let h=0;
     if(w&&w.style.display!=="none"&&!w.classList.contains("gone")) h= FPO.open? w.offsetHeight : 32;
     mb.style.setProperty("--ri-h",h+"px");
-    { const rpc=mb.clientWidth>=600, rim=!!window.RIM_ON&&!rpc, po=$("mbPill"); mb.classList.toggle("rpc",rpc); mb.classList.toggle("rim",rim); mb.style.setProperty("--ri-p",((rpc||rim)&&!(po&&po.classList.contains("open")))?"0px":h+"px"); }
+    { const rpc=mb.clientWidth>=600, rim=!!window.RIM_ON&&!rpc, po=$("mbPill"); mb.classList.toggle("rpc",rpc); mb.classList.toggle("rim",rim); mb.style.setProperty("--ri-p",(rpc||rim)?"0px":h+"px"); }
     { const full=document.documentElement.classList.contains("full"), hr=mb.getBoundingClientRect(), g=$("mbGear"), ac=$("alCard"), ch=$("gpsChipF");
       if(g){ if(full&&g.parentNode!==mb) mb.appendChild(g); else if(!full&&g.parentNode===mb) $("app").appendChild(g); }
       if(g) g.style.removeProperty("top");
@@ -10348,6 +10359,18 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
     const mark=()=>seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.w===SYMW)); mark();
     seg.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; SYMW=b.dataset.w; try{ localStorage.setItem(SKEY,SYMW); }catch(_){} mark(); draw(); }); }
   show();
+})();
+</script>
+
+<script id="pinScript">
+(function pinInit(){
+  const L=document.getElementById("lpL"), d=L&&L.querySelector(".lp-dash");
+  if(!d){ pinInit.n=(pinInit.n||0)+1; if(pinInit.n<80) setTimeout(pinInit,300); return; }
+  const P=document.createElement("div"); P.id="lpPin"; L.insertBefore(P,L.firstChild);
+  while(P.nextSibling&&!P.contains(d)) P.appendChild(P.nextSibling);
+  const upd=()=>{ if(!L.offsetHeight) return; const c=getComputedStyle(L); [["--pt","paddingTop"],["--pr","paddingRight"],["--pl","paddingLeft"]].forEach(a=>P.style.setProperty(a[0],c[a[1]]));
+    const pin=L.clientHeight-P.offsetHeight>=170, sc=pin&&L.scrollTop>2; if(P.classList.contains("pin")!==pin) P.classList.toggle("pin",pin); if(P.classList.contains("scr")!==sc) P.classList.toggle("scr",sc); };   /* at least about four rows of the list */
+  L.addEventListener("scroll",upd,{passive:true}); try{ const o=new ResizeObserver(upd); o.observe(L); o.observe(P); }catch(_){ setInterval(upd,500); } upd();
 })();
 </script>
 
