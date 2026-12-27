@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>בדיקת רוח</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#fcf6e8;color:#14233f;font:17px/1.45 -apple-system,"IBM Plex Sans Hebrew",Heebo,Arial,sans-serif}
+header{background:#1c3d6e;color:#fcf6e8;padding:calc(14px + env(safe-area-inset-top)) 18px 14px} h1{margin:0;font-size:21px} header small{color:#d9c48c;font:13px monospace}
+main{max-width:640px;margin:0 auto;padding:16px 16px calc(30px + env(safe-area-inset-bottom))}
+.st{border:2px solid #cfc4a4;border-radius:14px;background:#fffdf6;padding:12px 14px;margin-bottom:12px} .st b{display:block} .st.ok{border-color:#2f8a4a} .st.bad{border-color:#b3372c} .st p{margin:4px 0 0;font-size:15px}
+button{font:700 17px inherit;font-family:inherit;min-height:50px;width:100%;border:0;border-radius:14px;background:#1c3d6e;color:#fcf6e8;margin:0 0 12px}
+.row{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e0d6b8;padding:10px 2px} .row div{flex:1;min-width:0} .row b{display:block} .row small{color:#5b5747}
+.ar{width:34px;height:34px;flex:none} .kt{direction:ltr;text-align:right;font:700 18px monospace;white-space:nowrap} .kt small{display:block;font-weight:400;font-size:13px}
+</style></head><body>
+<header><h1>בדיקת רוח בתחנות</h1><small>v1.00.001</small></header>
+<main>
+<div class="st" id="a"><b>תחנות משרד החקלאות</b><p>טוען…</p></div>
+<div class="st" id="i"><b>השירות המטאורולוגי</b><p>טוען…</p></div>
+<button type="button" id="cp">העתקת התוצאות</button>
+<div id="ls"></div>
+</main>
+<script>
+const API="https://uny9pigfrl.execute-api.eu-north-1.amazonaws.com/Observation/observations", IMS="https://ims.gov.il/sites/default/files/ims_data/xml_files/imslasthour.xml", HOME=[31.9668,34.7529];
+const $=id=>document.getElementById(id), LOG=["wind-test v1.00.001 "+new Date().toISOString(),navigator.userAgent], esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const say=(id,ok,t)=>{ $(id).className="st "+(ok?"ok":"bad"); $(id).querySelector("p").textContent=t; LOG.push(id+": "+(ok?"OK ":"FAILED ")+t); };
+const km=(a,b)=>Math.hypot((a[0]-b[0])*111.2,(a[1]-b[1])*111.2*Math.cos(a[0]*Math.PI/180)), num=v=>v===null||v===undefined||v===""||isNaN(+v)?null:+v;
+const when=s=>{ const m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(s||""); return m?Date.UTC(m[1],m[2]-1,m[3],m[4]-2,+m[5]):0; };   // written as Israel winter time, all year
+async function get(u,txt){ const c=new AbortController(), t=setTimeout(()=>c.abort(),30000); try{ const r=await fetch(u,{signal:c.signal,cache:"no-store"}); if(!r.ok) throw new Error("HTTP "+r.status); return txt?await r.text():await r.json(); } finally{ clearTimeout(t); } }
+async function agro(){
+  const t0=Date.now();
+  try{
+    const col=c=>get(API+"/last_update_data_for_param?column_name="+c), [meta,ws,wd]=await Promise.all([get(API+"/stations_meta_data"),col("monWS"),col("monWD")]);
+    let gu={}; try{ gu=await col("monWSMax"); }catch(e){ LOG.push("gust: "+e.message); }
+    LOG.push("sample ws "+JSON.stringify(Object.entries(ws).slice(0,2)).slice(0,300));
+    const now=Date.now(), L=meta.map(m=>{ const k=String(m.Enviro_tag), w=ws[k]||{}, d=wd[k]||{}, g=gu[k]||{}; return {n:(m.Heb_name||k).trim(),k,d:km(HOME,[+m.latitude,+m.longitude]),w:num(w.monWS),a:num(d.monWD),g:num(g.monWSMax),t:when(w.datetime)}; }).filter(s=>s.w!==null&&s.t).sort((a,b)=>a.d-b.d);
+    const f=L.filter(s=>now-s.t<36e5);
+    if(!L.length) throw new Error("no wind values");
+    say("a",true,"עובד. "+L.length+" תחנות עם רוח, "+f.length+" מהשעה האחרונה ("+((Date.now()-t0)/1000).toFixed(1)+" שניות)");
+    L.slice(0,15).forEach(s=>LOG.push([s.k,s.n,s.d.toFixed(1)+"km","ws "+s.w,"wd "+s.a,"gust "+s.g,new Date(s.t).toISOString()].join(" | ")));
+    const kt=v=>Math.round(v/1.852);
+    $("ls").innerHTML=L.map(s=>{ const min=Math.round((now-s.t)/6e4), hh=new Date(s.t).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jerusalem"});
+      return '<div class="row"><svg class="ar" viewBox="-12 -12 24 24">'+(s.a===null||s.w<1?'<circle r="5" fill="none" stroke="#1c3d6e" stroke-width="2"/>':'<path transform="rotate('+(s.a+180)+')" d="M0 -10 L6 2 L1.500 1 L1.500 10 L-1.500 10 L-1.500 1 L-6 2z" fill="#1c3d6e"/>')+'</svg><div><b>'+esc(s.n)+'</b><small>'+s.d.toFixed(0)+' ק"מ מראשון · נמדד ב-'+hh+(min>60?" (ישן)":"")+'</small></div><span class="kt">'+(s.a===null?"---":String(Math.round(s.a)).padStart(3,"0")+"°")+" "+kt(s.w)+' kt'+(s.g!==null?'<small>max '+kt(s.g)+' kt</small>':"")+'</span></div>'; }).join("");
+  }catch(e){ say("a",false,"לא עבד: "+(e.name==="AbortError"?"אין תשובה":e.message)); }
+}
+async function ims(){ try{ const x=await get(IMS,true); say("i",/<WS>/.test(x),/<WS>/.test(x)?"עובד ישירות, בלי שרת עזר":"נפתח, אבל בלי רוח"); }catch(e){ say("i",false,"לא נפתח ישירות מהדף, כמו שציפינו ("+e.message+")"); } }
+$("cp").onclick=async()=>{ const t=LOG.join("\n"); try{ await navigator.clipboard.writeText(t); $("cp").textContent="הועתק"; }catch(e){ prompt("העתק מכאן",t); } setTimeout(()=>$("cp").textContent="העתקת התוצאות",2000); };
+agro(); ims();
+</script></body></html>
