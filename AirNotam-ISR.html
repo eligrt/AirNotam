@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.036 · built by eligrt
+     AirNotam-ISR · v1.12.037 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3221,9 +3221,8 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
 .wd b{position:absolute;left:0;top:14px;transform:translateX(-50%);white-space:nowrap;direction:ltr;font:700 14px/1.2 var(--font-mono);color:#1c3d6e;text-shadow:0 0 2px #fffdf6,0 0 2px #fffdf6,1px 1px 1px #fffdf6,-1px -1px 1px #fffdf6,1px -1px 1px #fffdf6,-1px 1px 1px #fffdf6,0 0 4px #fffdf6;}
 .wd.up b{top:-31px;} .wd.old b{color:#6f6f68;}
 .wd-pop .wd-v{direction:ltr;font:700 22px/1.25 var(--font-mono);color:#1c3d6e;margin:3px 0 1px;}
-.wd-pop .wd-m{font:500 14px/1.35 var(--font-ui);color:#4d483b;} .wd-pop .wd-m.old{color:#a03425;font-weight:700;}
+
 .wd-pop .wd-c{font:500 11.5px/1.35 var(--font-ui);color:#6b6552;margin-top:7px;text-align:right;}
-.leaflet-popup:has(.wd-pop) .leaflet-popup-tip{background:#fbf6e8!important;}
 .gsw-ld.gsw-wd svg *{stroke-width:1.2;} .gsw-ld.gsw-wd svg path:first-child{stroke-width:2.4;}
 #windBox{min-height:66px;padding-top:12px;padding-bottom:12px;} #windBox .sp-ic{display:none;}
 #windSeg button{padding:0;display:flex;align-items:center;justify-content:center;background:#b7cddd;border:2px solid #9db4c6;width:56px;height:48px;} #windSeg button.on{background:#b7cddd;border:3px solid var(--ink);}
@@ -3248,6 +3247,13 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
 .src-ls span{flex:0 0 112px;color:#6b6450;font-size:14px;line-height:1.4;} .src-ls b{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere;} .src-ls b.src-sm{font-size:13px;}
 .src-ls a{color:#1a6fb0;}
 .src-hid{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .24s ease,visibility 0s linear .24s!important;}
+</style>
+<style id="v112037">
+/* wind popup: the same family as the others, the strip says when it was measured (gray = an old reading) */
+.wd-pop .wd-ft{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;box-sizing:border-box;background:#1c3d6e;color:#fff;direction:rtl;font:600 15.5px/1 var(--font-ui);white-space:nowrap;box-shadow:-2px 0 0 #1c3d6e,2px 0 0 #1c3d6e;}
+.wd-pop .wd-ft svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;}
+.wd-pop .pu-tl svg.wd-i{fill:none;stroke:#1c3d6e;stroke-width:1.2;} .wd-pop .pu-tl svg.wd-i path{stroke:#1c3d6e;}
+.wd-pop.old .wd-ft{background:#6f6f68;box-shadow:-2px 0 0 #6f6f68,2px 0 0 #6f6f68;} .leaflet-popup:has(.wd-pop.old) .leaflet-popup-tip{background:#6f6f68;}
 </style>
 </head>
 <body>
@@ -3276,7 +3282,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.036 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.12.037 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3324,7 +3330,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.036 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.037 · by eligrt</p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7472,7 +7478,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.036 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.12.037 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -10327,10 +10333,10 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
       if((tx||sd<=16)&&d<bd){ bd=d; best=o; } });
     return best; };
   window.windPop=(o,pad)=>{
-    const nd=document.createElement("div"); nd.innerHTML='<div class="dr-pop wd-pop"><div class="dr-in"><span class="pu-tl" style="color:#1c3d6e">תחנת רוח</span><b dir="auto">'+esc(o.n)+'</b><span class="wd-v"></span><span class="wd-m"></span><span class="wd-c">מקור המידע: משרד החקלאות ובטחון המזון. המשרד אינו אחראי למידע.</span></div></div>';
+    const nd=document.createElement("div"); nd.innerHTML='<div class="dr-pop wd-pop"><div class="dr-in"><span class="pu-tl" style="color:#1c3d6e"><svg viewBox="0 0 24 24" aria-hidden="true" class="wd-i"><path d="M3 21V3" stroke-width="2.4" stroke-linecap="round"/><path d="M4 4.500L9.500 5.600V13.400L4 14.500Z" style="fill:#e8681c"/><path d="M9.500 5.600L15 6.700V12.300L9.500 13.400Z" style="fill:#fff"/><path d="M15 6.700L21 7.900V11.100L15 12.300Z" style="fill:#e8681c"/></svg>תחנת רוח</span><b dir="auto">'+esc(o.n)+'</b><span class="wd-v"></span><span class="wd-c">מקור המידע: משרד החקלאות ובטחון המזון. המשרד אינו אחראי למידע.</span></div><div class="wd-ft"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="wd-m"></span></div></div>';
     const pp=L.popup({pane:"popTop",minWidth:230,maxWidth:230,closeButton:false,offset:[0,isUp(o)?-24:-4],autoPanPaddingTopLeft:[20,pad[0]],autoPanPaddingBottomRight:[20,pad[1]]});
     const upd=()=>{ const c=D.s.find(x=>x.k===o.k)||o, n=Math.max(0,Math.round((Date.now()-c.t)/6e4)), m=nd.querySelector(".wd-m"), v=txt(c);
-      nd.querySelector(".wd-v").textContent=v==="CALM"?v:v+" KT"; m.textContent="נמדד ב-"+new Date(c.t).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Jerusalem"})+", לפני "+n+" דק'"; m.classList.toggle("old",Date.now()-c.t>OLD); };
+      nd.querySelector(".wd-v").textContent=v==="CALM"?v:v+" KT"; m.textContent="נמדד "+new Date(c.t).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Jerusalem"})+", לפני "+n+" דק'"; nd.firstChild.classList.toggle("old",Date.now()-c.t>OLD); };
     upd(); pp.setLatLng([o.la,o.lo]).setContent(nd).openOn(MAP); const iv=setInterval(()=>{ if(!pp.isOpen()) clearInterval(iv); else upd(); },5000); };
   MAP.on("zoomend",()=>{ if(gisOn("wind")) draw(); });
   setInterval(()=>{ if(!gisOn("wind")) return; SHOWN.forEach(m=>{ const e=m.getElement(); if(e) e.classList.toggle("up",isUp(m.o)); }); },700);
