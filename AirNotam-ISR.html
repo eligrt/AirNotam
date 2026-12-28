@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.12.040 · built by eligrt
+     AirNotam-ISR · v1.13.001 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3277,6 +3277,64 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
 #csPill .cs-cue{position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(to bottom,rgba(251,246,232,0),rgba(251,246,232,.92) 78%);pointer-events:none;opacity:1;transition:opacity .3s ease;}
 #csPill .cs-cue .scroll-btn{pointer-events:auto;bottom:8px;} #csPill .cs-cue.hide{opacity:0;} #csPill .cs-cue.hide .scroll-btn{pointer-events:none;}
 </style>
+<style id="v113001">
+/* recording: the chip in the navy bar, next to GPS */
+.strip.lsa-hdr{position:relative;}
+.rec-chip{position:absolute;right:102px;top:var(--gy,34px);transform:translateY(-50%);width:70px;height:28px;box-sizing:border-box;padding:0;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:700 12.5px/1 var(--font-mono);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2;}
+.rec-chip::before{content:"";position:absolute;inset:-9px -3px;}
+.rec-chip i{width:9px;height:9px;border-radius:50%;background:#ff6a55;flex:none;box-sizing:border-box;}
+.rec-chip.rec{background:#d3200f;border-color:#d3200f;box-shadow:0 0 9px 2px rgba(255,60,40,.7);} .rec-chip.rec i{background:#fff;}
+.rec-chip.pau{background:#f2a51c;border-color:#f2a51c;color:#3a2600;} .rec-chip.pau i{background:none;border-radius:0;height:11px;border:solid #3a2600;border-width:0 3px;}
+.rec-chip.pau i,.rec-chip.pau span,.rc-ply{animation:recFade 1.8s ease-in-out infinite;}
+@keyframes recFade{0%,100%{opacity:1}50%{opacity:.22}}
+#app>#mbGear{right:180px !important;}
+#recChipF{display:none;}
+html.full body #mbox>#recChipF{display:flex;right:78px;top:calc(var(--col-top,92px) - 46px);transform:none;z-index:1100;}
+html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92);border-color:#1c3d6e;}
+@media (max-width:479px){.hdr-title .by{display:none;}}
+/* the card: level with MAP and TOOLS, between them */
+#recCard{position:absolute;display:none;box-sizing:border-box;background:rgba(251,246,232,.97);border:2px solid #1c3d6e;border-radius:19px;z-index:12;direction:rtl;font-family:var(--font-ui);color:#0e2348;overflow:hidden;box-shadow:0 3px 10px rgba(14,35,72,.28);}
+#recCard.show,#mbox.off > #recCard.show{display:block !important;animation:recIn .24s cubic-bezier(.22,.61,.36,1);}
+#recCard.out{opacity:0;transform:translateY(-8px);transition:opacity .18s ease,transform .18s ease;}
+@keyframes recIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+#recCard .rc-b{overflow-y:auto;overscroll-behavior:contain;}
+.rc-h{background:#1c3d6e;color:#fff;font:700 14.5px/1 var(--font-ui);display:flex;align-items:center;gap:8px;padding:0 13px 0 0;height:33px;box-sizing:border-box;}
+.rc-h i{width:9px;height:9px;border-radius:50%;background:#ff4a34;flex:none;} .rc-h>span{flex:1;min-width:0;}
+.rc-x{border:0;background:none;color:#fff;width:44px;height:33px;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;} .rc-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;}
+.rc-cd{width:27px;height:27px;flex:none;position:relative;font:700 12.5px/27px var(--font-mono);text-align:center;} .rc-cd svg{position:absolute;inset:0;transform:rotate(-90deg);} .rc-cd circle{fill:none;stroke-width:2.6;}
+.rc-cd .t{stroke:rgba(255,255,255,.25);} .rc-cd .p{stroke:#f2c14e;stroke-linecap:round;stroke-dasharray:69.2;animation:recRing 8s linear forwards;}
+@keyframes recRing{to{stroke-dashoffset:69.2}}
+.rc-v{display:flex;padding:9px 4px 7px;} .rc-v div{flex:1;min-width:0;text-align:center;} .rc-v div+div{border-right:1px solid rgba(14,35,72,.14);}
+.rc-v small{display:block;font:500 12.5px/1.3 var(--font-ui);color:#6b6450;} .rc-v b{direction:ltr;display:block;font:700 21px/1.25 var(--font-mono);color:#1c3d6e;white-space:nowrap;letter-spacing:-.02em;} .rc-v em{font:700 12px var(--font-mono);font-style:normal;margin-left:3px;letter-spacing:0;}
+.rc-u{display:flex;align-items:center;justify-content:space-between;height:38px;padding:0 14px;border-top:1px solid rgba(14,35,72,.12);font:500 13.5px var(--font-ui);color:#3f4a63;} .rc-u .sl em{font-size:12px !important;min-width:0 !important;}
+.rc-3{direction:ltr;display:flex;justify-content:space-around;padding:10px 4px 9px;border-top:1px solid rgba(14,35,72,.12);}
+.rc-3 button{border:0;background:none;padding:0;width:68px;text-align:center;font:600 13px/1.2 var(--font-ui);color:#0e2348;cursor:pointer;-webkit-tap-highlight-color:transparent;} .rc-3 button:disabled{opacity:.32;cursor:default;} .rc-3 button:active svg{transform:scale(.94);}
+.rc-3 svg{display:block;margin:0 auto 5px;transition:transform .12s ease;}
+.rc-t{display:flex;justify-content:center;align-items:baseline;gap:12px;direction:ltr;padding:11px 0 10px;font:600 16px var(--font-mono);color:#3f4a63;} .rc-t b{font-size:22px;color:#1c3d6e;}
+.rc-f{padding:8px 12px 12px;border-top:1px solid rgba(14,35,72,.12);direction:rtl;} .rc-f label{display:block;font:500 12.5px/1.4 var(--font-ui);color:#6b6450;text-align:right;}
+.rc-f input{display:block;width:100%;margin:4px 0 0;height:42px;border:1px solid rgba(14,35,72,.28);border-radius:10px;background:#fff;box-sizing:border-box;padding:0 11px;font:500 16px var(--font-ui);color:#0e2348;outline:none;-webkit-appearance:none;} .rc-f input:focus{border-color:#1c3d6e;} .rc-f input::placeholder{color:#a39c86;font-size:15px;}
+.rc-r{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:11px;width:100%;height:54px;padding:0 14px;border-top:1px solid rgba(14,35,72,.12);direction:rtl;font:600 15.5px var(--font-ui);color:#1c3d6e;cursor:pointer;-webkit-tap-highlight-color:transparent;} .rc-r:active{background:rgba(28,61,110,.08);} .rc-r:focus-visible{outline:2px solid #c8a04a;outline-offset:-3px;}
+.rc-r svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;} .rc-r.d{color:#b00020;}
+.dr-pop .rc-r{height:46px;} .dr-pop .rc-sb{font:600 12.5px/1.35 var(--font-mono);color:#5a4a3a;direction:ltr;}
+/* are you sure */
+#recWarn{position:fixed;inset:0;z-index:9500;background:rgba(14,35,72,.55);display:flex;justify-content:center;align-items:flex-start;padding:calc(156px + env(safe-area-inset-top,0px)) 16px 16px;animation:recDim .2s ease;}
+@keyframes recDim{from{opacity:0}to{opacity:1}}
+.rw-c{width:264px;box-sizing:border-box;background:#fdeeea;border:2px solid #b3261e;border-radius:19px;overflow:hidden;direction:rtl;font-family:var(--font-ui);text-align:center;box-shadow:0 6px 22px rgba(0,0,0,.35);}
+.rw-c h4{margin:0;background:#b3261e;color:#fff;font:700 14.5px/33px var(--font-ui);}
+.rw-b{padding:14px 12px 15px;color:#8e1a13;} .rw-b svg{display:block;margin:0 auto 7px;width:46px;height:46px;fill:none;stroke:#b3261e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;} .rw-b b{display:block;font:800 19px/1.3 var(--font-ui);} .rw-b span{display:block;direction:ltr;font:700 14px/1.6 var(--font-mono);color:#5a2a24;overflow-wrap:anywhere;} .rw-b small{display:block;font:600 14px/1.4 var(--font-ui);}
+.rw-c .rc-r{justify-content:center;border-top:0;} .rw-c .y{background:#b3261e;color:#fff;font-size:17px;} .rw-c .y:active{background:#8e1a13;}
+#recMsg{position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);z-index:6000;background:#fbf6e8;color:#1c3d6e;border:1.5px solid #1c3d6e;border-radius:9px;padding:10px 18px;font:700 15px/1.4 var(--font-ui);direction:rtl;white-space:nowrap;box-shadow:0 3px 10px rgba(14,35,72,.28);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;} #recMsg.show{opacity:1;transform:translate(-50%,0);}
+.rec-pin{cursor:pointer;} .rec-pin svg{display:block;filter:drop-shadow(0 1px 2px rgba(14,35,72,.4));}
+/* FINDER: three parts, the navy block slides */
+#fnSeg{position:relative;overflow:visible;background:#fffdf6;padding:3px;touch-action:pan-y;}
+#fnSeg .th{position:absolute;top:3px;bottom:3px;right:3px;width:calc((100% - 6px)/3);border-radius:8px;background:#1c3d6e;box-shadow:0 2px 5px rgba(14,35,72,.35);transition:transform .32s cubic-bezier(.3,.8,.3,1);} #fnSeg.dr .th{transition:none;}
+#fnSeg button{position:relative;height:36px;padding:0 2px;gap:5px;transition:color .2s ease;} #fnSeg button.on{background:none;color:#fbf6e8;}
+#fnSeg.q button{flex-direction:column;gap:1px;font-size:13px;line-height:1.1;} #fnSeg.q svg{display:none;} #fnSeg em{font-size:11px;font-style:normal;}
+#fnd.mine .fn-adv,#fnd.mine #fnKinds{display:none;}
+.rc-in{display:none;} .fn-row.open .rc-in{display:block;} .rc-in .rc-r{height:52px;}
+@media (prefers-reduced-motion:reduce){.rec-chip.pau i,.rec-chip.pau span,.rc-ply{animation-duration:3.6s;} #recCard.show,#recWarn{animation:none !important;}}
+@media (max-width:380px){#fnSeg svg{display:none;}}
+</style>
 </head>
 <body>
 <div id="bootCover"></div>
@@ -3304,7 +3362,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.12.040 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.13.001 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3352,11 +3410,12 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.12.040 · by eligrt</p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.001<span class="by"> · by eligrt</span></p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
     </div>
+    <button type="button" class="rec-chip" id="recChip" aria-label="הקלטת טיסה"><i></i><span>REC</span></button>
     <button type="button" class="gps-chip" id="gpsChip" onclick="gpsTap()"><i></i><span>GPS</span></button>
     <div class="strip-clock">
       <span class="strip-clock-lbl">UTC</span>
@@ -3835,6 +3894,7 @@ function seqOpen(id,fn){
   if(RV.on){ rvClose(); closed=true; slow=true; }
   TILE_DLGS.forEach(c=>{ if(c!==id&&document.getElementById(c).classList.contains("show")){ if(c==="fdlg") closeFlightDlg(); else closeCurtain(c); closed=true; if(c==="rdy") slow=true; } });
   if(LP_OPEN&&LP_OPEN!==id){ lyrSet(null); closed=true; }
+  if(id!=="rec"&&window.REC&&REC.close()) closed=true;
   const pl=document.getElementById("mbPill"); if(pl&&id!=="pill"&&pl.classList.contains("open")){ mbPillClose(); closed=true; }
   const gap=slow? POP_SLOW : POP_SWAP, wait= closed? gap : gap-(Date.now()-POP_LASTCLOSE);
   if(wait<=25) return false;
@@ -3858,7 +3918,7 @@ function toggleCurtain(id){ document.getElementById(id).classList.contains("show
 
 function sumGo(v){ closeCurtain("rdy"); if(v==="list"){ setView("list"); } else if(!WIDE) setTimeout(()=>setView("map"),380); }
 
-function closeCurtains(){ CURTAINS.forEach(closeCurtain); closeFlightDlg(); closeSettings(); try{ admClose(); }catch(_){} }
+function closeCurtains(){ try{ if(window.REC) REC.close(); }catch(_){} CURTAINS.forEach(closeCurtain); closeFlightDlg(); closeSettings(); try{ admClose(); }catch(_){} }
 
 const ROUTE_KEY="airnotam_route";
 function lsNum(k,def){ try{ const v=localStorage.getItem(k); if(v===null) return def; if(v==="") return null; const n=+v; return isFinite(n)&&n>0? n : def; }catch(e){ return def; } }
@@ -7501,7 +7561,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.12.040 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.13.001 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8268,6 +8328,7 @@ function gpsErr(e){
 function gpsDist(a,b,c,d){ const R=6371000, r=Math.PI/180, x=(d-b)*r*Math.cos((a+c)/2*r), y=(c-a)*r; return Math.hypot(x,y)*R; }
 function gpsBrg(a,b,c,d){ const r=Math.PI/180, y=Math.sin((d-b)*r)*Math.cos(c*r), x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r); return (Math.atan2(y,x)/r+360)%360; }
 function gpsPos(p){
+  try{ if(window.recFix) recFix(p); }catch(_){}
   if(typeof PVW!=="undefined"&&PVW.on&&!p._demo) return;
   const c=p.coords; GP.pos={lat:c.latitude,lon:c.longitude,t:Date.now()}; GP.acc=c.accuracy;
   if(!GP.fx){ GP.fx=true; try{ alog("gps: phone said YES, first position received, accuracy "+Math.round(c.accuracy)+" m"); }catch(_){} }
@@ -9689,7 +9750,7 @@ const LK={
   town:LI.y,
   village:'<path d="M4.500 20.500V11.500L12 5l7.500 6.500v9zM10 20.500v-5h4v5"/>'};
 const LC={stream:{f:"s",n:"נחלים",one:"נחל",c:"#1f63a3"},spring:{f:"s",n:"מעיינות",one:"מעיין",c:"#1f7f9c"},water:{f:"s",n:"מאגרים ואגמים",one:"מאגר או אגם",c:"#1f63a3"},dam:{f:"s",n:"סכרים",one:"סכר",c:"#44505c"},peak:{f:"m",n:"פסגות",one:"פסגה",c:"#7a5c20"},ridge:{f:"m",n:"רכסים",one:"רכס",c:"#7a5c20"},valley:{f:"m",n:"עמקים",one:"עמק",c:"#4d6b2f"},ruin:{f:"o",n:"חורבות",one:"חורבה",c:"#a23f31"},arch:{f:"o",n:"אתרי עתיקות",one:"אתר עתיקות",c:"#a23f31"},fort:{f:"o",n:"מבצרים",one:"מבצר",c:"#8a2f5a"},monk:{f:"o",n:"מנזרים",one:"מנזר",c:"#6a3fa0"},light:{f:"o",n:"מגדלורים",one:"מגדלור",c:"#b05a00"},quarry:{f:"o",n:"מחצבות",one:"מחצבה",c:"#6b5d44"},city:{f:"y",n:"ערים",one:"עיר",c:"#0e2348"},town:{f:"y",n:"עיירות",one:"עיירה",c:"#0e2348"},village:{f:"y",n:"כפרים ויישובים",one:"יישוב",c:"#0e2348"},mm:{f:"k",n:"מראה מקום",one:"מראה מקום",c:"#8a6a2a"},trail:{f:"t",n:"שבילים",one:"שביל",c:"#c2262b"}};
-let PART="a", LFS="", LKS="";   // a = aviation, l = landmarks; the chosen family and type (empty = everything)
+let PART="a", LFS="", LKS="", MFS="", MED=null;   // a = aviation, l = landmarks, m = my recordings and points (MFS = only one kind, MED = the note being edited); the chosen family and type (empty = everything)
 let QS="", OPEN=null, SHOWN=[], DATA={pts:[],bub:[],trg:[]}, LOADED=false, BUILT=false, ADV=false, VIEW=null;
 const norm=s=>String(s||"").toUpperCase().replace(/["'׳״\s-]/g,"");
 const gsvg=(k,sz)=>GI[k].svg.replace("<svg ",'<svg width="'+sz+'" height="'+sz+'" ');
@@ -9709,9 +9770,16 @@ function build(){
   $("fnCl").onclick=()=>{ $("fnQ").value=""; QS=""; $("fnSb").classList.remove("has"); OPEN=null; render(); $("fnQ").focus(); };
   $("fnQ").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); $("fnQ").blur(); } });
   $("fnAdvB").onclick=()=>{ ADV=!ADV; $("fnAdv").classList.toggle("open",ADV); $("fnAdvB").classList.toggle("open",ADV); };
-  $("fnTiles").addEventListener("click",e=>{ const l=e.target.closest("[data-lf]"); if(l){ const f=l.dataset.lf; LFS=LFS===f?"":f; LKS=""; chips(); render(); $("fnKinds").scrollLeft=0; edges(); return; }
+  $("fnTiles").addEventListener("click",e=>{ const mf=e.target.closest("[data-mf]"); if(mf){ MFS=MFS===mf.dataset.mf?"":mf.dataset.mf; OPEN=null; MED=null; chips(); render(); return; } const l=e.target.closest("[data-lf]"); if(l){ const f=l.dataset.lf; LFS=LFS===f?"":f; LKS=""; chips(); render(); $("fnKinds").scrollLeft=0; edges(); return; }
     const b=e.target.closest("[data-t]"); if(!b) return; tg("types",b.dataset.t); });
-  $("fnSeg").addEventListener("click",e=>{ const b=e.target.closest("[data-p]"); if(!b||b.dataset.p===PART) return; PART=b.dataset.p; OPEN=null; chips(); render(); });
+  { const sg=$("fnSeg"); let x0=null, mv=0, w=1, i0=0, skip=false; const P=["a","l","m"];   // a tap on a word, or the finger slides the block
+    sg.addEventListener("click",e=>{ if(skip){ skip=false; return; } const b=e.target.closest("[data-p]"); if(b) part(b.dataset.p); });
+    sg.addEventListener("pointerdown",e=>{ if(e.button>0) return; x0=e.clientX; mv=0; skip=false; i0=P.indexOf(PART); w=sg.querySelector(".th").offsetWidth||1; });
+    sg.addEventListener("pointermove",e=>{ if(x0===null) return; const d=x0-e.clientX; if(!mv&&Math.abs(d)<8) return; if(!mv){ mv=1; sg.classList.add("dr"); try{ sg.setPointerCapture(e.pointerId); }catch(_){} } const q=Math.max(0,Math.min(2,i0+d/w)); mv=q+1e-6; sg.querySelector(".th").style.transform="translateX("+(-100*q)+"%)"; sg.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===Math.round(q))); });
+    const up=()=>{ if(x0===null) return; x0=null; if(!mv) return; const q=Math.round(mv); sg.classList.remove("dr"); skip=true; setTimeout(()=>{ skip=false; },60); if(P[q]!==PART) part(P[q]); else seg(); };
+    sg.addEventListener("pointerup",up); sg.addEventListener("pointercancel",up); }
+  document.addEventListener("recdata",()=>{ if(PART==="m") render(true); else if(norm(QS)) render(true); });
+  $("fnRes").addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.id==="fnEd"){ e.preventDefault(); mineAct("ok"); } });
   { const K=$("fnKinds");
     K.addEventListener("click",e=>{ const b=e.target.closest("[data-k]"); if(!b) return; const k=b.dataset.k; LKS=LKS===k?"":k; render();
       const o=K.querySelector(".on"), c=K.getBoundingClientRect(), r=o.getBoundingClientRect(); if(r.left<c.left+34) K.scrollLeft+=r.left-c.left-34; else if(r.right>c.right-34) K.scrollLeft+=r.right-c.right+34; });
@@ -9724,8 +9792,9 @@ function build(){
     if(e.target.closest("[data-dl]")){ if(!WIDE) close(); openSettings(); setTimeout(()=>spFocus("srcLand"),380); return; }
     const m=e.target.closest(".fn-mb"); if(m){ e.stopPropagation(); if(!m.disabled) toMap(+m.dataset.i); return; }
     if(e.target.closest(".fn-det")) return;
+    const ra=e.target.closest(".rc-in"); if(ra){ const b=e.target.closest("[data-a]"); if(b) mineAct(b.dataset.a); return; }
     const go=e.target.closest(".fn-rh:not(.x)"); if(go){ toMap(+go.dataset.i); return; }   // a row with nothing to read goes straight to the map
-    const h=e.target.closest(".fn-rh.x"); if(h){ const i=+h.dataset.i; OPEN=(OPEN===i?null:i); render(true); const row=$("fnRes").querySelector('.fn-row[data-i="'+i+'"]'); if(OPEN!==null&&row) row.scrollIntoView({block:"nearest",behavior:"smooth"}); }
+    const h=e.target.closest(".fn-rh.x"); if(h){ const i=+h.dataset.i; OPEN=(OPEN===i?null:i); MED=null; render(true); const row=$("fnRes").querySelector('.fn-row[data-i="'+i+'"]'); if(OPEN!==null&&row) row.scrollIntoView({block:"nearest",behavior:"smooth"}); }
   });
   /* drag the handle (or the top row) to the left to close */
   const f=d; let x0=null,dx=0;
@@ -9744,10 +9813,32 @@ const lsv=(p,c)=>'<svg viewBox="0 0 24 24" fill="none" stroke="'+(c||"currentCol
 const num=n=>Number(n).toLocaleString("en-US");
 const lhas=()=>!!(window.LAND&&LAND.has());
 function edges(){ const e=$("fnKinds"), x=Math.abs(e.scrollLeft), m=e.scrollWidth-e.clientWidth; e.style.setProperty("--b",x>4?"30px":"0px"); e.style.setProperty("--a",m-x>4?"30px":"0px"); }   // soft edge only where more is hidden
-function seg(a,l){   // the two parts; while searching, each one shows how many it found
-  const q=!!norm(QS), n=v=>q&&v!=null?'<em dir="ltr">('+num(v)+')</em>':"";
-  $("fnSeg").innerHTML='<button type="button" data-p="a"'+(PART==="a"?' class="on"':"")+' aria-pressed="'+(PART==="a")+'">'+lsv('<path d="M12 3v18M3 13l9-4 9 4M9 20.500l3-1.500 3 1.500"/>')+'<span>תעופה</span>'+n(a)+'</button><button type="button" data-p="l"'+(PART==="l"?' class="on"':"")+' aria-pressed="'+(PART==="l")+'">'+lsv(LI.m)+'<span>שטח וקרקע</span>'+n(l)+'</button>';
+const UIC='<circle cx="12" cy="8" r="3.7"/><path d="M4.8 20c.6-4 3.5-6 7.2-6s6.600 2 7.200 6"/>';
+function seg(a,l,m){   // the three parts and the block that slides between them; while searching, each one shows how many it found
+  const e=$("fnSeg"), q=!!norm(QS), P=["a","l","m"];
+  if(!e.firstChild) e.innerHTML='<i class="th"></i><button type="button" data-p="a">'+lsv('<path d="M12 3v18M3 13l9-4 9 4M9 20.500l3-1.500 3 1.500"/>')+'<span>תעופה</span><em dir="ltr"></em></button><button type="button" data-p="l">'+lsv(LI.m)+'<span>שטח וקרקע</span><em dir="ltr"></em></button><button type="button" data-p="m">'+lsv(UIC)+'<span>שלי</span><em dir="ltr"></em></button>';
+  e.classList.toggle("q",q); const C=[a,l,m]; e.querySelectorAll("button").forEach((b,i)=>{ const on=b.dataset.p===PART; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); b.lastChild.textContent=q&&C[i]!=null?"("+num(C[i])+")":""; });
+  if(!e.classList.contains("dr")) e.firstChild.style.transform="translateX("+(-100*P.indexOf(PART))+"%)";
 }
+function part(p){ if(p===PART) return; PART=p; OPEN=null; MED=null; chips(); render(); }
+/* ---- mine: recordings and points ---- */
+function mine(all){ if(!window.REC) return []; const T=QS.split(",").map(norm).filter(Boolean); return REC.list().filter(i=>(all||!MFS||i.k===MFS)&&(!T.length||T.some(t=>norm(i.hay).includes(t)))); }
+function mineRender(keep){
+  const res=$("fnRes"), st=keep?res.scrollTop:0; if(MED&&keep&&document.activeElement&&document.activeElement.id==="fnEd") return; const oid=OPEN!==null&&SHOWN[OPEN]?SHOWN[OPEN].id:null;
+  const L=mine(false); SHOWN=L.slice(0,200); if(oid!==null&&keep){ const x=SHOWN.findIndex(i=>i.id===oid); OPEN=x<0?null:x; }
+  $("fnCnt").textContent=(L.length===1?"תוצאה אחת":num(L.length)+" תוצאות")+(L.length>200?", מוצגות 200 הראשונות":"");
+  if(!L.length){ res.innerHTML='<div class="fn-empty">'+(norm(QS)?"לא נמצא כלום":"עדיין אין הקלטות או נקודות")+'</div>'; return; }
+  res.innerHTML=SHOWN.map((it,i)=>{ const rc=it.k==="r", op=OPEN===i, ed=op&&MED===it.id;
+    return '<div class="fn-row'+(op?" open":"")+'" data-i="'+i+'"><div class="fn-rh x" data-i="'+i+'"><span class="fn-tag '+(rc?"t-b":"t-p")+'">'+REC.lin(rc?REC.I.rec:REC.I.pt)+'<em style="font-style:normal">'+(rc?"הקלטה":"נקודה")+'</em></span><div class="fn-rm"><b class="he" dir="auto" style="text-align:right">'+esc(it.n)+'</b><small><span>'+esc(it.s)+'</span></small></div>'
+      +'<button type="button" class="fn-mb" data-i="'+i+'" aria-label="הצג במפה"'+(it.map?"":" disabled")+'>'+MAP_IC+'</button><span class="fn-ch">'+CHEV+'</span></div>'
+      +(op?'<div class="rc-in">'+(ed?REC.fld(it.o.note||"",rc?"למשל: טיסה עם חבר":"למשל: קפה מתחת לעץ","fnEd")+REC.row("ok",REC.I.ok,"שמירת התיאור")+REC.row("no",REC.I.x,"ביטול"):REC.row("ed",REC.I.pen,"עריכת התיאור")+REC.row("dl",REC.I.bin,rc?"מחיקת ההקלטה":"מחיקת הנקודה","d"))+'</div>':"")+'</div>'; }).join("");
+  res.scrollTop=st;
+}
+function mineAct(a){ const it=SHOWN[OPEN]; if(!it) return;
+  if(a==="ed"){ MED=it.id; render(true); const i=$("fnEd"); if(i){ i.focus(); try{ i.setSelectionRange(i.value.length,i.value.length); }catch(_){} } }
+  else if(a==="no"){ MED=null; $("fnEd").blur(); render(true); }
+  else if(a==="ok"){ const v=$("fnEd").value; $("fnEd").blur(); MED=null; REC.setNote(it,v); render(true); }
+  else if(a==="dl") REC.del(it,()=>{ OPEN=null; render(true); }); }
 /* ---- how far from the pilot ---- */
 let RP=null;
 const here=()=>{ try{ return GP.on&&GP.pos&&Date.now()-GP.pos.t<600000? GP.pos : null; }catch(_){ return null; } };
@@ -9795,7 +9886,8 @@ function landRender(keep){
   res.scrollTop=st;
 }
 function chips(){
-  $("fnd").classList.toggle("land",PART==="l");
+  $("fnd").classList.toggle("land",PART==="l"); $("fnd").classList.toggle("mine",PART==="m"); $("fnQ").placeholder=PART==="m"?"שם, תיאור או תאריך":"NOTAM, נקודה, נחל, יישוב";
+  if(PART==="m"){ $("fnTiles").style.display=""; const t=(k,c,ic,n)=>'<button type="button" class="tt '+c+(!MFS||MFS===k?" on":"")+'" data-mf="'+k+'">'+REC.lin(ic)+'<span>'+n+'</span></button>'; $("fnTiles").innerHTML=window.REC?t("r","t-b",REC.I.rec,"הקלטות")+t("w","t-p",REC.I.pt,"נקודות"):""; return; }
   if(PART==="l"){ $("fnTiles").style.display=lhas()?"":"none"; $("fnTiles").innerHTML=Object.keys(LF).map(f=>'<button type="button" class="tt t-l'+(!LFS||LFS===f?" on":"")+'" style="--c:'+LF[f].c+'" data-lf="'+f+'"'+(f==="k"&&LAND.open()&&!LAND.mm()?" disabled":"")+'>'+lsv(LI[f])+'<span>'+LF[f].n+'</span></button>').join(""); return; }
   $("fnTiles").style.display=""; $("fnKinds").classList.remove("show");
   $("fnTiles").innerHTML=TL.map(([k,l])=>'<button type="button" class="tt '+KC[k]+(F.types.has(k)?" on":"")+'" data-t="'+k+'">'+tic(k)+'<span>'+l+'</span></button>').join("");
@@ -9833,7 +9925,8 @@ function detHtml(e){
 function render(keep){
   if(!BUILT) return;
   if(norm(QS)&&lhas()&&!LAND.open()) LAND.ready().then(()=>{ if(norm(QS)&&PART==="a") render(true); }).catch(()=>{}); else if(norm(QS)&&lhas()) LAND.trails();   // so the other part can show its count
-  const L=list(), LA=norm(QS)?land(true):null; seg(L.length,LA&&LA.length);
+  const L=list(), LA=norm(QS)?land(true):null; seg(L.length,LA&&LA.length,norm(QS)?mine(true).length:null);
+  if(PART==="m"){ mineRender(keep); return; }
   if(PART==="l"){ landRender(keep); return; }
   RP=here(); SHOWN=near(L,RP,null).slice(0,200);
   $("fnCnt").textContent=L.length+" תוצאות";
@@ -9860,7 +9953,7 @@ async function load(){
   render(true);
 }
 function open(o){
-  build(); o=o||{};
+  build(); o=o||{}; try{ if(window.REC) REC.close(); }catch(_){}
   if(!WIDE){ try{ closeCurtains(); }catch(_){} }
   if(typeof RV!=="undefined"&&RV.on) return;
   if(o.q!=null){ PART="a"; QS=o.q; $("fnQ").value=o.q; $("fnSb").classList.toggle("has",!!o.q); F.types=new Set(["n","p","b","a"]); F.st=new Set(["act","fut"]); F.gr=new Set(ORDER); }
@@ -9875,6 +9968,10 @@ let SAVE_IRR=null, PANES=[], VIEW0=null;
 const appRender=()=>{ try{ window.render(); }catch(_){} };   // the app's own redraw (the Finder has its own render)
 function wideDone(){   /* PC: the pick stays lit only while its pop-up is open; nothing else is faded */
   MAP.once("popupclose",()=>{ try{ PIN.clear(); if(SAVE_IRR!==null){ SHOW_IRR=SAVE_IRR; SAVE_IRR=null; } if(VIEW0&&VIEW0.lay){ MAP.removeLayer(VIEW0.lay); } VIEW0=null; appRender(); }catch(_){} });
+}
+function recClr(v){ v=v||VIEW0; if(WIDE&&VIEW0&&v===VIEW0&&(v.k==="r"||v.k==="w")){ try{ if(v.lay) MAP.removeLayer(v.lay); }catch(_){} VIEW0=null; } }
+function wideRec(){   /* PC: a recording stays while its points are being looked at; a click on the empty map clears it */
+  const v=VIEW0; let t=0; const c=()=>{ t=Date.now(); }, k=()=>{ if(VIEW0===v){ if(Date.now()-t<400) return; recClr(v); } MAP.off("popupclose",c); MAP.off("click",k); }; MAP.on("popupclose",c); MAP.on("click",k);
 }
 function fade(keepId){
   try{ Object.keys(CIRCLES).forEach(k=>{ if(k!==keepId){ const c=CIRCLES[k]; try{ c.setStyle({opacity:.12,fillOpacity:.03}); }catch(_){} } });
@@ -9894,8 +9991,11 @@ function toMap(i){
   const go=()=>{
     if(!MAP) return back();
     try{ MAP.closePopup(); }catch(_){}
-    if(WIDE){ try{ PIN.clear(); if(VIEW0&&VIEW0.lay) MAP.removeLayer(VIEW0.lay); }catch(_){} VIEW0=VIEW; wideDone(); }
-    if(it.k==="n"){
+    if(WIDE){ try{ PIN.clear(); if(VIEW0&&VIEW0.lay) MAP.removeLayer(VIEW0.lay); }catch(_){} VIEW0=VIEW; if(it.k!=="r") wideDone(); }
+    if(it.k==="r"||it.k==="w"){   // my recording (its line and points) or my point
+      REC.layer(it).then(y=>{ if(!y||!VIEW) return; VIEW.lay=y.g.addTo(MAP); if(it.k==="w") MAP.setView([it.o.lat,it.o.lon],Math.max(MAP.getZoom(),12),{animate:true}); else MAP.fitBounds(y.b,{padding:[50,50],maxZoom:14,animate:true});
+        setTimeout(()=>{ if(!VIEW) return; if(it.k==="w") REC.popPt(it.o); else if(WIDE&&y.mid) y.mid(); if(WIDE){ if(it.k==="r") wideRec(); else wideDone(); } else fade(null); },450); }).catch(()=>back());
+    } else if(it.k==="n"){
       PIN.clear(); PIN.add(it.id); SAVE_IRR=SHOW_IRR; if(offMap(it.id)) SHOW_IRR=true; appRender();
       try{ const c0=CIRCLES[it.id]; if(c0) c0.setStyle(ST_STYLE[mapSt(it.e)]); }catch(_){}
       setTimeout(()=>{ const c=CIRCLES[it.id]; if(!c) return;
@@ -9930,7 +10030,7 @@ function nearP(l){   // the closest point of a trail to the pilot
   const P=here(); if(!P) return null; const kx=Math.cos(P.lat*Math.PI/180); let m=1e9, o=null;
   l.forEach(s=>s.forEach(q=>{ const x=(q[1]-P.lon)*kx, y=q[0]-P.lat, d=x*x+y*y; if(d<m){ m=d; o=q; } })); return o; }
 function label(ll,name,off,snap,ty,pad){   // the name on the map; the whole navy strip is the DIRECT button, and it goes to where the name sits
-  ll=L.latLng(ll); const nd=document.createElement("div"), pp=L.popup({pane:"popTop",minWidth:230,maxWidth:230,closeButton:false,offset:[0,(off||0)+7],...(pad?{autoPanPaddingTopLeft:[20,pad[0]],autoPanPaddingBottomRight:[20,pad[1]]}:{})}); nd.innerHTML='<div class="dr-pop"><div class="dr-in"><span class="pu-tl" style="color:'+ty.c+'">'+ty.i+esc(ty.n)+'</span><b dir="auto">'+esc(name)+'</b><span class="pu-ds"></span>'+(ty.u?'<a class="dr-ln" href="'+esc(ty.u)+'" target="_blank" rel="noopener">'+ty.t+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h14v-4M13 5h6v6M19 5l-9 9"/></svg></a>':"")+'</div><button type="button" class="dr-go" aria-label="ישר ליעד">'+DIC+'</button></div>'; pp.setLatLng(ll).setContent(nd).openOn(MAP);
+  ll=L.latLng(ll); const nd=document.createElement("div"), pp=L.popup({pane:"popTop",minWidth:230,maxWidth:230,closeButton:false,offset:[0,(off||0)+7],...(pad?{autoPanPaddingTopLeft:[20,pad[0]],autoPanPaddingBottomRight:[20,pad[1]]}:{})}); nd.innerHTML='<div class="dr-pop"><div class="dr-in"><span class="pu-tl" style="color:'+ty.c+'">'+ty.i+esc(ty.n)+'</span><b dir="auto">'+esc(name)+'</b><span class="pu-ds"></span>'+(ty.sub?'<span class="rc-sb">'+esc(ty.sub)+'</span>':"")+(ty.u?'<a class="dr-ln" href="'+esc(ty.u)+'" target="_blank" rel="noopener">'+ty.t+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h14v-4M13 5h6v6M19 5l-9 9"/></svg></a>':"")+'</div>'+(ty.x?'<div class="rc-bx">'+ty.x+'</div>':"")+(ty.nd?"":'<button type="button" class="dr-go" aria-label="ישר ליעד">'+DIC+'</button>')+'</div>'; pp.setLatLng(ll).setContent(nd).openOn(MAP);
   const b=nd.querySelector(".dr-go"), ds=nd.querySelector(".pu-ds");
   const upd=()=>{ if(!pp.isOpen()){ clearInterval(iv); return; } const P=GP.on&&GP.pos; b.disabled=!P; const d=P?gpsDist(P.lat,P.lon,ll.lat,ll.lng)/1852:0, x=P?(d<10?d.toFixed(1):Math.round(d))+" NM AWAY":""; if(ds.textContent!==x) ds.textContent=x; };
   const iv=b?setInterval(upd,1000):0; if(b){ upd(); pp.update(); }
@@ -9940,6 +10040,7 @@ function label(ll,name,off,snap,ty,pad){   // the name on the map; the whole nav
     dirUi(); cmpDraw(); try{ flyPills(); }catch(_){}
     if(GP.pos) MAP.fitBounds(L.latLngBounds([[GP.pos.lat,GP.pos.lon],ll]),{padding:[WIDE?90:100,120],maxZoom:13,animate:true});
   });
+  return {nd,pp};
 }
 function back(stay){
   document.body.classList.remove("fnd-v");
@@ -9994,7 +10095,7 @@ const _fl=window.focusOnList; window.focusOnList=function(id){ try{ MAP&&MAP.clo
 const _fm=window.focusOnMap; if(_fm) window.focusOnMap=function(){ try{ if(FLW){ FLW=false; flyRefresh(); } }catch(_){} return _fm.apply(this,arguments); };
 const _lj=window.listJump; window.listJump=function(id){ if(!WIDE) return _lj.apply(this,arguments); try{ mount(); const i=SHOWN.findIndex(x=>x.k==="n"&&x.id===id); if(i>=0){ OPEN=i; render(true); const row=$("fnRes").querySelector('.fn-row[data-i="'+i+'"]'); if(row) row.scrollIntoView({block:"nearest",behavior:"smooth"}); } }catch(_){} };
 const _ds=window.dkSync; if(_ds) window.dkSync=function(){ const r=_ds.apply(this,arguments); sync(); return r; };
-window.fnOpen=open; window.fnClose=close;
+window.fnOpen=open; window.fnClose=close; window.fnLabel=label; window.fnBack=back; window.fnRecClr=recClr;
 let tries=0; const iv=setInterval(()=>{ tries++; const ok=addBtn(); rvRow(); sync(); if((ok&&$("mpRv"))||tries>40) clearInterval(iv); },300);
 window.addEventListener("resize",()=>{ sync(); });
 setInterval(()=>{ if(WIDE) sync();
@@ -10485,6 +10586,204 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
     else{ mh=Math.max(183,Math.min(398,room)); const h=mh-52-11; let bd=9; gap=16; for(let q=9;q<=18;q+=.5){ const f=((h%(52+q))/52), x=Math.abs(f-.5); if(x<bd-.02){ bd=x; gap=q; } } }   // not enough: the last button shows by half, so it is clear there is more below
     g.style.setProperty("--mh",mh+"px"); g.style.setProperty("--tg",gap+"px"); };
   setInterval(fit,300); window.addEventListener("resize",fit); fit();
+})();
+</script>
+
+<script id="recScript">
+/* ---- flight recording (GPX): the chip in the navy bar, the card, points with a note, and what is kept on the device ---- */
+(function recInit(){
+"use strict";
+const host=document.getElementById("mbox"), chip0=document.getElementById("recChip");
+if(!host||!chip0||!document.getElementById("mkG")||typeof MAP==="undefined"||!MAP){ recInit.n=(recInit.n||0)+1; if(recInit.n<200) setTimeout(recInit,150); return; }
+const LIVE="anrec_live", UNIT="anrec_unit", DBN="airnotam_rec";   // these keys do not start with airnotam_, so a full reset does not delete a flight
+const GAP=60000, LONG=6*3600e3, CDS=8;
+const esc2=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const p2=n=>String(n).padStart(2,"0");
+const dS=t=>{ const d=new Date(t); return p2(d.getDate())+"."+p2(d.getMonth()+1)+"."+p2(d.getFullYear()%100); }, tS=t=>{ const d=new Date(t); return p2(d.getHours())+":"+p2(d.getMinutes()); };
+const hm=ms=>{ const m=Math.floor(ms/6e4); return Math.floor(m/60)+":"+p2(m%60); }, hms=ms=>{ const s=Math.floor(ms/1000); return Math.floor(s/3600)+":"+p2(Math.floor(s/60)%60)+":"+p2(s%60); };
+let KM=false; try{ KM=localStorage.getItem(UNIT)==="km"; }catch(_){}
+const uN=()=>KM?"KM":"NM", dV=m=>{ const v=m/(KM?1000:1852); return v<1000?v.toFixed(1):String(Math.round(v)); };
+/* pictures */
+const V=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const I={ok:V('<path d="M5 12.5l4.500 4.500L19 7.500"/>'),x:V('<path d="M6 6l12 12M18 6L6 18"/>'),bin:V('<path d="M3.500 6.500h17M9 6.500v-3h6v3M5.500 6.500l1 14h11l1-14"/>'),pen:V('<path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/><path d="M14 6.500l3.500 3.500"/>'),play:V('<path d="M7 4.500v15l12-7.500z" fill="#e39a12" stroke="#e39a12"/>'),
+  rec:'<circle cx="5.500" cy="18.500" r="2.300"/><path d="M7.800 18.500h8a3.300 3.300 0 0 0 0-6.600H8.500a3.300 3.300 0 0 1 0-6.600h7.700"/><circle cx="18.500" cy="5.300" r="2.300"/>',pt:'<path d="M12 21s-6-5.500-6-10a6 6 0 0112 0c0 4.500-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>'};
+const lin=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const B=g=>'<svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.600" fill="#fffdf6" stroke="#1c3d6e" stroke-width="2.200"/>'+g+'</svg>';
+const BI={rec:B('<circle cx="26" cy="26" r="9" fill="#d3200f"/>'),stop:B('<rect x="17.500" y="17.500" width="17" height="17" rx="1.500" fill="#d3200f"/>'),pau:B('<rect x="17.500" y="16.500" width="5.500" height="19" rx="1" fill="#e39a12"/><rect x="29" y="16.500" width="5.500" height="19" rx="1" fill="#e39a12"/>'),
+  play:B('<path class="rc-ply" d="M20 15.800v20.400a1 1 0 0 0 1.550.840l15.300-10.200a1 1 0 0 0 0-1.680L21.550 14.960A1 1 0 0 0 20 15.800z" fill="#e39a12"/>'),
+  pin:B('<path d="M26 39c-6-8-9.500-12-9.500-16.500a9.500 9.500 0 0 1 19 0C35.500 27 32 31 26 39z" fill="none" stroke="#2467b5" stroke-width="2.600" stroke-linejoin="round"/><path d="M26 18v9M21.500 22.500h9" stroke="#2467b5" stroke-width="2.600" stroke-linecap="round"/>')};
+const PIN='<svg width="34" height="42" viewBox="0 0 34 42"><path d="M17 40C7 27 3 22 3 15.500a14 14 0 0 1 28 0C31 22 27 27 17 40z" fill="#2467b5" stroke="#fff" stroke-width="2.500"/><circle cx="17" cy="16" r="5" fill="#fff"/></svg>';
+/* ---- kept on the device: r = recordings, t = their lines, p = points, c = the line of a running recording, piece by piece ---- */
+let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.open(DBN,1); r.onupgradeneeded=()=>["r","t","p","c"].forEach(s=>r.result.createObjectStore(s)); r.onsuccess=()=>{ const d=r.result; d.onclose=d.onversionchange=()=>{ try{ d.close(); }catch(_){} dbp=null; }; res(d); }; r.onerror=()=>{ dbp=null; rej(r.error); }; }));
+const run=(st,mode,f)=>db().then(d=>new Promise((res,rej)=>{ const t=d.transaction(st,mode); const q=f(...st.map(s=>t.objectStore(s))); t.oncomplete=()=>res(q&&q.result); t.onerror=t.onabort=()=>rej(t.error); }));
+const op=(st,mode,f)=>run(st,mode,f).catch(e=>{ dbp=null; return run(st,mode,f); });   // the phone may close the store in the background: open it again once
+const bad=e=>{ try{ alog("recording: NOT stored - "+(e&&(e.message||e.name)||e)); }catch(_){} };
+let RECS=[], PTS=[], S=null, SEG=[], BUF=[], SEQ=0, NS=true, LP=null, AN=null;   // S = the running recording, SEG = its line in parts, BUF = fixes not stored yet
+const meta=()=>{ try{ if(S){ S.hb=Date.now(); localStorage.setItem(LIVE,JSON.stringify(S)); } else localStorage.removeItem(LIVE); }catch(e){ bad(e); } };
+const el=()=>S?S.acc+(S.st==="rec"?Date.now()-S.run:0):0;
+const range=id=>IDBKeyRange.bound(id+":",id+":~");
+let FL=null; function flush(){ if(!S) return Promise.resolve(); meta(); if(!BUF.length) return FL||Promise.resolve();
+  const b=BUF, k=S.id+":"+String(SEQ++).padStart(7,"0"); BUF=[]; const pr=op(["c"],"readwrite",c=>c.put(b,k)).catch(e=>{ BUF=b.concat(BUF); bad(e); }); FL=pr; return pr; }
+setInterval(()=>{ if(S&&S.st==="rec") flush(); },5000);
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) flush(); else tick(); }); window.addEventListener("pagehide",()=>flush());
+/* ---- every position the phone gives ---- */
+function fix(p){
+  if(!S||S.st!=="rec"||p._demo) return; const c=p.coords; if(!(c.accuracy<=100)) return;
+  const now=Date.now(); let t=+p.timestamp; if(!(Math.abs(t-now)<6e4)) t=now;
+  const la=+c.latitude.toFixed(6), lo=+c.longitude.toFixed(6);
+  if(LP){ const dt=t-LP[3], d=gpsDist(LP[0],LP[1],la,lo); if(dt<900) return; if(d/dt*1000>350) return; if(!NS&&d<2&&dt<10000) return; if(dt>GAP) NS=true; }
+  if(NS){ SEG.push([]); AN=null; NS=false; }
+  const q=[la,lo,c.altitude!=null&&isFinite(c.altitude)?+c.altitude.toFixed(1):null,t]; SEG[SEG.length-1].push(q); BUF.push([SEG.length-1,q]); LP=q; S.n++;
+  if(!AN) AN=q; else { const d=gpsDist(AN[0],AN[1],la,lo); if(d>=Math.max(8,Math.min(30,c.accuracy||8))){ S.dist+=d; AN=q; } }   // small jumps while standing do not count
+  if(!S.f) S.f=[la,lo]; draw(q); tick();
+}
+window.recFix=fix;
+/* ---- the flown line and the points of the running recording ---- */
+const pane=(n,z)=>{ let p=MAP.getPane(n); if(!p){ p=MAP.createPane(n); p.style.zIndex=z; } return p; }; pane("recP",455);
+let G=null, LN=null, DP=null;
+const two=ll=>[L.polyline(ll,{pane:"recP",color:"#fff",weight:7,opacity:.95,interactive:false}),L.polyline(ll,{pane:"recP",color:"#c4361f",weight:3.5,interactive:false})];
+function draw(q){
+  if(!G) G=L.layerGroup().addTo(MAP); const s=SEG[SEG.length-1];
+  if(!LN||LN.s!==s){ LN=two(s.map(a=>[a[0],a[1]])); LN.s=s; LN.forEach(l=>G.addLayer(l)); LN[0].bringToBack(); DP=q; return; }
+  if(!DP||gpsDist(DP[0],DP[1],q[0],q[1])>=8){ LN.forEach(l=>l.addLatLng([q[0],q[1]])); DP=q; }
+}
+function redraw(){ if(G){ MAP.removeLayer(G); G=null; } LN=null; if(!S) return; G=L.layerGroup().addTo(MAP); SEG.forEach(s=>{ const a=[]; let l=null; s.forEach((q,i)=>{ if(!l||i===s.length-1||gpsDist(l[0],l[1],q[0],q[1])>=8){ a.push([q[0],q[1]]); l=q; } }); LN=two(a); LN.s=s; LN.forEach(x=>G.addLayer(x)); LN[0].bringToBack(); DP=l; }); PTS.filter(p=>p.rid===S.id).forEach(p=>G.addLayer(pinOf(p))); }
+function pinOf(p,top){ if(top) pane("recPin",645); const m=L.marker([p.lat,p.lon],{pane:top?"recPin":"markerPane",icon:L.divIcon({className:"rec-pin",iconSize:[34,42],iconAnchor:[17,40],html:PIN}),keyboard:false,zIndexOffset:1500}); m.on("click",e=>{ L.DomEvent.stop(e); popPt(p); }); m.on("add",()=>setTimeout(()=>{ try{ if(FY.on) fyMarkers(); }catch(_){} },0)); return m; }
+/* ---- the chip ---- */
+const chipF=document.createElement("button"); chipF.type="button"; chipF.id="recChipF"; chipF.className="rec-chip"; chipF.innerHTML='<i></i><span>REC</span>'; host.appendChild(chipF);
+const chips=[chip0,chipF]; chips.forEach(c=>c.addEventListener("click",()=>{ VW?close():open(); }));
+let CT="";
+function chipUi(){ const st=!S?"":S.st==="rec"?"rec":S.st==="done"&&VW==="done"?"":"pau", tx=st?hm(el()):"REC", k=st+tx; if(k===CT) return; CT=k;
+  chips.forEach(c=>{ c.classList.toggle("rec",st==="rec"); c.classList.toggle("pau",st==="pau"); c.querySelector("span").textContent=tx; c.setAttribute("aria-label",st==="rec"?"הקלטה פעילה":st==="pau"?"ההקלטה ממתינה":"הקלטת טיסה"); }); }
+function tick(){ chipUi(); if(VW==="main"&&S){ const a=card.querySelector("#rcT"), b=card.querySelector("#rcD"); if(a){ const x=hms(el()); if(a.textContent!==x) a.textContent=x; } if(b){ const x=dV(S.dist); if(b.textContent!==x) b.textContent=x; } } if(VW==="main") ptBtn(); }
+setInterval(tick,1000);
+/* ---- the card ---- */
+const card=document.createElement("div"); card.id="recCard"; card.className="mb-m"; card.setAttribute("role","dialog"); card.setAttribute("aria-label","הקלטת טיסה"); host.appendChild(card);
+let VW=null, cdT=null, cdN=0, CP=null, outT=null;   // VW = what the card shows: main, point, done
+const X='<button type="button" class="rc-x" data-a="x" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
+const nums=(t,d)=>'<div class="rc-v"><div><small>זמן</small><b id="rcT">'+t+'</b></div><div><small>מרחק</small><b><span id="rcD">'+d+'</span><em id="rcU">'+uN()+'</em></b></div></div>';
+const row=(a,ic,t,c)=>'<button type="button" class="rc-r'+(c?" "+c:"")+'" data-a="'+a+'">'+ic+'<span>'+t+'</span></button>';
+const fld=(v,ph,id,opt)=>'<div class="rc-f"><label for="'+id+'">תיאור קצר'+(opt?" (לא חובה)":"")+'</label><input id="'+id+'" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" dir="auto" style="text-align:right" placeholder="'+esc2(ph)+'" value="'+esc2(v)+'"></div>';
+const fresh=()=>!!(GP.pos&&Date.now()-GP.pos.t<15000);
+function ptBtn(){ const b=card.querySelector('[data-a="pt"]'); if(b) b.disabled=!S||!fresh(); }
+function paint(){
+  const rec=S&&S.st==="rec", pau=S&&S.st==="pause";
+  if(VW==="main") card.innerHTML='<div class="rc-h">'+(rec?"<i></i>":"")+'<span>'+(pau?"ההקלטה מושהית":"הקלטת טיסה")+'</span>'+X+'</div><div class="rc-b">'+nums(hms(el()),dV(S?S.dist:0))
+    +'<div class="rc-u"><span>יחידת מרחק</span><div class="sl'+(KM?" r":"")+'" data-a="u" role="switch" aria-checked="'+KM+'" aria-label="יחידת מרחק"><em class="e0'+(KM?"":" on")+'">NM</em><i></i><em class="e1'+(KM?" on":"")+'">KM</em></div></div>'
+    +'<div class="rc-3">'+(S?'<button type="button" data-a="end">'+BI.stop+'סיום</button>':'<button type="button" data-a="go">'+BI.rec+'התחלה</button>')+(pau?'<button type="button" data-a="res">'+BI.play+'המשך</button>':'<button type="button" data-a="pau"'+(S?"":" disabled")+'>'+BI.pau+'השהיה</button>')
+    +'<button type="button" data-a="pt"'+(S&&fresh()?"":" disabled")+'>'+BI.pin+'הוספת נקודה</button></div></div>';
+  else if(VW==="point") card.innerHTML='<div class="rc-h"><span>הנקודה נשמרה</span><div class="rc-cd"><svg width="27" height="27" viewBox="0 0 27 27" aria-hidden="true"><circle class="t" cx="13.500" cy="13.500" r="11"/><circle class="p" cx="13.500" cy="13.500" r="11"/></svg><span>'+CDS+'</span></div>'+X+'</div><div class="rc-b"><div class="rc-t">'+dS(CP.t)+'<b>'+tS(CP.t)+'</b></div>'+fld("","למשל: קפה מתחת לעץ","rcN",1)+row("pn",I.ok,"שמירת התיאור")+'</div>';
+  else if(VW==="done") card.innerHTML='<div class="rc-h"><span>ההקלטה הסתיימה</span></div><div class="rc-b">'+nums(hm(el()),dV(S.dist))+fld(S.note||"","למשל: טיסה עם חבר","rcN",1)+row("sv",I.ok,"שמירת ההקלטה")+row("ct",I.play,"המשך הקלטה")+row("dl",I.bin,"מחיקת ההקלטה","d")+'</div>';
+  place();
+}
+function place(){
+  if(!VW) return; const hr=host.getBoundingClientRect(), hd=document.querySelector("#mkG .mkg-hd"), th=document.querySelector("#mkT .mkg-hd"), a=hd&&hd.getBoundingClientRect(), b=th&&th.getBoundingClientRect(), A=a&&a.width, Bt=b&&b.width;
+  let top=A?a.top-hr.top:80, l=A?a.right-hr.left+7:75, r=Bt?b.left-hr.left-7:hr.width-l, w=r-l; if(w>300){ l+=(w-264)/2; w=264; }
+  const al=document.getElementById("alCard"); if(al&&al.classList.contains("show")&&al.offsetHeight){ const q=al.getBoundingClientRect(); if(q.bottom-hr.top>top&&q.right-hr.left>l&&q.left-hr.left<l+w) top=q.bottom-hr.top+8; }   // the location warning always stays visible
+  card.style.left=Math.round(l)+"px"; card.style.width=Math.round(w)+"px"; card.style.top=Math.round(top)+"px"; const h=card.querySelector(".rc-h"), bd=card.querySelector(".rc-b"); if(h&&A) h.style.height=Math.max(32,Math.round(a.height)-1)+"px"; if(bd) bd.style.maxHeight=Math.max(150,Math.round(hr.height-top-(h?h.offsetHeight:33)-14))+"px";
+}
+setInterval(()=>{ if(VW) place(); },300); window.addEventListener("resize",place);
+function show(v){ clearInterval(cdT); clearTimeout(outT); VW=v; card.classList.remove("out"); card.classList.add("show"); paint(); tick(); try{ prioTick(); }catch(_){} }
+function open(){
+  if(document.body.classList.contains("fnd-v")&&window.fnBack) fnBack(true);
+  try{ if(!WIDE&&window.fnClose) fnClose(); }catch(_){} try{ closeCurtains(); }catch(_){} if(seqOpen("rec",open)) return; try{ MAP.closePopup(); }catch(_){}
+  show(S&&S.st==="done"?"done":"main"); }
+function close(){ if(!VW) return false; keepNote(); clearInterval(cdT); VW=null; CP=null; card.classList.add("out"); clearTimeout(outT); outT=setTimeout(()=>{ card.classList.remove("show","out"); card.innerHTML=""; },190); try{ popNote(); }catch(_){} chipUi(); return true; }
+const val=()=>{ const i=card.querySelector("#rcN"); return i?i.value.replace(/\s+/g," ").trim():""; };
+function keepNote(){ if(VW==="done"&&S){ S.note=val(); meta(); } else if(VW==="point"&&CP){ const v=val(); if(v!==(CP.note||"")){ CP.note=v; putP(CP); } } }   // what was typed is never lost, also when the card closes
+function msg(t){ let m=document.getElementById("recMsg"); if(!m){ m=document.createElement("div"); m.id="recMsg"; m.setAttribute("role","status"); document.body.appendChild(m); void m.offsetWidth; } m.textContent=t; m.classList.add("show"); clearTimeout(m._t); m._t=setTimeout(()=>m.classList.remove("show"),2600); }
+/* ---- what the buttons do ---- */
+const ID=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function go(){
+  if(gpsState()==="off"){ if(GP.nogps) return; gpsTap(); return; }
+  const n=Date.now(); S={id:ID(),st:"rec",t0:n,run:n,acc:0,dist:0,n:0,note:""}; SEG=[]; BUF=[]; SEQ=0; NS=true; LP=null; AN=null; meta(); redraw(); alog("recording: started");
+  try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(_){} show("main"); }
+function pause(){ S.acc=el(); S.run=0; S.st="pause"; NS=true; flush(); alog("recording: paused"); show("main"); }
+function resume(){ S.st="rec"; S.run=Date.now(); delete S.t1; meta(); alog("recording: goes on"); show("main"); }
+function finish(){ S.acc=el(); S.run=0; S.st="done"; S.t1=Date.now(); flush(); alog("recording: finished, "+S.n+" positions"); show("done"); }
+const putP=p=>op(["p"],"readwrite",s=>s.put(p,p.id)).then(()=>chg()).catch(bad);
+function addPt(){ if(!S||!fresh()) return; const g=GP.pos, p={id:ID(),rid:S.id,t:Date.now(),lat:+g.lat.toFixed(6),lon:+g.lon.toFixed(6),ele:LP&&Date.now()-LP[3]<15000?LP[2]:null,note:""}; PTS.push(p); putP(p); if(!G) redraw(); else G.addLayer(pinOf(p));
+  CP=p; show("point"); cdN=CDS; const t0=Date.now(), num=card.querySelector(".rc-cd span"); cdT=setInterval(()=>{ const l=CDS-Math.floor((Date.now()-t0)/1000); if(l<=0) close(); else if(l!==cdN){ cdN=l; num.textContent=l; } },200); }
+function hold(){ if(VW!=="point"||!cdT) return; clearInterval(cdT); cdT=null; const c=card.querySelector(".rc-cd"); if(c) c.remove(); }   // the countdown ends as soon as the note is touched
+const wipe=id=>op(["c"],"readwrite",c=>c.delete(range(id))).catch(bad);
+function done(){ S=null; SEG=[]; BUF=[]; LP=null; AN=null; meta(); redraw(); VW="main"; close(); chipUi(); chg(); }
+function save(){
+  S.note=val(); const o=S, r={id:o.id,t0:o.t0,t1:o.t1||Date.now(),ms:o.acc,dist:o.dist,n:o.n,note:o.note}, segs=SEG.filter(s=>s.length); RECS.push(r);
+  const w=Promise.resolve(FL).then(()=>op(["r","t"],"readwrite",(a,b)=>{ b.put(segs,r.id); return a.put(r,r.id); }));
+  const pts=PTS.filter(p=>p.rid===r.id); done(); share(r,segs,pts);
+  w.then(()=>{ wipe(r.id); msg("ההקלטה נשמרה"); alog("recording: saved"); }).catch(e=>{ bad(e); RECS=RECS.filter(q=>q!==r); S=o; SEG=segs; NS=true; meta(); redraw(); msg("לא נשמר, נסה שוב"); open(); }); }
+function discard(){ const id=S.id, k=PTS.filter(p=>p.rid===id).length; keepNote(); warn("r",hm(S.acc)+" · "+dV(S.dist)+" "+uN(),k,()=>{ Promise.resolve(FL).then(()=>{ wipe(id); dropPts(id); }); PTS=PTS.filter(p=>p.rid!==id); done(); alog("recording: deleted before saving"); }); }
+const dropPts=id=>op(["p"],"readwrite",s=>{ const q=s.openCursor(); q.onsuccess=()=>{ const c=q.result; if(c){ if(c.value.rid===id) c.delete(); c.continue(); } }; }).catch(bad);
+card.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(!b||b.disabled) return; const a=b.dataset.a;
+  if(a==="x") close(); else if(a==="u"){ KM=!KM; try{ localStorage.setItem(UNIT,KM?"km":"nm"); }catch(_){} b.classList.toggle("r",KM); b.setAttribute("aria-checked",KM); b.querySelector(".e0").classList.toggle("on",!KM); b.querySelector(".e1").classList.toggle("on",KM); card.querySelector("#rcU").textContent=uN(); card.querySelector("#rcD").textContent=dV(S?S.dist:0); chg(); }
+  else if(a==="go") go(); else if(a==="pau") pause(); else if(a==="res") resume(); else if(a==="end") finish(); else if(a==="pt") addPt(); else if(a==="pn") close(); else if(a==="sv") save(); else if(a==="ct") resume(); else if(a==="dl") discard(); });
+card.addEventListener("focusin",e=>{ if(e.target.id==="rcN") hold(); }); card.addEventListener("pointerdown",e=>{ if(e.target.closest(".rc-f")) hold(); });
+card.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.id==="rcN"){ e.preventDefault(); if(VW==="point") close(); else e.target.blur(); } });
+/* a tap on the map closes the card and does nothing else; the recording goes on. The finish card waits for an answer */
+document.addEventListener("click",e=>{ if(!VW||VW==="done"||card.contains(e.target)||!MAP.getContainer().contains(e.target)) return; close(); e.stopPropagation(); e.preventDefault(); },true);
+/* ---- are you sure ---- */
+function warn(k,info,pts,yes,name){
+  const w=document.createElement("div"); w.id="recWarn"; w.setAttribute("role","alertdialog"); w.setAttribute("aria-modal","true");
+  w.innerHTML='<div class="rw-c"><h4>'+(k==="r"?"מחיקת הקלטה":"מחיקת נקודה")+'</h4><div class="rw-b">'+V('<path d="M12 3.500L22 20.500H2z"/><path d="M12 10v5M12 17.800v.200"/>')+'<b>'+(k==="r"?"למחוק את ההקלטה?":"למחוק את הנקודה?")+'</b>'+(name?'<b dir="auto" style="font-size:15px">'+esc2(name)+'</b>':"")+'<span>'+info+'</span>'+(pts?'<small>'+(pts===1?"כולל נקודה אחת":"כולל "+pts+" נקודות")+'</small>':"")+'<small>אי אפשר לשחזר אותה.</small></div>'+row("y",I.bin,"כן, למחוק","y")+row("n","","ביטול")+'</div>';
+  document.body.appendChild(w); w.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(!b) return; w.remove(); if(b.dataset.a==="y") yes(); }); }
+/* ---- the GPX file: the line, the points and the notes ---- */
+const iso=t=>new Date(t).toISOString().replace(/\.\d+Z$/,"Z");
+function gpx(r,segs,pts){
+  const nm=r.note||"AirNotam "+dS(r.t0)+" "+tS(r.t0), P=(tag,a,b,e,t,x)=>'<'+tag+' lat="'+a+'" lon="'+b+'">'+(e!=null?"<ele>"+e+"</ele>":"")+"<time>"+iso(t)+"</time>"+(x||"")+'</'+tag+'>';
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="AirNotam" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>'+esc2(nm)+'</name><time>'+iso(r.t0)+'</time></metadata>\n'
+    +pts.map(p=>P("wpt",p.lat,p.lon,p.ele,p.t,"<name>"+esc2(p.note||dS(p.t)+" "+tS(p.t))+"</name>")).join("\n")+(pts.length?"\n":"")
+    +'<trk><name>'+esc2(nm)+'</name>\n'+segs.map(s=>"<trkseg>\n"+s.map(q=>P("trkpt",q[0],q[1],q[2],q[3])).join("\n")+"\n</trkseg>").join("\n")+'\n</trk>\n</gpx>\n'; }
+function share(r,segs,pts){   // the backup copy: the phone asks where to put it
+  const d=new Date(r.t0), name=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+" "+(r.note?r.note.replace(/[\\\/:*?"<>|#%\u0000-\u001f]/g," ").replace(/\s+/g," ").trim():tS(r.t0).replace(":","-"))+".gpx", ty="application/gpx+xml", b=new Blob([gpx(r,segs,pts)],{type:ty});
+  const dl=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); };
+  try{ const f=new File([b],name,{type:ty});
+    if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f]}).catch(e=>{ if(!e||e.name!=="AbortError") dl(); }); return; }
+    if(window.showSaveFilePicker){ window.showSaveFilePicker({suggestedName:name,types:[{description:"GPX",accept:{[ty]:[".gpx"]}}]}).then(h=>h.createWritable()).then(async w=>{ await w.write(b); await w.close(); }).catch(e=>{ if(!e||e.name!=="AbortError") dl(); }); return; }
+  }catch(_){}
+  dl(); }
+/* ---- my recordings and points: FINDER and the popups on the map ---- */
+const nmP=p=>p.note||dS(p.t)+" "+tS(p.t), nmR=r=>r.note||dS(r.t0)+" "+tS(r.t0), inR=r=>(r.note?dS(r.t0)+" · ":"")+hm(r.ms)+" · "+dV(r.dist)+" "+uN();
+const chg=()=>document.dispatchEvent(new Event("recdata"));
+const hay=(n,t,w)=>{ const d=new Date(t); return [n,dS(t),p2(d.getDate())+"."+p2(d.getMonth()+1)+"."+d.getFullYear(),d.getDate()+"."+(d.getMonth()+1),d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear(),p2(d.getDate())+"/"+p2(d.getMonth()+1),tS(t),w].join(" | "); };
+function list(){ const o=[]; RECS.forEach(r=>o.push({k:"r",id:r.id,t:r.t0,n:nmR(r),s:inR(r),map:r.n>0,o:r,hay:hay(r.note,r.t0,"הקלטה הקלטת טיסה")}));
+  PTS.forEach(p=>{ if(!S||p.rid!==S.id) o.push({k:"w",id:p.id,t:p.t,n:nmP(p),s:p.note?dS(p.t)+" · "+tS(p.t):"נקודה בלי תיאור",map:true,o:p,hay:hay(p.note,p.t,"נקודה")}); }); return o.sort((a,b)=>b.t-a.t); }
+function setNote(it,v){ v=String(v||"").replace(/\s+/g," ").trim(); it.o.note=v; const a=it.k==="r"; return op([a?"r":"p"],"readwrite",s=>s.put(it.o,it.id)).then(chg).catch(bad); }
+function del(it,after){ const r=it.k==="r", c=r?PTS.filter(p=>p.rid===it.id).length:0; warn(it.k==="r"?"r":"w",r?dS(it.o.t0)+" · "+hm(it.o.ms)+" · "+dV(it.o.dist)+" "+uN():dS(it.o.t)+" · "+tS(it.o.t),c,()=>{
+    if(r){ RECS=RECS.filter(q=>q.id!==it.id); PTS=PTS.filter(p=>p.rid!==it.id); op(["r","t"],"readwrite",(a,b)=>{ b.delete(it.id); return a.delete(it.id); }).catch(bad); dropPts(it.id); }
+    else { PTS=PTS.filter(p=>p.id!==it.id); op(["p"],"readwrite",s=>s.delete(it.id)).catch(bad); if(S) redraw(); }
+    if(window.fnRecClr) fnRecClr(); chg(); if(after) after(); },it.o.note); }
+const itemOf=(k,o)=>k==="r"?{k,id:o.id,o}:{k:"w",id:o.id,o};
+function pop(it,ll,off){   // the popup on the map: the same two choices as in FINDER
+  const r=it.k==="r", o=it.o, main=()=>row("ed",I.pen,"עריכת התיאור")+row("dl",I.bin,r?"מחיקת ההקלטה":"מחיקת הנקודה","d");
+  const p=fnLabel(ll,r?nmR(o):nmP(o),off,false,{n:r?"הקלטה":"נקודה",c:r?"#1f7a6d":"#8a6a2a",i:lin(r?I.rec:I.pt),sub:r?inR(o):o.note?dS(o.t)+" · "+tS(o.t):"",x:main(),nd:r});
+  const nd=p.nd, bx=nd.querySelector(".rc-bx"); const fin=()=>{ const i=bx.querySelector("input"); setNote(it,i?i.value:""); pop(it,ll,off); };
+  bx.addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a;
+    if(a==="ed"){ bx.innerHTML=fld(o.note||"",r?"למשל: טיסה עם חבר":"למשל: קפה מתחת לעץ","rcE")+row("ok",I.ok,"שמירת התיאור")+row("no",I.x,"ביטול"); p.pp.update(); const i=bx.querySelector("input"); i.focus(); i.addEventListener("keydown",v=>{ if(v.key==="Enter"){ v.preventDefault(); fin(); } }); }
+    else if(a==="no"){ bx.innerHTML=main(); p.pp.update(); } else if(a==="ok") fin();
+    else if(a==="dl") del(it,()=>{ if(document.body.classList.contains("fnd-v")) fnBack(); else MAP.closePopup(); }); }); }
+const popPt=p=>pop(itemOf("w",p),[p.lat,p.lon],-32);
+function near(segs,ll){ let m=1e12,o=null; const k=Math.cos(ll.lat*Math.PI/180); segs.forEach(s=>s.forEach(q=>{ const x=(q[1]-ll.lng)*k,y=q[0]-ll.lat,d=x*x+y*y; if(d<m){ m=d; o=q; } })); return o?[o[0],o[1]]:ll; }
+async function layer(it){   // a saved recording with its points, or one point, to show on the map
+  if(it.k==="w") return {g:L.layerGroup([pinOf(it.o,true)]),b:L.latLngBounds([[it.o.lat,it.o.lon]])};
+  const segs=(await op(["t"],"readonly",s=>s.get(it.id)))||[], ll=segs.map(s=>s.map(q=>[q[0],q[1]])); if(!ll.length) return null; pane("fnPick",640); const rn=L.svg({pane:"fnPick"}), o={pane:"fnPick",renderer:rn};
+  const hit=L.polyline(ll,{...o,color:"#c4361f",weight:30,opacity:0,bubblingMouseEvents:false}); hit.on("click",e=>{ L.DomEvent.stop(e); pop(it,near(segs,e.latlng),0); });
+  return {g:L.layerGroup([L.polyline(ll,{...o,color:"#fff",weight:7,opacity:.95,interactive:false}),L.polyline(ll,{...o,color:"#c4361f",weight:3.5,interactive:false}),hit].concat(PTS.filter(p=>p.rid===it.id).map(p=>pinOf(p,true)))),b:hit.getBounds(),mid:()=>{ const s=segs.reduce((a,c)=>c.length>a.length?c:a); const q=s[Math.floor(s.length/2)]; pop(it,[q[0],q[1]],0); }}; }
+window.REC={list,setNote,del,layer,popPt,close,open,isOpen:()=>!!VW,row,fld,I,lin,state:()=>S&&{...S,ms:el(),segs:SEG.map(s=>s.length)}};
+try{ PRIO_POP.push(["#recCard.show",true]); }catch(_){}
+/* ---- after a restart: the list, and a recording that was running goes on ---- */
+(async()=>{
+  let m=null; try{ m=JSON.parse(localStorage.getItem(LIVE)); }catch(_){}
+  try{ RECS=(await op(["r"],"readonly",s=>s.getAll()))||[]; PTS=(await op(["p"],"readonly",s=>s.getAll()))||[]; }catch(e){ bad(e); }
+  if(m&&m.id&&!S){
+    if(RECS.some(r=>r.id===m.id)){ try{ localStorage.removeItem(LIVE); }catch(_){} wipe(m.id); }   // it was saved just before the app closed
+    else { let c=[], ks=[]; try{ c=(await op(["c"],"readonly",s=>s.getAll(range(m.id))))||[]; ks=(await op(["c"],"readonly",s=>s.getAllKeys(range(m.id))))||[]; }catch(e){ bad(e); ks=["x:"+(Date.now()%9e6)]; }
+      SEG=[]; c.forEach(b=>b.forEach(([i,q])=>{ while(SEG.length<=i) SEG.push([]); SEG[i].push(q); })); SEQ=ks.length?+String(ks[ks.length-1]).split(":")[1]+1:0; S=m; S.n=SEG.reduce((a,s)=>a+s.length,0); NS=true; LP=null;
+      const last=SEG.length&&SEG[SEG.length-1].length?SEG[SEG.length-1][SEG[SEG.length-1].length-1]:null, seen=Math.max(m.hb||0,last?last[3]:0);
+      if(S.st==="rec"&&Date.now()-seen>LONG){ S.acc+=Math.max(0,seen-S.run); S.run=0; S.st="pause"; }
+      alog("recording: back after a restart, "+S.st+", "+S.n+" positions"); meta(); redraw(); }
+  }
+  chipUi(); chg();
+})();
 })();
 </script>
 </body>
