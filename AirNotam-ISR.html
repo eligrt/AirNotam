@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.13.002 · built by eligrt
+     AirNotam-ISR · v1.13.003 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3277,7 +3277,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
 #csPill .cs-cue{position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(to bottom,rgba(251,246,232,0),rgba(251,246,232,.92) 78%);pointer-events:none;opacity:1;transition:opacity .3s ease;}
 #csPill .cs-cue .scroll-btn{pointer-events:auto;bottom:8px;} #csPill .cs-cue.hide{opacity:0;} #csPill .cs-cue.hide .scroll-btn{pointer-events:none;}
 </style>
-<style id="v113002">
+<style id="v113003">
 /* recording: the chip in the navy bar, next to GPS */
 .strip.lsa-hdr{position:relative;}
 .rec-chip{position:absolute;right:102px;top:var(--gy,34px);transform:translateY(-50%);width:70px;height:28px;box-sizing:border-box;padding:0;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:700 12.5px/1 var(--font-mono);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2;}
@@ -3298,18 +3298,23 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
 #recCard.out{opacity:0;transform:translateY(-8px);transition:opacity .18s ease,transform .18s ease;}
 @keyframes recIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 #recCard .rc-b{overflow-y:auto;overscroll-behavior:contain;}
-.rc-h{background:#1c3d6e;color:#fff;font:700 14.5px/1 var(--font-ui);display:flex;align-items:center;gap:8px;padding:0 13px 0 0;height:33px;box-sizing:border-box;}
+.rc-h{background:#1c3d6e;color:#fff;font:700 14.5px/1 var(--font-ui);display:flex;align-items:center;gap:8px;padding:0 13px 2px 0;height:33px;box-sizing:border-box;}
 .rc-h i{width:9px;height:9px;border-radius:50%;background:#ff4a34;flex:none;} .rc-h>span{flex:1;min-width:0;}
 .rc-x{border:0;background:none;color:#fff;width:44px;height:33px;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;} .rc-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;}
-.rc-cd{width:27px;height:27px;flex:none;position:relative;font:700 12.5px/27px var(--font-mono);text-align:center;} .rc-cd svg{position:absolute;inset:0;transform:rotate(-90deg);} .rc-cd circle{fill:none;stroke-width:2.6;}
-.rc-cd .t{stroke:rgba(255,255,255,.25);} .rc-cd .p{stroke:#f2c14e;stroke-linecap:round;stroke-dasharray:69.2;animation:recRing 8s linear forwards;}
+.rc-cd{width:27px;height:27px;flex:none;position:relative;font:700 12.5px/27px var(--font-mono);text-align:center;} .rc-cd svg{position:absolute;inset:0;transform:rotate(-90deg);} .rc-cd span{position:relative;top:1.7px;} .rc-cd circle{fill:none;stroke-width:2.6;}
+.rc-cd .t{stroke:rgba(255,255,255,.25);} .rc-cd .p{stroke:#f2c14e;stroke-linecap:round;stroke-dasharray:69.2;animation:recRing 9s linear forwards;}
 @keyframes recRing{to{stroke-dashoffset:69.2}}
 .rc-v{display:flex;padding:9px 4px 7px;} .rc-v div{flex:1;min-width:0;text-align:center;} .rc-v div+div{border-right:1px solid rgba(14,35,72,.14);}
 .rc-v small{display:block;font:500 12.5px/1.3 var(--font-ui);color:#6b6450;} .rc-v b{direction:ltr;display:block;font:700 21px/1.25 var(--font-mono);color:#1c3d6e;white-space:nowrap;letter-spacing:-.02em;} .rc-v em{font:700 12px var(--font-mono);font-style:normal;margin-left:3px;letter-spacing:0;}
 .rc-u{display:flex;align-items:center;justify-content:space-between;height:38px;padding:0 14px;border-top:1px solid rgba(14,35,72,.12);font:500 13.5px var(--font-ui);color:#3f4a63;} .rc-u .sl em{font-size:12px !important;min-width:0 !important;}
-.rc-3{direction:ltr;display:flex;justify-content:space-around;padding:10px 4px 9px;border-top:1px solid rgba(14,35,72,.12);}
+.rc-3{direction:ltr;display:flex;align-items:flex-start;justify-content:space-around;padding:10px 4px 9px;border-top:1px solid rgba(14,35,72,.12);}
 .rc-3 button{border:0;background:none;padding:0;width:68px;text-align:center;font:600 13px/1.2 var(--font-ui);color:#0e2348;cursor:pointer;-webkit-tap-highlight-color:transparent;} .rc-3 button:disabled{opacity:.32;cursor:default;} .rc-3 button:active svg{transform:scale(.94);}
 .rc-3 svg{display:block;margin:0 auto 5px;transition:transform .12s ease;}
+.rc-a{border-top:1px solid rgba(14,35,72,.12);padding:8px 0 10px;direction:rtl;} .rc-a .av{display:flex;} .rc-a .av>div{flex:1;text-align:center;min-width:0;} .rc-a .av>div+div{border-right:1px solid rgba(14,35,72,.14);}
+.rc-a small{display:block;font:500 12.5px/1.3 var(--font-ui);color:#6b6450;} .rc-a small svg{margin-left:4px;vertical-align:-1px;} .rc-a b{direction:ltr;display:block;font:700 16px/1.3 var(--font-mono);color:#1c3d6e;letter-spacing:-.02em;white-space:nowrap;} .rc-a em{font:700 11px var(--font-mono);margin-left:3px;letter-spacing:0;}
+.rc-a .ac{position:relative;direction:ltr;margin:7px 12px 0;border-bottom:1.5px solid rgba(14,35,72,.25);} .rc-a .ln{display:block;width:100%;} .rc-a .pn{position:absolute;width:16px;height:20px;margin:-19px 0 0 -8px;}
+.rc-a i{position:absolute;left:2px;font:600 11px/1 var(--font-mono);font-style:normal;color:#5a5646;background:rgba(251,246,232,.85);padding:1px 2px;border-radius:3px;}
+#topFade{display:none;position:absolute;left:0;right:0;top:0;height:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))*1.4);background:linear-gradient(rgba(28,61,110,.78),rgba(28,61,110,.62) 55%,rgba(28,61,110,0));pointer-events:none;z-index:0;} html.full #topFade{display:block;}
 .rc-t{display:flex;justify-content:center;align-items:baseline;gap:12px;direction:ltr;padding:11px 0 10px;font:600 16px var(--font-mono);color:#3f4a63;} .rc-t b{font-size:22px;color:#1c3d6e;}
 .rc-f{padding:8px 12px 12px;border-top:1px solid rgba(14,35,72,.12);direction:rtl;} .rc-f label{display:block;font:500 12.5px/1.4 var(--font-ui);color:#6b6450;text-align:right;}
 .rc-f input{display:block;width:100%;margin:4px 0 0;height:42px;border:1px solid rgba(14,35,72,.28);border-radius:10px;background:#fff;box-sizing:border-box;padding:0 11px;font:500 16px var(--font-ui);color:#0e2348;outline:none;-webkit-appearance:none;} .rc-f input:focus{border-color:#1c3d6e;} .rc-f input::placeholder{color:#a39c86;font-size:15px;}
@@ -3320,7 +3325,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
 #recWarn{position:fixed;inset:0;z-index:9500;background:rgba(14,35,72,.55);display:flex;justify-content:center;align-items:flex-start;padding:calc(156px + env(safe-area-inset-top,0px)) 16px 16px;animation:recDim .2s ease;}
 @keyframes recDim{from{opacity:0}to{opacity:1}}
 .rw-c{width:264px;box-sizing:border-box;background:#fdeeea;border:2px solid #b3261e;border-radius:19px;overflow:hidden;direction:rtl;font-family:var(--font-ui);text-align:center;box-shadow:0 6px 22px rgba(0,0,0,.35);}
-.rw-c h4{margin:0;background:#b3261e;color:#fff;font:700 14.5px/33px var(--font-ui);}
+.rw-c h4{margin:0;background:#b3261e;color:#fff;font:700 14.5px/31px var(--font-ui);padding-bottom:2px;}
 .rw-b{padding:14px 12px 15px;color:#8e1a13;} .rw-b svg{display:block;margin:0 auto 7px;width:46px;height:46px;fill:none;stroke:#b3261e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;} .rw-b b{display:block;font:800 19px/1.3 var(--font-ui);} .rw-b span{display:block;direction:ltr;font:700 14px/1.6 var(--font-mono);color:#5a2a24;overflow-wrap:anywhere;} .rw-b small{display:block;font:600 14px/1.4 var(--font-ui);}
 .rw-c .rc-r{justify-content:center;border-top:0;} .rw-c .y{background:#b3261e;color:#fff;font-size:17px;} .rw-c .y:active{background:#8e1a13;}
 #recMsg{position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);z-index:6000;background:#fbf6e8;color:#1c3d6e;border:1.5px solid #1c3d6e;border-radius:9px;padding:10px 18px;font:700 15px/1.4 var(--font-ui);direction:rtl;white-space:nowrap;box-shadow:0 3px 10px rgba(14,35,72,.28);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;} #recMsg.show{opacity:1;transform:translate(-50%,0);}
@@ -3363,7 +3368,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.13.002 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.13.003 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3413,7 +3418,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.002<span class="by"> · by eligrt</span></p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.003<span class="by"> · by eligrt</span></p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7564,7 +7569,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.13.002 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.13.003 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8943,7 +8948,7 @@ const PV_ICO={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v
    +'<button type="button" class="pvc" id="pvCol" aria-label="Fold the tuning panel">'+I('<path d="M6 15l6-6 6 6"/>')+'</button>';
   mb.appendChild(p);
   const bt=document.createElement("button"); bt.id="pvBtn"; bt.type="button"; bt.textContent="DEV"; bt.setAttribute("aria-label","Open the DEV panel"); mb.appendChild(bt);
-  bt.addEventListener("click",()=>{ PVFOLD=false; pvPlace(); });
+  bt.addEventListener("click",()=>{ try{ if(window.REC) REC.close(); }catch(_){} PVFOLD=false; pvPlace(); });   // DEV and the recording card share one place: opening one closes the other
   document.getElementById("pvCol").addEventListener("click",()=>{ PVFOLD=true; pvPlace(); });
   const val=()=>{ document.getElementById("pvW").textContent=Math.round(AZ.W*10)/10; document.getElementById("pvC").textContent=Math.round(AZ.C*10)/10; document.getElementById("pvZ").textContent=(Math.round(AZ.Z*10)/10).toFixed(1); };
   val(); pvSync();
@@ -9837,8 +9842,14 @@ function mineRender(keep){
       +(op?'<div class="rc-in">'+(ed?REC.fld(it.o.note||"",rc?"למשל: טיסה עם חבר":"למשל: קפה מתחת לעץ","fnEd")+REC.row("ok",REC.I.ok,"שמירת התיאור")+REC.row("no",REC.I.x,"ביטול"):REC.row("ed",REC.I.pen,"עריכת התיאור")+REC.row("dl",REC.I.bin,rc?"מחיקת ההקלטה":"מחיקת הנקודה","d"))+'</div>':"")+'</div>'; }).join("");
   res.scrollTop=st;
 }
+const kbTop=()=>{ const v=window.visualViewport; return v?v.offsetTop+v.height:innerHeight; };
+function kbFit(row){   // the page itself does not get smaller when the phone opens its keyboard, so the list has to
+  const f=$("fnd"), res=$("fnRes"); if(!f||!res) return; const k=f.classList.contains("show")||WIDE?Math.round(f.getBoundingClientRect().bottom-kbTop()):0;
+  const m=k>80?k+"px":""; if(res.style.marginBottom!==m){ res.style.marginBottom=m; res.style.paddingBottom=m?"10px":""; }
+  if(row&&MED){ const e=res.querySelector(k>80&&res.clientHeight<100?".rc-in input":k>80&&res.clientHeight<200?".rc-in .rc-f":".fn-row.open"); if(e) res.scrollTop+=e.getBoundingClientRect().top-res.getBoundingClientRect().top-6; } }
+if(window.visualViewport) visualViewport.addEventListener("resize",()=>{ kbFit(true); setTimeout(()=>kbFit(true),260); });
 function mineAct(a){ const it=SHOWN[OPEN]; if(!it) return;
-  if(a==="ed"){ MED=it.id; render(true); const i=$("fnEd"); if(i){ i.focus(); try{ i.setSelectionRange(i.value.length,i.value.length); }catch(_){} } }
+  if(a==="ed"){ MED=it.id; render(true); const i=$("fnEd"); if(i){ i.focus(); try{ i.setSelectionRange(i.value.length,i.value.length); }catch(_){} setTimeout(()=>kbFit(true),450); } }
   else if(a==="no"){ MED=null; $("fnEd").blur(); render(true); }
   else if(a==="ok"){ const v=$("fnEd").value; $("fnEd").blur(); MED=null; REC.setNote(it,v); render(true); }
   else if(a==="dl") REC.del(it,()=>{ OPEN=null; render(true); }); }
@@ -10599,13 +10610,13 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
 const host=document.getElementById("mbox"), chip0=document.getElementById("recChip");
 if(!host||!chip0||!document.getElementById("mkG")||typeof MAP==="undefined"||!MAP){ recInit.n=(recInit.n||0)+1; if(recInit.n<200) setTimeout(recInit,150); return; }
 const LIVE="anrec_live", UNIT="anrec_unit", DBN="airnotam_rec";   // these keys do not start with airnotam_, so a full reset does not delete a flight
-const GAP=60000, LONG=6*3600e3, CDS=8;
+const GAP=60000, LONG=6*3600e3, CDS=9;
 const esc2=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const p2=n=>String(n).padStart(2,"0");
 const dS=t=>{ const d=new Date(t); return p2(d.getDate())+"."+p2(d.getMonth()+1)+"."+p2(d.getFullYear()%100); }, tS=t=>{ const d=new Date(t); return p2(d.getHours())+":"+p2(d.getMinutes()); };
 const hm=ms=>{ const m=Math.floor(ms/6e4); return Math.floor(m/60)+":"+p2(m%60); }, hms=ms=>{ const s=Math.floor(ms/1000); return Math.floor(s/3600)+":"+p2(Math.floor(s/60)%60)+":"+p2(s%60); };
 let KM=false; try{ KM=localStorage.getItem(UNIT)==="km"; }catch(_){}
-const uN=()=>KM?"KM":"NM", dV=m=>{ const v=m/(KM?1000:1852); return v<1000?v.toFixed(1):String(Math.round(v)); };
+const uN=()=>KM?"KM":"NM", dV=m=>{ const v=m/(KM?1000:1852); return v<1000?v.toFixed(2):v.toFixed(0); };
 /* pictures */
 const V=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
 const I={ok:V('<path d="M5 12.5l4.500 4.500L19 7.500"/>'),x:V('<path d="M6 6l12 12M18 6L6 18"/>'),bin:V('<path d="M3.500 6.500h17M9 6.500v-3h6v3M5.500 6.500l1 14h11l1-14"/>'),pen:V('<path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/><path d="M14 6.500l3.500 3.500"/>'),play:V('<path d="M7 4.500v15l12-7.500z" fill="#e39a12" stroke="#e39a12"/>'),
@@ -10655,17 +10666,48 @@ function draw(q){
 function redraw(){ if(G){ MAP.removeLayer(G); G=null; } LN=null; if(!S) return; G=L.layerGroup().addTo(MAP); SEG.forEach(s=>{ const a=[]; let l=null; s.forEach((q,i)=>{ if(!l||i===s.length-1||gpsDist(l[0],l[1],q[0],q[1])>=8){ a.push([q[0],q[1]]); l=q; } }); LN=two(a); LN.s=s; LN.forEach(x=>G.addLayer(x)); LN[0].bringToBack(); DP=l; }); PTS.filter(p=>p.rid===S.id).forEach(p=>G.addLayer(pinOf(p))); }
 function pinOf(p,top){ if(top) pane("recPin",645); const m=L.marker([p.lat,p.lon],{pane:top?"recPin":"markerPane",icon:L.divIcon({className:"rec-pin",iconSize:[34,42],iconAnchor:[17,40],html:PIN}),keyboard:false,zIndexOffset:1500}); m.on("click",e=>{ L.DomEvent.stop(e); popPt(p); }); m.on("add",()=>setTimeout(()=>{ try{ if(FY.on) fyMarkers(); }catch(_){} },0)); return m; }
 /* ---- the chip ---- */
+if(/Android/i.test(navigator.userAgent)){ const f=document.createElement("div"); f.id="topFade"; f.setAttribute("aria-hidden","true"); host.insertBefore(f,host.firstChild); }   // the iPhone makes this fade by itself
 const chipF=document.createElement("button"); chipF.type="button"; chipF.id="recChipF"; chipF.className="rec-chip"; chipF.innerHTML='<i></i><span>REC</span>'; host.appendChild(chipF);
 const chips=[chip0,chipF]; chips.forEach(c=>c.addEventListener("click",()=>{ VW?close():open(); }));
 let CT="";
 function chipUi(){ const st=!S?"":S.st==="rec"?"rec":S.st==="done"&&VW==="done"?"":"pau", tx=st?hm(el()):"REC", k=st+tx; if(k===CT) return; CT=k;
   chips.forEach(c=>{ c.classList.toggle("rec",st==="rec"); c.classList.toggle("pau",st==="pau"); c.querySelector("span").textContent=tx; c.setAttribute("aria-label",st==="rec"?"הקלטה פעילה":st==="pau"?"ההקלטה ממתינה":"הקלטת טיסה"); }); }
-function tick(){ chipUi(); if(VW==="main"&&S){ const a=card.querySelector("#rcT"), b=card.querySelector("#rcD"); if(a){ const x=hms(el()); if(a.textContent!==x) a.textContent=x; } if(b){ const x=dV(S.dist); if(b.textContent!==x) b.textContent=x; } } if(VW==="main") ptBtn(); }
+function tick(){ chipUi(); if(VW==="main"&&S){ const a=card.querySelector("#rcT"), b=card.querySelector("#rcD"); if(a){ const x=hms(el()); if(a.textContent!==x) a.textContent=x; } if(b){ const x=dV(S.dist); if(b.textContent!==x) b.textContent=x; } } if(VW==="main"){ ptBtn(); altUi(); } }
 setInterval(tick,1000);
 /* ---- the card ---- */
 const card=document.createElement("div"); card.id="recCard"; card.className="mb-m"; card.setAttribute("role","dialog"); card.setAttribute("aria-label","הקלטת טיסה"); host.appendChild(card);
+/* ---- altitude: a smoothed line, the total climb and descent, and the small chart ---- */
+const FT=3.28084, AW=10000, AH=10;   // AW = the line is averaged 10 s to each side, AH = a climb or descent under 10 metres does not count (GPS altitude moves by itself)
+function altCalc(segs){   // [time on the chart, metres, real time, part] for every position, without the breaks
+  const o=[]; let x0=0, up=0, dn=0, hi=-1e9, lo=1e9, piv=null, ext=null, dir=0;
+  segs.forEach((s,k)=>{ const a=s.filter(q=>q[2]!=null); if(!a.length) return; const n=a.length, c=[0]; for(let i=0;i<n;i++) c.push(c[i]+a[i][2]);
+    let l=0, r=0; for(let i=0;i<n;i++){ while(a[i][3]-a[l][3]>AW) l++; while(r<n&&a[r][3]-a[i][3]<=AW) r++; const w=Math.min(i-l,r-1-i), v=(c[i+w+1]-c[i-w])/(2*w+1);   // the same number on both sides, so a climb is not shifted
+      o.push([x0+a[i][3]-a[0][3],v,a[i][3],k]); }
+    x0+=a[n-1][3]-a[0][3]+1000; });
+  o.forEach(q=>{ const v=q[1]; if(v>hi) hi=v; if(v<lo) lo=v; if(piv===null){ piv=ext=v; return; }
+    if(dir===0){ if(v-lo>=AH){ dir=1; piv=lo; ext=v; } else if(hi-v>=AH){ dir=-1; piv=hi; ext=v; } }
+    else if(dir>0){ if(v>ext) ext=v; else if(ext-v>=AH){ up+=ext-piv; piv=ext; ext=v; dir=-1; } }
+    else { if(v<ext) ext=v; else if(v-ext>=AH){ dn+=piv-ext; piv=ext; ext=v; dir=1; } } });
+  if(dir>0) up+=ext-piv; else if(dir<0) dn+=piv-ext;
+  return {o,up,dn,hi,lo}; }
+const aU=()=>KM?"m":"ft", aN=m=>{ const v=KM?Math.round(m):Math.round(m*FT/10)*10; return (v||0).toLocaleString("en-US"); };
+let AC=null, AK=""; const altNow=()=>{ if(S&&SEG.length){ const n=SEG.reduce((a,s)=>a+s.length,0), k=S.id+n; if(k!==AK){ AK=k; AC=altCalc(SEG); } return AC; } AK=""; return AC={o:[],up:0,dn:0,hi:0,lo:0}; };
+const TRI=u=>'<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="'+(u?"M6 1l5 9H1z":"M6 11l5-9H1z")+'" fill="'+(u?"#1f7a6d":"#b3541e")+'"/></svg>';
+function altHtml(end){   // three numbers and the chart; end = the finish card, which shows the highest altitude in place of the present one
+  const a=altNow(), has=a.o.length>0, box=(t,v)=>'<div><small>'+t+'</small><b>'+(v===null?"-":aN(v)+"<em>"+aU()+"</em>")+'</b></div>';
+  const mid=end?(has?a.hi:null):ALT&&Date.now()-ALT[1]<15000?ALT[0]:has?a.o[a.o.length-1][1]:null;
+  let g=""; if(a.o.length>1){
+    const W=260, H=end&&innerHeight<700?66:82, T=24, B=3, x1=a.o[a.o.length-1][0]||1, sp=Math.max(30,a.hi-a.lo), top=(a.hi+a.lo)/2+sp/2, X=q=>q[0]/x1*W, Y=v=>T+(top-v)/sp*(H-T-B);   // a flat walk stays a flat line: the chart never shows less than 30 metres
+    const st=Math.max(1,Math.floor(a.o.length/260)), p=a.o.filter((q,i)=>i%st===0||i===a.o.length-1), d="M"+p.map(q=>X(q).toFixed(1)+" "+Y(q[1]).toFixed(1)).join("L");
+    let pins=""; PTS.filter(w=>w.rid===S.id).forEach(w=>{ let b=null, m=1e15; a.o.forEach(q=>{ const e=Math.abs(q[2]-w.t); if(e<m){ m=e; b=q; } }); if(b) pins+='<svg class="pn" viewBox="0 0 34 42" style="left:clamp(8px,'+(X(b)/W*100).toFixed(2)+'%,calc(100% - 8px));top:'+Y(b[1]).toFixed(1)+'px" aria-hidden="true"><path d="M17 40C7 27 3 22 3 15.500a14 14 0 0 1 28 0C31 22 27 27 17 40z" fill="#2467b5" stroke="#fff" stroke-width="3"/><circle cx="17" cy="16" r="5" fill="#fff"/></svg>'; });
+    let yh=Y(a.hi)-6, yl=Y(a.lo)-11; if(yl-yh<14){ yh-=(14-(yl-yh)); }
+    g='<svg class="ln" viewBox="0 0 '+W+' '+H+'" style="height:'+H+'px" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+"L"+W+" "+H+"L0 "+H+'z" fill="rgba(36,103,181,.16)"/><path d="'+d+'" fill="none" stroke="#2467b5" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'+pins+'<i style="top:'+yh.toFixed(1)+'px">'+aN(a.hi)+'</i>'+(aN(a.lo)!==aN(a.hi)?'<i style="top:'+yl.toFixed(1)+'px">'+aN(a.lo)+'</i>':""); }
+  else g='<svg class="ln" style="height:'+(end&&innerHeight<700?66:82)+'px"></svg>';
+  return '<div class="av">'+box(TRI(1)+"עלייה",has?a.up:null)+box(end?"גובה מרבי":"גובה עכשיו",mid)+box(TRI(0)+"ירידה",has?a.dn:null)+'</div><div class="ac">'+g+'</div>'; }
+function altUi(){ const e=card.querySelector(".rc-a"); if(!e) return; const h=altHtml(VW==="done"); if(e._h!==h){ e._h=h; e.innerHTML=h; } }
 let VW=null, cdT=null, cdN=0, CP=null, outT=null;   // VW = what the card shows: main, point, done
 const X='<button type="button" class="rc-x" data-a="x" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
+const RING=()=>'<div class="rc-cd"><svg width="27" height="27" viewBox="0 0 27 27" aria-hidden="true"><circle class="t" cx="13.500" cy="13.500" r="11"/><circle class="p" cx="13.500" cy="13.500" r="11"/></svg><span>'+CDS+'</span></div>';   // the ring that shows how long the card stays open
 const nums=(t,d)=>'<div class="rc-v"><div><small>זמן</small><b id="rcT">'+t+'</b></div><div><small>מרחק</small><b><span id="rcD">'+d+'</span><em id="rcU">'+uN()+'</em></b></div></div>';
 const row=(a,ic,t,c)=>'<button type="button" class="rc-r'+(c?" "+c:"")+'" data-a="'+a+'">'+ic+'<span>'+t+'</span></button>';
 const fld=(v,ph,id,opt)=>'<div class="rc-f"><label for="'+id+'">תיאור קצר'+(opt?" (לא חובה)":"")+'</label><input id="'+id+'" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" dir="auto" style="text-align:right" placeholder="'+esc2(ph)+'" value="'+esc2(v)+'"></div>';
@@ -10674,22 +10716,22 @@ const ptOk=()=>fresh()||(gpsState()==="off"&&!GP.nogps);   // with the location 
 function ptBtn(){ const b=card.querySelector('[data-a="pt"]'); if(b) b.disabled=!ptOk(); }
 function paint(){
   const rec=S&&S.st==="rec", pau=S&&S.st==="pause";
-  if(VW==="main") card.innerHTML='<div class="rc-h">'+(rec?"<i></i>":"")+'<span>'+(pau?"ההקלטה מושהית":"הקלטת טיסה")+'</span>'+X+'</div><div class="rc-b">'+nums(hms(el()),dV(S?S.dist:0))
+  if(VW==="main") card.innerHTML='<div class="rc-h">'+(rec?"<i></i>":"")+'<span>'+(pau?"ההקלטה מושהית":"הקלטת טיסה")+'</span>'+RING()+X+'</div><div class="rc-b">'+nums(hms(el()),dV(S?S.dist:0))
     +'<div class="rc-u"><span>יחידת מרחק</span><div class="sl'+(KM?" r":"")+'" data-a="u" role="switch" aria-checked="'+KM+'" aria-label="יחידת מרחק"><em class="e0'+(KM?"":" on")+'">NM</em><i></i><em class="e1'+(KM?" on":"")+'">KM</em></div></div>'
     +'<div class="rc-3">'+(S?'<button type="button" data-a="end">'+BI.stop+'סיום</button>':'<button type="button" data-a="go">'+BI.rec+'התחלה</button>')+(pau?'<button type="button" data-a="res">'+BI.play+'המשך</button>':'<button type="button" data-a="pau"'+(S?"":" disabled")+'>'+BI.pau+'השהיה</button>')
-    +'<button type="button" data-a="pt"'+(ptOk()?"":" disabled")+'>'+BI.pin+'הוספת נקודה</button></div></div>';
-  else if(VW==="point") card.innerHTML='<div class="rc-h"><span>הנקודה נשמרה</span><div class="rc-cd"><svg width="27" height="27" viewBox="0 0 27 27" aria-hidden="true"><circle class="t" cx="13.500" cy="13.500" r="11"/><circle class="p" cx="13.500" cy="13.500" r="11"/></svg><span>'+CDS+'</span></div>'+X+'</div><div class="rc-b"><div class="rc-t">'+dS(CP.t)+'<b>'+tS(CP.t)+'</b></div>'+fld("","למשל: קפה מתחת לעץ","rcN",1)+row("pn",I.ok,"שמירת התיאור")+row("px",I.x,"ביטול הנקודה","d")+'</div>';
-  else if(VW==="done") card.innerHTML='<div class="rc-h"><span>ההקלטה הסתיימה</span></div><div class="rc-b">'+nums(hm(el()),dV(S.dist))+fld(S.note||"","למשל: טיסה עם חבר","rcN",1)+row("sv",I.ok,"שמירת ההקלטה")+row("ct",I.play,"המשך הקלטה")+row("dl",I.bin,"מחיקת ההקלטה","d")+'</div>';
-  place();
+    +'<button type="button" data-a="pt"'+(ptOk()?"":" disabled")+'>'+BI.pin+'הוספת נקודה</button></div>'+(S?'<div class="rc-a"></div>':"")+'</div>';
+  else if(VW==="point") card.innerHTML='<div class="rc-h"><span>הנקודה נשמרה</span>'+RING()+X+'</div><div class="rc-b"><div class="rc-t">'+dS(CP.t)+'<b>'+tS(CP.t)+'</b></div>'+fld("","למשל: קפה מתחת לעץ","rcN",1)+row("pn",I.ok,"שמירת התיאור")+row("px",I.x,"ביטול הנקודה","d")+'</div>';
+  else if(VW==="done") card.innerHTML='<div class="rc-h"><span>ההקלטה הסתיימה</span></div><div class="rc-b">'+nums(hm(el()),dV(S.dist))+'<div class="rc-a"></div>'+fld(S.note||"","למשל: טיסה עם חבר","rcN",1)+row("sv",I.ok,"שמירת ההקלטה")+row("ct",I.play,"המשך הקלטה")+row("dl",I.bin,"מחיקת ההקלטה","d")+'</div>';
+  altUi(); place();
 }
 function place(){
   if(!VW) return; const hr=host.getBoundingClientRect(), hd=document.querySelector("#mkG .mkg-hd"), th=document.querySelector("#mkT .mkg-hd"), a=hd&&hd.getBoundingClientRect(), b=th&&th.getBoundingClientRect(), A=a&&a.width, Bt=b&&b.width;
   let top=A?a.top-hr.top:80, l=A?a.right-hr.left+7:75, r=Bt?b.left-hr.left-7:hr.width-l, w=r-l; if(w>300){ l+=(w-264)/2; w=264; }
   const al=document.getElementById("alCard"); if(al&&al.classList.contains("show")&&al.offsetHeight){ const q=al.getBoundingClientRect(); if(q.bottom-hr.top>top&&q.right-hr.left>l&&q.left-hr.left<l+w) top=q.bottom-hr.top+8; }   // the location warning always stays visible
-  card.style.left=Math.round(l)+"px"; card.style.width=Math.round(w)+"px"; card.style.top=Math.round(top)+"px"; const h=card.querySelector(".rc-h"), bd=card.querySelector(".rc-b"); if(h&&A) h.style.height=Math.max(32,Math.round(a.height)-1)+"px"; if(bd) bd.style.maxHeight=Math.max(150,Math.round(hr.height-top-(h?h.offsetHeight:33)-14))+"px";
+  card.style.left=Math.round(l)+"px"; card.style.width=Math.round(w)+"px"; card.style.top=Math.round(top)+"px"; const h=card.querySelector(".rc-h"), bd=card.querySelector(".rc-b"); if(h&&A) h.style.height=Math.max(32,Math.round(a.height)-1)+"px"; if(bd) { const v=window.visualViewport, end=v?Math.min(hr.height,v.offsetTop+v.height-hr.top):hr.height; bd.style.maxHeight=Math.max(150,Math.round(end-top-(h?h.offsetHeight:33)-14))+"px"; }
 }
 setInterval(()=>{ if(VW) place(); },300); window.addEventListener("resize",place);
-function show(v){ clearInterval(cdT); clearTimeout(outT); VW=v; card.classList.remove("out"); card.classList.add("show"); paint(); tick(); try{ prioTick(); }catch(_){} }
+function show(v){ clearInterval(cdT); clearTimeout(outT); VW=v; card.classList.remove("out"); card.classList.add("show"); paint(); count(); tick(); try{ prioTick(); }catch(_){} }
 function open(){
   if(document.body.classList.contains("fnd-v")&&window.fnBack) fnBack(true);
   try{ if(!WIDE&&window.fnClose) fnClose(); }catch(_){} try{ closeCurtains(); }catch(_){} if(seqOpen("rec",open)) return; try{ MAP.closePopup(); }catch(_){}
@@ -10709,7 +10751,11 @@ function resume(){ S.st="rec"; S.run=Date.now(); delete S.t1; meta(); alog("reco
 function finish(){ S.acc=el(); S.run=0; S.st="done"; S.t1=Date.now(); flush(); alog("recording: finished, "+S.n+" positions"); show("done"); }
 const putP=p=>op(["p"],"readwrite",s=>s.put(p,p.id)).then(()=>chg()).catch(bad);
 function addPt(){ if(gpsState()==="off"){ if(!GP.nogps) gpsTap(); return; } if(!fresh()) return; const g=GP.pos, p={id:ID(),rid:S?S.id:"",t:Date.now(),lat:+g.lat.toFixed(6),lon:+g.lon.toFixed(6),ele:ALT&&Date.now()-ALT[1]<15000?ALT[0]:null,note:""}; PTS.push(p); putP(p); if(!S) TP=pinOf(p).addTo(MAP); else if(!G) redraw(); else G.addLayer(pinOf(p));
-  CP=p; show("point"); cdN=CDS; const t0=Date.now(), num=card.querySelector(".rc-cd span"); cdT=setInterval(()=>{ const l=CDS-Math.floor((Date.now()-t0)/1000); if(l<=0) close(); else if(l!==cdN){ cdN=l; num.textContent=l; } },200); }
+  CP=p; show("point"); }
+function count(){   // the card closes by itself when the ring is done
+  clearInterval(cdT); cdT=null; const c=card.querySelector(".rc-cd"); if(!c) return; c.outerHTML=RING(); const num=card.querySelector(".rc-cd span"), t0=Date.now(); cdN=CDS;
+  cdT=setInterval(()=>{ const l=CDS-Math.floor((Date.now()-t0)/1000); if(l<=0) close(); else if(l!==cdN){ cdN=l; num.textContent=l; } },200); }
+["pointerdown","pointerup","keydown","wheel","touchmove"].forEach(k=>card.addEventListener(k,()=>{ if(VW==="main") count(); },{passive:true}));   // while the recording card is in use it starts again
 function dropNew(){ const p=CP; if(!p) return; CP=null; PTS=PTS.filter(q=>q.id!==p.id); op(["p"],"readwrite",s=>s.delete(p.id)).then(()=>chg()).catch(bad); if(S) redraw(); close(); msg("הנקודה בוטלה"); }
 function hold(){ if(VW!=="point"||!cdT) return; clearInterval(cdT); cdT=null; const c=card.querySelector(".rc-cd"); if(c) c.remove(); }   // the countdown ends as soon as the note is touched
 const wipe=id=>op(["c"],"readwrite",c=>c.delete(range(id))).catch(bad);
@@ -10722,9 +10768,9 @@ function save(){
 function discard(){ const id=S.id, k=PTS.filter(p=>p.rid===id).length; keepNote(); warn("r",hm(S.acc)+" · "+dV(S.dist)+" "+uN(),k,()=>{ Promise.resolve(FL).then(()=>{ wipe(id); dropPts(id); }); PTS=PTS.filter(p=>p.rid!==id); done(); alog("recording: deleted before saving"); }); }
 const dropPts=id=>op(["p"],"readwrite",s=>{ const q=s.openCursor(); q.onsuccess=()=>{ const c=q.result; if(c){ if(c.value.rid===id) c.delete(); c.continue(); } }; }).catch(bad);
 card.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(!b||b.disabled) return; const a=b.dataset.a;
-  if(a==="x") close(); else if(a==="u"){ KM=!KM; try{ localStorage.setItem(UNIT,KM?"km":"nm"); }catch(_){} b.classList.toggle("r",KM); b.setAttribute("aria-checked",KM); b.querySelector(".e0").classList.toggle("on",!KM); b.querySelector(".e1").classList.toggle("on",KM); card.querySelector("#rcU").textContent=uN(); card.querySelector("#rcD").textContent=dV(S?S.dist:0); chg(); }
+  if(a==="x") close(); else if(a==="u"){ KM=!KM; try{ localStorage.setItem(UNIT,KM?"km":"nm"); }catch(_){} b.classList.toggle("r",KM); b.setAttribute("aria-checked",KM); b.querySelector(".e0").classList.toggle("on",!KM); b.querySelector(".e1").classList.toggle("on",KM); card.querySelector("#rcU").textContent=uN(); card.querySelector("#rcD").textContent=dV(S?S.dist:0); altUi(); chg(); }
   else if(a==="go") go(); else if(a==="pau") pause(); else if(a==="res") resume(); else if(a==="end") finish(); else if(a==="pt") addPt(); else if(a==="pn") close(); else if(a==="px") dropNew(); else if(a==="sv") save(); else if(a==="ct") resume(); else if(a==="dl") discard(); });
-card.addEventListener("focusin",e=>{ if(e.target.id==="rcN") hold(); }); card.addEventListener("pointerdown",e=>{ if(e.target.closest(".rc-f")) hold(); });
+card.addEventListener("focusin",e=>{ if(e.target.id!=="rcN") return; hold(); const up=()=>{ if(document.activeElement!==e.target) return; place(); const b=card.querySelector(".rc-b"), f=e.target.closest(".rc-f"); if(b&&f&&b.scrollHeight>b.clientHeight+1) b.scrollTop+=f.getBoundingClientRect().top-b.getBoundingClientRect().top; }; setTimeout(up,350); setTimeout(up,750); }); card.addEventListener("pointerdown",e=>{ if(e.target.closest(".rc-f")) hold(); });
 card.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.id==="rcN"){ e.preventDefault(); if(VW==="point") close(); else e.target.blur(); } });
 /* a tap on the map closes the card and does nothing else; the recording goes on. The finish card waits for an answer */
 document.addEventListener("click",e=>{ if(!VW||VW==="done"||card.contains(e.target)||!MAP.getContainer().contains(e.target)) return; close(); e.stopPropagation(); e.preventDefault(); },true);
@@ -10765,7 +10811,7 @@ function pop(it,ll,off){   // the popup on the map: the same two choices as in F
   const p=fnLabel(ll,r?nmR(o):nmP(o),off,false,{n:r?"הקלטה":"נקודה",c:r?"#1f7a6d":"#8a6a2a",i:lin(r?I.rec:I.pt),sub:r?inR(o):o.note?dS(o.t)+" · "+tS(o.t):"",x:main(),nd:r});
   const nd=p.nd, bx=nd.querySelector(".rc-bx"); const fin=()=>{ const i=bx.querySelector("input"); setNote(it,i?i.value:""); pop(it,ll,off); };
   bx.addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a;
-    if(a==="ed"){ bx.innerHTML=fld(o.note||"",r?"למשל: טיסה עם חבר":"למשל: קפה מתחת לעץ","rcE")+row("ok",I.ok,"שמירת התיאור")+row("no",I.x,"ביטול"); p.pp.update(); const i=bx.querySelector("input"); i.focus(); i.addEventListener("keydown",v=>{ if(v.key==="Enter"){ v.preventDefault(); fin(); } }); }
+    if(a==="ed"){ bx.innerHTML=fld(o.note||"",r?"למשל: טיסה עם חבר":"למשל: קפה מתחת לעץ","rcE")+row("ok",I.ok,"שמירת התיאור")+row("no",I.x,"ביטול"); p.pp.update(); const i=bx.querySelector("input"); i.focus(); setTimeout(()=>{ const v=window.visualViewport, d=v?nd.getBoundingClientRect().bottom+24-(v.offsetTop+v.height):0; if(d>0&&!FY.on) MAP.panBy([0,d]); },500); i.addEventListener("keydown",v=>{ if(v.key==="Enter"){ v.preventDefault(); fin(); } }); }
     else if(a==="no"){ bx.innerHTML=main(); p.pp.update(); } else if(a==="ok") fin();
     else if(a==="dl") del(it,()=>{ if(document.body.classList.contains("fnd-v")) fnBack(); else MAP.closePopup(); }); }); }
 const popPt=p=>pop(itemOf("w",p),[p.lat,p.lon],-32);
