@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.13.004 · built by eligrt
+     AirNotam-ISR · v1.13.005 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2808,12 +2808,13 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
 .mkgrp.col .mkg-mini{opacity:1;pointer-events:auto;transition:opacity .22s ease .12s;}
 .mkgrp .mkg-mini::before{display:none !important;}
 
-#pvPanel{position:absolute;z-index:1300;width:58px;box-sizing:border-box;padding:8px 0;border-radius:29px;border:2.5px solid #d9922b;background:rgba(255,243,214,.95);display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(14,35,72,.3);direction:ltr;--s:1;transform-origin:top right;transform:scale(calc(var(--s)*.9)) translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s,translate var(--glide);}
-#pvPanel.show{transform:scale(var(--s));opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s,translate var(--glide);}
+#pvPanel{position:absolute;z-index:1300;width:58px;box-sizing:border-box;padding:8px 0;border-radius:29px;border:2.5px solid #d9922b;background:rgba(255,243,214,.95);display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(14,35,72,.3);direction:ltr;--s:1;transform-origin:top right;transform:scale(calc(var(--s)*.9)) translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s ease,transform .42s cubic-bezier(.22,1,.36,1),visibility 0s linear .42s,translate var(--glide);}
+#pvPanel.show{transform:scale(var(--s));opacity:1;visibility:visible;pointer-events:auto;transition:opacity .32s ease,transform .42s cubic-bezier(.22,1,.36,1),visibility 0s,translate var(--glide);}
 
 #pvPanel .pvb,#pvPanel .pvs{width:34px;height:34px;border-radius:50%;border:2px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;padding:0;display:flex;align-items:center;justify-content:center;}
 #pvPanel .pvb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
 #pvPanel .pvs{font:800 12px ui-monospace,Menlo,monospace;}
+#pvPanel #pvWind{font-size:8.5px;line-height:1.15;border-color:#d9922b;}
 #pvPanel .pvb:active,#pvPanel .pvs:active,#pvPanel .pvq:active{transform:scale(.93);}
 #pvPanel .pvt{display:flex;flex-direction:column;align-items:center;gap:3px;border-top:1.5px solid rgba(28,61,110,.35);padding-top:5px;width:44px;}
 #pvPanel .pvl{font:800 9px/1.15 ui-monospace,Menlo,monospace;color:#1c3d6e;text-align:center;letter-spacing:.03em;}
@@ -2822,8 +2823,8 @@ body:has(.disc.lnch.show) #mkL,body:has(.disc.lnch.show) #mkR,body:has(.disc.lnc
 #pvPanel .pvq{width:34px;height:26px;border-radius:15px;border:2px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;font:800 20px/1 system-ui;padding:0;display:flex;align-items:center;justify-content:center;}
 #pvPanel .pvh{font:800 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#fff;background:#1c3d6e;border-radius:9px;padding:3px 7px;margin-bottom:1px;}
 #pvPanel .pvc{width:50px;height:34px;border:0;background:none;color:#1c3d6e;padding:0;display:flex;align-items:center;justify-content:center;} #pvPanel .pvc svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
-#pvBtn{position:absolute;z-index:1300;display:flex;align-items:center;justify-content:center;transform-origin:top right;transform:scale(.7);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s,translate var(--glide);border-radius:50%;border:2.5px solid #d9922b;background:rgba(255,243,214,.97);color:#1c3d6e;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25);}
-#pvBtn.show{transform:scale(1);opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease .08s,transform .32s cubic-bezier(.22,1,.36,1) .08s,visibility 0s,translate var(--glide);} #pvBtn.show:active{transform:scale(.94);}
+#pvBtn{position:absolute;z-index:1300;display:flex;align-items:center;justify-content:center;transform-origin:top right;transform:scale(.7);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s ease,transform .42s cubic-bezier(.22,1,.36,1),visibility 0s linear .42s,translate var(--glide);border-radius:50%;border:2.5px solid #d9922b;background:rgba(255,243,214,.97);color:#1c3d6e;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+#pvBtn.show{transform:scale(1);opacity:1;visibility:visible;pointer-events:auto;transition:opacity .32s ease .08s,transform .42s cubic-bezier(.22,1,.36,1) .08s,visibility 0s,translate var(--glide);} #pvBtn.show:active{transform:scale(.94);}
 body.demo #pvBar,body.demo #dmStop{display:none !important;}
 
 #arLg .ar-sign{padding:0 22px 18px;text-align:center;font-size:12.5px;} #arLg .ar-sign a{color:var(--gold-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
@@ -2931,6 +2932,12 @@ body:not(.wide) #app #mbox #alCard .al-bt{flex:1 1 100%;justify-content:center;m
 .fn-rm small span{display:block;direction:ltr;unicode-bidi:isolate;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:right;}
 .fn-mb{flex:none;width:36px;height:36px;border-radius:50%;border:1.3px solid rgba(28,61,110,.4);background:transparent;color:#1c3d6e;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
 .fn-mb:disabled{opacity:.3;cursor:default;pointer-events:none;}
+.fn-eye{flex:none;width:36px;height:36px;border-radius:50%;border:1.3px solid rgba(28,61,110,.3);background:transparent;color:#8d8670;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+.fn-eye.on{background:#1c3d6e;border-color:#1c3d6e;color:#fff;} .fn-eye:disabled{opacity:.3;pointer-events:none;} .fn-eye svg{width:20px;height:20px;}
+#fnOnBar{flex:none;display:flex;justify-content:space-between;gap:8px;padding:2px 12px 8px;}
+#fnOnBar button{display:flex;align-items:center;gap:6px;min-height:36px;font:700 14px var(--font-ui);color:#1c3d6e;background:#fffdf6;border:1.5px solid #1c3d6e;border-radius:999px;padding:6px 14px;cursor:pointer;}
+@media (max-width:389px){#fnd .fn-rm small,#fnd .fn-rm small span{white-space:normal;} #fnd .fn-rh{gap:7px;}}
+#fnOnBar button.on{background:#1c3d6e;color:#fff;} #fnOnBar button:disabled{opacity:.35;cursor:default;} #fnOnBar svg{width:18px;height:18px;}
 .fn-ch{flex:none;width:22px;height:22px;color:#1c3d6e;transition:transform .25s;display:flex;justify-content:center;}
 .fn-row.open .fn-ch{transform:rotate(180deg);}
 .fn-det{display:none;padding:2px 11px 11px;border-top:1px dashed rgba(28,61,110,.3);direction:ltr;}
@@ -3274,7 +3281,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
 #csPill .cs-cue{position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(to bottom,rgba(251,246,232,0),rgba(251,246,232,.92) 78%);pointer-events:none;opacity:1;transition:opacity .3s ease;}
 #csPill .cs-cue .scroll-btn{pointer-events:auto;bottom:8px;} #csPill .cs-cue.hide{opacity:0;} #csPill .cs-cue.hide .scroll-btn{pointer-events:none;}
 </style>
-<style id="v113004">
+<style id="v113005">
 /* recording: the chip in the navy bar, next to GPS */
 .strip.lsa-hdr{position:relative;}
 .rec-chip{position:absolute;right:102px;top:var(--gy,34px);transform:translateY(-50%);width:70px;height:28px;box-sizing:border-box;padding:0;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:700 12.5px/1 var(--font-mono);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2;}
@@ -3291,14 +3298,15 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
 @media (max-width:479px){.hdr-title .by{display:none;}}
 /* the card: level with MAP and TOOLS, between them */
 #recCard{position:absolute;display:none;box-sizing:border-box;background:rgba(251,246,232,.97);border:2px solid #1c3d6e;border-radius:19px;z-index:12;direction:rtl;font-family:var(--font-ui);color:#0e2348;overflow:hidden;box-shadow:0 3px 10px rgba(14,35,72,.28);}
-#recCard.show,#mbox.off > #recCard.show{display:block !important;animation:recIn .24s cubic-bezier(.22,.61,.36,1);}
-#recCard.out{opacity:0;transform:translateY(-8px);transition:opacity .18s ease,transform .18s ease;}
-@keyframes recIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+#recCard.show,#mbox.off > #recCard.show{display:block !important;animation:recIn .42s cubic-bezier(.22,1,.36,1);}
+#recCard.out{opacity:0;transform:translateY(-14px) scale(.9);transition:opacity .3s ease,transform .36s cubic-bezier(.22,1,.36,1);pointer-events:none;}
+@keyframes recIn{from{opacity:0;transform:translateY(-14px) scale(.9)}to{opacity:1;transform:none}}
+#recCard{transform-origin:top center;}
 #recCard .rc-b{overflow-y:auto;overscroll-behavior:contain;}
 .rc-h{background:#1c3d6e;color:#fff;font:700 14.5px/1 var(--font-ui);display:flex;align-items:center;gap:8px;padding:0 13px 2px 0;height:33px;box-sizing:border-box;}
 .rc-h i{width:9px;height:9px;border-radius:50%;background:#ff4a34;flex:none;} .rc-h>span{flex:1;min-width:0;}
 .rc-x{border:0;background:none;color:#fff;width:44px;height:33px;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;} .rc-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;}
-.rc-cd{width:27px;height:27px;flex:none;position:relative;font:700 12.5px/27px var(--font-mono);text-align:center;} .rc-cd svg{position:absolute;inset:0;transform:rotate(-90deg);} .rc-cd span{position:relative;top:1.7px;} .rc-cd circle{fill:none;stroke-width:2.6;}
+.rc-cd{width:27px;height:27px;flex:none;position:relative;font:700 12.5px/27px var(--font-mono);text-align:center;} .rc-cd svg{position:absolute;inset:0;transform:rotate(-90deg);} .rc-cd span{position:relative;top:0;} .rc-cd circle{fill:none;stroke-width:2.6;}
 .rc-cd .t{stroke:rgba(255,255,255,.25);} .rc-cd .p{stroke:#f2c14e;stroke-linecap:round;stroke-dasharray:69.2;animation:recRing 9s linear forwards;}
 @keyframes recRing{to{stroke-dashoffset:69.2}}
 .rc-v{display:flex;padding:9px 4px 7px;} .rc-v div{flex:1;min-width:0;text-align:center;} .rc-v div+div{border-right:1px solid rgba(14,35,72,.14);}
@@ -3343,7 +3351,8 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
 #srcMain[aria-expanded=true] .src-cv svg,#srcPat.open .src-cv svg{transform:rotate(180deg);}
 #srcIn .sp-row{background:#f6eed8;border-top:1px solid #dccfae;gap:10px;} #srcBox>.sp-row:first-child{border-top:1px solid #dccfae;} #srcIn .sp-tx{min-width:0;}
 #srcIn .sp-ic{background:#e4eaf1;border:0;box-shadow:none;} #srcIn .sp-ic svg,#srcIn .sp-ic svg *{stroke:#1c3d6e;}
-#srcPat .src-cv{display:none;} #srcPat.has{cursor:pointer;} #srcPat.has .src-cv{display:grid;}
+#srcPat .src-cv{display:none;} #srcPat.has{cursor:pointer;} #srcPat.has .src-cv{display:inline-grid;}
+#srcPat .sp-tx b .src-cv{height:14px;vertical-align:middle;margin-inline-start:4px;}
 #srcIn .src-pl{background:#efe5ca;} #srcIn .src-pl div{padding:11px 58px 11px 16px;border-top-color:#dccfae;} #srcIn .src-pl .n{font-weight:600;font-size:15px;} #srcIn .src-pl .c{color:#75663f;}
 #srcIn .src-st{margin:0;padding:9px 16px;background:#f6eed8;border-top:1px solid #dccfae;}
 #srcIn .src-row.glow{animation:srcGlow 2.4s ease-in-out;} @keyframes srcGlow{0%,100%{box-shadow:inset 0 0 0 0 rgba(200,160,74,0);background-color:#f6eed8;}18%,60%{box-shadow:inset 0 0 0 3px rgba(200,160,74,.95);background-color:rgb(234,219,187);}}
@@ -3379,7 +3388,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.13.004 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.13.005 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3424,7 +3433,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
       <div class="sp-row sp-irow sp-static sp-swrow" id="driftBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M7 9l-3 3 3 3M17 9l3 3-3 3"/><path d="M12 5v3M12 16v3"/></svg></span><span class="sp-tx"><b>הצג מרחק מהמסלול</b><small>קו מהמטוס אל המסלול, ובסטייה גם המרחק</small></span><label class="sp-sw"><input type="checkbox" id="driftSw" aria-label="הצג מרחק מהמסלול"><i></i></label></div>
       <div class="sp-grp">מקורות מידע</div>
       <div class="src-card" id="srcAll"><button type="button" class="sp-row sp-irow" id="srcMain" aria-expanded="false" aria-controls="srcIn"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.500l9 5 9-5"/><path d="M3 16.500l9 5 9-5"/></svg></span><span class="sp-tx"><b>שכבות ונתונים</b><small>טרם נטענו נתונים</small></span><span class="src-cv"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M5 2l7 7 7-7"/></svg></span></button>
-      <div id="srcIn" hidden><div id="srcSt" class="src-st"></div><div id="srcBox"></div><div class="sp-row sp-irow sp-static src-row" id="srcTer"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/></svg></span><span class="sp-tx"><b>גובה קרקע</b><small class="no">לא נטען</small></span><span class="src-bt"></span></div><div class="sp-row sp-irow sp-static src-row" id="srcLand"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9h4v3h2V5h4v5h3v3h3v7z"/></svg></span><span class="sp-tx"><b>שטח וקרקע</b><small class="no">לא נטען</small></span><span class="src-bt"></span></div><div class="sp-row sp-irow sp-static src-row" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:#1c3d6e;stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:#1c3d6e;stroke:#e4eaf1;stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:#1c3d6e;stroke:#e4eaf1;stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה (Pattern)</b><small class="no">לא נטען</small></span><span class="src-bt"></span><span class="src-cv"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M5 2l7 7 7-7"/></svg></span></div><div id="srcPatX"></div></div></div>
+      <div id="srcIn" hidden><div id="srcSt" class="src-st"></div><div id="srcBox"></div><div class="sp-row sp-irow sp-static src-row" id="srcTer"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/></svg></span><span class="sp-tx"><b>גובה קרקע</b><small class="no">לא נטען</small></span><span class="src-bt"></span></div><div class="sp-row sp-irow sp-static src-row" id="srcLand"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9h4v3h2V5h4v5h3v3h3v7z"/></svg></span><span class="sp-tx"><b>שטח וקרקע</b><small class="no">לא נטען</small></span><span class="src-bt"></span></div><div class="sp-row sp-irow sp-static src-row" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:#1c3d6e;stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:#1c3d6e;stroke:#e4eaf1;stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:#1c3d6e;stroke:#e4eaf1;stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה (Pattern)<span class="src-cv"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M5 2l7 7 7-7"/></svg></span></b><small class="no">לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div></div>
       <div class="sp-grp">עזרה</div>
       <a class="sp-row sp-irow" href="mailto:eligrt@gmail.com?subject=AirNotam%20-%20משוב"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg></span><span class="sp-tx"><b>יש תקלה או רעיון? כתוב לי</b></span></a>
       <button type="button" class="sp-row sp-irow sp-red" onclick="setFullReset()"><span class="sp-ic r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg></span><span class="sp-tx"><b>איפוס מלא של האפליקציה</b></span></button>
@@ -3432,7 +3441,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.004<span class="by"> · by eligrt</span></p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.005<span class="by"> · by eligrt</span></p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7581,7 +7590,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.13.004 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.13.005 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8951,7 +8960,7 @@ const PV_ICO={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v
   if(document.getElementById("pvPanel")) return;
   const p=document.createElement("div"); p.id="pvPanel"; p.setAttribute("role","group"); p.setAttribute("aria-label","Auto zoom preview");
   const I=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
-  p.innerHTML='<div class="pvh">DEV</div>'+'<button type="button" class="pvb" id="pvBk" aria-label="Previous waypoint">'+I('<path d="M6 5v14"/><path d="M19 5L9 12l10 7z"/>')+'</button>'
+  p.innerHTML='<div class="pvh">DEV</div>'+'<button type="button" class="pvs" id="pvWind" aria-label="Wind test">WIND<br>OK</button>'+'<button type="button" class="pvb" id="pvBk" aria-label="Previous waypoint">'+I('<path d="M6 5v14"/><path d="M19 5L9 12l10 7z"/>')+'</button>'
    +'<button type="button" class="pvb" id="pvPl" aria-label="Play"></button>'
    +'<button type="button" class="pvb" id="pvFw" aria-label="Next waypoint">'+I('<path d="M18 5v14"/><path d="M5 5l10 7-10 7z"/>')+'</button>'
    +'<button type="button" class="pvs" id="pvSp" aria-label="Speed"></button>'
@@ -8972,6 +8981,7 @@ const PV_ICO={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v
     try{ localStorage.setItem(k==="W"?"fy_azw":k==="C"?"fy_azc":"fy_azz",String(AZ[k])); }catch(_){}
     val();
   }));
+  document.getElementById("pvWind").addEventListener("click",e=>{ if(!window.windFake) return; const v=windFake(); e.currentTarget.innerHTML="WIND<br>"+(v==="srv"?"SRV":v==="net"?"NET":"OK"); });
   document.getElementById("pvPl").addEventListener("click",()=>{
     if(!PVW.on){ if(!rtGood()) return; demoStart(); }
     else pvPause();
@@ -9146,9 +9156,10 @@ function prioTick(){
 setInterval(()=>{ try{ prioTick(); }catch(_){} },100);
 
 const AL={k:null,t0:0,cmp:0,cmpHide:false,chk:0,cmpT:0,demo:""};
-const AL_TXT={lost:["אין אות GPS","מיקום המטוס על המפה אינו מתעדכן"],blocked:["גישה למיקום - חסומה","יש לאפשר לאפליקציה הגדרות \"מיקום\"."],compass:["אין נתוני מצפן","כיוון המטוס על המפה אינו מתעדכן"]};
+const AL_TXT={lost:["אין אות GPS","מיקום המטוס על המפה אינו מתעדכן"],blocked:["גישה למיקום - חסומה","יש לאפשר לאפליקציה הגדרות \"מיקום\"."],compass:["אין נתוני מצפן","כיוון המטוס על המפה אינו מתעדכן"],wind:["נתוני הרוח לא זמינים כרגע","השרת של משרד החקלאות לא מגיב"],windnet:["נתוני הרוח לא זמינים כרגע","אין חיבור לאינטרנט"]};
 function cmpFail(){ AL.cmp=1; AL.cmpHide=false; clearTimeout(AL.cmpT); if(!AL.demo) AL.cmpT=setTimeout(()=>{ AL.cmp=0; try{ alTick(); }catch(_){} },6000); try{ alTick(); }catch(_){} }
-function alWant(){
+function alWant(){ return alGps()||(window.windErr?windErr():null); }
+function alGps(){
   if(AL.demo) return AL.demo==="gpslost"? "lost" : AL.demo;
   if(!modeIsFly()){ AL.t0=0; return null; }
   let g=null;
@@ -9168,9 +9179,9 @@ function alTick(){
   const mb=document.getElementById("mbox"); if(!mb) return;
   let el=document.getElementById("alCard");
   if(!el){ el=document.createElement("div"); el.id="alCard"; el.setAttribute("role","alert"); mb.appendChild(el);
-    el.addEventListener("click",ev=>{ if(AL.k==="blocked"&&ev.target&&ev.target.closest&&ev.target.closest(".al-r")){ try{ alog("gps: retry tapped"); }catch(_){} GP.denied=false; GP.on=false; gpsStart(); AL.k=null; alTick(); return; } if(AL.k==="compass"){ AL.cmp=0; AL.cmpHide=true; alTick(); } else if(AL.k){ AL.gHide=true; alTick(); } }); }
+    el.addEventListener("click",ev=>{ if(AL.k==="wind"||AL.k==="windnet"){ if(ev.target&&ev.target.closest&&ev.target.closest(".al-r")) windRetry(); else windDismiss(); return; } if(AL.k==="blocked"&&ev.target&&ev.target.closest&&ev.target.closest(".al-r")){ try{ alog("gps: retry tapped"); }catch(_){} GP.denied=false; GP.on=false; gpsStart(); AL.k=null; alTick(); return; } if(AL.k==="compass"){ AL.cmp=0; AL.cmpHide=true; alTick(); } else if(AL.k){ AL.gHide=true; alTick(); } }); }
   const k=alWant(); if(k===AL.k) return; AL.k=k;
-  if(k){ el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z" fill="#fff3d6"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg><div style="flex:1"><div class="al-t">'+AL_TXT[k][0]+'</div><div class="al-l">'+AL_TXT[k][1]+'</div></div><span class="al-bt">'+(k==="blocked"?'<span class="al-x al-r">נסה שוב</span>':'')+'<span class="al-x">הסתר</span></span>'; }
+  if(k){ el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z" fill="#fff3d6"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg><div style="flex:1"><div class="al-t">'+AL_TXT[k][0]+'</div><div class="al-l">'+AL_TXT[k][1]+'</div></div><span class="al-bt">'+(k==="blocked"||k==="wind"||k==="windnet"?'<span class="al-x al-r">נסה שוב</span>':'')+'<span class="al-x">הסתר</span></span>'; }
   el.classList.toggle("cmp",k==="compass"); el.classList.toggle("show",!!k);
   AL_SH=alShNow(); mb.style.setProperty("--al-sh",AL_SH+"px"); exApply(); try{ lpFit(); }catch(_){}
 }
@@ -9810,6 +9821,7 @@ function build(){
   $("fnRes").addEventListener("click",e=>{
     if(e.target.closest("[data-tr]")){ LAND.trails(true); render(); return; }
     if(e.target.closest("[data-dl]")){ if(!WIDE) close(); openSettings(); setTimeout(()=>spFocus("srcLand"),380); return; }
+    const y=e.target.closest(".fn-eye"); if(y){ e.stopPropagation(); const it=SHOWN[+y.dataset.i]; if(it&&!y.disabled){ REC.setShown(it,!it.o.onmap); render(true); } return; }
     const m=e.target.closest(".fn-mb"); if(m){ e.stopPropagation(); if(!m.disabled) toMap(+m.dataset.i); return; }
     if(e.target.closest(".fn-det")) return;
     const ra=e.target.closest(".rc-in"); if(ra){ const b=e.target.closest("[data-a]"); if(b) mineAct(b.dataset.a); return; }
@@ -9843,14 +9855,20 @@ function seg(a,l,m){   // the three parts and the block that slides between them
 function part(p){ if(p===PART) return; PART=p; OPEN=null; MED=null; chips(); render(); }
 /* ---- mine: recordings and points ---- */
 function mine(all){ if(!window.REC) return []; const T=QS.split(",").map(norm).filter(Boolean); return REC.list().filter(i=>(all||!MFS||i.k===MFS)&&(!T.length||T.some(t=>norm(i.hay).includes(t)))); }
+let ONMAP=false;
+function onBar(n){   // show only what is on the map; hide all of it
+  let b=$("fnOnBar"); if(!b){ const res=$("fnRes"); b=document.createElement("div"); b.id="fnOnBar"; b.dir="rtl"; res.parentNode.insertBefore(b,res);
+    b.addEventListener("click",e=>{ e.stopPropagation(); const x=e.target.closest("[data-on]"); if(!x||x.disabled) return; if(x.dataset.on==="f"){ ONMAP=!ONMAP; OPEN=null; MED=null; render(); } else { REC.hideAll(); render(true); } }); }
+  b.style.display=""; b.innerHTML='<button type="button" data-on="f"'+(ONMAP?' class="on"':"")+' aria-pressed="'+ONMAP+'">'+REC.lin(REC.EYE)+'<span>על המפה ('+n+')</span></button><button type="button" data-on="h"'+(n?"":" disabled")+'>הסתר הכל</button>'; }
 function mineRender(keep){
   const res=$("fnRes"), st=keep?res.scrollTop:0; if(MED&&keep&&document.activeElement&&document.activeElement.id==="fnEd") return; const oid=OPEN!==null&&SHOWN[OPEN]?SHOWN[OPEN].id:null;
-  const L=mine(false); SHOWN=L.slice(0,200); if(oid!==null&&keep){ const x=SHOWN.findIndex(i=>i.id===oid); OPEN=x<0?null:x; }
+  const nOn=window.REC?REC.list().filter(i=>i.o.onmap).length:0; onBar(nOn); const L=mine(false).filter(i=>!ONMAP||i.o.onmap); SHOWN=L.slice(0,200); if(oid!==null&&keep){ const x=SHOWN.findIndex(i=>i.id===oid); OPEN=x<0?null:x; }
   $("fnCnt").textContent=(L.length===1?"תוצאה אחת":num(L.length)+" תוצאות")+(L.length>200?", מוצגות 200 הראשונות":"");
-  if(!L.length){ res.innerHTML='<div class="fn-empty">'+(norm(QS)?"לא נמצא כלום":"עדיין אין הקלטות או נקודות")+'</div>'; return; }
+  if(!L.length){ res.innerHTML='<div class="fn-empty">'+(norm(QS)?"לא נמצא כלום":ONMAP?"אין כלום על המפה":"עדיין אין הקלטות או נקודות")+'</div>'; return; }
   res.innerHTML=SHOWN.map((it,i)=>{ const rc=it.k==="r", op=OPEN===i, ed=op&&MED===it.id;
     return '<div class="fn-row'+(op?" open":"")+'" data-i="'+i+'"><div class="fn-rh x" data-i="'+i+'"><span class="fn-tag '+(rc?"t-b":"t-p")+'">'+REC.lin(rc?REC.I.rec:REC.I.pt)+'<em style="font-style:normal">'+(rc?"הקלטה":"נקודה")+'</em></span><div class="fn-rm"><b class="he" dir="auto" style="text-align:right">'+esc(it.n)+'</b><small><span>'+esc(it.s)+'</span></small></div>'
-      +'<button type="button" class="fn-mb" data-i="'+i+'" aria-label="הצג במפה"'+(it.map?"":" disabled")+'>'+MAP_IC+'</button><span class="fn-ch">'+CHEV+'</span></div>'
+      +'<button type="button" class="fn-mb" data-i="'+i+'" aria-label="הצג במפה"'+(it.map?"":" disabled")+'>'+MAP_IC+'</button><span class="fn-ch">'+CHEV+'</span>'
+      +'<button type="button" class="fn-eye'+(it.o.onmap?" on":"")+'" data-i="'+i+'" aria-pressed="'+!!it.o.onmap+'" aria-label="'+(it.o.onmap?"הסתר מהמפה":"הצג על המפה")+'"'+(it.map?"":" disabled")+'>'+REC.lin(it.o.onmap?REC.EYE:REC.EYE0)+'</button></div>'
       +(op?'<div class="rc-in">'+(ed?REC.fld(it.o.note||"",rc?"למשל: טיסה עם חבר":"למשל: קפה מתחת לעץ","fnEd")+REC.row("ok",REC.I.ok,"שמירת התיאור")+REC.row("no",REC.I.x,"ביטול"):REC.row("ed",REC.I.pen,"עריכת התיאור")+REC.row("dl",REC.I.bin,rc?"מחיקת ההקלטה":"מחיקת הנקודה","d"))+'</div>':"")+'</div>'; }).join("");
   res.scrollTop=st;
 }
@@ -9953,6 +9971,7 @@ function render(keep){
   if(norm(QS)&&lhas()&&!LAND.open()) LAND.ready().then(()=>{ if(norm(QS)&&PART==="a") render(true); }).catch(()=>{}); else if(norm(QS)&&lhas()) LAND.trails();   // so the other part can show its count
   const L=list(), LA=norm(QS)?land(true):null; seg(L.length,LA&&LA.length,norm(QS)?mine(true).length:null);
   if(PART==="m"){ mineRender(keep); return; }
+  { const b=$("fnOnBar"); if(b) b.style.display="none"; }
   if(PART==="l"){ landRender(keep); return; }
   RP=here(); SHOWN=near(L,RP,null).slice(0,200);
   $("fnCnt").textContent=L.length+" תוצאות";
@@ -10453,7 +10472,7 @@ function mapMsg(t){ let m=document.getElementById("recMsg"); if(!m){ m=document.
   { const pn=MAP.createPane("g_wind"); pn.style.zIndex=405; pn.style.pointerEvents="none"; }
   const LG=L.layerGroup();
   const rd=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(_){ return d; } }, wr=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(_){} };
-  let D=rd(KEY,{t:0,s:[]}), META=rd(MKEY,{t:0,s:{}}), SYMW="sock", busy=false, SHOWN=[], next=0; if(!Array.isArray(D.s)) D={t:0,s:[]};
+  let D=rd(KEY,{t:0,s:[]}), META=rd(MKEY,{t:0,s:{}}), SYMW="sock", ERR=null, FAKE="", busy=false, SHOWN=[], next=0; if(!Array.isArray(D.s)) D={t:0,s:[]};
   try{ const v=localStorage.getItem(SKEY); if(/^(sock|arrow|barb)$/.test(v||"")) SYMW=v; }catch(_){}
   const num=v=>v===null||v===undefined||v===""||isNaN(+v)?null:+v, kt=v=>Math.round(v/1.852);   // the ministry gives km/h
   const when=x=>{ const m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(x||""); if(!m) return 0; let t=Date.UTC(m[1],m[2]-1,m[3],m[4]-2,+m[5]); if(t>Date.now()+15*6e4) t-=36e5; return t; };   // written in Israel winter time all year
@@ -10487,8 +10506,10 @@ function mapMsg(t){ let m=document.getElementById("recMsg"); if(!m){ m=document.
       const m=L.marker([o.la,o.lo],{pane:"g_wind",interactive:false,keyboard:false,icon:L.divIcon({className:"wd"+(old?" old":"")+(isUp(o)?" up":""),iconSize:[0,0],html:'<svg viewBox="-46 -46 92 92" style="--wd:'+(still?0:(o.a+180)%360)+'deg" aria-hidden="true">'+(still?calm(old):sym(SYMW,o.w,old))+'</svg><b>'+t+'</b>'})}); m.o=o; LG.addLayer(m); SHOWN.push(m); });
   }
   async function load(){
-    if(busy) return; busy=true; const first=!D.s.some(o=>Date.now()-o.t<GONE), t0=Date.now(); if(first){ gisStatus("wind","טוען…"); LD=true; draw(); }
+    if(busy) return; busy=true; const first=!!FAKE||!D.s.some(o=>Date.now()-o.t<GONE), t0=Date.now(); if(first){ gisStatus("wind","טוען…"); LD=true; draw(); }
+    for(let n=1;;n++){
     try{
+      if(FAKE){ await new Promise(r=>setTimeout(r,2500)); throw new Error("test "+FAKE); }
       const jobs=[get("/last_update_data_for_param?column_name=monWS"),get("/last_update_data_for_param?column_name=monWD"),get("/last_update_data_for_param?column_name=monWSMax").catch(()=>({}))];
       if(Date.now()-META.t>7*864e5||!Object.keys(META.s).length) jobs.push(get("/stations_meta_data"));
       const [ws,wd,wg,me]=await Promise.all(jobs);
@@ -10496,13 +10517,22 @@ function mapMsg(t){ let m=document.getElementById("recMsg"); if(!m){ m=document.
       const near=(a,b)=>a>0&&Math.abs(a-b)<=10*6e4, L1=[]; Object.keys(ws).forEach(k=>{ const m=META.s[k], x=ws[k]||{}, w=num(x.monWS), t=when(x.datetime); if(!m||w===null||w<0||!t) return; const d=wd[k]||{}, g=wg[k]||{}, td=when(d.datetime), tg=when(g.datetime), a=near(td,t)?num(d.monWD):null, gu=near(tg,t)?num(g.monWSMax):null;
         L1.push({k,la:m[0],lo:m[1],n:m[2],w,a,g:gu,t:Math.min(t,a===null?t:td,gu===null?t:tg)});   /* the time shown is the oldest of them */ });
       if(!L1.length) throw new Error("no wind values");
-      D={t:Date.now(),s:L1}; wr(KEY,D); next=Date.now()+EVERY; alog("wind: "+L1.length+" stations in "+((Date.now()-t0)/1000).toFixed(1)+" s"); gisStatus("wind",""); busy=false; LD=false; if(gisOn("wind")) draw();
-    }catch(e){ busy=false; LD=false; next=Date.now()+2*6e4; alog("wind FAILED "+(e&&(e.message||e.name)));
-      if(first&&gisOn("wind")){ gisStatus("wind","לא נטען, נסה שוב",true); setOn(false); mapMsg("הרוח לא נטענה, נסה שוב"); setTimeout(()=>{ if(!busy) gisStatus("wind",""); },6000); } else gisStatus("wind",""); }
+      D={t:Date.now(),s:L1}; wr(KEY,D); next=Date.now()+EVERY; alog("wind: "+L1.length+" stations in "+((Date.now()-t0)/1000).toFixed(1)+" s"); gisStatus("wind",""); busy=false; LD=false; setErr(null); if(gisOn("wind")) draw(); return;
+    }catch(e){ alog("wind FAILED "+(e&&(e.message||e.name))+(first?", try "+n+" of 3":""));
+      const off=FAKE==="net"||(!FAKE&&navigator.onLine===false);
+      if(first&&!off&&n<3&&gisOn("wind")){ await new Promise(r=>setTimeout(r,2000)); if(gisOn("wind")) continue; }   // the gray symbols keep moving meanwhile
+      busy=false; LD=false; next=Date.now()+2*6e4;
+      if(first&&gisOn("wind")){ gisStatus("wind","לא נטען, נסה שוב",true); setOn(false); setErr(off?"windnet":"wind"); setTimeout(()=>{ if(!busy) gisStatus("wind",""); },6000); } else { gisStatus("wind",""); if(gisOn("wind")) draw(); }
+      return; }
+    }
   }
+  function setErr(v){ ERR=v; try{ alTick(); }catch(_){} }
+  window.windErr=()=>ERR; window.windDismiss=()=>setErr(null);
+  window.windRetry=()=>{ setErr(null); next=0; setOn(true); load(); };
+  window.windFake=()=>{ FAKE=FAKE===""?"srv":FAKE==="srv"?"net":""; setErr(null); next=0; if(FAKE){ setOn(true); load(); } return FAKE; };
   function show(){ const on=gisOn("wind"); cb.checked=on; if(on){ if(!MAP.hasLayer(LG)) LG.addTo(MAP); draw(); if(Date.now()>=next&&Date.now()-D.t>EVERY) load(); } else if(MAP.hasLayer(LG)) MAP.removeLayer(LG); gisCredit(); }
   function setOn(v){ GIS_ON.wind=v; gisSave(); show(); document.dispatchEvent(new Event("landsync")); }
-  cb.addEventListener("change",()=>{ gisStatus("wind",""); next=0; setOn(cb.checked); });
+  cb.addEventListener("change",()=>{ gisStatus("wind",""); setErr(null); next=0; setOn(cb.checked); });
   window.windOn=()=>MAP.hasLayer(LG);
   /* a tap on the symbol or on its text */
   window.windHit=ll=>{ if(!MAP.hasLayer(LG)) return null; const p=MAP.project(ll), R=(FY&&FY.on?FY.rot:0)*Math.PI/180; let best=null, bd=1e9;
@@ -10553,7 +10583,7 @@ function mapMsg(t){ let m=document.getElementById("recMsg"); if(!m){ m=document.
 (function srcInit(){
   const host=document.getElementById("mbox"), at=MAP&&MAP.getContainer().querySelector(".leaflet-control-attribution");
   if(!host||!at||!document.getElementById("mkB")){ srcInit.n=(srcInit.n||0)+1; if(srcInit.n<80) setTimeout(srcInit,300); return; }
-  const OSM='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>', AIP=t=>'<a href="https://www.gov.il/he/Departments/Guides/aip" target="_blank" rel="noopener">'+t+'</a>';
+  const OSM='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>', AIP=t=>'<a href="https://www.gov.il/he/Departments/Guides/aip" target="_blank" rel="noopener">'+t+'</a>', LK=(u,t)=>'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>';
   const p=document.createElement("div"); p.id="srcPop"; p.setAttribute("role","dialog"); p.setAttribute("aria-label","מקורות המידע");
   p.innerHTML='<div class="src-hd"><span>מקורות המידע</span><button type="button" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="src-ls"></div>';
   host.appendChild(p); const ls=p.querySelector(".src-ls"); let iv=null;
@@ -10565,7 +10595,7 @@ function mapMsg(t){ let m=document.getElementById("recMsg"); if(!m){ m=document.
   function open(){
     if(isOpen()||seqOpen("src",open)) return; MAP.closePopup();
     const b=BASE_LIST.find(x=>x.k===MAP_BASE)||BASE_LIST[0];
-    ls.innerHTML=[["מפת רקע",b.f,b.f.length>130&&b.k!=="std"],["NOTAM","autorouter"],["שכבות תעופה",AIP('רת"א')],["מפות והקפות",AIP('פמ"ת')],["רוח","משרד החקלאות ובטחון המזון"],["שטח וגבולות",OSM],["מראה מקום","האגודה לתעופה ספורטיבית"],["גובה קרקע","NASA SRTM"]].map(r=>'<div><span>'+r[0]+'</span><b'+(r[2]?' class="src-sm"':'')+'><bdi>'+r[1]+'</bdi></b></div>').join("");
+    ls.innerHTML=[["מפת רקע",b.f,b.f.length>130&&b.k!=="std"],["NOTAM",LK("https://www.autorouter.aero","autorouter")],["שכבות תעופה",AIP('רת"א')],["מפות והקפות",AIP('פמ"ת')],["רוח",LK("https://meteo.moag.gov.il/MeasuredStationsScreen","משרד החקלאות ובטחון המזון")],["שטח וגבולות",OSM],["מראה מקום",LK("https://www.lsa.org.il","האגודה לתעופה ספורטיבית")],["גובה קרקע","NASA SRTM"]].map(r=>'<div><span>'+r[0]+'</span><b'+(r[2]?' class="src-sm"':'')+'><bdi>'+r[1]+'</bdi></b></div>').join("");
     ls.scrollTop=0; place(); void p.offsetWidth; p.classList.add("show"); clearInterval(iv); iv=setInterval(place,300); }
   function close(){ if(!isOpen()) return; clearInterval(iv); p.classList.remove("show"); popNote(); host.querySelectorAll(".src-hid").forEach(e=>e.classList.remove("src-hid")); }
   at.setAttribute("role","button"); at.setAttribute("aria-label","מקורות המידע");
@@ -10701,7 +10731,25 @@ function draw(q){
   if(!LN||LN.s!==s){ LN=two(s.map(a=>[a[0],a[1]])); LN.s=s; LN.forEach(l=>G.addLayer(l)); LN[0].bringToBack(); DP=q; return; }
   if(!DP||gpsDist(DP[0],DP[1],q[0],q[1])>=8){ LN.forEach(l=>l.addLatLng([q[0],q[1]])); DP=q; }
 }
-function redraw(){ if(G){ MAP.removeLayer(G); G=null; } LN=null; if(!S) return; G=L.layerGroup().addTo(MAP); SEG.forEach(s=>{ const a=[]; let l=null; s.forEach((q,i)=>{ if(!l||i===s.length-1||gpsDist(l[0],l[1],q[0],q[1])>=8){ a.push([q[0],q[1]]); l=q; } }); LN=two(a); LN.s=s; LN.forEach(x=>G.addLayer(x)); LN[0].bringToBack(); DP=l; }); PTS.filter(p=>p.rid===S.id).forEach(p=>G.addLayer(pinOf(p))); }
+function redraw(){ if(G){ MAP.removeLayer(G); G=null; } LN=null; if(!S) return; G=L.layerGroup().addTo(MAP); SEG.forEach(s=>{ const a=[]; let l=null; s.forEach((q,i)=>{ if(!l||i===s.length-1||gpsDist(l[0],l[1],q[0],q[1])>=8){ a.push([q[0],q[1]]); l=q; } }); LN=two(a); LN.s=s; LN.forEach(x=>G.addLayer(x)); LN[0].bringToBack(); DP=l; }); PTS.filter(p=>p.rid===S.id&&p.onmap!==false).forEach(p=>G.addLayer(pinOf(p))); }
+/* ---- saved points and routes that stay on the map until hidden ---- */
+let SG=null, SGN=0, SRN=null; const SEGC={};
+async function shownDraw(){
+  const n=++SGN; for(const r of RECS.filter(r=>r.onmap&&r.n>0)) if(!SEGC[r.id]){ try{ SEGC[r.id]=(await op(["t"],"readonly",s=>s.get(r.id)))||[]; }catch(e){ bad(e); } }
+  if(n!==SGN) return; if(SG){ MAP.removeLayer(SG); SG=null; } SG=L.layerGroup().addTo(MAP);
+  pane("recShown",456); if(!SRN) SRN=L.svg({pane:"recShown"});
+  RECS.filter(r=>r.onmap&&SEGC[r.id]&&SEGC[r.id].length).forEach(r=>{ const segs=SEGC[r.id], ll=segs.map(s=>s.map(q=>[q[0],q[1]])), o={pane:"recShown",renderer:SRN};
+    SG.addLayer(L.polyline(ll,{...o,color:"#fff",weight:7,opacity:.95,interactive:false})); SG.addLayer(L.polyline(ll,{...o,color:"#c4361f",weight:3.5,interactive:false}));
+    const hit=L.polyline(ll,{...o,color:"#c4361f",weight:22,opacity:0}); hit.on("click",e=>{ if(typeof DRAWING!=="undefined"&&DRAWING) return; L.DomEvent.stop(e); pop(itemOf("r",r),near(segs,e.latlng),0); }); SG.addLayer(hit); });
+  PTS.filter(p=>p.onmap&&!(S&&p.rid===S.id)).forEach(p=>SG.addLayer(pinOf(p)));
+}
+function putShown(it,on){ it.o.onmap=on; const w=[op([it.k==="r"?"r":"p"],"readwrite",s=>s.put(it.o,it.id))];
+  if(it.k==="r") PTS.filter(p=>p.rid===it.id).forEach(p=>{ p.onmap=on; w.push(op(["p"],"readwrite",s=>s.put(p,p.id))); });   // a route takes its points with it
+  return w; }
+function shownDone(w){ if(S) redraw(); shownDraw(); Promise.all(w).then(()=>chg()).catch(bad); }
+function setShown(it,on){ shownDone(putShown(it,on)); }
+function hideAll(){ let w=[]; RECS.filter(r=>r.onmap).forEach(r=>w=w.concat(putShown({k:"r",id:r.id,o:r},false))); PTS.filter(p=>p.onmap&&!(S&&p.rid===S.id)).forEach(p=>w=w.concat(putShown({k:"w",id:p.id,o:p},false))); shownDone(w); }
+document.addEventListener("recdata",()=>{ shownDraw(); });
 function pinOf(p,top){ if(top) pane("recPin",645); const m=L.marker([p.lat,p.lon],{pane:top?"recPin":"markerPane",icon:L.divIcon({className:"rec-pin",iconSize:[34,42],iconAnchor:[17,40],html:PIN}),keyboard:false,zIndexOffset:1500}); m.on("click",e=>{ L.DomEvent.stop(e); popPt(p); }); m.on("add",()=>setTimeout(()=>{ try{ if(FY.on) fyMarkers(); }catch(_){} },0)); return m; }
 /* ---- the chip ---- */
 if(/Android/i.test(navigator.userAgent)){ const f=document.createElement("div"); f.id="topFade"; f.setAttribute("aria-hidden","true"); host.insertBefore(f,host.firstChild); }   // the iPhone makes this fade by itself
@@ -10769,12 +10817,12 @@ function place(){
   card.style.left=Math.round(l)+"px"; card.style.width=Math.round(w)+"px"; card.style.top=Math.round(top)+"px"; const h=card.querySelector(".rc-h"), bd=card.querySelector(".rc-b"); if(h&&A) h.style.height=Math.max(32,Math.round(a.height)-1)+"px"; if(bd) { const v=window.visualViewport, end=v?Math.min(hr.height,v.offsetTop+v.height-hr.top):hr.height; bd.style.maxHeight=Math.max(150,Math.round(end-top-(h?h.offsetHeight:33)-14))+"px"; }
 }
 setInterval(()=>{ if(VW) place(); },300); window.addEventListener("resize",place);
-function show(v){ clearInterval(cdT); clearTimeout(outT); VW=v; card.classList.remove("out"); card.classList.add("show"); paint(); count(); tick(); try{ prioTick(); }catch(_){} }
+function show(v){ clearInterval(cdT); clearTimeout(outT); VW=v; card._closing=false; card.classList.remove("out"); card.classList.add("show"); paint(); count(); tick(); try{ prioTick(); }catch(_){} }
 function open(){
   if(document.body.classList.contains("fnd-v")&&window.fnBack) fnBack(true);
   try{ if(!WIDE&&window.fnClose) fnClose(); }catch(_){} try{ closeCurtains(); }catch(_){} if(seqOpen("rec",open)) return; try{ MAP.closePopup(); }catch(_){}
   show(S&&S.st==="done"?"done":"main"); }
-function close(){ if(!VW) return false; keepNote(); clearInterval(cdT); if(TP){ MAP.removeLayer(TP); TP=null; } VW=null; CP=null; bkSoon(1500); card.classList.add("out"); clearTimeout(outT); outT=setTimeout(()=>{ card.classList.remove("show","out"); card.innerHTML=""; },190); try{ popNote(); }catch(_){} chipUi(); return true; }
+function close(){ if(!VW) return false; keepNote(); clearInterval(cdT); if(TP){ MAP.removeLayer(TP); TP=null; } VW=null; CP=null; bkSoon(1500); card._closing=true; card.classList.add("out"); clearTimeout(outT); outT=setTimeout(()=>{ card.classList.remove("show","out"); card.innerHTML=""; },370); try{ prioTick(); }catch(_){} try{ popNote(); }catch(_){} chipUi(); return true; }
 const val=()=>{ const i=card.querySelector("#rcN"); return i?i.value.replace(/\s+/g," ").trim():""; };
 function keepNote(){ if(VW==="done"&&S){ S.note=val(); meta(); } else if(VW==="point"&&CP){ const v=val(); if(v!==(CP.note||"")){ CP.note=v; putP(CP); } } }   // what was typed is never lost, also when the card closes
 const msg=t=>mapMsg(t);
@@ -10788,18 +10836,18 @@ function pause(){ S.acc=el(); S.run=0; S.st="pause"; NS=true; flush(); alog("rec
 function resume(){ S.st="rec"; S.run=Date.now(); delete S.t1; meta(); alog("recording: goes on"); show("main"); }
 function finish(){ S.acc=el(); S.run=0; S.st="done"; S.t1=Date.now(); flush(); alog("recording: finished, "+S.n+" positions"); show("done"); }
 const putP=p=>op(["p"],"readwrite",s=>s.put(p,p.id)).then(()=>chg()).catch(bad);
-function addPt(){ if(gpsState()==="off"){ if(!GP.nogps) gpsTap(); return; } if(!fresh()) return; const g=GP.pos, p={id:ID(),rid:S?S.id:"",t:Date.now(),lat:+g.lat.toFixed(6),lon:+g.lon.toFixed(6),ele:ALT&&Date.now()-ALT[1]<15000?ALT[0]:null,note:""}; PTS.push(p); putP(p); if(!S) TP=pinOf(p).addTo(MAP); else if(!G) redraw(); else G.addLayer(pinOf(p));
+function addPt(){ if(gpsState()==="off"){ if(!GP.nogps) gpsTap(); return; } if(!fresh()) return; const g=GP.pos, p={id:ID(),rid:S?S.id:"",t:Date.now(),lat:+g.lat.toFixed(6),lon:+g.lon.toFixed(6),ele:ALT&&Date.now()-ALT[1]<15000?ALT[0]:null,note:"",onmap:true}; PTS.push(p); putP(p); if(!S) shownDraw(); else if(!G) redraw(); else G.addLayer(pinOf(p));
   CP=p; show("point"); }
 function count(){   // the card closes by itself when the ring is done
   clearInterval(cdT); cdT=null; const c=card.querySelector(".rc-cd"); if(!c) return; c.outerHTML=RING(); const num=card.querySelector(".rc-cd span"), t0=Date.now(); cdN=CDS;
   cdT=setInterval(()=>{ const l=CDS-Math.floor((Date.now()-t0)/1000); if(l<=0) close(); else if(l!==cdN){ cdN=l; num.textContent=l; } },200); }
 ["pointerdown","pointerup","keydown","wheel","touchmove"].forEach(k=>card.addEventListener(k,()=>{ if(VW==="main") count(); },{passive:true}));   // while the recording card is in use it starts again
-function dropNew(){ const p=CP; if(!p) return; CP=null; PTS=PTS.filter(q=>q.id!==p.id); op(["p"],"readwrite",s=>s.delete(p.id)).then(()=>chg()).catch(bad); if(S) redraw(); close(); msg("הנקודה בוטלה"); }
+function dropNew(){ const p=CP; if(!p) return; CP=null; PTS=PTS.filter(q=>q.id!==p.id); op(["p"],"readwrite",s=>s.delete(p.id)).then(()=>chg()).catch(bad); if(S) redraw(); else shownDraw(); close(); msg("הנקודה בוטלה"); }
 function hold(){ if(VW!=="point"||!cdT) return; clearInterval(cdT); cdT=null; const c=card.querySelector(".rc-cd"); if(c) c.remove(); }   // the countdown ends as soon as the note is touched
 const wipe=id=>op(["c"],"readwrite",c=>c.delete(range(id))).catch(bad);
 function done(){ S=null; SEG=[]; BUF=[]; LP=null; AN=null; meta(); redraw(); VW="main"; close(); chipUi(); chg(); }
 function save(){
-  S.note=val(); const o=S, r={id:o.id,t0:o.t0,t1:o.t1||Date.now(),ms:o.acc,dist:o.dist,n:o.n,note:o.note}, segs=SEG.filter(s=>s.length); RECS.push(r);
+  S.note=val(); const o=S, r={id:o.id,t0:o.t0,t1:o.t1||Date.now(),ms:o.acc,dist:o.dist,n:o.n,note:o.note,onmap:true}, segs=SEG.filter(s=>s.length); SEGC[r.id]=segs; RECS.push(r);
   const w=Promise.resolve(FL).then(()=>op(["r","t"],"readwrite",(a,b)=>{ b.put(segs,r.id); return a.put(r,r.id); }));
   const pts=PTS.filter(p=>p.rid===r.id); done(); if(!bkOn()) share(r,segs,pts);
   w.then(()=>{ wipe(r.id); msg("ההקלטה נשמרה"); alog("recording: saved"); }).catch(e=>{ bad(e); RECS=RECS.filter(q=>q!==r); S=o; SEG=segs; NS=true; meta(); redraw(); msg("לא נשמר, נסה שוב"); open(); }); }
@@ -10824,7 +10872,9 @@ function gpx(r,segs,pts){
   return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="AirNotam" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>'+esc2(nm)+'</name><time>'+iso(r.t0)+'</time></metadata>\n'
     +pts.map(p=>P("wpt",p.lat,p.lon,p.ele,p.t,"<name>"+esc2(p.note||dS(p.t)+" "+tS(p.t))+"</name>")).join("\n")+(pts.length?"\n":"")
     +(!segs.length?"":'<trk><name>'+esc2(nm)+'</name>\n'+segs.map(s=>"<trkseg>\n"+s.map(q=>P("trkpt",q[0],q[1],q[2],q[3])).join("\n")+"\n</trkseg>").join("\n")+'\n</trk>\n')+'</gpx>\n'; }
-const gName=r=>{ const d=new Date(r.t0); return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+" "+(r.note?r.note.replace(/[\\\/:*?"<>|#%\u0000-\u001f]/g," ").replace(/\s+/g," ").trim():tS(r.t0).replace(":","-")); };
+const stamp=t=>{ const d=new Date(t); return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"_"+p2(d.getHours())+"-"+p2(d.getMinutes())+"-"+p2(d.getSeconds()); };
+const clean=x=>String(x||"").replace(/[\\\/:*?"<>|#%\u0000-\u001f]/g," ").replace(/\s+/g," ").trim(), tail=x=>clean(x)?" "+clean(x):"";
+const gName=r=>stamp(r.t0)+tail(r.note);
 function share(r,segs,pts){   // the phone asks where to put the file
   const name=gName(r)+".gpx", ty="application/gpx+xml", b=new Blob([gpx(r,segs,pts)],{type:ty});
   const dl=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); };
@@ -10843,7 +10893,7 @@ async function bkGo(){   // one file after the other, only what is missing in th
   const todo=()=>{ if(!BK||!AB) return null; const need=(o,p)=>{ const b=o.bk; return !b||b.f!==BK.uri||b.v!==bkSig(o,p); };
     const a=RECS.find(o=>need(o,ptsOf(o))); if(a) return ["r",a,ptsOf(a)]; const w=PTS.find(o=>!o.rid&&o!==CP&&need(o,[])); return w?["p",w,[]]:null; };
   let n=0, x; while((x=todo())){ const [k,o,p]=x, f=BK, v=bkSig(o,p); let segs=[]; if(k==="r") segs=(await op(["t"],"readonly",s=>s.get(o.id)))||[];
-    const name=(k==="r"?gName(o):fnm(day(o.t)+" נקודה "+(o.note||tS(o.t).replace(":","-"))))+".gpx", data=k==="r"?gpx(o,segs,p):gpx({t0:o.t,note:o.note},[],[o]);
+    const name=(k==="r"?gName(o):stamp(o.t)+" WPT"+tail(o.note))+".gpx", data=k==="r"?gpx(o,segs,p):gpx({t0:o.t,note:o.note},[],[o]);
     const d=await AB.write({folder:f.uri,name,data,doc:o.bk&&o.bk.f===f.uri?o.bk.d:""}); o.bk={f:f.uri,d:d.doc,v}; n++;
     if((k==="r"?RECS:PTS).includes(o)) await op([k],"readwrite",s=>s.put(o,o.id)).catch(bad); }
   if(n) alog("backup folder: "+n+" files written"); if(bkBad){ bkBad=false; bkUi(); } }
@@ -10862,14 +10912,16 @@ function del(it,after){ const r=it.k==="r", c=r?PTS.filter(p=>p.rid===it.id).len
     if(r){ RECS=RECS.filter(q=>q.id!==it.id); PTS=PTS.filter(p=>p.rid!==it.id); op(["r","t"],"readwrite",(a,b)=>{ b.delete(it.id); return a.delete(it.id); }).catch(bad); dropPts(it.id); }
     else { PTS=PTS.filter(p=>p.id!==it.id); op(["p"],"readwrite",s=>s.delete(it.id)).catch(bad); if(S) redraw(); }
     if(window.fnRecClr) fnRecClr(); chg(); if(after) after(); },it.o.note); }
+const EYE='<path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', EYE0=EYE+'<path d="M4 4l16 16"/>';
 const itemOf=(k,o)=>k==="r"?{k,id:o.id,o}:{k:"w",id:o.id,o};
 function pop(it,ll,off){   // the popup on the map: the same two choices as in FINDER
-  const r=it.k==="r", o=it.o, main=()=>row("ed",I.pen,"עריכת התיאור")+row("dl",I.bin,r?"מחיקת ההקלטה":"מחיקת הנקודה","d");
+  const r=it.k==="r", o=it.o, main=()=>row("ed",I.pen,"עריכת התיאור")+(o.onmap?row("hd",lin(EYE0),"הסתר מהמפה"):"")+row("dl",I.bin,r?"מחיקת ההקלטה":"מחיקת הנקודה","d");
   const p=fnLabel(ll,r?nmR(o):nmP(o),off,false,{n:r?"הקלטה":"נקודה",c:r?"#1f7a6d":"#8a6a2a",i:lin(r?I.rec:I.pt),sub:r?inR(o):o.note?dS(o.t)+" · "+tS(o.t):"",x:main(),nd:r});
   const nd=p.nd, bx=nd.querySelector(".rc-bx"); const fin=()=>{ const i=bx.querySelector("input"); setNote(it,i?i.value:""); pop(it,ll,off); };
   bx.addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a;
     if(a==="ed"){ bx.innerHTML=fld(o.note||"",r?"למשל: טיסה עם חבר":"למשל: קפה מתחת לעץ","rcE")+row("ok",I.ok,"שמירת התיאור")+row("no",I.x,"ביטול"); p.pp.update(); const i=bx.querySelector("input"); i.focus(); setTimeout(()=>{ const v=window.visualViewport, d=v?nd.getBoundingClientRect().bottom+24-(v.offsetTop+v.height):0; if(d>0&&!FY.on) MAP.panBy([0,d]); },500); i.addEventListener("keydown",v=>{ if(v.key==="Enter"){ v.preventDefault(); fin(); } }); }
     else if(a==="no"){ bx.innerHTML=main(); p.pp.update(); } else if(a==="ok") fin();
+    else if(a==="hd"){ setShown(it,false); if(window.fnRecClr) fnRecClr(); if(document.body.classList.contains("fnd-v")) fnBack(); else MAP.closePopup(); }
     else if(a==="dl") del(it,()=>{ if(document.body.classList.contains("fnd-v")) fnBack(); else MAP.closePopup(); }); }); }
 const popPt=p=>pop(itemOf("w",p),[p.lat,p.lon],-32);
 function near(segs,ll){ let m=1e12,o=null; const k=Math.cos(ll.lat*Math.PI/180); segs.forEach(s=>s.forEach(q=>{ const x=(q[1]-ll.lng)*k,y=q[0]-ll.lat,d=x*x+y*y; if(d<m){ m=d; o=q; } })); return o?[o[0],o[1]]:ll; }
@@ -10878,7 +10930,7 @@ async function layer(it){   // a saved recording with its points, or one point, 
   const segs=(await op(["t"],"readonly",s=>s.get(it.id)))||[], ll=segs.map(s=>s.map(q=>[q[0],q[1]])); if(!ll.length) return null; pane("fnPick",640); const rn=L.svg({pane:"fnPick"}), o={pane:"fnPick",renderer:rn};
   const hit=L.polyline(ll,{...o,color:"#c4361f",weight:30,opacity:0,bubblingMouseEvents:false}); hit.on("click",e=>{ L.DomEvent.stop(e); pop(it,near(segs,e.latlng),0); });
   return {g:L.layerGroup([L.polyline(ll,{...o,color:"#fff",weight:7,opacity:.95,interactive:false}),L.polyline(ll,{...o,color:"#c4361f",weight:3.5,interactive:false}),hit].concat(PTS.filter(p=>p.rid===it.id).map(p=>pinOf(p,true)))),b:hit.getBounds(),mid:()=>{ const s=segs.reduce((a,c)=>c.length>a.length?c:a); const q=s[Math.floor(s.length/2)]; pop(it,[q[0],q[1]],0); }}; }
-window.REC={list,setNote,del,layer,popPt,close,open,isOpen:()=>!!VW,row,fld,I,lin,state:()=>S&&{...S,ms:el(),segs:SEG.map(s=>s.length)}};
+window.REC={EYE,EYE0,list,setNote,del,layer,popPt,setShown,hideAll,close,open,isOpen:()=>!!VW,row,fld,I,lin,state:()=>S&&{...S,ms:el(),segs:SEG.map(s=>s.length)}};
 try{ PRIO_POP.push(["#recCard.show",true]); }catch(_){}
 /* ---- after a restart: the list, and a recording that was running goes on ---- */
 (async()=>{
