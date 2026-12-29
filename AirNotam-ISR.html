@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.13.003 · built by eligrt
+     AirNotam-ISR · v1.13.004 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -2616,9 +2616,7 @@ html.pm-pill #mbox #fpWrap.op{right:100px !important;}
 :is(#app,#mapside) #mbox .mkc #mbFull .mb-t{left:50% !important;bottom:-7px !important;transform:translateX(-50%);}
 
 .mk-b.ch svg{width:24px;height:24px;}
-.mk-b.ch.emp{opacity:.55;}
-.mk-b.ch .mk-pl{position:absolute;top:-6px;left:-6px;width:20px;height:20px;border-radius:10px;background:#c8a04a;color:#3b2d0a;border:2px solid #fbf6e8;font:800 14px/16px var(--font-mono);text-align:center;box-sizing:border-box;display:none;}
-.mk-b.ch.emp .mk-pl{display:block;}
+.mk-b.emp{opacity:.55;}
 
 
 .mk-b.nofix{opacity:.4;box-shadow:none;}
@@ -2653,11 +2651,10 @@ html.full #app #mbox>#mbGear svg{width:24px !important;height:24px !important;st
 #mbox #mbPill.open{z-index:9 !important;}
 body>.zoom-lbl{display:none !important;}
 
-.mk-b.ldg,.mk-b.ch.emp.ldg{opacity:1 !important;} .mk-b.ldg>svg{opacity:.45;}
+.mk-b.ldg,.mk-b.emp.ldg{opacity:1 !important;} .mk-b.ldg>svg{opacity:.45;}
 .mk-b.ldg::after,.mkgrp .mkg-mini.ldg::after{content:"";position:absolute;pointer-events:none;border-radius:50%;background:conic-gradient(#e0a100 calc(var(--p,0)*1%),rgba(28,61,110,.16) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));z-index:1;}
 .mk-b.ldg::after{inset:-3px;}
 .mk-b.ldg .mk-l{z-index:3;}
-.mk-b.ldg .mk-pl{display:none !important;}
 .mkgrp .mkg-mini.ldg::after{left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;}
 .mkgrp .mkg-mini.ldg svg{opacity:.55;}
 .src-row small.ldt{color:#1c3d6e;font-weight:700;}
@@ -3277,7 +3274,7 @@ body.fnd-v #pvBtn,body.fnd-v #pvPanel{visibility:hidden !important;}
 #csPill .cs-cue{position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(to bottom,rgba(251,246,232,0),rgba(251,246,232,.92) 78%);pointer-events:none;opacity:1;transition:opacity .3s ease;}
 #csPill .cs-cue .scroll-btn{pointer-events:auto;bottom:8px;} #csPill .cs-cue.hide{opacity:0;} #csPill .cs-cue.hide .scroll-btn{pointer-events:none;}
 </style>
-<style id="v113003">
+<style id="v113004">
 /* recording: the chip in the navy bar, next to GPS */
 .strip.lsa-hdr{position:relative;}
 .rec-chip{position:absolute;right:102px;top:var(--gy,34px);transform:translateY(-50%);width:70px;height:28px;box-sizing:border-box;padding:0;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:700 12.5px/1 var(--font-mono);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2;}
@@ -3337,6 +3334,20 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
 #fnSeg.q button{flex-direction:column;gap:1px;font-size:14px;line-height:1.1;} #fnSeg.q svg{display:none;} #fnSeg em{font-size:11.5px;font-style:normal;}
 #fnd.mine .fn-adv,#fnd.mine #fnKinds{display:none;}
 #recBox{min-height:66px;} #recBox .sp-ic,#recBox .sp-tx{opacity:.45;}
+/* wind that is still loading: gray, hanging down, three dots that take turns */
+.wd.ld svg{filter:grayscale(1);opacity:.62;transform:rotate(var(--wd));} .wd.ld b{top:-26px;display:flex;gap:4px;} .wd.ld i{width:6px;height:6px;border-radius:50%;background:#1c3d6e;box-shadow:0 0 0 1.6px #fffdf6;opacity:.25;animation:wdDot 1.14s linear infinite;} .wd.ld i:nth-child(2){animation-delay:.38s;} .wd.ld i:nth-child(3){animation-delay:.76s;}
+@keyframes wdDot{0%,30%{opacity:1}36%,94%{opacity:.25}100%{opacity:1}}
+/* settings: information sources, one line that opens. The colour is inside */
+#srcMain{width:100%;box-sizing:border-box;text-align:right;cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:66px;}
+.src-cv{flex:none;width:26px;height:44px;display:grid;place-items:center;} .src-cv svg{width:20px;height:12px;fill:none;stroke:#1c3d6e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;}
+#srcMain[aria-expanded=true] .src-cv svg,#srcPat.open .src-cv svg{transform:rotate(180deg);}
+#srcIn .sp-row{background:#f6eed8;border-top:1px solid #dccfae;gap:10px;} #srcBox>.sp-row:first-child{border-top:1px solid #dccfae;} #srcIn .sp-tx{min-width:0;}
+#srcIn .sp-ic{background:#e4eaf1;border:0;box-shadow:none;} #srcIn .sp-ic svg,#srcIn .sp-ic svg *{stroke:#1c3d6e;}
+#srcPat .src-cv{display:none;} #srcPat.has{cursor:pointer;} #srcPat.has .src-cv{display:grid;}
+#srcIn .src-pl{background:#efe5ca;} #srcIn .src-pl div{padding:11px 58px 11px 16px;border-top-color:#dccfae;} #srcIn .src-pl .n{font-weight:600;font-size:15px;} #srcIn .src-pl .c{color:#75663f;}
+#srcIn .src-st{margin:0;padding:9px 16px;background:#f6eed8;border-top:1px solid #dccfae;}
+#srcIn .src-row.glow{animation:srcGlow 2.4s ease-in-out;} @keyframes srcGlow{0%,100%{box-shadow:inset 0 0 0 0 rgba(200,160,74,0);background-color:#f6eed8;}18%,60%{box-shadow:inset 0 0 0 3px rgba(200,160,74,.95);background-color:rgb(234,219,187);}}
+#recBox.act{cursor:pointer;} #recBox.act .sp-ic,#recBox.act .sp-tx{opacity:1;}
 .rc-in{display:none;} .fn-row.open .rc-in{display:block;} .rc-in .rc-r{height:52px;}
 @media (prefers-reduced-motion:reduce){.rec-chip.pau i,.rec-chip.pau span,.rc-ply{animation-duration:3.6s;} #recCard.show,#recWarn{animation:none !important;}}
 @media (max-width:380px){#fnSeg svg{display:none;}}
@@ -3368,7 +3379,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.13.003 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.13.004 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3396,7 +3407,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
     <button type="button" class="sp-grip" id="spGrip" aria-label="סגור"><i></i><em class="cg-x"><b>×</b>סגור</em></button>
     <div class="sp-body"><div class="sp-ttl" id="setTtl">הגדרות</div>
       <div class="sp-grp g1">NOTAM</div>
-      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">autorouter נשאל לאחרונה: <span class="rtime" id="refreshTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b id="arRowT">autorouter: מחובר</b><small>ה-NOTAMים המוצגים באפליקציה מגיעים משירות autorouter, אליו ניתן להירשם בחינם.</small></span><button type="button" class="ar-out" id="arRowB" onclick="arRowAct()">התנתקות</button></div><div class="sp-grp">מקורות מידע</div><div id="srcSt" class="src-st"></div><div class="src-cap">מפות</div><div id="srcBox" class="src-card"></div><div class="src-cap">תרשימי הקפה (Pattern)</div><div class="src-card" id="srcPatCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:var(--paper-hi);stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:var(--paper-hi);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה</b><small>לא נטען</small></span><span class="src-bt"></span></div><div id="srcPatX"></div></div><div class="src-cap">נתוני גובה קרקע (Terrain)</div><div class="src-card" id="srcTerCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcTer"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/></svg></span><span class="sp-tx"><b>נתוני גובה קרקע</b><small>לא נטען</small></span><span class="src-bt"></span></div><div class="src-note"></div></div><div class="src-cap">שטח וקרקע (Landmarks)</div><div class="src-card" id="srcLandCard"><div class="sp-row sp-irow sp-static src-row src-head" id="srcLand"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9h4v3h2V5h4v5h3v3h3v7z"/></svg></span><span class="sp-tx"><b>שטח וקרקע</b><small class="no">לא נטען</small></span><span class="src-bt"></span></div></div>
+      <button type="button" class="sp-row sp-irow" id="spUpd" onclick="setRefreshData()"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span><span class="sp-tx"><b id="spUpdT">בדוק NOTAMים חדשים</b><small><span class="rt2">autorouter נשאל לאחרונה: <span class="rtime" id="refreshTime">--:--</span></span></small></span><span class="sp-bar"><i></i></span></button><div class="sp-row sp-irow sp-static" id="arRow"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="sp-tx"><b id="arRowT">autorouter: מחובר</b><small>ה-NOTAMים המוצגים באפליקציה מגיעים משירות autorouter, אליו ניתן להירשם בחינם.</small></span><button type="button" class="ar-out" id="arRowB" onclick="arRowAct()">התנתקות</button></div>
       <div class="sp-grp">המטוס שלי</div>
       <div class="sp-two">
       <div class="sp-row sp-irow sp-static" id="rteSpdBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sp-tx"><b>מהירות שיוט</b><small id="spdSm" data-ok="לחישוב זמן הטיסה">לחישוב זמן הטיסה</small></span><div class="sp-num"><input type="text" inputmode="decimal" id="spdIn" aria-label="מהירות שיוט" placeholder="--"><div class="sl" id="uSpd" role="switch" aria-checked="false" tabindex="0" aria-label="יחידת מהירות: קשר או מייל לשעה"><em class="e0">KT</em><i></i><em class="e1">MPH</em></div></div></div>
@@ -3411,6 +3422,9 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
       <div class="sp-grp">מסלול</div>
       <div class="sp-row sp-irow sp-static" id="rteCorrBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/><path d="M7 8l-4 4 4 4"/><path d="M17 8l4 4-4 4"/></svg></span><span class="sp-tx"><b>רוחב המסלול</b><small>רוחב המסלול מכל צד. קובע אילו NOTAMים יוצגו לאורך המסלול.</small></span><div class="fgrace sp-corr" id="corrSeg"><button type="button" data-c="2">2NM</button><button type="button" data-c="3">3NM</button><button type="button" data-c="5">5NM</button></div></div>
       <div class="sp-row sp-irow sp-static sp-swrow" id="driftBox"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M7 9l-3 3 3 3M17 9l3 3-3 3"/><path d="M12 5v3M12 16v3"/></svg></span><span class="sp-tx"><b>הצג מרחק מהמסלול</b><small>קו מהמטוס אל המסלול, ובסטייה גם המרחק</small></span><label class="sp-sw"><input type="checkbox" id="driftSw" aria-label="הצג מרחק מהמסלול"><i></i></label></div>
+      <div class="sp-grp">מקורות מידע</div>
+      <div class="src-card" id="srcAll"><button type="button" class="sp-row sp-irow" id="srcMain" aria-expanded="false" aria-controls="srcIn"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.500l9 5 9-5"/><path d="M3 16.500l9 5 9-5"/></svg></span><span class="sp-tx"><b>שכבות ונתונים</b><small>טרם נטענו נתונים</small></span><span class="src-cv"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M5 2l7 7 7-7"/></svg></span></button>
+      <div id="srcIn" hidden><div id="srcSt" class="src-st"></div><div id="srcBox"></div><div class="sp-row sp-irow sp-static src-row" id="srcTer"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/></svg></span><span class="sp-tx"><b>גובה קרקע</b><small class="no">לא נטען</small></span><span class="src-bt"></span></div><div class="sp-row sp-irow sp-static src-row" id="srcLand"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9h4v3h2V5h4v5h3v3h3v7z"/></svg></span><span class="sp-tx"><b>שטח וקרקע</b><small class="no">לא נטען</small></span><span class="src-bt"></span></div><div class="sp-row sp-irow sp-static src-row" id="srcPat"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:#1c3d6e;stroke:none"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:#1c3d6e;stroke:#e4eaf1;stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:#1c3d6e;stroke:#e4eaf1;stroke-width:.9;stroke-linejoin:round"/></g></svg></span><span class="sp-tx"><b>תרשימי הקפה (Pattern)</b><small class="no">לא נטען</small></span><span class="src-bt"></span><span class="src-cv"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M5 2l7 7 7-7"/></svg></span></div><div id="srcPatX"></div></div></div>
       <div class="sp-grp">עזרה</div>
       <a class="sp-row sp-irow" href="mailto:eligrt@gmail.com?subject=AirNotam%20-%20משוב"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg></span><span class="sp-tx"><b>יש תקלה או רעיון? כתוב לי</b></span></a>
       <button type="button" class="sp-row sp-irow sp-red" onclick="setFullReset()"><span class="sp-ic r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg></span><span class="sp-tx"><b>איפוס מלא של האפליקציה</b></span></button>
@@ -3418,7 +3432,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.003<span class="by"> · by eligrt</span></p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.004<span class="by"> · by eligrt</span></p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6513,7 +6527,13 @@ function arLgClose(){
   document.getElementById("arLg").classList.remove("show"); alog("autorouter: login screen closed, no NOTAMs this visit"); arUi();
   try{ lnchShow(); }catch(_){}
 }
-function spFocus(id){ const r0=document.getElementById(id); if(!r0) return; const r=(r0.closest&&r0.closest(".src-card"))||r0; const b=document.querySelector("#setp .sp-body"); if(b){ const rb=r.getBoundingClientRect(), bb=b.getBoundingClientRect(); const to=Math.max(0,b.scrollTop+(rb.top-bb.top)-(bb.height-rb.height)/2); try{ b.scrollTo({top:to,behavior:"smooth"}); }catch(_){ b.scrollTop=to; } } setTimeout(()=>{ r.classList.remove("glow"); void r.offsetWidth; r.classList.add("glow"); setTimeout(()=>r.classList.remove("glow"),2400); }, b?420:0); }
+/* settings: the list of information sources opens and closes by its own line */
+function srcList(o){ const m=document.getElementById("srcMain"), i=document.getElementById("srcIn"); if(!m||!i) return; i.hidden=!o; m.setAttribute("aria-expanded",!!o); }
+function srcJump(id){ try{ gisPanelToggle(false); }catch(_){} openSettings(); setTimeout(()=>spFocus(id),380); }   // a button with no data yet: Settings opens at its line, glowing
+(()=>{ const m=document.getElementById("srcMain"); if(m) m.addEventListener("click",()=>{ const o=document.getElementById("srcIn").hidden; srcList(o); if(o){ const b=document.querySelector("#setp .sp-body"), g=document.getElementById("srcAll"); if(b&&g) b.scrollBy({top:g.getBoundingClientRect().top-b.getBoundingClientRect().top-44,behavior:"smooth"}); } });
+  const any=()=>{ try{ return CHK.some(k=>CH[k].stored>0)||["airnotam_pattern_info","airnotam_terrain_info","airnotam_land_info"].some(k=>!!localStorage.getItem(k)); }catch(_){ return false; } };
+  setInterval(()=>{ const p=document.getElementById("setp"); if(!m||!p||!p.classList.contains("show")) return; const t=any()?"זמינים גם ללא חיבור אינטרנט":"טרם נטענו נתונים", e=m.querySelector("small"); if(e.textContent!==t) e.textContent=t; },300); })();
+function spFocus(id){ const r0=document.getElementById(id); if(!r0) return; if(r0.closest("#srcIn")) srcList(true); const r=r0; const b=document.querySelector("#setp .sp-body"); if(b){ const rb=r.getBoundingClientRect(), bb=b.getBoundingClientRect(); const to=Math.max(0,b.scrollTop+(rb.top-bb.top)-(bb.height-rb.height)/2); try{ b.scrollTo({top:to,behavior:"smooth"}); }catch(_){ b.scrollTop=to; } } setTimeout(()=>{ r.classList.remove("glow"); void r.offsetWidth; r.classList.add("glow"); setTimeout(()=>r.classList.remove("glow"),2400); }, b?420:0); }
 function arGlow(){ spFocus("arRow"); const r=document.getElementById("arRow"); if(r&&arDown()) r.classList.add("keep"); }
 function arRowTap(){
   const m=document.getElementById("mpAr"); if(m){ m.classList.remove("tap"); void m.offsetWidth; m.classList.add("tap"); setTimeout(()=>m.classList.remove("tap"),500); }
@@ -6601,7 +6621,7 @@ function openFlightDlg(){
   cueAll();
 }
 function openSettings(){ if(WIDE&&document.documentElement.classList.contains("full")){ setFull(false); setTimeout(openSettings,330); return; }
-  closeCurtains(); try{ if(window.fnClose) fnClose(); }catch(_){} try{gisPanelToggle(false);}catch(_){} if(MAP) MAP.closePopup(); renderSettings();
+  closeCurtains(); try{ if(window.fnClose) fnClose(); }catch(_){} try{gisPanelToggle(false);}catch(_){} if(MAP) MAP.closePopup(); renderSettings(); if(!document.getElementById("setp").classList.contains("show")) srcList(false);
   const ft=document.querySelector(".lsa-foot"), ap=document.getElementById("app"); ap.style.setProperty("--footh","0px");
   ap.style.setProperty("--settop",Math.round(document.getElementById("stage").getBoundingClientRect().top-ap.getBoundingClientRect().top+8)+"px");
   try{ const hd=document.querySelector("#mkG .mkg-hd"); if(hd&&hd.offsetWidth){ const hr=hd.getBoundingClientRect(); ap.style.setProperty("--settop",Math.max(60,Math.round(hr.top+hr.height/2-ap.getBoundingClientRect().top-4))+"px"); } }catch(_){}
@@ -6863,15 +6883,12 @@ function lsaBoxUi(){
   const k=LSA.k;
   CHK.forEach(c=>{
     const btn=document.getElementById(CH_BTN[c]); if(!btn) return;
-    const have=CH[c].stored>0;   // grey with a plus until a chart file is stored; crossed out when slid to zero
-    btn.classList.toggle("on",k===c); btn.classList.toggle("emp",!have); btn.innerHTML=have?CH[c].name:CH[c].name+"<b>+</b>";
+    const have=CH[c].stored>0;   // gray until a chart file is stored
+    btn.classList.toggle("on",k===c); btn.classList.toggle("emp",!have); btn.textContent=CH[c].name;
   });
   const op=document.getElementById("lsaOp"), ov=document.getElementById("lsaOpv");
   if(op){ op.value=Math.round(chOp(k||LSA.last||"lsa")*100); if(ov) ov.textContent=op.value+"%"; lpFade(op); }
   const row=document.getElementById("cpOp"); if(row) row.classList.toggle("dim",!k);
-  const lk=document.getElementById("cpLinks"); if(lk) lk.style.display=(k&&CH[k].stored>0&&!LSA.busy)?"flex":"none";
-  const re=document.getElementById("lsaRe"), de=document.getElementById("lsaDel");
-  if(k){ if(re) re.textContent="החלף "+CH[k].name; if(de) de.textContent="מחק "+CH[k].name; }
 }
 function chApply(k){
   const C=CH[k];
@@ -6966,7 +6983,7 @@ function lsaPick(k,rep){ LSA.pend=k; LSA.replacing=!!rep; lsaStatus("בחר את
 function lsaBtnTap(k){
   if(LSA.busy) return;
   if(CH[k].stored>0){ lsaStatus(""); return lsaSet(k); }
-  lsaPick(k,false);
+  srcJump("srcR_"+k);
 }
 function lsaAfterDelete(k){ if(LSA.k===k){ const o=CHK.find(c=>CH[c].stored>0)||null; if(o) return lsaSet(o); LSA.k=null; } lsaBoxUi(); lsaInsetSync(); }
 async function lsaOnFile(){
@@ -6999,11 +7016,6 @@ function lsaInit(){
     try{localStorage.setItem("airnotam_chart_ops",JSON.stringify(LSA.ops));}catch(e){}
     document.getElementById("lsaOpv").textContent=op.value+"%"; lpFade(op);
     chApply(k); lsaBoxUi();
-  });
-  const re=document.getElementById("lsaRe"); if(re) re.addEventListener("click",()=>{ if(!LSA.busy&&LSA.k) lsaPick(LSA.k,true); });
-  const del=document.getElementById("lsaDel"); if(del) del.addEventListener("click",async()=>{
-    const k=LSA.k; if(LSA.busy||!k||!confirm("למחוק את מפת "+CH[k].name+" מהמכשיר?")) return;
-    await lsaClear(k); CH[k].stored=0; chApply(k); lsaAfterDelete(k); alog("chart "+k+" deleted from device");
   });
   MAP.on("zoomend moveend resize",lsaInsetSync); MAP.on("move",lsaInsetSoon);
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState!=="hidden") lsaDbReset("visible"); });
@@ -7569,7 +7581,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.13.003 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.13.004 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8108,15 +8120,17 @@ function mbNotamAll(on){ if(on&&famAllOff()&&ntDiscNeeded()){ ntDiscAsk().then((
   const v=on? (FAM_VIEW==="faded"?2:1) : 0;
   let set=["cvfr","apt","hel","ins","hz"]; if(on){ try{ const l=JSON.parse(localStorage.getItem("airnotam_fam_last")||"null"); set= Array.isArray(l)&&l.length? l.filter(k=>set.includes(k)) : ["hz","cvfr"]; if(!set.length) set=["hz","cvfr"]; }catch(_){ set=["hz","cvfr"]; } }
   ["cvfr","apt","hel","ins","hz"].forEach(k=>{ FAMC[k]= on? (set.includes(k)?v:0) : 0; }); famSave(); render(); mbSync(); }
-const NT_RK="airnotam_nt_rounds", NT_HK="airnotam_nt_hint";
+const NT_RK="airnotam_nt_rounds", NT_HK="airnotam_nt_hint", NT_DK="airnotam_nt_hint_day";
 function ntHintDone(){ try{ localStorage.setItem(NT_HK,"1"); }catch(_){} ntHintClose(); }
+function ntHintSkip(){ if(!document.querySelector(".nt-h")) return; try{ localStorage.setItem(NT_DK,new Date().toDateString()); }catch(_){} ntHintClose(); }   // closed without trying the hold: it comes back on another day
 function arDown(){ try{ return !arHasLogin()||AR_ST==="bad"; }catch(_){ return false; } }
 function mbNotamTap(){
+  ntHintSkip();   // a short tap closes the hint and does its normal job
   if(arDown()){ arRowTap(); return; }
   const wasOff=famAllOff(); mbNotamAll(wasOff);
   if(!wasOff){   // one full round = on and then off again
     let n=0; try{ n=(+localStorage.getItem(NT_RK)||0)+1; localStorage.setItem(NT_RK,String(n)); }catch(_){}
-    let done=false; try{ done=localStorage.getItem(NT_HK)==="1"; }catch(_){}
+    let done=false; try{ done=localStorage.getItem(NT_HK)==="1"||localStorage.getItem(NT_DK)===new Date().toDateString(); }catch(_){}
     if(n>=2&&!done) setTimeout(()=>{ try{ if(!RV.on&&!DRAWING&&!document.getElementById("mbPill").classList.contains("open")&&famAllOff()) ntHintShow(); }catch(_){} },500);
   }
 }
@@ -8136,7 +8150,7 @@ function ntHintClose(){ document.querySelectorAll(".nt-h,.nt-hs,.nt-hr,.nt-ht,.n
 function ntHintShow(){
   ntHintClose(); const p=document.getElementById("mbPill"); if(!p) return; const r=p.getBoundingClientRect(); if(!r.width) return;
   const W=window.innerWidth, H=window.innerHeight, g=4, x0=r.left-g, y0=r.top-g, x1=r.right+g, y1=r.bottom+g;
-  const bar=(l,t,w,h)=>{ const d=document.createElement("div"); d.className="nt-h"; d.style.cssText="left:"+l+"px;top:"+t+"px;width:"+Math.max(0,w)+"px;height:"+Math.max(0,h)+"px"; document.body.appendChild(d); };
+  const bar=(l,t,w,h)=>{ const d=document.createElement("div"); d.className="nt-h"; d.style.cssText="left:"+l+"px;top:"+t+"px;width:"+Math.max(0,w)+"px;height:"+Math.max(0,h)+"px"; d.addEventListener("click",ntHintSkip); document.body.appendChild(d); };
   bar(0,0,W,y0); bar(0,y1,W,H-y1); bar(0,y0,x0,y1-y0); bar(x1,y0,W-x1,y1-y0);   // four bars around the button: the button itself stays touchable
   { const R0=r.width/2+g, cx=(r.left+r.right)/2, cy=(r.top+r.bottom)/2, sv=document.createElementNS("http://www.w3.org/2000/svg","svg"); sv.setAttribute("class","nt-hs"); sv.setAttribute("viewBox","0 0 "+W+" "+H); sv.setAttribute("preserveAspectRatio","none");
     sv.innerHTML='<path fill-rule="evenodd" fill="rgba(10,24,52,.72)" d="M0 0H'+W+'V'+H+'H0Z M'+cx+' '+(cy-R0)+'a'+R0+' '+R0+' 0 1 0 0 '+2*R0+'a'+R0+' '+R0+' 0 1 0 0 -'+2*R0+'Z"/>'; document.body.appendChild(sv); }
@@ -9322,7 +9336,7 @@ function demoTick(){
     return {g,r,m}; };
   const CG=grp("mkG","MAP","mkgc"), G=CG.g, GR=CG.r, GM=CG.m;
   Object.keys(CHB).forEach(k=>{
-    const b=mk("mkCh_"+k,NM[k],IC[k],"ch"); b.setAttribute("aria-label","מפת "+NM[k]); b.insertAdjacentHTML("beforeend",'<i class="mk-pl">+</i>');
+    const b=mk("mkCh_"+k,NM[k],IC[k],"ch"); b.setAttribute("aria-label","מפת "+NM[k]); 
     b.onclick=()=>{ const o=$(CHB[k]); if(o) o.click(); setTimeout(()=>{ chSync(); if(LSA.k===k) opShow(); else opHide(); },60); };
     GR.appendChild(b);
   });
@@ -9337,7 +9351,7 @@ function demoTick(){
 
   const R=document.createElement("div"); R.id="mkR"; R.className="mkc mb-m";
   const TG=grp("mkT","TOOLS","mktc"); R.appendChild($("mbFull")); R.appendChild(TG.g);
-  const TER=mk("mkTer","TERRAIN",SV('<path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/>'),"ch"); TER.setAttribute("aria-label","גובה קרקע"); TER.insertAdjacentHTML("beforeend",'<i class="mk-pl">+</i>');
+  const TER=mk("mkTer","TERRAIN",SV('<path d="M2.5 19.5l5.8-9.2 3.4 5.2 2.8-3.9 6.9 7.9z"/><path d="M8.3 10.3l1.9 2.4 1.5-1.4"/><circle cx="17.6" cy="6.2" r="1.7"/>'),"ch"); TER.setAttribute("aria-label","גובה קרקע"); 
   ["fyDir","fyAut","fyRng"].forEach(id=>{ const e=$(id); if(e) TG.r.appendChild(e); }); TG.r.appendChild(TER); ["fyNor","fyCmp"].forEach(id=>{ const e=$(id); if(e) TG.r.appendChild(e); });
   const PAT=mk("mkPat","PATTERN",SV('<g transform="translate(12 12) scale(.95) rotate(-32) translate(-12 -11)"><rect x="3" y="3" width="18" height="11" rx="5"/><rect x="3" y="16.6" width="18" height="3.8" rx="1" style="fill:#1c3d6e;stroke:none"/><path d="M4.2 18.5H19.8" style="stroke:#fbf6e8;stroke-width:.8;stroke-dasharray:1.5 1.3;stroke-linecap:butt"/><path d="M9.6 3L13.2 .05V5.95z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/><path d="M21 6.1L23.28 9.2H18.72z" style="fill:#1c3d6e;stroke:#fbf6e8;stroke-width:.9;stroke-linejoin:round"/></g>')); PAT.setAttribute("aria-label","מעגל תעבורה"); GR.appendChild(PAT);
   TG.m.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
@@ -9463,7 +9477,7 @@ function demoTick(){
     const busy=!!LSA.busy; const s=["lsa","cvfr","hel"].map(k=>CH[k].stored>0?(info(k)?JSON.stringify(info(k)):"1"):"0").join("|")+busy; if(s===sig) return; sig=s;
     ["lsa","cvfr","hel"].forEach(k=>{
       const r=$("srcR_"+k), sm=r.querySelector("small"), bt=r.querySelector(".src-bt"), loaded=CH[k].stored>0, i=info(k);
-      sm.className=loaded?"":"no"; sm.textContent=loaded?(i&&i.date?"עודכנה ל-AIP "+i.date:"נטענה"):"לא נטען"; delete sm.dataset.ld; if(CHP.k===k){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
+      sm.className=loaded?"":"no"; sm.textContent=loaded?'פמ"ת'+(i&&i.date?", עודכנה ל-⁠AIP "+i.date:""):"לא נטען"; delete sm.dataset.ld; if(CHP.k===k){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
       r.classList.toggle("busy",busy);
       bt.innerHTML=loaded?'<button type="button" class="src-b" data-a="rep" aria-label="החלף '+NAMES[k]+'">'+UP+'</button><button type="button" class="src-b del" data-a="del" aria-label="מחק '+NAMES[k]+'">'+DEL+'</button>'
                          :'<button type="button" class="src-b" data-a="load" aria-label="טען '+NAMES[k]+'">'+ADD+'</button><button type="button" class="src-b del" data-a="del" disabled aria-label="מחק '+NAMES[k]+'">'+DEL+'</button>';
@@ -9490,7 +9504,6 @@ function demoTick(){
   const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg>';
   const ADD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M13 3l5 5v3"/><circle cx="17" cy="17" r="4.5"/><path d="M17 14.8v4.4M14.8 17h4.4"/></svg>';
   const DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
-  const CHV='<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M5 2l7 7 7-7"/></svg>';
   let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.open(DBN,1); r.onupgradeneeded=()=>r.result.createObjectStore(ST); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }));
   const dbop=(mode,f)=>db().then(d=>new Promise((res,rej)=>{ const t=d.transaction(ST,mode); const q=f(t.objectStore(ST)); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }));
   const getInfo=()=>{ try{ const i=JSON.parse(localStorage.getItem(INFO)); return i&&i.fields&&i.fields.length?i:null; }catch(_){ return null; } };
@@ -9516,30 +9529,30 @@ function demoTick(){
       layers.push(new PI(u,f.bounds,{pane:"pat_pane",opacity:.95,interactive:false,className:"pat-img",rot:f.rot||0}).addTo(MAP));
     }
   }
-  function paint(){ $("mkPat").classList.toggle("on",on); }
+  function paint(){ const h=!!getInfo(); $("mkPat").classList.toggle("on",on&&h); $("mkPat").classList.toggle("emp",!h); }
   paint(); draw(); MAP.on("zoomend",draw);
   $("mkPat").onclick=()=>{
     const info=getInfo();
-    if(!info){ openSettings(); setTimeout(()=>spFocus("srcPat"),380); return; }
+    if(!info){ srcJump("srcPat"); return; }
     on=!on; try{ localStorage.setItem(ONK,on?"1":"0"); }catch(_){} paint(); draw();
     if(on&&MAP.getZoom()<MINZ) gpsNote("Zoom in close to an airfield to see its Pattern page.");
   };
   const row=$("srcPat"), X=$("srcPatX"), sm=row.querySelector("small"), bt=row.querySelector(".src-bt");
-  X.innerHTML='<div class="src-pl"></div><button type="button" class="src-ex"></button>';
-  const ex=X.querySelector(".src-ex"), pl=X.querySelector(".src-pl"); let open=false, busy=false, sig="";
+  X.innerHTML='<div class="src-pl"></div>';
+  const pl=X.querySelector(".src-pl"); let open=false, busy=false, sig="";
   function sync(force){
     const info=getInfo(), s=JSON.stringify(info)+open+busy; if(s===sig&&!force) return; sig=s;
     const n=info?info.fields.length:0;
-    sm.className=n?"":"no"; sm.textContent=n?(n+" שדות, עודכן ל-AIP "+fmt(info.fields.map(f=>f.date).sort().slice(-1)[0])):"לא נטען"; delete sm.dataset.ld; if(CHP.k==="pat"){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
+    sm.className=n?"":"no"; sm.textContent=n?('פמ"ת, '+n+" שדות, עודכן ל-\u2060AIP\u00a0"+fmt(info.fields.map(f=>f.date).sort().slice(-1)[0])):"לא נטען"; delete sm.dataset.ld; if(CHP.k==="pat"){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
     row.classList.toggle("busy",busy);
     bt.innerHTML=n?'<button type="button" class="src-b" data-a="rep" aria-label="החלף תרשימי הקפה">'+UP+'</button><button type="button" class="src-b del" data-a="del" aria-label="מחק תרשימי הקפה">'+DEL+'</button>'
                   :'<button type="button" class="src-b" data-a="load" aria-label="טען תרשימי הקפה">'+ADD+'</button><button type="button" class="src-b del" data-a="del" disabled aria-label="מחק תרשימי הקפה">'+DEL+'</button>';
     X.classList.toggle("on",n>0);
     const nm=f=>f.he||f.name, all=n?info.fields.slice().sort((a,b)=>nm(a).localeCompare(nm(b),"he")):[], shown=open?all:[];
-    ex.style.display=n?"flex":"none"; ex.classList.toggle("open",open); ex.innerHTML=CHV+'<span>'+(open?"הסתר רשימה":"הצג "+n+" שדות")+'</span>';
+    row.classList.toggle("has",n>0); row.classList.toggle("open",open&&n>0);
     pl.innerHTML=shown.map(f=>'<div><span class="n">'+nm(f)+'</span><span class="c">'+f.icao+'</span><span class="d">'+fmt(f.date)+'</span></div>').join("");
   }
-  ex.onclick=()=>{ open=!open; sync(); };
+  row.addEventListener("click",e=>{ if(e.target.closest(".src-b")||!getInfo()) return; open=!open; sync(); });   // the line itself opens the list of airfields
   const fi=document.createElement("input"); fi.type="file"; fi.accept=".zip,application/zip,application/x-zip-compressed"; fi.style.display="none"; document.body.appendChild(fi);
   async function load(f){
     busy=true; sync(); lsaStatus(""); chProg("pat",0);
@@ -9658,15 +9671,14 @@ function paint(){
   if(on&&has) upd();
 }
 $("mkTer").onclick=()=>{
-  if(!getInfo()){ openSettings(); setTimeout(()=>spFocus("srcTer"),380); return; }   // no terrain file yet = open Settings at the terrain line, glowing
+  if(!getInfo()){ srcJump("srcTer"); return; }   // no terrain file yet = open Settings at the terrain line, glowing
   on=!on; try{ localStorage.setItem(ONK,on?"1":"0"); }catch(_){} paint();
 };
 /* ---- the line in Settings, under Information sources ---- */
 const row=$("srcTer"), sm=row.querySelector("small"), bt=row.querySelector(".src-bt"); let busy=false, sig="";
 function sync(force){
   const info=getInfo(), s=JSON.stringify(info)+busy; if(s===sig&&!force) return; sig=s;
-  sm.className=info?"":"no"; sm.textContent=info?(info.d?"עודכנו ל-\u2066"+info.d+"\u2069":"נטענו"):"לא נטען"; delete sm.dataset.ld;
-  { const nt=document.querySelector("#srcTerCard .src-note"); if(nt) nt.textContent=info?(info.s?"מקור: "+info.s+(info.a?", דיוק משוער כ-"+info.a+" מטר":""):"מקור: NASA SRTM, דיוק משוער כ-30 מטר"):""; }
+  sm.className=info?"":"no"; sm.textContent=info?(info.s?info.s+(info.a?", דיוק משוער כ-"+info.a+" מטר":""):"NASA SRTM, דיוק משוער כ-30 מטר"):"לא נטען"; delete sm.dataset.ld;
   if(CHP.k==="ter"){ sm.className="ldt"; sm.textContent="טוען "+CHP.p+"%"; sm.dataset.ld="1"; }
   row.classList.toggle("busy",busy);
   bt.innerHTML=info?'<button type="button" class="src-b" data-a="rep" aria-label="החלף נתוני גובה קרקע">'+UP+'</button><button type="button" class="src-b del" data-a="del" aria-label="מחק נתוני גובה קרקע">'+DEL+'</button>'
@@ -10310,7 +10322,23 @@ function trEnsure(find){   // from the device, or from the net the first time; e
 }
 function mmRead(x){ const d=JSON.parse(x); if(d.app!=="mareh-makom"||!Array.isArray(d.items)) throw new Error("not mareh-makom");
   return d.items.filter(i=>i.n&&Array.isArray(i.p)&&isFinite(i.p[0])&&isFinite(i.p[1])).map(i=>({k:"mm",n:String(i.n),p:i.p,u:/^https:\/\/www\.lsa\.org\.il\//.test(i.u||"")?i.u:""})); }
-async function mmGet(){   // a small file that changes every few weeks: checked at every start, so new points arrive by themselves
+/* the association's own map is read once a day; if it cannot be read, or suddenly has far fewer points, the last good copy stays */
+const MMK="airnotam_mm_day", MMU="https://www.google.com/maps/d/kml?mid=1TVOGhWJkbGGNlIesjs6TEBh2ARHbgxM&forcekml=1";
+function mmKml(x){ const d=new DOMParser().parseFromString(x,"text/xml"); if(d.getElementsByTagName("parsererror").length) throw new Error("not a map");
+  const T=(e,n)=>{ const q=e.getElementsByTagName(n)[0]; return q?q.textContent.trim():""; };
+  const it=[...d.getElementsByTagName("Placemark")].map(e=>{ const c=T(e,"coordinates").split(",").map(Number), n=T(e,"name").replace(/\s+/g," "); let u=(/https:\/\/www\.lsa\.org\.il\/post\/[^\s"'<>]+/.exec(T(e,"description"))||[""])[0]; try{ u=decodeURI(u); }catch(_){} if(!u&&n==="תל יקנעם") u="https://www.lsa.org.il/post/מראה-מקום-70-תל-יקנעם";   // the map has no link for this one
+    return n&&c[1]>29&&c[1]<34&&c[0]>33.5&&c[0]<36.5?{n,p:[+c[1].toFixed(6),+c[0].toFixed(6)],...(u?{u}:{})}:null; }).filter(Boolean);
+  return JSON.stringify({app:"mareh-makom",items:it}); }
+async function mmGet(force){
+  let t=0; try{ t=+localStorage.getItem(MMK)||0; }catch(_){} if(MM.length&&force!==true&&Math.abs(Date.now()-t)<864e5) return false;
+  const ab=new AbortController(), to=setTimeout(()=>ab.abort(),15000);
+  try{ const r=await fetch(MMU,{cache:"no-cache",signal:ab.signal}); if(!r.ok) throw new Error("HTTP "+r.status); const x=mmKml(await r.text()), l=mmRead(x);
+    if(l.length<Math.max(20,MM.length*.6)) throw new Error("only "+l.length+" points");
+    try{ localStorage.setItem(MMK,String(Date.now())); }catch(_){} if(x===MMT) return false;
+    await dbop("readwrite",s=>s.put(x,"mm")); MM=l; MMT=x; alog("mareh makom: "+l.length+" points from the map"); return true;
+  }catch(e){ alog("mareh makom map FAILED "+(e&&(e.message||e.name))+(MM.length?", the last copy stays":", our file is used")); } finally{ clearTimeout(to); }
+  return MM.length?false:mmFile(); }
+async function mmFile(){   // our own copy, only when there is nothing else
   for(const u of [...new Set(URLS)].map(u=>u.replace("landmarks.json","mareh-makom.json"))){ const ab=new AbortController(), to=setTimeout(()=>ab.abort(),15000);
     try{ const r=await fetch(u,{cache:"no-cache",signal:ab.signal}); if(!r.ok) throw new Error("HTTP "+r.status); const x=await r.text(); if(x===MMT) return false; const l=mmRead(x); if(!l.length) return false;
       await dbop("readwrite",s=>s.put(x,"mm")); MM=l; MMT=x; alog("mareh makom: "+l.length+" points"); return true; }catch(e){ if(e&&e.name==="AbortError") break; } finally{ clearTimeout(to); } }
@@ -10369,7 +10397,7 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(landRedraw);
 const row=$("srcLand"), sm=row.querySelector("small"), bt=row.querySelector(".src-bt"); let busy=false, pct=0, bad=false, sig="";
 function sync(force){
   const i=getInfo(), s=JSON.stringify(i)+busy+pct+bad; if(s===sig&&!force) return; sig=s;
-  sm.className=busy?"ldt":i&&!bad?"":"no"; sm.textContent=busy?"טוען "+pct+"%":bad?"לא נטען, נסה שוב":i?(i.d?"עודכנו ל-\u2066"+i.d+"\u2069":"נטענו"):"לא נטען";
+  sm.className=busy?"ldt":i&&!bad?"":"no"; sm.textContent=busy?"טוען "+pct+"%":bad?"לא נטען, נסה שוב":i?"OpenStreetMap":"לא נטען";
   row.classList.toggle("busy",busy);
   bt.innerHTML='<button type="button" class="src-b" data-a="load" aria-label="הורד נתוני שטח וקרקע">'+DOWN+'</button><button type="button" class="src-b del" data-a="del"'+(i?"":" disabled")+' aria-label="מחק נתוני שטח וקרקע">'+DEL+'</button>';
 }
@@ -10394,7 +10422,7 @@ async function load(){
     await dbop("readwrite",s=>s.put(JSON.stringify(l),"items"));
     const t=new Date(d.date), p2=n=>String(n).padStart(2,"0");
     localStorage.setItem(INFO,JSON.stringify({n:l.length,d:isNaN(t)?"":p2(t.getDate())+"."+p2(t.getMonth()+1)+"."+t.getFullYear()}));
-    await mmGet(); use(l); READYP=Promise.resolve(); alog("landmarks downloaded: "+l.length+" names");
+    await mmGet(true); use(l); READYP=Promise.resolve(); alog("landmarks downloaded: "+l.length+" names");
     busy=false; sync(true); tell(); if(!FAMS.some(k=>FON[k])){ FAMS.forEach(k=>FON[k]=!!FDEF[k]); saveF(); } setOn(true); lsaStatus("מוכן, נשמר רק במכשיר שלך",false,2500);
   }catch(e){ busy=false; alog("landmarks download FAILED "+(e&&(e.message||e.name))); bad=true; sync(true); if(getInfo()) setTimeout(()=>{ bad=false; sync(); },5000); }
 }
@@ -10403,16 +10431,19 @@ row.addEventListener("click",async e=>{
   if(b.dataset.a==="load"){ load(); return; }
   const ok=await appConfirm({title:"למחוק את נתוני שטח וקרקע?",text:"הנתונים יימחקו מהמכשיר. אפשר להוריד אותם שוב בכל עת.",ok:"מחק"}); if(!ok) return;
   try{ localStorage.removeItem(INFO); }catch(_){}
-  bad=false; setOn(false); ITEMS=[]; LAND0=[]; MM=[]; MMT=""; READYP=null; TR=[]; TBIG=[]; FT=[]; ALL=[]; TRT=""; FON.t=false; saveF(); $("ldf_t").checked=false; try{ localStorage.removeItem(TINFO); }catch(_){} try{ await dbop("readwrite",s=>s.clear()); }catch(_){}
+  bad=false; setOn(false); ITEMS=[]; LAND0=[]; MM=[]; MMT=""; READYP=null; TR=[]; TBIG=[]; FT=[]; ALL=[]; TRT=""; FON.t=false; saveF(); $("ldf_t").checked=false; try{ localStorage.removeItem(TINFO); localStorage.removeItem(MMK); }catch(_){} try{ await dbop("readwrite",s=>s.clear()); }catch(_){}
   alog("landmarks deleted from device"); sync(true); tell();
 });
 setInterval(()=>{ const sp=$("setp"); if(sp&&sp.classList.contains("show")) sync(); },300);
 sync(true); show();
-if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ use(); tell(); landRedraw(); } }).catch(()=>{}); },4000);
+const mmDay=()=>{ if(getInfo()&&!busy&&document.visibilityState!=="hidden") ready().then(()=>mmGet()).then(n=>{ if(n&&getInfo()){ use(); tell(); landRedraw(); } }).catch(()=>{}); };
+setTimeout(mmDay,4000); setInterval(mmDay,36e5);
 })();
 </script>
 
 <script id="windScript">
+/* one short message on the map */
+function mapMsg(t){ let m=document.getElementById("recMsg"); if(!m){ m=document.createElement("div"); m.id="recMsg"; m.setAttribute("role","status"); document.body.appendChild(m); void m.offsetWidth; } m.textContent=t; m.classList.add("show"); clearTimeout(m._t); m._t=setTimeout(()=>m.classList.remove("show"),2600); }
 /* ---- wind at the stations of the Ministry of Agriculture: read straight from the ministry, kept on the device, every 10 minutes while the layer is on ---- */
 (function windInit(){
   const cb=document.getElementById("gis_wind");
@@ -10441,15 +10472,22 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
   const calm=old=>{ const c=old?"#77776f":"#1c3d6e"; return '<circle r="8" fill="none" stroke="#fffdf6" stroke-width="6"/><circle r="8" fill="none" stroke="'+c+'" stroke-width="2.600"/>'; };
   const scr=o=>(((o.a+180-(FY&&FY.on?FY.rot:0))%360)+360)%360, upText=o=>o.a!==null&&(SYMW==="barb"?(scr(o)<90||scr(o)>270):(scr(o)>90&&scr(o)<270));
   const isUp=o=>txt(o)!=="CALM"&&SYMW!=="arrow"&&upText(o);
+  /* while the first values are on their way: the same symbols in gray, hanging down, with three moving dots */
+  const PL=[[31.755,34.703],[32.23,34.9],[31.339,35.111],[32.12,35.52],[32.571,34.966],[32.744,35.666],[31.981,34.833],[31.909,34.82],[32.932,35.102],[31.692,35.01],[31.333,34.664],[30.378,35.157],[33.118,35.785],[31.158,34.32],[32.651,35.5],[33.049,35.124],[33.002,35.294],[33.179,35.582],[32.341,34.908],[33.048,35.251],[33.025,35.613],[33.065,35.452],[33.077,35.285],[33.13,35.544],[31.334,34.392],[32.655,35.16],[32.194,35.261],[31.858,34.755],[32.924,35.292],[31.933,35.14],[30.643,34.783],[30.002,35.107],[33.09,35.624],[32.243,35.461],[32.374,35.01],[32.713,35.185],[31.924,34.938],[32.046,35.336],[31.805,35.199],[31.828,34.883],[31.727,35.105],[32.678,35.332],[31.867,35.026],[31.606,34.79],[32.189,34.888],[32.948,35.253],[32.833,35.151],[32.778,35.489],[33.189,35.766],[32.762,35.297],[31.687,34.577],[33.308,35.785],[31.767,34.821],[32.223,34.835],[31.047,34.721],[32.101,34.894],[32.429,35.466],[32.601,35.065],[31.997,35.451],[30.779,35.239],[29.885,35.077],[30.853,34.772],[31.254,34.371],[32.681,34.959],[32.702,35.584],[30.882,34.43],[30.939,34.663],[32.546,35.392]]; let LD=false;   // where the stations were when this version was made; after the first load the places kept on the device are used
+  function wait(){
+    const P=[], b=k=>'<svg viewBox="-46 -46 92 92" style="--wd:'+(k==="barb"?0:180)+'deg" aria-hidden="true">'+sym(k,28,true).replace(/#9a9a92|"#fff"/g,m=>m==='"#fff"'?'"#c9d6dc"':"#c9d6dc")+'</svg><b><i></i><i></i><i></i></b>', h=b(SYMW);
+    (D.s.length?D.s.map(o=>[o.la,o.lo]):PL).forEach(q=>{ const c=MAP.project(q); if(P.some(z=>Math.abs(z.x-c.x)<92&&Math.abs(z.y-c.y)<58)) return; P.push(c);
+      LG.addLayer(L.marker(q,{pane:"g_wind",interactive:false,keyboard:false,icon:L.divIcon({className:"wd ld",iconSize:[0,0],html:h})})); }); }
   function draw(){
     LG.clearLayers(); SHOWN=[]; if(!gisOn("wind")) return;
+    if(LD){ wait(); return; }
     const now=Date.now(), L0=D.s.filter(o=>now-o.t<GONE).sort((a,b)=>(now-a.t>OLD)-(now-b.t>OLD)||(b.g||b.w)-(a.g||a.w)), P=[];   // fresh ones first, then the strongest; the others show when zoomed in
     L0.forEach(o=>{ const q=MAP.project([o.la,o.lo]); if(P.some(z=>Math.abs(z.x-q.x)<92&&Math.abs(z.y-q.y)<58)) return; P.push(q);
       const old=now-o.t>OLD, t=txt(o), still=t==="CALM"||o.a===null;
       const m=L.marker([o.la,o.lo],{pane:"g_wind",interactive:false,keyboard:false,icon:L.divIcon({className:"wd"+(old?" old":"")+(isUp(o)?" up":""),iconSize:[0,0],html:'<svg viewBox="-46 -46 92 92" style="--wd:'+(still?0:(o.a+180)%360)+'deg" aria-hidden="true">'+(still?calm(old):sym(SYMW,o.w,old))+'</svg><b>'+t+'</b>'})}); m.o=o; LG.addLayer(m); SHOWN.push(m); });
   }
   async function load(){
-    if(busy) return; busy=true; const first=!D.s.some(o=>Date.now()-o.t<GONE), t0=Date.now(); if(first) gisStatus("wind","טוען…");
+    if(busy) return; busy=true; const first=!D.s.some(o=>Date.now()-o.t<GONE), t0=Date.now(); if(first){ gisStatus("wind","טוען…"); LD=true; draw(); }
     try{
       const jobs=[get("/last_update_data_for_param?column_name=monWS"),get("/last_update_data_for_param?column_name=monWD"),get("/last_update_data_for_param?column_name=monWSMax").catch(()=>({}))];
       if(Date.now()-META.t>7*864e5||!Object.keys(META.s).length) jobs.push(get("/stations_meta_data"));
@@ -10458,9 +10496,9 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
       const near=(a,b)=>a>0&&Math.abs(a-b)<=10*6e4, L1=[]; Object.keys(ws).forEach(k=>{ const m=META.s[k], x=ws[k]||{}, w=num(x.monWS), t=when(x.datetime); if(!m||w===null||w<0||!t) return; const d=wd[k]||{}, g=wg[k]||{}, td=when(d.datetime), tg=when(g.datetime), a=near(td,t)?num(d.monWD):null, gu=near(tg,t)?num(g.monWSMax):null;
         L1.push({k,la:m[0],lo:m[1],n:m[2],w,a,g:gu,t:Math.min(t,a===null?t:td,gu===null?t:tg)});   /* the time shown is the oldest of them */ });
       if(!L1.length) throw new Error("no wind values");
-      D={t:Date.now(),s:L1}; wr(KEY,D); next=Date.now()+EVERY; alog("wind: "+L1.length+" stations in "+((Date.now()-t0)/1000).toFixed(1)+" s"); gisStatus("wind",""); busy=false; if(gisOn("wind")) draw();
-    }catch(e){ busy=false; next=Date.now()+2*6e4; alog("wind FAILED "+(e&&(e.message||e.name)));
-      if(first&&gisOn("wind")){ gisStatus("wind","לא נטען, נסה שוב",true); setOn(false); setTimeout(()=>{ if(!busy) gisStatus("wind",""); },6000); } else gisStatus("wind",""); }
+      D={t:Date.now(),s:L1}; wr(KEY,D); next=Date.now()+EVERY; alog("wind: "+L1.length+" stations in "+((Date.now()-t0)/1000).toFixed(1)+" s"); gisStatus("wind",""); busy=false; LD=false; if(gisOn("wind")) draw();
+    }catch(e){ busy=false; LD=false; next=Date.now()+2*6e4; alog("wind FAILED "+(e&&(e.message||e.name)));
+      if(first&&gisOn("wind")){ gisStatus("wind","לא נטען, נסה שוב",true); setOn(false); mapMsg("הרוח לא נטענה, נסה שוב"); setTimeout(()=>{ if(!busy) gisStatus("wind",""); },6000); } else gisStatus("wind",""); }
   }
   function show(){ const on=gisOn("wind"); cb.checked=on; if(on){ if(!MAP.hasLayer(LG)) LG.addTo(MAP); draw(); if(Date.now()>=next&&Date.now()-D.t>EVERY) load(); } else if(MAP.hasLayer(LG)) MAP.removeLayer(LG); gisCredit(); }
   function setOn(v){ GIS_ON.wind=v; gisSave(); show(); document.dispatchEvent(new Event("landsync")); }
@@ -10515,7 +10553,7 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
 (function srcInit(){
   const host=document.getElementById("mbox"), at=MAP&&MAP.getContainer().querySelector(".leaflet-control-attribution");
   if(!host||!at||!document.getElementById("mkB")){ srcInit.n=(srcInit.n||0)+1; if(srcInit.n<80) setTimeout(srcInit,300); return; }
-  const OSM='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>';
+  const OSM='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>', AIP=t=>'<a href="https://www.gov.il/he/Departments/Guides/aip" target="_blank" rel="noopener">'+t+'</a>';
   const p=document.createElement("div"); p.id="srcPop"; p.setAttribute("role","dialog"); p.setAttribute("aria-label","מקורות המידע");
   p.innerHTML='<div class="src-hd"><span>מקורות המידע</span><button type="button" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="src-ls"></div>';
   host.appendChild(p); const ls=p.querySelector(".src-ls"); let iv=null;
@@ -10527,7 +10565,7 @@ if(getInfo()) setTimeout(()=>{ ready().then(mmGet).then(n=>{ if(n&&getInfo()){ u
   function open(){
     if(isOpen()||seqOpen("src",open)) return; MAP.closePopup();
     const b=BASE_LIST.find(x=>x.k===MAP_BASE)||BASE_LIST[0];
-    ls.innerHTML=[["מפת רקע",b.f,b.f.length>130&&b.k!=="std"],["NOTAM","autorouter"],["שכבות תעופה",'רת"א'],["מפות והקפות",'פמ"ת'],["רוח","משרד החקלאות ובטחון המזון"],["שטח וגבולות",OSM],["מראה מקום","האגודה לתעופה ספורטיבית"],["גובה קרקע","NASA SRTM"]].map(r=>'<div><span>'+r[0]+'</span><b'+(r[2]?' class="src-sm"':'')+'><bdi>'+r[1]+'</bdi></b></div>').join("");
+    ls.innerHTML=[["מפת רקע",b.f,b.f.length>130&&b.k!=="std"],["NOTAM","autorouter"],["שכבות תעופה",AIP('רת"א')],["מפות והקפות",AIP('פמ"ת')],["רוח","משרד החקלאות ובטחון המזון"],["שטח וגבולות",OSM],["מראה מקום","האגודה לתעופה ספורטיבית"],["גובה קרקע","NASA SRTM"]].map(r=>'<div><span>'+r[0]+'</span><b'+(r[2]?' class="src-sm"':'')+'><bdi>'+r[1]+'</bdi></b></div>').join("");
     ls.scrollTop=0; place(); void p.offsetWidth; p.classList.add("show"); clearInterval(iv); iv=setInterval(place,300); }
   function close(){ if(!isOpen()) return; clearInterval(iv); p.classList.remove("show"); popNote(); host.querySelectorAll(".src-hid").forEach(e=>e.classList.remove("src-hid")); }
   at.setAttribute("role","button"); at.setAttribute("aria-label","מקורות המידע");
@@ -10736,10 +10774,10 @@ function open(){
   if(document.body.classList.contains("fnd-v")&&window.fnBack) fnBack(true);
   try{ if(!WIDE&&window.fnClose) fnClose(); }catch(_){} try{ closeCurtains(); }catch(_){} if(seqOpen("rec",open)) return; try{ MAP.closePopup(); }catch(_){}
   show(S&&S.st==="done"?"done":"main"); }
-function close(){ if(!VW) return false; keepNote(); clearInterval(cdT); if(TP){ MAP.removeLayer(TP); TP=null; } VW=null; CP=null; card.classList.add("out"); clearTimeout(outT); outT=setTimeout(()=>{ card.classList.remove("show","out"); card.innerHTML=""; },190); try{ popNote(); }catch(_){} chipUi(); return true; }
+function close(){ if(!VW) return false; keepNote(); clearInterval(cdT); if(TP){ MAP.removeLayer(TP); TP=null; } VW=null; CP=null; bkSoon(1500); card.classList.add("out"); clearTimeout(outT); outT=setTimeout(()=>{ card.classList.remove("show","out"); card.innerHTML=""; },190); try{ popNote(); }catch(_){} chipUi(); return true; }
 const val=()=>{ const i=card.querySelector("#rcN"); return i?i.value.replace(/\s+/g," ").trim():""; };
 function keepNote(){ if(VW==="done"&&S){ S.note=val(); meta(); } else if(VW==="point"&&CP){ const v=val(); if(v!==(CP.note||"")){ CP.note=v; putP(CP); } } }   // what was typed is never lost, also when the card closes
-function msg(t){ let m=document.getElementById("recMsg"); if(!m){ m=document.createElement("div"); m.id="recMsg"; m.setAttribute("role","status"); document.body.appendChild(m); void m.offsetWidth; } m.textContent=t; m.classList.add("show"); clearTimeout(m._t); m._t=setTimeout(()=>m.classList.remove("show"),2600); }
+const msg=t=>mapMsg(t);
 /* ---- what the buttons do ---- */
 const ID=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function go(){
@@ -10763,7 +10801,7 @@ function done(){ S=null; SEG=[]; BUF=[]; LP=null; AN=null; meta(); redraw(); VW=
 function save(){
   S.note=val(); const o=S, r={id:o.id,t0:o.t0,t1:o.t1||Date.now(),ms:o.acc,dist:o.dist,n:o.n,note:o.note}, segs=SEG.filter(s=>s.length); RECS.push(r);
   const w=Promise.resolve(FL).then(()=>op(["r","t"],"readwrite",(a,b)=>{ b.put(segs,r.id); return a.put(r,r.id); }));
-  const pts=PTS.filter(p=>p.rid===r.id); done(); share(r,segs,pts);
+  const pts=PTS.filter(p=>p.rid===r.id); done(); if(!bkOn()) share(r,segs,pts);
   w.then(()=>{ wipe(r.id); msg("ההקלטה נשמרה"); alog("recording: saved"); }).catch(e=>{ bad(e); RECS=RECS.filter(q=>q!==r); S=o; SEG=segs; NS=true; meta(); redraw(); msg("לא נשמר, נסה שוב"); open(); }); }
 function discard(){ const id=S.id, k=PTS.filter(p=>p.rid===id).length; keepNote(); warn("r",hm(S.acc)+" · "+dV(S.dist)+" "+uN(),k,()=>{ Promise.resolve(FL).then(()=>{ wipe(id); dropPts(id); }); PTS=PTS.filter(p=>p.rid!==id); done(); alog("recording: deleted before saving"); }); }
 const dropPts=id=>op(["p"],"readwrite",s=>{ const q=s.openCursor(); q.onsuccess=()=>{ const c=q.result; if(c){ if(c.value.rid===id) c.delete(); c.continue(); } }; }).catch(bad);
@@ -10785,15 +10823,34 @@ function gpx(r,segs,pts){
   const nm=r.note||"AirNotam "+dS(r.t0)+" "+tS(r.t0), P=(tag,a,b,e,t,x)=>'<'+tag+' lat="'+a+'" lon="'+b+'">'+(e!=null?"<ele>"+e+"</ele>":"")+"<time>"+iso(t)+"</time>"+(x||"")+'</'+tag+'>';
   return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="AirNotam" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>'+esc2(nm)+'</name><time>'+iso(r.t0)+'</time></metadata>\n'
     +pts.map(p=>P("wpt",p.lat,p.lon,p.ele,p.t,"<name>"+esc2(p.note||dS(p.t)+" "+tS(p.t))+"</name>")).join("\n")+(pts.length?"\n":"")
-    +'<trk><name>'+esc2(nm)+'</name>\n'+segs.map(s=>"<trkseg>\n"+s.map(q=>P("trkpt",q[0],q[1],q[2],q[3])).join("\n")+"\n</trkseg>").join("\n")+'\n</trk>\n</gpx>\n'; }
-function share(r,segs,pts){   // the backup copy: the phone asks where to put it
-  const d=new Date(r.t0), name=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+" "+(r.note?r.note.replace(/[\\\/:*?"<>|#%\u0000-\u001f]/g," ").replace(/\s+/g," ").trim():tS(r.t0).replace(":","-"))+".gpx", ty="application/gpx+xml", b=new Blob([gpx(r,segs,pts)],{type:ty});
+    +(!segs.length?"":'<trk><name>'+esc2(nm)+'</name>\n'+segs.map(s=>"<trkseg>\n"+s.map(q=>P("trkpt",q[0],q[1],q[2],q[3])).join("\n")+"\n</trkseg>").join("\n")+'\n</trk>\n')+'</gpx>\n'; }
+const gName=r=>{ const d=new Date(r.t0); return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+" "+(r.note?r.note.replace(/[\\\/:*?"<>|#%\u0000-\u001f]/g," ").replace(/\s+/g," ").trim():tS(r.t0).replace(":","-")); };
+function share(r,segs,pts){   // the phone asks where to put the file
+  const name=gName(r)+".gpx", ty="application/gpx+xml", b=new Blob([gpx(r,segs,pts)],{type:ty});
   const dl=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); };
   try{ const f=new File([b],name,{type:ty});
     if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f]}).catch(e=>{ if(!e||e.name!=="AbortError") dl(); }); return; }
     if(window.showSaveFilePicker){ window.showSaveFilePicker({suggestedName:name,types:[{description:"GPX",accept:{[ty]:[".gpx"]}}]}).then(h=>h.createWritable()).then(async w=>{ await w.write(b); await w.close(); }).catch(e=>{ if(!e||e.name!=="AbortError") dl(); }); return; }
   }catch(_){}
   dl(); }
+/* ---- the backup folder: only inside the app, which brings window.AppBackup. Every recording, and every point without a recording, gets its own GPX file there. A deleted flight stays in the folder ---- */
+const AB=window.AppBackup, BKEY="airnotam_backup", bx=document.getElementById("recBox"); let BK=null, bkBad=false, bkRun=null, bkT=null;
+try{ BK=AB&&JSON.parse(localStorage.getItem(BKEY))||null; }catch(_){}
+const bkOn=()=>!!(AB&&BK&&!bkBad), ptsOf=r=>PTS.filter(p=>p.rid===r.id), fnm=x=>String(x).replace(/[\\\/:*?"<>|#%\u0000-\u001f]/g," ").replace(/\s+/g," ").trim(), day=t=>{ const d=new Date(t); return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); };
+const bkSig=(o,p)=>[o.note||"",...p.map(q=>q.id+q.note)].join("|");   // changes when a note or a point changes, so the file is written again
+function bkUi(){ if(!bx||!AB) return; bx.classList.add("act"); bx.classList.remove("sp-static"); bx.removeAttribute("aria-disabled"); bx.setAttribute("role","button"); bx.tabIndex=0; const e=bx.querySelector("small"); e.className=bkBad?"bad":""; e.textContent=!BK?"לא נבחרה תיקייה":bkBad?"התיקייה לא זמינה, בחר שוב":BK.name; }
+async function bkGo(){   // one file after the other, only what is missing in the folder or has changed
+  const todo=()=>{ if(!BK||!AB) return null; const need=(o,p)=>{ const b=o.bk; return !b||b.f!==BK.uri||b.v!==bkSig(o,p); };
+    const a=RECS.find(o=>need(o,ptsOf(o))); if(a) return ["r",a,ptsOf(a)]; const w=PTS.find(o=>!o.rid&&o!==CP&&need(o,[])); return w?["p",w,[]]:null; };
+  let n=0, x; while((x=todo())){ const [k,o,p]=x, f=BK, v=bkSig(o,p); let segs=[]; if(k==="r") segs=(await op(["t"],"readonly",s=>s.get(o.id)))||[];
+    const name=(k==="r"?gName(o):fnm(day(o.t)+" נקודה "+(o.note||tS(o.t).replace(":","-"))))+".gpx", data=k==="r"?gpx(o,segs,p):gpx({t0:o.t,note:o.note},[],[o]);
+    const d=await AB.write({folder:f.uri,name,data,doc:o.bk&&o.bk.f===f.uri?o.bk.d:""}); o.bk={f:f.uri,d:d.doc,v}; n++;
+    if((k==="r"?RECS:PTS).includes(o)) await op([k],"readwrite",s=>s.put(o,o.id)).catch(bad); }
+  if(n) alog("backup folder: "+n+" files written"); if(bkBad){ bkBad=false; bkUi(); } }
+function bkSoon(ms){ if(!AB||!BK) return; clearTimeout(bkT); bkT=setTimeout(()=>{ if(bkRun){ bkSoon(1500); return; } bkRun=bkGo().catch(e=>{ alog("backup folder FAILED "+(e&&(e.message||e))); if(!bkBad) msg("הגיבוי לתיקייה נכשל, בחר אותה שוב בהגדרות"); bkBad=true; bkUi(); }).then(()=>{ bkRun=null; }); },ms); }
+async function bkPick(){ let f=null; try{ f=await AB.pick(); }catch(e){ alog("backup folder: "+(e&&(e.message||e))); msg("התיקייה לא נבחרה, נסה שוב"); return; } if(!f||!f.uri) return;
+  BK={uri:f.uri,name:f.name||"תיקייה"}; bkBad=false; try{ localStorage.setItem(BKEY,JSON.stringify(BK)); }catch(_){} alog("backup folder chosen"); bkUi(); bkSoon(100); }
+if(AB&&bx){ bkUi(); bx.addEventListener("click",bkPick); bx.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); bkPick(); } }); document.addEventListener("recdata",()=>bkSoon(1500)); }
 /* ---- my recordings and points: FINDER and the popups on the map ---- */
 const nmP=p=>p.note||dS(p.t)+" "+tS(p.t), nmR=r=>r.note||dS(r.t0)+" "+tS(r.t0), inR=r=>(r.note?dS(r.t0)+" · ":"")+hm(r.ms)+" · "+dV(r.dist)+" "+uN();
 const chg=()=>document.dispatchEvent(new Event("recdata"));
