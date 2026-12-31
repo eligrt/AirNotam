@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.13.005 · built by eligrt
+     AirNotam-ISR · v1.13.007 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3334,6 +3334,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
 .rw-b{padding:14px 12px 15px;color:#8e1a13;} .rw-b svg{display:block;margin:0 auto 7px;width:46px;height:46px;fill:none;stroke:#b3261e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;} .rw-b b{display:block;font:800 19px/1.3 var(--font-ui);} .rw-b span{display:block;direction:ltr;font:700 14px/1.6 var(--font-mono);color:#5a2a24;overflow-wrap:anywhere;} .rw-b small{display:block;font:600 14px/1.4 var(--font-ui);}
 .rw-c .rc-r{justify-content:center;border-top:0;} .rw-c .y{background:#b3261e;color:#fff;font-size:17px;} .rw-c .y:active{background:#8e1a13;}
 #recMsg{position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);z-index:6000;background:#fbf6e8;color:#1c3d6e;border:1.5px solid #1c3d6e;border-radius:9px;padding:10px 18px;font:700 15px/1.4 var(--font-ui);direction:rtl;white-space:nowrap;box-shadow:0 3px 10px rgba(14,35,72,.28);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;} #recMsg.show{opacity:1;transform:translate(-50%,0);}
+.rec-flag{pointer-events:none !important;} .rec-flag svg{display:block;overflow:visible;filter:drop-shadow(0 1px 2px rgba(14,35,72,.4));}
 .rec-pin{cursor:pointer;} .rec-pin svg{display:block;filter:drop-shadow(0 1px 2px rgba(14,35,72,.4));}
 /* FINDER: three names, the navy line slides under the chosen one */
 #fnSeg{position:relative;overflow:visible;background:none;border:0;border-bottom:1.5px solid #d3c7a6;border-radius:0;padding:0;margin:0 12px 13px;touch-action:pan-y;}
@@ -3388,7 +3389,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.13.005 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.13.007 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3441,7 +3442,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.005<span class="by"> · by eligrt</span></p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.007<span class="by"> · by eligrt</span></p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -4099,6 +4100,7 @@ function startDraw(){
   closeCurtains(); setView("map");
   ROUTE_BAK=ROUTE.map(p=>p.slice()); ROUTE_HIST=[];
   DRAWING=true; MAP.closePopup(); MAP.doubleClickZoom.disable();
+  try{ cmpDraw(); }catch(_){}
   document.getElementById("map").classList.add("drawing");
   document.getElementById("drawBar").classList.add("show");
   gisPanelToggle(false); mapHost().classList.add("drawing-on");
@@ -4285,6 +4287,7 @@ async function drawClear(){
 function drawDone(showRes){
   wpChipHide();
   DRAWING=false;
+  try{ cmpDraw(); }catch(_){}
   document.getElementById("map").classList.remove("drawing");
   document.getElementById("drawBar").classList.remove("show");
   snapShow(); renderMap(); mapHost().classList.remove("drawing-on"); zoomRoLift();
@@ -4297,6 +4300,7 @@ async function drawCancel(){
   if(ROUTE.length && !(await appConfirm({title:"לצאת בלי לשמור?",text:"המסלול שסימנת לא יישמר.",ok:"צא",no:"המשך לסמן"}))) return;
   ROUTE=ROUTE_BAK.map(p=>p.slice());
   DRAWING=false;
+  try{ cmpDraw(); }catch(_){}
   document.getElementById("map").classList.remove("drawing");
   document.getElementById("drawBar").classList.remove("show");
   snapShow(); renderMap(); mapHost().classList.remove("drawing-on"); zoomRoLift();
@@ -7590,7 +7594,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.13.005 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.13.007 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8675,7 +8679,7 @@ function cmpSvg(){
 let DRIFT_ON=true; try{ DRIFT_ON=localStorage.getItem("fy_drift")!=="0"; }catch(_){}
 (function driftInit(){ const c=document.getElementById("driftSw"); if(!c) return; c.checked=DRIFT_ON; c.addEventListener("change",()=>{ DRIFT_ON=c.checked; try{ localStorage.setItem("fy_drift",DRIFT_ON?"1":"0"); }catch(_){} try{ cmpDraw(); }catch(_){} }); })();
 function driftInfo(){   // the nearest point of the route and how far off the aircraft is (null when there is nothing to show)
-  if(!DRIFT_ON||!modeIsFly()||!GP.pos||!rtGood()) return null;
+  if(!DRIFT_ON||DRAWING||!modeIsFly()||!GP.pos||!rtGood()) return null;
   if(NXT.i!=null&&NXT.i>=ROUTE.length) return null;
   const P=GP.pos, kx=60*Math.cos(P.lat*Math.PI/180), px=P.lon*kx, py=P.lat*60; let best=null;
   for(let i=0;i<ROUTE.length-1;i++){
@@ -10595,7 +10599,7 @@ function mapMsg(t){ let m=document.getElementById("recMsg"); if(!m){ m=document.
   function open(){
     if(isOpen()||seqOpen("src",open)) return; MAP.closePopup();
     const b=BASE_LIST.find(x=>x.k===MAP_BASE)||BASE_LIST[0];
-    ls.innerHTML=[["מפת רקע",b.f,b.f.length>130&&b.k!=="std"],["NOTAM",LK("https://www.autorouter.aero","autorouter")],["שכבות תעופה",AIP('רת"א')],["מפות והקפות",AIP('פמ"ת')],["רוח",LK("https://meteo.moag.gov.il/MeasuredStationsScreen","משרד החקלאות ובטחון המזון")],["שטח וגבולות",OSM],["מראה מקום",LK("https://www.lsa.org.il","האגודה לתעופה ספורטיבית")],["גובה קרקע","NASA SRTM"]].map(r=>'<div><span>'+r[0]+'</span><b'+(r[2]?' class="src-sm"':'')+'><bdi>'+r[1]+'</bdi></b></div>').join("");
+    ls.innerHTML=[["מפת רקע",b.f,b.f.length>130&&b.k!=="std"],["NOTAM",LK("https://autorouter.aero","autorouter")],["שכבות תעופה",AIP('רת"א')],["מפות והקפות",AIP('פמ"ת')],["רוח",LK("https://meteo.moag.gov.il/MeasuredStationsScreen","משרד החקלאות ובטחון המזון")],["שטח וגבולות",OSM],["מראה מקום",LK("https://www.lsa.org.il","האגודה לתעופה ספורטיבית")],["גובה קרקע","NASA SRTM"]].map(r=>'<div><span>'+r[0]+'</span><b'+(r[2]?' class="src-sm"':'')+'><bdi>'+r[1]+'</bdi></b></div>').join("");
     ls.scrollTop=0; place(); void p.offsetWidth; p.classList.add("show"); clearInterval(iv); iv=setInterval(place,300); }
   function close(){ if(!isOpen()) return; clearInterval(iv); p.classList.remove("show"); popNote(); host.querySelectorAll(".src-hid").forEach(e=>e.classList.remove("src-hid")); }
   at.setAttribute("role","button"); at.setAttribute("aria-label","מקורות המידע");
@@ -10733,14 +10737,29 @@ function draw(q){
 }
 function redraw(){ if(G){ MAP.removeLayer(G); G=null; } LN=null; if(!S) return; G=L.layerGroup().addTo(MAP); SEG.forEach(s=>{ const a=[]; let l=null; s.forEach((q,i)=>{ if(!l||i===s.length-1||gpsDist(l[0],l[1],q[0],q[1])>=8){ a.push([q[0],q[1]]); l=q; } }); LN=two(a); LN.s=s; LN.forEach(x=>G.addLayer(x)); LN[0].bringToBack(); DP=l; }); PTS.filter(p=>p.rid===S.id&&p.onmap!==false).forEach(p=>G.addLayer(pinOf(p))); }
 /* ---- saved points and routes that stay on the map until hidden ---- */
+/* ---- the flags of a recorded line: green at the start, checkered at the end; one pole when it ends where it began ---- */
+const flagSvg=(w,cloth,x)=>'<svg width="'+w+'" height="38" viewBox="0 0 '+w+' 38" aria-hidden="true"><path d="M'+x+' 34V6" stroke="#1c3d6e" stroke-width="2.5" stroke-linecap="round"/><circle cx="'+x+'" cy="34" r="3.5" fill="#1c3d6e" stroke="#fff" stroke-width="1.5"/>'+cloth+'</svg>';
+const chq=x=>{ let o='<rect x="'+x+'" y="6" width="18" height="13.5" fill="#fff"/>'; for(let i=0;i<4;i++) for(let j=0;j<3;j++) if((i+j)%2===0) o+='<rect x="'+(x+i*4.5)+'" y="'+(6+j*4.5)+'" width="4.5" height="4.5" fill="#1a1308"/>'; return o+'<rect x="'+x+'" y="6" width="18" height="13.5" fill="none" stroke="#1a1308"/>'; };
+const gfl=d=>'<path d="'+d+'" fill="#2f9a57" stroke="#fff" stroke-width="1.2"/>';
+function flagsOf(segs,pn){
+  const s=segs.filter(q=>q.length); if(!s.length) return []; const a=s[0][0], last=s[s.length-1], b=last[last.length-1];
+  const mk=(q,w,x,cloth)=>L.marker([q[0],q[1]],{pane:pn,icon:L.divIcon({className:"rec-flag",iconSize:[w,38],iconAnchor:[x,34],html:flagSvg(w,cloth,x)}),interactive:false,keyboard:false});
+  const g=L.layerGroup(); let one=null;
+  /* one pole only while the two flags would sit on each other on the screen; zooming in parts them */
+  const draw=()=>{ const near=MAP.latLngToContainerPoint([a[0],a[1]]).distanceTo(MAP.latLngToContainerPoint([b[0],b[1]]))<30;
+    if(near!==one){ one=near; g.clearLayers(); if(near) g.addLayer(mk(a,44,22,gfl("M21 6L4 12.5 21 19z")+chq(23))); else { g.addLayer(mk(a,26,4,gfl("M5 6l17 6.5-17 6.5z"))); g.addLayer(mk(b,26,4,chq(5))); } }
+    setTimeout(()=>{ try{ if(FY.on) fyMarkers(); }catch(_){} },0); };
+  g.on("add",()=>{ MAP.on("zoomend",draw); draw(); }); g.on("remove",()=>{ MAP.off("zoomend",draw); one=null; g.clearLayers(); });
+  return [g];
+}
 let SG=null, SGN=0, SRN=null; const SEGC={};
 async function shownDraw(){
   const n=++SGN; for(const r of RECS.filter(r=>r.onmap&&r.n>0)) if(!SEGC[r.id]){ try{ SEGC[r.id]=(await op(["t"],"readonly",s=>s.get(r.id)))||[]; }catch(e){ bad(e); } }
   if(n!==SGN) return; if(SG){ MAP.removeLayer(SG); SG=null; } SG=L.layerGroup().addTo(MAP);
-  pane("recShown",456); if(!SRN) SRN=L.svg({pane:"recShown"});
+  pane("recShown",456); pane("recFlag",460); if(!SRN) SRN=L.svg({pane:"recShown"});
   RECS.filter(r=>r.onmap&&SEGC[r.id]&&SEGC[r.id].length).forEach(r=>{ const segs=SEGC[r.id], ll=segs.map(s=>s.map(q=>[q[0],q[1]])), o={pane:"recShown",renderer:SRN};
     SG.addLayer(L.polyline(ll,{...o,color:"#fff",weight:7,opacity:.95,interactive:false})); SG.addLayer(L.polyline(ll,{...o,color:"#c4361f",weight:3.5,interactive:false}));
-    const hit=L.polyline(ll,{...o,color:"#c4361f",weight:22,opacity:0}); hit.on("click",e=>{ if(typeof DRAWING!=="undefined"&&DRAWING) return; L.DomEvent.stop(e); pop(itemOf("r",r),near(segs,e.latlng),0); }); SG.addLayer(hit); });
+    const hit=L.polyline(ll,{...o,color:"#c4361f",weight:22,opacity:0}); hit.on("click",e=>{ if(typeof DRAWING!=="undefined"&&DRAWING) return; L.DomEvent.stop(e); pop(itemOf("r",r),near(segs,e.latlng),0); }); SG.addLayer(hit); flagsOf(segs,"recFlag").forEach(m=>SG.addLayer(m)); });
   PTS.filter(p=>p.onmap&&!(S&&p.rid===S.id)).forEach(p=>SG.addLayer(pinOf(p)));
 }
 function putShown(it,on){ it.o.onmap=on; const w=[op([it.k==="r"?"r":"p"],"readwrite",s=>s.put(it.o,it.id))];
@@ -10929,7 +10948,7 @@ async function layer(it){   // a saved recording with its points, or one point, 
   if(it.k==="w") return {g:L.layerGroup([pinOf(it.o,true)]),b:L.latLngBounds([[it.o.lat,it.o.lon]])};
   const segs=(await op(["t"],"readonly",s=>s.get(it.id)))||[], ll=segs.map(s=>s.map(q=>[q[0],q[1]])); if(!ll.length) return null; pane("fnPick",640); const rn=L.svg({pane:"fnPick"}), o={pane:"fnPick",renderer:rn};
   const hit=L.polyline(ll,{...o,color:"#c4361f",weight:30,opacity:0,bubblingMouseEvents:false}); hit.on("click",e=>{ L.DomEvent.stop(e); pop(it,near(segs,e.latlng),0); });
-  return {g:L.layerGroup([L.polyline(ll,{...o,color:"#fff",weight:7,opacity:.95,interactive:false}),L.polyline(ll,{...o,color:"#c4361f",weight:3.5,interactive:false}),hit].concat(PTS.filter(p=>p.rid===it.id).map(p=>pinOf(p,true)))),b:hit.getBounds(),mid:()=>{ const s=segs.reduce((a,c)=>c.length>a.length?c:a); const q=s[Math.floor(s.length/2)]; pop(it,[q[0],q[1]],0); }}; }
+  return {g:L.layerGroup([L.polyline(ll,{...o,color:"#fff",weight:7,opacity:.95,interactive:false}),L.polyline(ll,{...o,color:"#c4361f",weight:3.5,interactive:false}),hit].concat((pane("fnFlag",642),flagsOf(segs,"fnFlag")),PTS.filter(p=>p.rid===it.id).map(p=>pinOf(p,true)))),b:hit.getBounds(),mid:()=>{ const s=segs.reduce((a,c)=>c.length>a.length?c:a); const q=s[Math.floor(s.length/2)]; pop(it,[q[0],q[1]],0); }}; }
 window.REC={EYE,EYE0,list,setNote,del,layer,popPt,setShown,hideAll,close,open,isOpen:()=>!!VW,row,fld,I,lin,state:()=>S&&{...S,ms:el(),segs:SEG.map(s=>s.length)}};
 try{ PRIO_POP.push(["#recCard.show",true]); }catch(_){}
 /* ---- after a restart: the list, and a recording that was running goes on ---- */
