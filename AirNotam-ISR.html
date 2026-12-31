@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.13.007 · built by eligrt
+     AirNotam-ISR · v1.13.008 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
-<style>#arBk{display:none;position:fixed;left:0;right:0;top:0;height:var(--app-h,100%)}html.ar-back #arBk{display:flex;transition:opacity .35s ease}html.ar-out #arBk{opacity:0}html.ar-back #arBk.disc.lnch{background:#f4ecdc !important}html.ar-back #spl{display:none}html{background:#f4ecdc}#bootCover{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#f4ecdc}html.ar-back #bootCover{display:none}</style>
+<style>#arBk{display:none;position:fixed;left:0;right:0;top:0;height:var(--app-h,100%)}html.ar-back #arBk{display:flex;transition:opacity .35s ease}html.ar-out #arBk{opacity:0}html.ar-back #arBk.disc.lnch{background:#f4ecdc !important}html.ar-back #spl{display:none}html{background:#f4ecdc}#bootCover{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#f4ecdc}html.ar-back #bootCover{display:none}html.an-pack #srcIn .src-bt{display:none !important;}
+</style>
 <script>try{if(window.navigator.standalone===true&&screen.height){var __l=Math.max(screen.width,screen.height),__s=Math.min(screen.width,screen.height);document.documentElement.style.setProperty("--app-h",(window.innerWidth>window.innerHeight?__s:__l)+"px");}}catch(e){}</script>
 <script>setTimeout(function(){try{var c=document.getElementById("bootCover");if(c)c.remove();}catch(e){}},8000);</script>
 <script>try{window.__arb0=Date.now();if(/[#&](token|error)=/.test(location.hash)){document.documentElement.classList.add("ar-back");window.__arbk=true;window.__arbk0=true;}}catch(e){}</script>
@@ -3389,7 +3390,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.13.007 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.13.008 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3442,7 +3443,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.007<span class="by"> · by eligrt</span></p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.008<span class="by"> · by eligrt</span></p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6541,10 +6542,11 @@ function arLgClose(){
   try{ lnchShow(); }catch(_){}
 }
 /* settings: the list of information sources opens and closes by its own line */
+if(window.AN_PACK) document.documentElement.classList.add("an-pack");
 function srcList(o){ const m=document.getElementById("srcMain"), i=document.getElementById("srcIn"); if(!m||!i) return; i.hidden=!o; m.setAttribute("aria-expanded",!!o); }
 function srcJump(id){ try{ gisPanelToggle(false); }catch(_){} openSettings(); setTimeout(()=>spFocus(id),380); }   // a button with no data yet: Settings opens at its line, glowing
 (()=>{ const m=document.getElementById("srcMain"); if(m) m.addEventListener("click",()=>{ const o=document.getElementById("srcIn").hidden; srcList(o); if(o){ const b=document.querySelector("#setp .sp-body"), g=document.getElementById("srcAll"); if(b&&g) b.scrollBy({top:g.getBoundingClientRect().top-b.getBoundingClientRect().top-44,behavior:"smooth"}); } });
-  const any=()=>{ try{ return CHK.some(k=>CH[k].stored>0)||["airnotam_pattern_info","airnotam_terrain_info","airnotam_land_info"].some(k=>!!localStorage.getItem(k)); }catch(_){ return false; } };
+  const any=()=>{ if(window.AN_PACK) return true; try{ return CHK.some(k=>CH[k].stored>0)||["airnotam_pattern_info","airnotam_terrain_info","airnotam_land_info"].some(k=>!!localStorage.getItem(k)); }catch(_){ return false; } };
   setInterval(()=>{ const p=document.getElementById("setp"); if(!m||!p||!p.classList.contains("show")) return; const t=any()?"זמינים גם ללא חיבור אינטרנט":"טרם נטענו נתונים", e=m.querySelector("small"); if(e.textContent!==t) e.textContent=t; },300); })();
 function spFocus(id){ const r0=document.getElementById(id); if(!r0) return; if(r0.closest("#srcIn")) srcList(true); const r=r0; const b=document.querySelector("#setp .sp-body"); if(b){ const rb=r.getBoundingClientRect(), bb=b.getBoundingClientRect(); const to=Math.max(0,b.scrollTop+(rb.top-bb.top)-(bb.height-rb.height)/2); try{ b.scrollTo({top:to,behavior:"smooth"}); }catch(_){ b.scrollTop=to; } } setTimeout(()=>{ r.classList.remove("glow"); void r.offsetWidth; r.classList.add("glow"); setTimeout(()=>r.classList.remove("glow"),2400); }, b?420:0); }
 function arGlow(){ spFocus("arRow"); const r=document.getElementById("arRow"); if(r&&arDown()) r.classList.add("keep"); }
@@ -6835,9 +6837,18 @@ function lsaDb(){
 }
 function lsaDbReset(why){ if(LSA_DBP){ LSA_DBP=null; alog("lsa db handle dropped ("+why+"), will reopen"); } }
 function lsaWithDb(fn){ return lsaDb().then(fn).catch(e=>{ alog("lsa db op failed ("+(e&&e.name)+"), retrying"); LSA_DBP=null; return lsaDb().then(fn); }); }
-const lsaGet=k=>lsaWithDb(d=>new Promise((res,rej)=>{ const q=d.transaction(LSA_STORE).objectStore(LSA_STORE).get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }));
+/* the store app carries its data inside (window.AN_PACK); opened as a web page there is no pack and the files are loaded by hand */
+const PKT={};
+function packTile(key){
+  const m=key.split("/"), k=m.length===4?m[0]:"lsa", t=m.slice(-3).join("/"), c=window.AN_PACK.charts[k];
+  if(!c) return Promise.resolve(undefined);
+  if(!PKT[k]) PKT[k]=new Set(c.tiles.split(" "));
+  if(!PKT[k].has(t)) return Promise.resolve(undefined);
+  return fetch("data/"+k+"/"+t+".webp").then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.arrayBuffer(); });
+}
+const lsaGet=k=>window.AN_PACK?packTile(k):lsaWithDb(d=>new Promise((res,rej)=>{ const q=d.transaction(LSA_STORE).objectStore(LSA_STORE).get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }));
 const lsaPutMany=items=>lsaWithDb(d=>new Promise((res,rej)=>{ const t=d.transaction(LSA_STORE,"readwrite"), s=t.objectStore(LSA_STORE); items.forEach(it=>s.put(it[1],it[0])); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }));
-const lsaCount=k=>lsaWithDb(d=>new Promise((res,rej)=>{ const q=d.transaction(LSA_STORE).objectStore(LSA_STORE).count(chRange(k)); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); })).catch(()=>-1);
+const lsaCount=k=>window.AN_PACK?Promise.resolve(window.AN_PACK.charts[k]?window.AN_PACK.charts[k].n:0):lsaWithDb(d=>new Promise((res,rej)=>{ const q=d.transaction(LSA_STORE).objectStore(LSA_STORE).count(chRange(k)); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); })).catch(()=>-1);
 const lsaClear=k=>lsaWithDb(d=>new Promise((res,rej)=>{ const t=d.transaction(LSA_STORE,"readwrite"); t.objectStore(LSA_STORE).delete(chRange(k)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }));
 const lsa16=(v,o)=>v.getUint16(o,true), lsa32=(v,o)=>v.getUint32(o,true);
 function lsaReadZip(file){
@@ -7594,7 +7605,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.13.007 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.13.008 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -9480,7 +9491,7 @@ function demoTick(){
   const ADD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M13 3l5 5v3"/><circle cx="17" cy="17" r="4.5"/><path d="M17 14.8v4.4M14.8 17h4.4"/></svg>';
   const DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
   const NAMES={lsa:"מפת LSA",cvfr:"מפת CVFR",hel:"מפת HEL"};
-  const info=k=>{ try{ return JSON.parse(localStorage.getItem("airnotam_chart_info_"+k)); }catch(_){ return null; } };
+  const info=k=>{ if(window.AN_PACK) return window.AN_PACK.charts[k]||null; try{ return JSON.parse(localStorage.getItem("airnotam_chart_info_"+k)); }catch(_){ return null; } };
   ["lsa","cvfr","hel"].forEach(k=>{
     const r=document.createElement("div"); r.className="sp-row sp-irow sp-static src-row"; r.id="srcR_"+k;
     r.innerHTML='<span class="sp-ic">'+MAP+'</span><span class="sp-tx"><b>'+k.toUpperCase()+'</b><small></small></span><span class="src-bt"></span>';
@@ -9521,7 +9532,7 @@ function demoTick(){
   const DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
   let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.open(DBN,1); r.onupgradeneeded=()=>r.result.createObjectStore(ST); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }));
   const dbop=(mode,f)=>db().then(d=>new Promise((res,rej)=>{ const t=d.transaction(ST,mode); const q=f(t.objectStore(ST)); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }));
-  const getInfo=()=>{ try{ const i=JSON.parse(localStorage.getItem(INFO)); return i&&i.fields&&i.fields.length?i:null; }catch(_){ return null; } };
+  const getInfo=()=>{ if(window.AN_PACK) return window.AN_PACK.pattern; try{ const i=JSON.parse(localStorage.getItem(INFO)); return i&&i.fields&&i.fields.length?i:null; }catch(_){ return null; } };
   const fmt=d=>{ const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||""); return m?m[3]+"."+m[2]+"."+m[1]:(d||""); };
   let on=false; try{ on=localStorage.getItem(ONK)==="1"; }catch(_){}
   let layers=[], urls=[];
@@ -9538,7 +9549,7 @@ function demoTick(){
     if(!want){ clearLayers(); return; }
     if(layers.length) return;
     for(const f of info.fields){
-      let rec=null; try{ rec=await dbop("readonly",s=>s.get(f.icao)); }catch(_){}
+      let rec=null; try{ if(window.AN_PACK){ const r=await fetch("data/pattern/"+f.icao+".webp"); if(r.ok) rec={blob:new Blob([await r.arrayBuffer()],{type:"image/webp"})}; } else rec=await dbop("readonly",s=>s.get(f.icao)); }catch(_){}
       if(my!==tok) return; if(!rec||!rec.blob) continue;
       const u=URL.createObjectURL(rec.blob); urls.push(u);
       layers.push(new PI(u,f.bounds,{pane:"pat_pane",opacity:.95,interactive:false,className:"pat-img",rot:f.rot||0}).addTo(MAP));
@@ -9629,7 +9640,7 @@ const ADD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H7a2 2 0 0 
 const DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
 let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.open(DBN,1); r.onupgradeneeded=()=>r.result.createObjectStore(ST); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }));
 const dbop=(mode,f)=>db().then(d=>new Promise((res,rej)=>{ const t=d.transaction(ST,mode); const q=f(t.objectStore(ST)); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }));
-const getInfo=()=>{ try{ const i=JSON.parse(localStorage.getItem(INFO)); return i&&i.rows&&i.cols&&i.tile?i:null; }catch(_){ return null; } };
+const getInfo=()=>{ if(window.AN_PACK) return window.AN_PACK.terrain; try{ const i=JSON.parse(localStorage.getItem(INFO)); return i&&i.rows&&i.cols&&i.tile?i:null; }catch(_){ return null; } };
 let on=false; try{ on=localStorage.getItem(ONK)==="1"&&!!getInfo(); }catch(_){}
 /* ---- reading one square of the file (each square is stored squeezed, and opened only when the map needs it) ---- */
 const cache=new Map(), pend=new Map(), KEEP=30;
@@ -9642,7 +9653,8 @@ function tileGet(tr,tc){
   const p=(async()=>{
     let out=null;
     try{
-      const rec=await dbop("readonly",s=>s.get(k));
+      let rec=null;
+      if(window.AN_PACK){ const r=await fetch("data/terrain/"+k+".bin"); if(r.ok) rec=await r.arrayBuffer(); } else rec=await dbop("readonly",s=>s.get(k));
       if(rec){
         const raw=await unsqueeze(rec), T=info.tile, th=Math.min(T+1,info.rows-tr*T), tw=Math.min(T+1,info.cols-tc*T), n=tw*th;
         if(raw.length>=2*n){ out={w:tw,h:th,v:new Int16Array(n)};
@@ -10306,7 +10318,7 @@ const LAYER=new Names({pane:"g_land"});
 /* ---- the copy on the device ---- */
 let dbp=null; const db=()=>dbp||(dbp=new Promise((res,rej)=>{ const r=indexedDB.open(DBN,1); r.onupgradeneeded=()=>r.result.createObjectStore(ST); r.onsuccess=()=>{ const d=r.result; d.onclose=d.onversionchange=()=>{ try{ d.close(); }catch(_){} dbp=null; }; res(d); }; r.onerror=()=>{ dbp=null; rej(r.error); }; }));
 const dbop=(mode,f)=>db().then(d=>new Promise((res,rej)=>{ const t=d.transaction(ST,mode); const q=f(t.objectStore(ST)); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }));
-const getInfo=()=>{ try{ const i=JSON.parse(localStorage.getItem(INFO)); return i&&i.n>0?i:null; }catch(_){ return null; } };
+const getInfo=()=>{ if(window.AN_PACK) return window.AN_PACK.land; try{ const i=JSON.parse(localStorage.getItem(INFO)); return i&&i.n>0?i:null; }catch(_){ return null; } };
 const isOn=()=>gisOn("land")&&!!getInfo();
 let LAND0=[], MM=[], MMT="";
 const heads=s=>String(s).replace(/["'׳״\s-]/g,"");
@@ -10367,8 +10379,12 @@ async function mmFile(){   // our own copy, only when there is nothing else
       await dbop("readwrite",s=>s.put(x,"mm")); MM=l; MMT=x; alog("mareh makom: "+l.length+" points"); return true; }catch(e){ if(e&&e.name==="AbortError") break; } finally{ clearTimeout(to); } }
   return false;
 }
+async function packNames(){
+  const r=await fetch(URLS[0]); if(!r.ok) throw new Error("HTTP "+r.status); const d=await r.json();
+  let l=[]; Object.values(d.steps).forEach(s=>{ l=l.concat(s.items||[]); }); return JSON.stringify(clean(l.filter(i=>CAT[i.k])));
+}
 function ready(){   // the names are opened from the device only when they are first needed
-  if(!READYP) READYP=Promise.all([dbop("readonly",s=>s.get("items")),dbop("readonly",s=>s.get("mm")).catch(()=>"")]).then(([t,m])=>{ const l=JSON.parse(t||"[]"); if(!l.length) throw new Error("empty"); if(m){ try{ MM=mmRead(m); MMT=m; }catch(_){} } use(l); }).catch(e=>{ READYP=null; throw e; });
+  if(!READYP) READYP=Promise.all([window.AN_PACK?packNames():dbop("readonly",s=>s.get("items")),dbop("readonly",s=>s.get("mm")).catch(()=>"")]).then(([t,m])=>{ const l=JSON.parse(t||"[]"); if(!l.length) throw new Error("empty"); if(m){ try{ MM=mmRead(m); MMT=m; }catch(_){} } use(l); }).catch(e=>{ READYP=null; throw e; });
   return READYP;
 }
 /* ---- the row in LAYERS ---- */
