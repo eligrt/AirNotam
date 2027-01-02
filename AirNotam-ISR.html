@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.13.010 · built by eligrt
+     AirNotam-ISR · v1.13.011 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3391,6 +3391,8 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
 #lpL .lp-li{flex-direction:row !important;direction:rtl;gap:10px;}
 #lpL .lp-li>.gsw,#lpL .lp-li>.ld-ic{order:1;} #lpL .lp-li>.lp-nm{order:2;} #lpL .lp-li>small{order:3;} #lpL .lp-li>.ld-ar{order:4;} #lpL .lp-li>.lp-tg{order:5;margin:0 auto 0 0;}
 #lpL .lp-nm{white-space:nowrap;}
+/* top buttons of the map: the same size as the bottom ones */
+#fnBtn#fnBtn#fnBtn,#mbFull#mbFull#mbFull,#pvBtn#pvBtn#pvBtn{width:58px !important;height:58px !important;min-width:58px !important;min-height:58px !important;}
 /* FINDER: saved plans */
 #fnTiles .tt.on.t-t{color:#1c3d6e;background:#e6eaf1;} .fn-tag.t-t{color:#1c3d6e;} #fnd.mine #fnTiles .tt{line-height:1.2;text-align:center;}
 /* back to FINDER on the map: a round button with its name, like the other map buttons */
@@ -3400,8 +3402,8 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
 /* flight summary: back at the right, one share button at the left */
 #smPage .sm-h{justify-content:flex-start;}
 #smPage .sm-m>.bk{right:16px;} #smPage .sm-m>.sh{left:16px;}
-#smPage .sm-m>.mb-b.bk .mb-t{left:auto;right:-7px;transform:none;}
-#smPage .sm-menu{display:none;position:absolute;top:76px;left:14px;width:200px;z-index:5;background:#fbf6e8;border:1.5px solid #1c3d6e;border-radius:12px;box-shadow:0 6px 20px rgba(14,35,72,.35);direction:rtl;}
+#smPage .sm-m>.mb-b{width:58px;height:58px;}
+#smPage .sm-menu{display:none;position:absolute;top:94px;left:14px;width:200px;z-index:5;background:#fbf6e8;border:1.5px solid #1c3d6e;border-radius:12px;box-shadow:0 6px 20px rgba(14,35,72,.35);direction:rtl;}
 #smPage .sm-menu.show{display:block;}
 #smPage .sm-menu::before{content:"";position:absolute;left:17px;top:-8.5px;width:14px;height:14px;background:#fbf6e8;border-left:1.5px solid #1c3d6e;border-top:1.5px solid #1c3d6e;transform:rotate(45deg);}
 #smPage .sm-menu button{position:relative;display:flex;align-items:center;gap:10px;width:100%;height:48px;padding:0 14px;border:0;background:none;color:#1c3d6e;font:700 15px var(--font-ui);cursor:pointer;text-align:right;}
@@ -3447,7 +3449,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.13.010 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.13.011 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3500,7 +3502,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.010<span class="by"> · by eligrt</span></p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.011<span class="by"> · by eligrt</span></p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -7766,7 +7768,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.13.010 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.13.011 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8241,40 +8243,17 @@ function mbPillFit(){
   const need=Math.ceil(lr.bottom-pr.top+(last.id==="mpRv"?9:3)), cur=Math.round(pr.height); if(Math.abs(need-cur)>1) p.style.setProperty("height",need+"px","important");
 }
 let NT_FROM=false, NT_ANCH=null;
-const NT_MORPH=340;
-function ntMap(a,b){ return "translate("+(b.left-a.left).toFixed(1)+"px,"+(b.top-a.top).toFixed(1)+"px) scale("+(b.width/a.width).toFixed(4)+","+(b.height/a.height).toFixed(4)+")"; }
-function ntCalm(){ return window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches; }
-function mbPillTime(){   // the panel changes shape into the time popup: one movement, contents cross-fade
-  const p=document.getElementById("mbPill"), f=document.getElementById("fdlg");
-  if(!p.classList.contains("open")||ntCalm()||!p.animate||!f.animate){ mbPillClose(); toggleFlightDlg(); return; }
-  clearTimeout(MP_T); NT_FROM=true; clearTimeout(_swT);
-  if(MAP) MAP.closePopup(); try{CURTAINS.forEach(closeCurtain);}catch(_){}
-  const fl= flightValid(FLIGHT)? FLIGHT : flightDefault();
-  document.getElementById("fTkof").value=fl.tkof; document.getElementById("fLdg").value=fl.ldg;
-  document.getElementById("fErr").style.display="none"; document.getElementById("fLdg").classList.remove("bad"); whenUi();
-  const Pr=p.getBoundingClientRect(); NT_ANCH=p._r0||null; f.style.transition="none"; f.classList.add("show"); ppPlace("fdlg","mbPill"); const Fr=f.getBoundingClientRect(), o0=f.style.transformOrigin; f.style.transformOrigin="0 0";
-  const opt={duration:NT_MORPH,easing:GL_EASE,fill:"both"};
-  const a1=f.animate([{transform:ntMap(Fr,Pr),opacity:0},{opacity:0,offset:.25},{transform:"none",opacity:1}],opt);
-  a1.onfinish=()=>{ a1.cancel(); f.style.transition=""; f.style.transformOrigin=o0; };
-  p.style.transformOrigin="0 0"; p.style.transition="none";
-  const a2=p.animate([{transform:"none",opacity:1},{opacity:0,offset:.7},{transform:ntMap(Pr,Fr),opacity:0}],opt);
-  a2.onfinish=()=>{ a2.cancel(); p.style.transition="none"; p.style.opacity="0"; p.style.transform=""; p.style.transformOrigin=""; popNote(); p.classList.remove("open"); ntSideOff(p); document.getElementById("mbox").classList.remove("pill-o"); p.style.removeProperty("height"); document.getElementById("mpCl").setAttribute("aria-expanded","false");
-    try{ if(FAM_CTL) famPlace(); }catch(_){} try{lpCueUpd();}catch(_){} void p.offsetWidth; p.style.transition="opacity .2s ease"; p.style.opacity=""; clearTimeout(p._ft); p._ft=setTimeout(()=>{ p.style.transition=""; },230); };
-  cueAll();
+/* NOTAM window <-> time window: one closes and the other opens, each the way windows always do in the app (no stretching) */
+function mbPillTime(){
+  const p=document.getElementById("mbPill"); clearTimeout(MP_T);
+  const anch=p._r0||null, open=p.classList.contains("open"); NT_ANCH=anch; NT_FROM=open;
+  openFlightDlg();
 }
-function ntBackToPanel(){   // the way back: the popup changes shape into the panel; the panel's own 7 s timer starts again
+function ntBackToPanel(){   // the way back: the time window closes, then the NOTAM window opens; its own 7 s timer starts again
   if(!NT_FROM) return false;
-  const p=document.getElementById("mbPill"), f=document.getElementById("fdlg");
-  if(!f.classList.contains("show")||ntCalm()||!p.animate||!f.animate){ NT_FROM=false; closeFlightDlg(); return true; }
-  NT_FROM=false; NT_ANCH=null;
-  const Fr=f.getBoundingClientRect(), o0=f.style.transformOrigin; mbPillOpen(true); const Pr=p.getBoundingClientRect();
-  p.style.transformOrigin="0 0"; p.style.transition="none";
-  const opt={duration:NT_MORPH,easing:GL_EASE,fill:"both"};
-  const a1=p.animate([{transform:ntMap(Pr,Fr),opacity:0},{opacity:0,offset:.3},{transform:"none",opacity:1}],opt);
-  a1.onfinish=()=>{ a1.cancel(); p.style.transition=""; p.style.transformOrigin="100% 100%"; };
-  f.style.transformOrigin="0 0"; f.style.transition="none";
-  const a2=f.animate([{transform:"none",opacity:1},{opacity:0,offset:.7},{transform:ntMap(Fr,Pr),opacity:0}],opt);
-  a2.onfinish=()=>{ a2.cancel(); f.classList.remove("show"); f.style.transformOrigin=o0; f.style.transition=""; try{ rvReopen(); }catch(_){} popNote(); try{ renderFlightBar(); }catch(_){} };
+  const shown=document.getElementById("fdlg").classList.contains("show");
+  closeFlightDlg(); try{ renderFlightBar(); }catch(_){}
+  if(shown){ clearTimeout(_swT); _swT=setTimeout(()=>mbPillOpen(true),POP_SWAP); }
   return true;
 }
 /* the open NOTAM window stands to the left of its button; the button stays in its place, with the arrow that points at it */
@@ -11226,7 +11205,7 @@ async function layer(it){   // a saved recording with its points, or one point, 
   return {g:L.layerGroup([L.polyline(ll,{...o,color:"#fff",weight:7,opacity:.95,interactive:false}),L.polyline(ll,{...o,color:"#c4361f",weight:3.5,interactive:false}),hit].concat((pane("fnFlag",642),flagsOf(segs,"fnFlag")),PTS.filter(p=>p.rid===it.id).map(p=>pinOf(p,true)))),b:hit.getBounds(),mid:()=>{ const s=segs.reduce((a,c)=>c.length>a.length?c:a); const q=s[Math.floor(s.length/2)]; pop(it,[q[0],q[1]],0); }}; }
 /* ---- flight summary: a full page for one saved flight, and one picture of it to share ---- */
 const SMI='<path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/>';
-const APPV="v1.13.010", OSM="https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const APPV="v1.13.011", OSM="https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 let SM=null;
 async function fieldNames(a,b){   // the airfield at the start and at the end, only when the flight began or ended at one
   const all=[]; for(const id of ["sport","cvfr"]){ try{ const d=await gisFetch(id); (d.p||d).features.forEach(f=>{ if(f.properties.t==="ARP") all.push([f.geometry.coordinates[1],f.geometry.coordinates[0],f.properties.n]); }); }catch(_){} }
@@ -11294,7 +11273,7 @@ async function summary(r,from){
   const bt=(cls,lab,ic,t)=>'<button type="button" class="mb-b mb-n mb-m '+cls+'" data-a="'+cls+'" aria-label="'+lab+'">'+lin(ic)+'<span class="mb-t mb-t-l">'+t+'</span></button>';
   const back=from==="map"?"חזרה למפה":"חזרה ל-FINDER";
   el.innerHTML='<div class="sm-h"><span>סיכום טיסה</span></div><div class="sm-m"><div class="sm-map"></div>'
-    +bt("bk",back,'<path d="M5 12h14M13 6l6 6-6 6"/>',back)+bt("sh","שיתוף",'<path d="M12 15V4M8 8l4-4 4 4M6 11H5v9h14v-9h-1"/>',"שיתוף")
+    +bt("bk",back,'<path d="M5 12h14M13 6l6 6-6 6"/>',"חזרה")+bt("sh","שיתוף",'<path d="M12 15V4M8 8l4-4 4 4M6 11H5v9h14v-9h-1"/>',"שיתוף")
     +'<div class="sm-menu" role="menu"><button type="button" role="menuitem" data-a="shp">'+lin(SMI)+'<span>סיכום טיסה</span></button><button type="button" role="menuitem" data-a="gpx">'+lin(I.rec)+'<span>הקלטת GPX</span></button></div>'
     +'</div><div class="sm-low"><div class="sm-sub"></div><div class="rc-v sm-a"></div><div class="rc-v sm-b"></div></div>';
   document.body.appendChild(el);
