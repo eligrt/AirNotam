@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam-ISR · v1.13.011 · built by eligrt
+     AirNotam-ISR · v1.13.012 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3449,7 +3449,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.13.011 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.13.012 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3502,7 +3502,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.011<span class="by"> · by eligrt</span></p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">v1.13.012<span class="by"> · by eligrt</span></p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -6785,8 +6785,8 @@ function whenLive(src){
   timeMode="flight";
   clearTimeout(_whenT); _whenT=setTimeout(()=>{ renderFlightBar(); render(); whenUi(); },250);
 }
-function openFlightDlg(){
-  if(seqOpen("fdlg",openFlightDlg)) return;
+function openFlightDlg(now){
+  if(now!==true&&seqOpen("fdlg",openFlightDlg)) return;   // now: from the NOTAM window it opens at once, while that one closes
   if(MAP) MAP.closePopup();   // like the other curtains: a NOTAM popup does not stay open under it (the review reopens it on close)
   try{CURTAINS.forEach(closeCurtain);}catch(_){}
   const f= flightValid(FLIGHT)? FLIGHT : flightDefault();
@@ -7768,7 +7768,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.13.011 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.13.012 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8247,7 +8247,8 @@ let NT_FROM=false, NT_ANCH=null;
 function mbPillTime(){
   const p=document.getElementById("mbPill"); clearTimeout(MP_T);
   const anch=p._r0||null, open=p.classList.contains("open"); NT_ANCH=anch; NT_FROM=open;
-  openFlightDlg();
+  clearTimeout(_swT); if(open) mbPillClose();
+  openFlightDlg(true);
 }
 function ntBackToPanel(){   // the way back: the time window closes, then the NOTAM window opens; its own 7 s timer starts again
   if(!NT_FROM) return false;
@@ -11205,7 +11206,7 @@ async function layer(it){   // a saved recording with its points, or one point, 
   return {g:L.layerGroup([L.polyline(ll,{...o,color:"#fff",weight:7,opacity:.95,interactive:false}),L.polyline(ll,{...o,color:"#c4361f",weight:3.5,interactive:false}),hit].concat((pane("fnFlag",642),flagsOf(segs,"fnFlag")),PTS.filter(p=>p.rid===it.id).map(p=>pinOf(p,true)))),b:hit.getBounds(),mid:()=>{ const s=segs.reduce((a,c)=>c.length>a.length?c:a); const q=s[Math.floor(s.length/2)]; pop(it,[q[0],q[1]],0); }}; }
 /* ---- flight summary: a full page for one saved flight, and one picture of it to share ---- */
 const SMI='<path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/>';
-const APPV="v1.13.011", OSM="https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const APPV="v1.13.012", OSM="https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 let SM=null;
 async function fieldNames(a,b){   // the airfield at the start and at the end, only when the flight began or ended at one
   const all=[]; for(const id of ["sport","cvfr"]){ try{ const d=await gisFetch(id); (d.p||d).features.forEach(f=>{ if(f.properties.t==="ARP") all.push([f.geometry.coordinates[1],f.geometry.coordinates[0],f.properties.n]); }); }catch(_){} }
