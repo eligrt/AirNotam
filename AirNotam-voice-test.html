@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- ═══════════════════════════════════════
-     AirNotam voice test · v0.01.001 · built by eligrt
+     AirNotam voice test · v0.01.002 · built by eligrt
      ═══════════════════════════════════════ -->
 <html lang="he" dir="rtl">
 <head>
@@ -3374,6 +3374,63 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
 @media (prefers-reduced-motion:reduce){.rec-chip.pau i,.rec-chip.pau span,.rc-ply{animation-duration:3.6s;} #recCard.show,#recWarn{animation:none !important;}}
 @media (max-width:380px){#fnSeg svg{display:none;}}
 </style>
+<style id="v113010">
+#fdlg:not(.show) #tFields{visibility:hidden;transition:none;}
+/* route menu: grouped */
+.pp-2{position:relative;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(14,35,72,.12);}
+.pp-2 .pp-row{height:54px;justify-content:center;border-top:0;padding:0 6px;gap:9px;white-space:nowrap;}
+.pp-2 .pp-row+.pp-row{border-right:1px solid rgba(14,35,72,.12);}
+#rdyRoute .pp-row{direction:rtl;} #rdyRoute>.pp-row:last-child{border-radius:0 0 17px 17px;} #rdyRoute>.pp-2:last-child .pp-row{border-radius:0;}
+.pp-cap{position:relative;direction:rtl;text-align:right;padding:4px 18px 5px;background:rgba(14,35,72,.09);color:#5a4a3a;font:700 13px/1.4 var(--font-ui);}
+.pp-gap{position:relative;height:8px;background:rgba(14,35,72,.09);}
+@media (max-height:760px){ .pp-2 .pp-row{height:46px;} .pp-cap{padding:2px 18px 3px;} .pp-gap{height:5px;} }
+/* keep the route? the warning window, in navy */
+#recWarn.keep .rw-c{background:#fbf6e8;border-color:#1c3d6e;} #recWarn.keep h4{background:#1c3d6e;} #recWarn.keep .rw-b{color:#0e2348;} #recWarn.keep .rw-b svg{stroke:#1c3d6e;}
+#recWarn.keep .rw-b span{direction:rtl;color:#5a4a3a;} #recWarn.keep .rw-c .y{background:#1c3d6e;color:#fff;} #recWarn.keep .rw-c .y:active{background:#0e2348;} #recWarn.keep .rc-r.d{color:#b00020;font-weight:700;}
+/* NOTAM window and the time window: left of the NOTAM button, same colours */
+#mbPillG{position:absolute;z-index:10;cursor:pointer;} #mbPillG>.mb-pill{pointer-events:none;} #mbPillG .nt-pt{position:absolute;left:-13px;top:50%;margin-top:-12px;pointer-events:none;overflow:visible;}
+#mbox.pill-o #mbPillG{opacity:1;} #mbox #mbPill.open>.mb-t{display:none;}
+#mbox.pill-o #csPill{opacity:1;pointer-events:auto;}
+#fdlg{width:180px;border-color:#b94a3a !important;background:#fbf6e8 !important;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:22px;}
+#fdlg .pp-arr::before{background:#b94a3a;} #fdlg .pp-arr::after{background:#fbf6e8;}
+#fdlg .pp-t{font-size:17px;padding:12px 12px 2px;direction:rtl;text-align:right;} #fdlg .pp-t,#fdlg .pp-row,#fdlg .tf-box label{color:#6b3a30;}
+#fdlg .pp-sub{color:#8a7a52;font-size:12px;padding:0 12px 10px;direction:rtl;text-align:right;}
+#fdlg .pp-row{direction:rtl;height:50px;padding:0 12px;gap:6px;font-size:14px;border-top-color:#e3d9bf;white-space:nowrap;} #fdlg .pp-row .ck{width:18px;height:18px;stroke:#2f6b3f;} #fdlg .pp-row:active{background:rgba(185,74,58,.1);}
+#fdlg .tf-box{border-top-color:#e3d9bf;padding:8px 7px 12px;direction:rtl;} #fdlg .tf-box input[type=datetime-local]{font-size:12px;padding:0 1px;letter-spacing:-.02em;border-color:#e3d9bf;} #fdlg input[type=datetime-local]::-webkit-calendar-picker-indicator{margin:0;padding:0;width:12px;} #fdlg .tf-ok{background:#b94a3a;color:#fff;} #fdlg #wPlan{background:transparent;border-radius:0 0 19px 19px;}
+/* LAYERS: thinner, each icon next to its name, the switch at the far left */
+#lpL.lcur{width:min(260px,calc(100% - 84px)) !important;}
+#lpL .lp-li{flex-direction:row !important;direction:rtl;gap:10px;}
+#lpL .lp-li>.gsw,#lpL .lp-li>.ld-ic{order:1;} #lpL .lp-li>.lp-nm{order:2;} #lpL .lp-li>small{order:3;} #lpL .lp-li>.ld-ar{order:4;} #lpL .lp-li>.lp-tg{order:5;margin:0 auto 0 0;}
+#lpL .lp-nm{white-space:nowrap;}
+/* FINDER: saved plans */
+#fnTiles .tt.on.t-t{color:#1c3d6e;background:#e6eaf1;} .fn-tag.t-t{color:#1c3d6e;} #fnd.mine #fnTiles .tt{line-height:1.2;text-align:center;}
+/* back to FINDER on the map: a round button with its name, like the other map buttons */
+#fnRet{right:14px;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid #1c3d6e;background:#fbf6e8;justify-content:center;gap:0;box-shadow:0 1px 5px rgba(14,35,72,.3);}
+#fnRet svg{width:24px;height:24px;transform:translateY(-3px);}
+#fnRet span{position:absolute;bottom:-8px;right:-7px;white-space:nowrap;background:#1c3d6e;color:#f4ecdc;border:.5px solid rgba(244,236,220,.33);border-radius:8px;padding:1px 6px;font:700 10px/1.45 var(--font-ui);}
+/* flight summary: back at the right, one share button at the left */
+#smPage .sm-h{justify-content:flex-start;}
+#smPage .sm-m>.bk{right:16px;} #smPage .sm-m>.sh{left:16px;}
+#smPage .sm-m>.mb-b.bk .mb-t{left:auto;right:-7px;transform:none;}
+#smPage .sm-menu{display:none;position:absolute;top:76px;left:14px;width:200px;z-index:5;background:#fbf6e8;border:1.5px solid #1c3d6e;border-radius:12px;box-shadow:0 6px 20px rgba(14,35,72,.35);direction:rtl;}
+#smPage .sm-menu.show{display:block;}
+#smPage .sm-menu::before{content:"";position:absolute;left:17px;top:-8.5px;width:14px;height:14px;background:#fbf6e8;border-left:1.5px solid #1c3d6e;border-top:1.5px solid #1c3d6e;transform:rotate(45deg);}
+#smPage .sm-menu button{position:relative;display:flex;align-items:center;gap:10px;width:100%;height:48px;padding:0 14px;border:0;background:none;color:#1c3d6e;font:700 15px var(--font-ui);cursor:pointer;text-align:right;}
+#smPage .sm-menu button+button{border-top:1px solid rgba(14,35,72,.12);}
+#smPage .sm-menu svg{width:20px;height:20px;flex:none;}
+/* the figures: the same places as in the shared picture, scaled to the screen */
+#smPage .sm-low{--u:min(.25641vw,1.3333px,max(.85px,.125vh));position:relative;height:calc(150*var(--u));box-sizing:content-box;flex:none;}
+#smPage .sm-sub{position:absolute;left:0;right:0;top:calc(8*var(--u));height:calc(20*var(--u));line-height:calc(20*var(--u));padding:0;font-size:calc(14*var(--u));white-space:nowrap;}
+#smPage .rc-v{position:absolute;left:0;right:0;display:flex;padding:0;height:calc(50*var(--u));border:0;}
+#smPage .sm-a{top:calc(30*var(--u));} #smPage .sm-b{top:calc(94.7*var(--u));}
+#smPage .sm-b::before{content:"";position:absolute;left:0;right:0;top:calc(-7.7*var(--u));height:1px;background:rgba(14,35,72,.14);}
+#smPage .rc-v>div{position:relative;height:100%;border:0;}
+#smPage .rc-v>div+div::after{content:"";position:absolute;right:0;top:calc(6*var(--u));height:calc(40*var(--u));width:1px;background:rgba(14,35,72,.14);}
+#smPage .rc-v small{position:absolute;left:0;right:0;top:calc(2*var(--u));height:calc(20*var(--u));line-height:calc(20*var(--u));font-size:calc(14*var(--u));margin:0;}
+#smPage .rc-v b{position:absolute;left:0;right:0;top:calc(18*var(--u));height:calc(34*var(--u));line-height:calc(34*var(--u));font-size:calc(26*var(--u));display:flex;justify-content:center;align-items:baseline;}
+#smPage .rc-v em{font-size:calc(14*var(--u));margin-left:3px;}
+#smPage .rc-v .rc-ld b{align-items:center;gap:calc(14*var(--u));}
+</style>
 </head>
 <body>
 <div id="bootCover"></div>
@@ -3401,7 +3458,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
     <div class="sp-title">AirNotam</div><div class="sp-tag">Only what matters</div>
     <div class="sp-line1"><span id="splL1"></span></div><div class="sp-line2">WHERE · WHEN · REVIEW</div></div>
     <div class="lsa-skip">tap to skip</div>
-    <div class="sp-ver" id="splVer">v1.13.009 · by eligrt</div></div>
+    <div class="sp-ver" id="splVer">v1.13.010 · by eligrt</div></div>
   <script>try{var bc0=document.getElementById("bootCover");if(bc0)bc0.remove();}catch(e){}</script>
   <div class="disc lnch" id="ntDisc"><div class="dcard">
     <div class="dbanner"><img id="ntdImg" alt=""><div class="dname">AirNotam-ISR</div></div>
@@ -3454,7 +3511,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
   </div>
 
   <div class="strip lsa-hdr">
-    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">voice test v0.01.001<span class="by"> · by eligrt</span></p></div></div>
+    <div class="hdr-rail"><span class="hdr-glyph"><img id="nIcon" alt="" style="width:100%;height:100%;display:block;object-fit:cover"></span><div class="hdr-title"><h1>AirNotam</h1><p id="hdrVer">voice test v0.01.002<span class="by"> · by eligrt</span></p></div></div>
     <div class="vtoggle">
       <button class="on" id="vMap" onclick="setView('map')">מפה <span class="vt-cnt" id="mapCnt"></span></button>
       <button id="vList" onclick="setView('list')">רשימה</button>
@@ -3547,7 +3604,7 @@ html.full body #mbox>#recChipF:not(.rec):not(.pau){background:rgba(28,61,110,.92
 
     <div class="ppw" id="ppw"><div class="pp-scrim" onclick="scrimTap(event)"></div>
       <div class="pp" id="rte" role="dialog" aria-label="מסלול"><div class="pp-arr"></div><div class="pp-t">מסלול</div><div id="rdyRoute"></div></div>
-      <div class="pp" id="fdlg" role="dialog" aria-labelledby="fdlgTtl"><div class="pp-arr"></div><div class="pp-t s" id="fdlgTtl">מתי אתה טס?</div><div class="pp-sub">מוצגים NOTAMים שפעילים בטווח הזה</div>
+      <div class="pp" id="fdlg" role="dialog" aria-labelledby="fdlgTtl"><div class="pp-arr"></div><div class="pp-t s" id="fdlgTtl">מתי אתה טס?</div><div class="pp-sub">מוצגים NOTAMים<br>שפעילים בטווח הזה</div>
         <div id="wSeg">
           <button type="button" class="pp-row" data-w="24"><span class="g">24 השעות הקרובות</span><svg class="ck" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f3f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
           <button type="button" class="pp-row" data-w="48"><span class="g">48 השעות הקרובות</span><svg class="ck" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f3f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
@@ -3887,25 +3944,35 @@ function renderRte(){
   const hasR=ROUTE.length>=2;
   const rr=document.getElementById("rdyRoute");
   const SV=d=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
-  const bt=(cls,on,ico,txt)=>'<button type="button" class="pp-row'+(cls?" "+cls:"")+'" onclick="'+on+'">'+SV(ico)+txt+'</button>';
+  const bt=(cls,on,ico,txt)=>'<button type="button" class="pp-row'+(cls?" "+cls:"")+'" onclick="'+on+'">'+SV(ico)+'<span>'+txt+'</span></button>';
+  const cap=t=>'<div class="pp-cap">'+t+'</div>', two=(x,y)=>'<div class="pp-2">'+x+y+'</div>';
+  const save=()=>bt("","closeCurtain('rte');REC.planSave()",'<path d="M6 3.500h12v17l-6-4.500-6 4.500z"/>',"שמור");
+  const open=()=>bt("","closeCurtain('rte');fnPlans()",'<path d="M3 6.500h6l2.500 2.500H21v10H3z"/>',"פתח");
+  const load=()=>bt("","closeCurtain('rte');pickGpx()",'<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>',"טען");
+  const out=()=>bt("","closeCurtain('rte');exportGpx()",'<path d="M12 15V4M7 9l5-5 5 5"/><path d="M5 20h14"/>',"ייצא");
+  const edit=t=>bt("","startDraw()",'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',t);
   if(rr) rr.innerHTML=
-    (hasR? bt("","closeCurtain('rte');newRoute()",'<path d="M12 5v14M5 12h14"/>',"מסלול חדש") : "")+
-    bt("","startDraw()",'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',hasR?"ערוך מסלול":"סמן מסלול על המפה")+
-    (hasR? bt("","closeCurtain('rte');reverseRoute()",'<path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/>',"הפוך מסלול") : "")+
-    bt("","closeCurtain('rte');pickGpx()",'<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>',"טען קובץ GPX")+
-    (hasR? bt("","closeCurtain('rte');exportGpx()",'<path d="M12 15V4M7 9l5-5 5 5"/><path d="M5 20h14"/>',"ייצא קובץ GPX") : "")+
-    (hasR? bt("del","closeCurtain('rte');clearRoute()",'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/>',"מחק מסלול") : "")+
-    bt("cl","closeCurtain('rte')",'<path d="M6 6l12 12M18 6L6 18"/>',"סגור");
+    (hasR? bt("","closeCurtain('rte');newRoute()",'<path d="M12 5v14M5 12h14"/>',"מסלול חדש")
+           +two(edit("ערוך"),bt("","closeCurtain('rte');reverseRoute()",'<path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/>',"הפוך כיוון"))
+         : edit("סמן מסלול על המפה"))+
+    cap("תכנוני ציר ניווט")+(hasR? two(save(),open()) : open())+
+    cap("קובץ GPX")+(hasR? two(load(),out()) : load())+
+    (hasR? '<div class="pp-gap"></div>'+bt("del","closeCurtain('rte');clearRoute()",'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/>',"מחק מסלול") : "");
   const cb=document.getElementById("rteCorrBox"); if(cb) cb.classList.toggle("dis",!hasR);
   document.querySelectorAll("#corrSeg button").forEach(b=>{ b.classList.toggle("on",+b.dataset.c===CORR_NM); b.disabled=!hasR; });
 }
 function ppPlace(id,btn){
   const p=document.getElementById(id), b=document.getElementById(btn), w=document.getElementById("ppw"); if(!p||!b||!w) return;
   const wr=w.getBoundingClientRect(); let br=b.getBoundingClientRect(); if(!wr.height) return;
-  if(btn==="mbPill"&&NT_ANCH){ br=NT_ANCH; } else if(btn==="mbPill"&&b.classList.contains("open")&&b._cs){ const cw=br.width*b._cs[0], ch=br.height*b._cs[1]; br={left:br.right-cw,right:br.right,top:br.bottom-ch,bottom:br.bottom,width:cw,height:ch}; }
+  if(btn==="mbPill"){ if(NT_ANCH) br=NT_ANCH; else if(b.classList.contains("open")&&b._r0) br=b._r0; }
   p.classList.toggle("scr",p.scrollHeight>wr.height-16+1);
   const cy=br.top+br.height/2-wr.top, h=p.offsetHeight;
-  if(btn==="dkDraw"||btn==="mbPill"){
+  if(btn==="mbPill"){   // to the left of the NOTAM button, the arrow pointing at it
+    const pw=p.offsetWidth, left=Math.round(Math.max(8,br.left-wr.left-pw-10)), tp=Math.round(Math.max(8,br.bottom-wr.top-h));
+    p.style.top=tp+"px"; p.style.left=left+"px"; p.style.transformOrigin=(pw+10)+"px "+Math.round(cy-tp)+"px";
+    const ar=p.querySelector(".pp-arr"); if(ar){ ar.style.left=(pw-6)+"px"; ar.style.top=Math.round(cy-tp-13)+"px"; ar.style.transform="scaleX(-1)"; }
+    return; }
+  if(btn==="dkDraw"){
     const pw=p.offsetWidth, cx=br.left+br.width/2-wr.left, left=Math.round(Math.max(8,Math.min(wr.width-pw-8,cx-44))), tp=Math.max(8,Math.round(br.top-wr.top-h-16));
     p.style.top=tp+"px"; p.style.left=left+"px"; p.style.transformOrigin=Math.round(cx-left)+"px "+(h+20)+"px";
     const ar=p.querySelector(".pp-arr"); if(ar){ ar.style.left=Math.round(cx-left-3-6.5)+"px"; ar.style.top=Math.round(h-9.5)+"px"; ar.style.transform="rotate(-90deg)"; }
@@ -4195,7 +4262,7 @@ function wpCardShow(i){
   const host=document.getElementById("mbox"); if(!host||!ROUTE[i]) return;
   let c=document.getElementById("wpCard");
   if(!c){ c=document.createElement("div"); c.id="wpCard"; c.setAttribute("role","dialog"); host.appendChild(c); c.addEventListener("click",wpCardAct); }
-  const n=ROUTE.length, mid=i>0&&i<n-1, last=i===n-1&&n>1;
+  const n=ROUTE.length, mid=i>0&&i<n-1, start=i===0&&n>1;
   let fig="";
   if(i>0){
     const nm=routeLenNm(i), h=CRZ_KT? nm/CRZ_KT : null;
@@ -4204,7 +4271,7 @@ function wpCardShow(i){
   const row=(a,ic,t,on,red)=>'<button type="button" class="rc-r'+(red?" d":"")+'" data-a="'+a+'"'+(on?"":" disabled")+'>'+ic+'<span>'+t+'</span></button>';
   c.setAttribute("aria-label",i?"נקודה "+i:"נקודת התחלה");
   c.innerHTML='<div class="rc-h"><span>'+(i?"נקודה "+i:"נקודת התחלה")+'</span></div><div class="rc-b">'+fig
-    +row("loop",WPI.loop,"סגירת מסלול מעגלי",last&&!routeClosed())+row("bef",WPI.bef,"מחיקת המסלול עד כאן",mid,1)
+    +row("loop",WPI.loop,"סגירת מסלול מעגלי",start&&!routeClosed())+row("bef",WPI.bef,"מחיקת המסלול עד כאן",mid,1)
     +row("aft",WPI.aft,"מחיקת המסלול מכאן והלאה",mid,1)+row("del",WPI.del,"מחיקת הנקודה",true,1)+'</div>';
   c.dataset.i=i; c.classList.add("show");
   const q=MAP.latLngToContainerPoint([ROUTE[i][0],ROUTE[i][1]]), m=MAP.getContainer().getBoundingClientRect(), hr=host.getBoundingClientRect();
@@ -4384,10 +4451,11 @@ async function drawCancel(){
   saveRoute(); render(); drawRoute();
 }
 function gpxEsc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-function routeGpx(){
+function routeGpx(list,title){
+  const R=list||ROUTE, nm=gpxEsc(title||"AirNotam route");
   const pt=(tag,p,i)=>'<'+tag+' lat="'+(+p[0]).toFixed(5)+'" lon="'+(+p[1]).toFixed(5)+'"><name>'+gpxEsc(p[2]||("נקודה "+(i+1)))+'</name></'+tag+'>';
-  const rte=ROUTE.map((p,i)=>pt("rtept",p,i)).join("\n    "), trk=ROUTE.map((p,i)=>pt("trkpt",p,i)).join("\n      ");
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="AirNotam" xmlns="http://www.topografix.com/GPX/1/1">\n  <rte>\n    <name>AirNotam route</name>\n    '+rte+'\n  </rte>\n  <trk>\n    <name>AirNotam route</name>\n    <trkseg>\n      '+trk+'\n    </trkseg>\n  </trk>\n</gpx>\n';
+  const rte=R.map((p,i)=>pt("rtept",p,i)).join("\n    "), trk=R.map((p,i)=>pt("trkpt",p,i)).join("\n      ");
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="AirNotam" xmlns="http://www.topografix.com/GPX/1/1">\n  <rte>\n    <name>'+nm+'</name>\n    '+rte+'\n  </rte>\n  <trk>\n    <name>'+nm+'</name>\n    <trkseg>\n      '+trk+'\n    </trkseg>\n  </trk>\n</gpx>\n';
 }
 async function exportGpx(){
   if(ROUTE.length<2) return;
@@ -4399,7 +4467,7 @@ async function exportGpx(){
     }
     if(window.matchMedia&&matchMedia("(pointer:coarse)").matches&&navigator.canShare){
       const f=new File([xml],name,{type:"application/gpx+xml"});
-      if(navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:name}); return; }
+      if(navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; }
     }
   }catch(e){ if(e&&e.name==="AbortError") return; }   // cancelled: nothing more to do; any other failure falls back to a plain download
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([xml],{type:"application/gpx+xml"})); a.download=name;
@@ -4422,7 +4490,7 @@ async function loadGpx(txt){
   const nm=(a,b)=>Math.hypot((b[1]-a[1])*60*Math.cos(a[0]*Math.PI/180),(b[0]-a[0])*60);
   for(let i=1;i<pts.length-1;i++){ if(nm(out[out.length-1],pts[i])>=0.5) out.push(pts[i]); }
   out.push(pts[pts.length-1]);
-  if(ROUTE.length>=2 && !(await appConfirm({title:"להחליף את המסלול?",text:"המסלול הנוכחי יוחלף במסלול מהקובץ, וכל ה-NOTAMים שסקרת יאופסו.",ok:"החלף מסלול"}))) return;
+  if(!(await routeLeave("טעינת קובץ GPX"))) return;
   if(ROUTE.length>=2){ REVIEW={}; saveReview(); }
   ROUTE=out.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]); saveRoute();
   closeCurtains(); setView("map"); render(); drawRoute();
@@ -4430,11 +4498,39 @@ async function loadGpx(txt){
 }
 async function newRoute(){
   if(ROUTE.length>=2){
-    if(!(await appConfirm({title:"מסלול חדש?",text:"המסלול הנוכחי יימחק, וכל ה-NOTAMים שסקרת יאופסו.",ok:"מסלול חדש",no:"ביטול"}))) return;
+    if(!(await routeLeave("מסלול חדש"))) return;
     ROUTE=[]; saveRoute();
     REVIEW={}; saveReview(); render();
   }
   startDraw();
+}
+/* a route that is about to leave the map: ask whether to keep it, unless it is saved as it is. false = cancelled */
+function keepAsk(title){
+  return new Promise(res=>{
+    const w=document.createElement("div"); w.id="recWarn"; w.className="cut keep"; w.setAttribute("role","alertdialog"); w.setAttribute("aria-modal","true");
+    const v=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
+    w.innerHTML='<div class="rw-c"><h4>'+title+'</h4><div class="rw-b">'+v('<circle cx="5.500" cy="18.500" r="2.300"/><circle cx="18.500" cy="5.500" r="2.300"/><path d="M7.500 17L16.500 7"/>')+'<b>לשמור את המסלול?</b><span>המסלול יוסר מהמפה<br>וסקירת ה-NOTAMים תאופס</span></div><button type="button" class="rc-r y" data-a="y">'+v('<path d="M6 3.500h12v17l-6-4.500-6 4.500z"/>')+'<span>כן, לשמור</span></button><button type="button" class="rc-r d" data-a="d">'+v('<path d="M3.500 6.500h17M9 6.500v-3h6v3M5.500 6.500l1 14h11l1-14"/>')+'<span>לא, להסיר</span></button><button type="button" class="rc-r" data-a="n"><span>ביטול</span></button></div>';
+    document.body.appendChild(w);
+    w.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(!b&&e.target!==w) return; w.remove(); const a=b?b.dataset.a:"n"; res(a==="y"?"save":a==="d"?"drop":null); });
+  });
+}
+async function routeLeave(title){
+  if(ROUTE.length<2||(window.REC&&REC.planSaved(ROUTE))) return true;
+  const v=await keepAsk(title); if(!v) return false;
+  if(v==="save"&&!REC.planSave()) return false;
+  return true;
+}
+/* a saved plan goes back on the map as the current route */
+async function openPlan(pts){
+  wpChipHide(); if(DRAWING) drawDone(0);
+  const same=ROUTE.length===pts.length&&ROUTE.every((p,i)=>p[0]===pts[i][0]&&p[1]===pts[i][1]);
+  if(!same){
+    if(!(await routeLeave("פתיחת תכנון"))) return;
+    if(ROUTE.length>=2){ REVIEW={}; saveReview(); }
+    ROUTE=pts.map(p=>p.slice()); saveRoute();
+  }
+  closeCurtains(); try{ if(!WIDE&&window.fnClose) fnClose(); }catch(_){} setView("map"); render(); drawRoute();
+  try{ MAP.fitBounds(L.latLngBounds(ROUTE.map(q=>L.latLng(q[0],q[1]))).pad(.15)); }catch(e){}
 }
 function reverseRoute(){
   if(ROUTE.length<2) return;
@@ -7681,7 +7777,7 @@ function admCopy(){
 })();
 (function(){
   let prev=null; try{prev=localStorage.getItem("airnotam_alive");}catch(e){}
-  alog("START v1.13.009 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
+  alog("START v1.13.010 · previous session: "+(prev==="1"?"CUT OFF while visible (crash / forced reload)":prev==="h"?"ended in background":"ended normally"));
   try{alog(diagLine());}catch(e){}
   const set=v=>{try{localStorage.setItem("airnotam_alive",v);}catch(e){}};
   set("1"); let closed=false;
@@ -8167,13 +8263,13 @@ function mbPillTime(){   // the panel changes shape into the time popup: one mov
   const fl= flightValid(FLIGHT)? FLIGHT : flightDefault();
   document.getElementById("fTkof").value=fl.tkof; document.getElementById("fLdg").value=fl.ldg;
   document.getElementById("fErr").style.display="none"; document.getElementById("fLdg").classList.remove("bad"); whenUi();
-  const Pr=p.getBoundingClientRect(); { const cw=Pr.width*(p._cs?p._cs[0]:1), ch=Pr.height*(p._cs?p._cs[1]:1); NT_ANCH={left:Pr.right-cw,right:Pr.right,top:Pr.bottom-ch,bottom:Pr.bottom,width:cw,height:ch}; } f.style.transition="none"; f.classList.add("show"); ppPlace("fdlg","mbPill"); const Fr=f.getBoundingClientRect(), o0=f.style.transformOrigin; f.style.transformOrigin="0 0";
+  const Pr=p.getBoundingClientRect(); NT_ANCH=p._r0||null; f.style.transition="none"; f.classList.add("show"); ppPlace("fdlg","mbPill"); const Fr=f.getBoundingClientRect(), o0=f.style.transformOrigin; f.style.transformOrigin="0 0";
   const opt={duration:NT_MORPH,easing:GL_EASE,fill:"both"};
   const a1=f.animate([{transform:ntMap(Fr,Pr),opacity:0},{opacity:0,offset:.25},{transform:"none",opacity:1}],opt);
   a1.onfinish=()=>{ a1.cancel(); f.style.transition=""; f.style.transformOrigin=o0; };
   p.style.transformOrigin="0 0"; p.style.transition="none";
   const a2=p.animate([{transform:"none",opacity:1},{opacity:0,offset:.7},{transform:ntMap(Pr,Fr),opacity:0}],opt);
-  a2.onfinish=()=>{ a2.cancel(); p.style.transition="none"; p.style.opacity="0"; p.style.transform=""; p.style.transformOrigin=""; popNote(); p.classList.remove("open"); document.getElementById("mbox").classList.remove("pill-o"); p.style.removeProperty("height"); document.getElementById("mpCl").setAttribute("aria-expanded","false");
+  a2.onfinish=()=>{ a2.cancel(); p.style.transition="none"; p.style.opacity="0"; p.style.transform=""; p.style.transformOrigin=""; popNote(); p.classList.remove("open"); ntSideOff(p); document.getElementById("mbox").classList.remove("pill-o"); p.style.removeProperty("height"); document.getElementById("mpCl").setAttribute("aria-expanded","false");
     try{ if(FAM_CTL) famPlace(); }catch(_){} try{lpCueUpd();}catch(_){} void p.offsetWidth; p.style.transition="opacity .2s ease"; p.style.opacity=""; clearTimeout(p._ft); p._ft=setTimeout(()=>{ p.style.transition=""; },230); };
   cueAll();
 }
@@ -8192,10 +8288,26 @@ function ntBackToPanel(){   // the way back: the popup changes shape into the pa
   a2.onfinish=()=>{ a2.cancel(); f.classList.remove("show"); f.style.transformOrigin=o0; f.style.transition=""; try{ rvReopen(); }catch(_){} popNote(); try{ renderFlightBar(); }catch(_){} };
   return true;
 }
-function mbPillOpen(quiet){ quiet=quiet===true; if(!quiet&&seqOpen("pill",mbPillOpen)) return; try{gisPanelToggle(false);}catch(_){} const p=document.getElementById("mbPill"); clearTimeout(p._ct); p._closing=false; p.style.opacity=""; p.style.transition="none"; p.style.transform=""; p.classList.remove("open"); const cw=p.offsetWidth, ch=p.offsetHeight; p.classList.add("open"); document.getElementById("mbox").classList.add("pill-o"); { const fcx=document.querySelector(".fam-ctl"); if(fcx) fcx.classList.add("lp-hid"); } try{ mbPillFit(); }catch(_){} try{ prioTick(); }catch(_){} const fw=p.offsetWidth, fh=p.offsetHeight; if(cw&&ch&&fw&&fh&&quiet){ p.style.transformOrigin="100% 100%"; p._cs=[cw/fw,ch/fh]; p.style.transition=""; }
+/* the open NOTAM window stands to the left of its button; the button stays in its place, with the arrow that points at it */
+function ntSideOff(p){
+  const g=document.getElementById("mbPillG"); if(g) g.remove();
+  if(p._pos){ ["right","bottom"].forEach((k,i)=>{ p.style.removeProperty(k); if(p._pos[i]) p.style.setProperty(k,p._pos[i]); }); p._pos=null; }
+}
+function ntSideOn(p,r0){
+  const h=p.offsetParent; if(!h||!r0.width) return;
+  const hr=h.getBoundingClientRect(), x=r0.left-hr.left-h.clientLeft, y=r0.top-hr.top-h.clientTop;
+  const g=p.cloneNode(true); g.querySelectorAll(".mp-op,.mk-ring,.mk-ck,.fn-bd").forEach(e=>e.remove()); g.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+  const w=document.createElement("div"); w.id="mbPillG"; w.setAttribute("aria-hidden","true"); w.style.cssText="left:"+x+"px;top:"+y+"px;width:"+r0.width+"px;height:"+r0.height+"px";
+  g.removeAttribute("id"); g.classList.remove("open"); g.style.cssText="left:0;top:0;right:auto;bottom:auto;margin:0"; w.appendChild(g);
+  w.insertAdjacentHTML("beforeend",'<svg class="nt-pt" width="14" height="24" viewBox="0 0 14 24"><path d="M0 2L11 12L0 22" fill="#fbf6e8" stroke="#b94a3a" stroke-width="3" stroke-linejoin="round"/></svg>');
+  w.addEventListener("click",e=>{ e.stopPropagation(); mbPillClose(); }); h.appendChild(w);
+  p._pos=[p.style.getPropertyValue("right"),p.style.getPropertyValue("bottom")]; p._r0={left:r0.left,right:r0.right,top:r0.top,bottom:r0.bottom,width:r0.width,height:r0.height};
+  p.style.setProperty("right",(h.clientWidth-x+10)+"px","important"); p.style.setProperty("bottom",(h.clientHeight-y-r0.height)+"px","important");
+}
+function mbPillOpen(quiet){ quiet=quiet===true; if(!quiet&&seqOpen("pill",mbPillOpen)) return; try{gisPanelToggle(false);}catch(_){} const p=document.getElementById("mbPill"); clearTimeout(p._ct); p._closing=false; p.style.opacity=""; p.style.transition="none"; p.style.transform=""; p.classList.remove("open"); ntSideOff(p); const cw=p.offsetWidth, ch=p.offsetHeight, r0=p.getBoundingClientRect(); p.classList.add("open"); ntSideOn(p,r0); document.getElementById("mbox").classList.add("pill-o"); { const fcx=document.querySelector(".fam-ctl"); if(fcx) fcx.classList.add("lp-hid"); } try{ mbPillFit(); }catch(_){} try{ prioTick(); }catch(_){} const fw=p.offsetWidth, fh=p.offsetHeight; if(cw&&ch&&fw&&fh&&quiet){ p.style.transformOrigin="100% 100%"; p._cs=[cw/fw,ch/fh]; p.style.transition=""; }
   else if(cw&&ch&&fw&&fh){ p.style.transformOrigin="100% 100%"; p._cs=[cw/fw,ch/fh]; p.style.transform="scale("+(cw/fw).toFixed(4)+","+(ch/fh).toFixed(4)+")"; p.style.opacity="0"; void p.offsetWidth; p.style.transition=""; requestAnimationFrame(()=>{ p.style.transform="none"; p.style.opacity=""; }); } requestAnimationFrame(()=>{ try{lpCueUpd();}catch(_){} }); document.getElementById("mpCl").setAttribute("aria-expanded","true"); mbPillArm(); }
 function mbPillClose(){ clearTimeout(MP_T); const p=document.getElementById("mbPill"); if(!p) return; if(p._closing) return;
-  const fin=()=>{ p._closing=false; p.style.transition="none"; p.style.opacity="0"; p.style.transform=""; if(p.classList.contains("open")) popNote(); p.classList.remove("open"); document.getElementById("mbox").classList.remove("pill-o"); p.style.removeProperty("height"); document.getElementById("mpCl").setAttribute("aria-expanded","false"); try{ if(FAM_CTL) famPlace(); }catch(_){} try{lpCueUpd();}catch(_){} void p.offsetWidth; p.style.transition="opacity .2s ease"; p.style.opacity=""; clearTimeout(p._ft); p._ft=setTimeout(()=>{ p.style.transition=""; },230); };
+  const fin=()=>{ p._closing=false; p.style.transition="none"; p.style.opacity="0"; p.style.transform=""; if(p.classList.contains("open")) popNote(); p.classList.remove("open"); ntSideOff(p); document.getElementById("mbox").classList.remove("pill-o"); p.style.removeProperty("height"); document.getElementById("mpCl").setAttribute("aria-expanded","false"); try{ if(FAM_CTL) famPlace(); }catch(_){} try{lpCueUpd();}catch(_){} void p.offsetWidth; p.style.transition="opacity .2s ease"; p.style.opacity=""; clearTimeout(p._ft); p._ft=setTimeout(()=>{ p.style.transition=""; },230); };
   if(!p.classList.contains("open")){ fin(); return; }
   p._closing=true; try{ prioTick(); }catch(_){} p.style.transition="opacity .22s ease,transform .3s cubic-bezier(.4,0,.2,1)"; p.style.transformOrigin="100% 100%"; const cs=p._cs||[.92,.92]; p.style.transform="scale("+cs[0].toFixed(4)+","+cs[1].toFixed(4)+")"; p.style.opacity="0"; clearTimeout(p._ct); p._ct=setTimeout(fin,310); }
 document.addEventListener("click",e=>{ const p=document.getElementById("mbPill"); if(p&&p.classList.contains("open")&&!p.contains(e.target)) mbPillClose(); },true);
@@ -9212,7 +9324,8 @@ function prioTick(){
   PRIO_YIELD.forEach(([sel,isRI])=>{
     const e=document.querySelector(sel); if(!e) return;
     let hit=false;
-    if(pops.length){ const r=e.getBoundingClientRect(); if(r.width>0&&r.height>0) hit=pops.some(p=>!(isRI&&p.keepRI)&&!(p.r.right<=r.left+2||p.r.left>=r.right-2||p.r.bottom<=r.top+2||p.r.top>=r.bottom-2)); }
+    if(isRI&&document.querySelector("#mbPill.open,#fdlg.show")) hit=true;
+    else if(pops.length){ const r=e.getBoundingClientRect(); if(r.width>0&&r.height>0) hit=pops.some(p=>!(isRI&&p.keepRI)&&!(p.r.right<=r.left+2||p.r.left>=r.right-2||p.r.bottom<=r.top+2||p.r.top>=r.bottom-2)); }
     if(e.classList.contains("yld")!==hit) e.classList.toggle("yld",hit);
   });
   const ov=(q,r)=>!(r.right<=q.left+2||r.left>=q.right-2||r.bottom<=q.top+2||r.top>=q.bottom-2);
@@ -9891,7 +10004,7 @@ function build(){
    +'<div id="fnSeg"></div><div id="fnTiles"></div><div id="fnKinds"></div><div class="fn-adv"><button type="button" id="fnAdvB">סינון NOTAM מתקדם<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="fnAdv"></div></div>'
    +'<div class="fn-note"><span id="fnCnt"></span></div><div id="fnRes"></div>';
   document.body.appendChild(d);
-  const r=document.createElement("button"); r.type="button"; r.id="fnRet"; r.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>חזרה לתפריט חיפוש'; r.onclick=()=>back(); document.body.appendChild(r);
+  const r=document.createElement("button"); r.type="button"; r.id="fnRet"; r.setAttribute("aria-label","חזרה ל-FINDER"); r.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span dir="rtl">חזרה ל-FINDER</span>'; r.onclick=()=>back(); document.body.appendChild(r);
   $("fnX").onclick=()=>close();
   $("fnQ").addEventListener("input",e=>{ QS=e.target.value; $("fnSb").classList.toggle("has",!!QS); OPEN=null; render(); });
   $("fnCl").onclick=()=>{ $("fnQ").value=""; QS=""; $("fnSb").classList.remove("has"); OPEN=null; render(); $("fnQ").focus(); };
@@ -9944,24 +10057,29 @@ function edges(){ const e=$("fnKinds"), x=Math.abs(e.scrollLeft), m=e.scrollWidt
 const UIC='<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.600" fill="currentColor"/>';
 function seg(a,l,m){   // the three parts and the block that slides between them; while searching, each one shows how many it found
   const e=$("fnSeg"), q=!!norm(QS), P=["a","l","m"];
-  if(!e.firstChild) e.innerHTML='<i class="th"></i><button type="button" data-p="a">'+lsv('<path d="M12 3v18M3 13l9-4 9 4M9 20.500l3-1.500 3 1.500"/>')+'<span>תעופה</span><em dir="ltr"></em></button><button type="button" data-p="l">'+lsv(LI.m)+'<span>שטח וקרקע</span><em dir="ltr"></em></button><button type="button" data-p="m">'+lsv(UIC)+'<span>הקלטות</span><em dir="ltr"></em></button>';
+  if(!e.firstChild) e.innerHTML='<i class="th"></i><button type="button" data-p="a">'+lsv('<path d="M12 3v18M3 13l9-4 9 4M9 20.500l3-1.500 3 1.500"/>')+'<span>תעופה</span><em dir="ltr"></em></button><button type="button" data-p="l">'+lsv(LI.m)+'<span>שטח וקרקע</span><em dir="ltr"></em></button><button type="button" data-p="m">'+lsv(UIC)+'<span>שלי</span><em dir="ltr"></em></button>';
   e.classList.toggle("q",q); const C=[a,l,m]; e.querySelectorAll("button").forEach((b,i)=>{ const on=b.dataset.p===PART; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); b.lastChild.textContent=q&&C[i]!=null?"("+num(C[i])+")":""; });
   if(!e.classList.contains("dr")) e.firstChild.style.transform="translateX("+(-100*P.indexOf(PART))+"%)";
 }
 function part(p){ if(p===PART) return; PART=p; OPEN=null; MED=null; chips(); render(); }
 /* ---- mine: recordings and points ---- */
-function mine(all){ if(!window.REC) return []; const T=QS.split(",").map(norm).filter(Boolean); return REC.list().filter(i=>(all||!MFS||i.k===MFS)&&(!T.length||T.some(t=>norm(i.hay).includes(t)))); }
+function mine(all){ if(!window.REC) return []; const T=QS.split(",").map(norm).filter(Boolean); return REC.list().concat(REC.plans()).sort((a,b)=>b.t-a.t).filter(i=>(all||!MFS||i.k===MFS)&&(!T.length||T.some(t=>norm(i.hay).includes(t)))); }
 let ONMAP=false;
-function onBar(n){   // show only what is on the map; hide all of it
+let BAR=[];
+function onBar(n,L){   // show only what is on the map; show or hide all the listed recordings and points
   let b=$("fnOnBar"); if(!b){ const res=$("fnRes"); b=document.createElement("div"); b.id="fnOnBar"; b.dir="rtl"; res.parentNode.insertBefore(b,res);
-    b.addEventListener("click",e=>{ e.stopPropagation(); const x=e.target.closest("[data-on]"); if(!x||x.disabled) return; if(x.dataset.on==="f"){ ONMAP=!ONMAP; OPEN=null; MED=null; render(); } else { REC.hideAll(); render(true); } }); }
-  b.style.display=""; b.innerHTML='<button type="button" data-on="f"'+(ONMAP?' class="on"':"")+' aria-pressed="'+ONMAP+'">'+REC.lin(REC.EYE)+'<span>על המפה ('+n+')</span></button><button type="button" data-on="h"'+(n?"":" disabled")+'>הסתר הכל</button>'; }
+    b.addEventListener("click",e=>{ e.stopPropagation(); const x=e.target.closest("[data-on]"); if(!x||x.disabled) return; if(x.dataset.on==="f"){ ONMAP=!ONMAP; OPEN=null; MED=null; render(); } else { REC.setMany(BAR,x.dataset.on==="s"); render(true); } }); }
+  b.innerHTML='<button type="button" data-on="f"'+(ONMAP?' class="on"':"")+' aria-pressed="'+ONMAP+'">'+REC.lin(REC.EYE)+'<span>על המפה ('+n+')</span></button>'; BAR=L.filter(i=>i.k!=="t"&&i.map); const on=BAR.some(i=>i.o.onmap);
+  b.innerHTML+='<button type="button" data-on="'+(on?"h":"s")+'"'+(BAR.length?"":" disabled")+'>'+(on||!BAR.length?"הסתר הכל":"הצג הכל")+'</button>'; b.style.display=MFS==="t"?"none":""; }
 function mineRender(keep){
   const res=$("fnRes"), st=keep?res.scrollTop:0; if(MED&&keep&&document.activeElement&&document.activeElement.id==="fnEd") return; const oid=OPEN!==null&&SHOWN[OPEN]?SHOWN[OPEN].id:null;
-  const nOn=window.REC?REC.list().filter(i=>i.o.onmap).length:0; onBar(nOn); const L=mine(false).filter(i=>!ONMAP||i.o.onmap); SHOWN=L.slice(0,200); if(oid!==null&&keep){ const x=SHOWN.findIndex(i=>i.id===oid); OPEN=x<0?null:x; }
+  const nOn=window.REC?REC.list().filter(i=>i.o.onmap).length:0; const L=mine(false).filter(i=>(!ONMAP||MFS==="t"||i.o.onmap)); onBar(nOn,L); SHOWN=L.slice(0,200); if(oid!==null&&keep){ const x=SHOWN.findIndex(i=>i.id===oid); OPEN=x<0?null:x; }
   $("fnCnt").textContent=(L.length===1?"תוצאה אחת":num(L.length)+" תוצאות")+(L.length>200?", מוצגות 200 הראשונות":"");
-  if(!L.length){ res.innerHTML='<div class="fn-empty">'+(norm(QS)?"לא נמצא כלום":ONMAP?"אין כלום על המפה":"עדיין אין הקלטות או נקודות")+'</div>'; return; }
+  if(!L.length){ res.innerHTML='<div class="fn-empty">'+(norm(QS)?"לא נמצא כלום":ONMAP?"אין כלום על המפה":"עדיין אין תכנונים, הקלטות או נקודות")+'</div>'; return; }
   res.innerHTML=SHOWN.map((it,i)=>{ const rc=it.k==="r", op=OPEN===i, ed=op&&MED===it.id;
+    if(it.k==="t") return '<div class="fn-row'+(op?" open":"")+'" data-i="'+i+'"><div class="fn-rh x" data-i="'+i+'"><span class="fn-tag t-t">'+REC.lin(REC.PLI)+'<em style="font-style:normal">תכנון</em></span><div class="fn-rm"><b class="he" dir="auto" style="text-align:right">'+esc(it.n)+'</b><small><span>'+esc(it.s)+'</span></small></div>'
+      +'<button type="button" class="fn-mb" data-i="'+i+'" aria-label="פתיחת המסלול">'+MAP_IC+'</button><span class="fn-ch">'+CHEV+'</span></div>'
+      +(op?'<div class="rc-in">'+(ed?REC.fld(it.o.note||"","למשל: טיול בצפון","fnEd")+REC.row("ok",REC.I.ok,"שמירת התיאור")+REC.row("no",REC.I.x,"ביטול"):REC.row("pl",REC.lin(REC.PLI),"פתיחת המסלול")+REC.row("ed",REC.I.pen,"עריכת התיאור")+REC.row("dl",REC.I.bin,"מחיקת התכנון","d"))+'</div>':"")+'</div>';
     return '<div class="fn-row'+(op?" open":"")+'" data-i="'+i+'"><div class="fn-rh x" data-i="'+i+'"><span class="fn-tag '+(rc?"t-b":"t-p")+'">'+REC.lin(rc?REC.I.rec:REC.I.pt)+'<em style="font-style:normal">'+(rc?"הקלטה":"נקודה")+'</em></span><div class="fn-rm"><b class="he" dir="auto" style="text-align:right">'+esc(it.n)+'</b><small><span>'+esc(it.s)+'</span></small></div>'
       +'<button type="button" class="fn-mb" data-i="'+i+'" aria-label="הצג במפה"'+(it.map?"":" disabled")+'>'+MAP_IC+'</button><span class="fn-ch">'+CHEV+'</span>'
       +'<button type="button" class="fn-eye'+(it.o.onmap?" on":"")+'" data-i="'+i+'" aria-pressed="'+!!it.o.onmap+'" aria-label="'+(it.o.onmap?"הסתר מהמפה":"הצג על המפה")+'"'+(it.map?"":" disabled")+'>'+REC.lin(it.o.onmap?REC.EYE:REC.EYE0)+'</button></div>'
@@ -9976,6 +10094,7 @@ function kbFit(row){   // the page itself does not get smaller when the phone op
 if(window.visualViewport) visualViewport.addEventListener("resize",()=>{ kbFit(true); setTimeout(()=>kbFit(true),260); });
 function mineAct(a){ const it=SHOWN[OPEN]; if(!it) return;
   if(a==="sm"){ REC.summary(it); return; }
+  if(a==="pl"){ openPlan(it.o.pts); return; }
   if(a==="ed"){ MED=it.id; render(true); const i=$("fnEd"); if(i){ i.focus(); try{ i.setSelectionRange(i.value.length,i.value.length); }catch(_){} setTimeout(()=>kbFit(true),450); } }
   else if(a==="no"){ MED=null; $("fnEd").blur(); render(true); }
   else if(a==="ok"){ const v=$("fnEd").value; $("fnEd").blur(); MED=null; REC.setNote(it,v); render(true); }
@@ -10028,7 +10147,7 @@ function landRender(keep){
 }
 function chips(){
   $("fnd").classList.toggle("land",PART==="l"); $("fnd").classList.toggle("mine",PART==="m"); $("fnQ").placeholder=PART==="m"?"שם, תיאור או תאריך":"NOTAM, נקודה, נחל, יישוב";
-  if(PART==="m"){ $("fnTiles").style.display=""; const t=(k,c,ic,n)=>'<button type="button" class="tt '+c+(!MFS||MFS===k?" on":"")+'" data-mf="'+k+'">'+REC.lin(ic)+'<span>'+n+'</span></button>'; $("fnTiles").innerHTML=window.REC?t("r","t-b",REC.I.rec,"מסלולים מוקלטים")+t("w","t-p",REC.I.pt,"נקודות מסומנות"):""; return; }
+  if(PART==="m"){ $("fnTiles").style.display=""; const t=(k,c,ic,n)=>'<button type="button" class="tt '+c+(!MFS||MFS===k?" on":"")+'" data-mf="'+k+'">'+REC.lin(ic)+'<span>'+n+'</span></button>'; $("fnTiles").innerHTML=window.REC?t("t","t-t",REC.PLI,"תכנוני<br>ציר ניווט")+t("r","t-b",REC.I.rec,"מסלולים<br>מוקלטים")+t("w","t-p",REC.I.pt,"נקודות<br>מסומנות"):""; return; }
   if(PART==="l"){ $("fnTiles").style.display=lhas()?"":"none"; $("fnTiles").innerHTML=Object.keys(LF).map(f=>'<button type="button" class="tt t-l'+(!LFS||LFS===f?" on":"")+'" style="--c:'+LF[f].c+'" data-lf="'+f+'"'+(f==="k"&&LAND.open()&&!LAND.mm()?" disabled":"")+'>'+lsv(LI[f])+'<span>'+LF[f].n+'</span></button>').join(""); return; }
   $("fnTiles").style.display=""; $("fnKinds").classList.remove("show");
   $("fnTiles").innerHTML=TL.map(([k,l])=>'<button type="button" class="tt '+KC[k]+(F.types.has(k)?" on":"")+'" data-t="'+k+'">'+tic(k)+'<span>'+l+'</span></button>').join("");
@@ -10123,6 +10242,7 @@ function fade(keepId){
 }
 function toMap(i){
   const it=SHOWN[i]; if(!it) return;
+  if(it.k==="t"){ openPlan(it.o.pts); return; }
   try{ if(FLW){ FLW=false; flyRefresh(); } }catch(_){}
   VIEW={k:it.k};
   if(!WIDE){ close();
@@ -10237,6 +10357,10 @@ const _fl=window.focusOnList; window.focusOnList=function(id){ try{ MAP&&MAP.clo
 const _fm=window.focusOnMap; if(_fm) window.focusOnMap=function(){ try{ if(FLW){ FLW=false; flyRefresh(); } }catch(_){} return _fm.apply(this,arguments); };
 const _lj=window.listJump; window.listJump=function(id){ if(!WIDE) return _lj.apply(this,arguments); try{ mount(); const i=SHOWN.findIndex(x=>x.k==="n"&&x.id===id); if(i>=0){ OPEN=i; render(true); const row=$("fnRes").querySelector('.fn-row[data-i="'+i+'"]'); if(row) row.scrollIntoView({block:"nearest",behavior:"smooth"}); } }catch(_){} };
 const _ds=window.dkSync; if(_ds) window.dkSync=function(){ const r=_ds.apply(this,arguments); sync(); return r; };
+window.fnPlans=()=>{ const go=()=>{ PART="m"; MFS="t"; ONMAP=false; QS=""; OPEN=null; MED=null; const q=$("fnQ"); if(q){ q.value=""; $("fnSb").classList.remove("has"); } };
+  if(DRAWING) drawDone(0);
+  if(WIDE){ try{ setFull(false); }catch(_){} setTimeout(()=>{ mount(); go(); chips(); render(); },650); return; }
+  build(); go(); open(); };
 window.fnOpen=open; window.fnClose=close; window.fnLabel=label; window.fnBack=back; window.fnRecClr=recClr;
 let tries=0; const iv=setInterval(()=>{ tries++; const ok=addBtn(); rvRow(); sync(); if((ok&&$("mpRv"))||tries>40) clearInterval(iv); },300);
 window.addEventListener("resize",()=>{ sync(); });
@@ -10910,6 +11034,7 @@ function putShown(it,on){ it.o.onmap=on; const w=[op([it.k==="r"?"r":"p"],"readw
   return w; }
 function shownDone(w){ if(S) redraw(); shownDraw(); Promise.all(w).then(()=>chg()).catch(bad); }
 function setShown(it,on){ shownDone(putShown(it,on)); }
+function setMany(items,on){ let w=[]; items.filter(i=>!!i.o.onmap!==on&&!(S&&i.k==="w"&&i.o.rid===S.id)).forEach(i=>w=w.concat(putShown(i,on))); shownDone(w); }
 function hideAll(){ let w=[]; RECS.filter(r=>r.onmap).forEach(r=>w=w.concat(putShown({k:"r",id:r.id,o:r},false))); PTS.filter(p=>p.onmap&&!(S&&p.rid===S.id)).forEach(p=>w=w.concat(putShown({k:"w",id:p.id,o:p},false))); shownDone(w); }
 document.addEventListener("recdata",()=>{ shownDraw(); });
 function pinOf(p,top){ if(top) pane("recPin",645); const m=L.marker([p.lat,p.lon],{pane:top?"recPin":"markerPane",icon:L.divIcon({className:"rec-pin",iconSize:[34,42],iconAnchor:[17,40],html:PIN}),keyboard:false,zIndexOffset:1500}); m.on("click",e=>{ L.DomEvent.stop(e); popPt(p); }); m.on("add",()=>setTimeout(()=>{ try{ if(FY.on) fyMarkers(); }catch(_){} },0)); return m; }
@@ -11027,7 +11152,7 @@ card.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.id==="rcN"){ e
 /* ---- are you sure ---- */
 function warn(k,info,pts,yes,name){
   const w=document.createElement("div"); w.id="recWarn"; w.setAttribute("role","alertdialog"); w.setAttribute("aria-modal","true");
-  w.innerHTML='<div class="rw-c"><h4>'+(k==="r"?"מחיקת הקלטה":"מחיקת נקודה")+'</h4><div class="rw-b">'+V('<path d="M12 3.500L22 20.500H2z"/><path d="M12 10v5M12 17.800v.200"/>')+'<b>'+(k==="r"?"למחוק את ההקלטה?":"למחוק את הנקודה?")+'</b>'+(name?'<b dir="auto" style="font-size:15px">'+esc2(name)+'</b>':"")+'<span>'+info+'</span>'+(pts?'<small>'+(pts===1?"כולל נקודה אחת":"כולל "+pts+" נקודות")+'</small>':"")+'<small>אי אפשר לשחזר אותה.</small></div>'+row("y",I.bin,"כן, למחוק","y")+row("n","","ביטול")+'</div>';
+  w.innerHTML='<div class="rw-c"><h4>'+(k==="r"?"מחיקת הקלטה":k==="t"?"מחיקת תכנון":"מחיקת נקודה")+'</h4><div class="rw-b">'+V('<path d="M12 3.500L22 20.500H2z"/><path d="M12 10v5M12 17.800v.200"/>')+'<b>'+(k==="r"?"למחוק את ההקלטה?":k==="t"?"למחוק את התכנון?":"למחוק את הנקודה?")+'</b>'+(name?'<b dir="auto" style="font-size:15px">'+esc2(name)+'</b>':"")+'<span>'+info+'</span>'+(pts?'<small>'+(pts===1?"כולל נקודה אחת":"כולל "+pts+" נקודות")+'</small>':"")+'<small>'+(k==="t"?"אי אפשר לשחזר אותו.":"אי אפשר לשחזר אותה.")+'</small></div>'+row("y",I.bin,"כן, למחוק","y")+row("n","","ביטול")+'</div>';
   document.body.appendChild(w); w.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(!b) return; w.remove(); if(b.dataset.a==="y") yes(); }); }
 /* ---- the GPX file: the line, the points and the notes ---- */
 const iso=t=>new Date(t).toISOString().replace(/\.\d+Z$/,"Z");
@@ -11047,6 +11172,22 @@ function share(r,segs,pts){   // the phone asks where to put the file
     if(window.showSaveFilePicker){ window.showSaveFilePicker({suggestedName:name,types:[{description:"GPX",accept:{[ty]:[".gpx"]}}]}).then(h=>h.createWritable()).then(async w=>{ await w.write(b); await w.close(); }).catch(e=>{ if(!e||e.name!=="AbortError") dl(); }); return; }
   }catch(_){}
   dl(); }
+/* ---- saved route plans: only the routes the pilot chose to save ---- */
+const PLK="an_plans", PLI='<path d="M5.500 18.500L9 8l7 7 2.500-9.500"/><circle cx="5.500" cy="18.500" r="2"/><circle cx="9" cy="8" r="2"/><circle cx="16" cy="15" r="2"/><circle cx="18.500" cy="5.500" r="2"/>';
+let PLANS=[]; try{ PLANS=JSON.parse(localStorage.getItem(PLK))||[]; }catch(_){}
+const plPut=()=>{ try{ localStorage.setItem(PLK,JSON.stringify(PLANS)); return true; }catch(e){ bad(e); return false; } };
+const plKey=pts=>pts.map(p=>(+p[0]).toFixed(5)+","+(+p[1]).toFixed(5)).join(";");
+const planSaved=pts=>{ const k=plKey(pts); return PLANS.some(p=>plKey(p.pts)===k); };
+function planSave(){
+  if(ROUTE.length<2) return false;
+  if(planSaved(ROUTE)){ msg("התכנון כבר שמור"); return true; }
+  const o={id:ID(),t:Date.now(),note:"",pts:ROUTE.map(p=>p.slice())}; PLANS.push(o);
+  if(!plPut()){ PLANS.pop(); msg("לא נשמר, נסה שוב"); return false; }
+  chg(); msg("התכנון נשמר"); alog("route plan saved"); return true; }
+const plNm=o=>o.note||dS(o.t)+" "+tS(o.t);
+const plInfo=o=>{ let d=0; for(let i=1;i<o.pts.length;i++) d+=gpsDist(o.pts[i-1][0],o.pts[i-1][1],o.pts[i][0],o.pts[i][1]); const k=o.pts.length-1; return (o.note?dS(o.t)+" · ":"")+"\u2066"+Math.round(d/1852)+" NM\u2069 · \u2067"+(k===1?"קטע אחד":k+" קטעים")+"\u2069"; };
+const plans=()=>PLANS.map(o=>({k:"t",id:o.id,t:o.t,n:plNm(o),s:plInfo(o),map:true,o,hay:hay(o.note,o.t,"תכנון ציר ניווט "+o.pts.map(p=>p[2]||"").join(" "))}));
+const plGpx=o=>routeGpx(o.pts,o.note||"AirNotam route");
 /* ---- the backup folder: only inside the app, which brings window.AppBackup. Every recording, and every point without a recording, gets its own GPX file there. A deleted flight stays in the folder ---- */
 const AB=window.AppBackup, BKEY="airnotam_backup", bx=document.getElementById("recBox"); let BK=null, bkBad=false, bkRun=null, bkT=null;
 try{ BK=AB&&JSON.parse(localStorage.getItem(BKEY))||null; }catch(_){}
@@ -11055,11 +11196,11 @@ const bkSig=(o,p)=>[o.note||"",...p.map(q=>q.id+q.note)].join("|")+(o.ld!=null?"
 function bkUi(){ if(!bx||!AB) return; bx.classList.add("act"); bx.classList.remove("sp-static"); bx.removeAttribute("aria-disabled"); bx.setAttribute("role","button"); bx.tabIndex=0; const e=bx.querySelector("small"); e.className=bkBad?"bad":""; e.textContent=!BK?"לא נבחרה תיקייה":bkBad?"התיקייה לא זמינה, בחר שוב":BK.name; }
 async function bkGo(){   // one file after the other, only what is missing in the folder or has changed
   const todo=()=>{ if(!BK||!AB) return null; const need=(o,p)=>{ const b=o.bk; return !b||b.f!==BK.uri||b.v!==bkSig(o,p); };
-    const a=RECS.find(o=>need(o,ptsOf(o))); if(a) return ["r",a,ptsOf(a)]; const w=PTS.find(o=>!o.rid&&o!==CP&&need(o,[])); return w?["p",w,[]]:null; };
+    const a=RECS.find(o=>need(o,ptsOf(o))); if(a) return ["r",a,ptsOf(a)]; const w=PTS.find(o=>!o.rid&&o!==CP&&need(o,[])); if(w) return ["p",w,[]]; const q=PLANS.find(o=>need(o,[])); return q?["t",q,[]]:null; };
   let n=0, x; while((x=todo())){ const [k,o,p]=x, f=BK, v=bkSig(o,p); let segs=[]; if(k==="r") segs=(await op(["t"],"readonly",s=>s.get(o.id)))||[];
-    const name=(k==="r"?gName(o):stamp(o.t)+" WPT"+tail(o.note))+".gpx", data=k==="r"?gpx(o,segs,p):gpx({t0:o.t,note:o.note},[],[o]);
+    const name=(k==="r"?gName(o):stamp(o.t)+(k==="t"?" PLAN":" WPT")+tail(o.note))+".gpx", data=k==="r"?gpx(o,segs,p):k==="t"?plGpx(o):gpx({t0:o.t,note:o.note},[],[o]);
     const d=await AB.write({folder:f.uri,name,data,doc:o.bk&&o.bk.f===f.uri?o.bk.d:""}); o.bk={f:f.uri,d:d.doc,v}; n++;
-    if((k==="r"?RECS:PTS).includes(o)) await op([k],"readwrite",s=>s.put(o,o.id)).catch(bad); }
+    if(k==="t") plPut(); else if((k==="r"?RECS:PTS).includes(o)) await op([k],"readwrite",s=>s.put(o,o.id)).catch(bad); }
   if(n) alog("backup folder: "+n+" files written"); if(bkBad){ bkBad=false; bkUi(); } }
 function bkSoon(ms){ if(!AB||!BK) return; clearTimeout(bkT); bkT=setTimeout(()=>{ if(bkRun){ bkSoon(1500); return; } bkRun=bkGo().catch(e=>{ alog("backup folder FAILED "+(e&&(e.message||e))); if(!bkBad) msg("הגיבוי לתיקייה נכשל, בחר אותה שוב בהגדרות"); bkBad=true; bkUi(); }).then(()=>{ bkRun=null; }); },ms); }
 async function bkPick(){ let f=null; try{ f=await AB.pick(); }catch(e){ alog("backup folder: "+(e&&(e.message||e))); msg("התיקייה לא נבחרה, נסה שוב"); return; } if(!f||!f.uri) return;
@@ -11071,8 +11212,8 @@ const chg=()=>document.dispatchEvent(new Event("recdata"));
 const hay=(n,t,w)=>{ const d=new Date(t); return [n,dS(t),p2(d.getDate())+"."+p2(d.getMonth()+1)+"."+d.getFullYear(),d.getDate()+"."+(d.getMonth()+1),d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear(),p2(d.getDate())+"/"+p2(d.getMonth()+1),tS(t),w].join(" | "); };
 function list(){ const o=[]; RECS.forEach(r=>o.push({k:"r",id:r.id,t:r.t0,n:nmR(r),s:inR(r),map:r.n>0,o:r,hay:hay(r.note,r.t0,"הקלטה הקלטת טיסה")}));
   PTS.forEach(p=>{ if(!S||p.rid!==S.id) o.push({k:"w",id:p.id,t:p.t,n:nmP(p),s:p.note?dS(p.t)+" · "+tS(p.t):"נקודה בלי תיאור",map:true,o:p,hay:hay(p.note,p.t,"נקודה")}); }); return o.sort((a,b)=>b.t-a.t); }
-function setNote(it,v){ v=String(v||"").replace(/\s+/g," ").trim(); it.o.note=v; const a=it.k==="r"; return op([a?"r":"p"],"readwrite",s=>s.put(it.o,it.id)).then(chg).catch(bad); }
-function del(it,after){ const r=it.k==="r", c=r?PTS.filter(p=>p.rid===it.id).length:0; warn(it.k==="r"?"r":"w",r?dS(it.o.t0)+" · "+hm(it.o.ms)+" · "+dV(it.o.dist)+" "+uN():dS(it.o.t)+" · "+tS(it.o.t),c,()=>{
+function setNote(it,v){ v=String(v||"").replace(/\s+/g," ").trim(); it.o.note=v; if(it.k==="t"){ plPut(); chg(); return Promise.resolve(); } const a=it.k==="r"; return op([a?"r":"p"],"readwrite",s=>s.put(it.o,it.id)).then(chg).catch(bad); }
+function del(it,after){ if(it.k==="t"){ warn("t",plInfo(it.o),0,()=>{ PLANS=PLANS.filter(p=>p.id!==it.id); plPut(); chg(); if(after) after(); },it.o.note); return; } const r=it.k==="r", c=r?PTS.filter(p=>p.rid===it.id).length:0; warn(it.k==="r"?"r":"w",r?dS(it.o.t0)+" · "+hm(it.o.ms)+" · "+dV(it.o.dist)+" "+uN():dS(it.o.t)+" · "+tS(it.o.t),c,()=>{
     if(r){ RECS=RECS.filter(q=>q.id!==it.id); PTS=PTS.filter(p=>p.rid!==it.id); op(["r","t"],"readwrite",(a,b)=>{ b.delete(it.id); return a.delete(it.id); }).catch(bad); dropPts(it.id); }
     else { PTS=PTS.filter(p=>p.id!==it.id); op(["p"],"readwrite",s=>s.delete(it.id)).catch(bad); if(S) redraw(); }
     if(window.fnRecClr) fnRecClr(); chg(); if(after) after(); },it.o.note); }
@@ -11083,7 +11224,7 @@ function pop(it,ll,off){   // the popup on the map: the same two choices as in F
   const p=fnLabel(ll,r?nmR(o):nmP(o),off,false,{n:r?"הקלטה":"נקודה",c:r?"#1f7a6d":"#8a6a2a",i:lin(r?I.rec:I.pt),sub:r?inR(o):o.note?dS(o.t)+" · "+tS(o.t):"",x:main(),nd:r});
   const nd=p.nd, bx=nd.querySelector(".rc-bx"); const fin=()=>{ const i=bx.querySelector("input"); setNote(it,i?i.value:""); pop(it,ll,off); };
   bx.addEventListener("click",e=>{ e.stopPropagation(); const b=e.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a;
-    if(a==="sm"){ MAP.closePopup(); summary(it.o); } else if(a==="ed"){ bx.innerHTML=fld(o.note||"",r?"למשל: טיסה עם חבר":"למשל: קפה מתחת לעץ","rcE")+row("ok",I.ok,"שמירת התיאור")+row("no",I.x,"ביטול"); p.pp.update(); const i=bx.querySelector("input"); i.focus(); setTimeout(()=>{ const v=window.visualViewport, d=v?nd.getBoundingClientRect().bottom+24-(v.offsetTop+v.height):0; if(d>0&&!FY.on) MAP.panBy([0,d]); },500); i.addEventListener("keydown",v=>{ if(v.key==="Enter"){ v.preventDefault(); fin(); } }); }
+    if(a==="sm"){ MAP.closePopup(); summary(it.o,"map"); } else if(a==="ed"){ bx.innerHTML=fld(o.note||"",r?"למשל: טיסה עם חבר":"למשל: קפה מתחת לעץ","rcE")+row("ok",I.ok,"שמירת התיאור")+row("no",I.x,"ביטול"); p.pp.update(); const i=bx.querySelector("input"); i.focus(); setTimeout(()=>{ const v=window.visualViewport, d=v?nd.getBoundingClientRect().bottom+24-(v.offsetTop+v.height):0; if(d>0&&!FY.on) MAP.panBy([0,d]); },500); i.addEventListener("keydown",v=>{ if(v.key==="Enter"){ v.preventDefault(); fin(); } }); }
     else if(a==="no"){ bx.innerHTML=main(); p.pp.update(); } else if(a==="ok") fin();
     else if(a==="hd"){ setShown(it,false); if(window.fnRecClr) fnRecClr(); if(document.body.classList.contains("fnd-v")) fnBack(); else MAP.closePopup(); }
     else if(a==="dl") del(it,()=>{ if(document.body.classList.contains("fnd-v")) fnBack(); else MAP.closePopup(); }); }); }
@@ -11096,7 +11237,7 @@ async function layer(it){   // a saved recording with its points, or one point, 
   return {g:L.layerGroup([L.polyline(ll,{...o,color:"#fff",weight:7,opacity:.95,interactive:false}),L.polyline(ll,{...o,color:"#c4361f",weight:3.5,interactive:false}),hit].concat((pane("fnFlag",642),flagsOf(segs,"fnFlag")),PTS.filter(p=>p.rid===it.id).map(p=>pinOf(p,true)))),b:hit.getBounds(),mid:()=>{ const s=segs.reduce((a,c)=>c.length>a.length?c:a); const q=s[Math.floor(s.length/2)]; pop(it,[q[0],q[1]],0); }}; }
 /* ---- flight summary: a full page for one saved flight, and one picture of it to share ---- */
 const SMI='<path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/>';
-const APPV="v1.13.009", OSM="https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const APPV="v1.13.010", OSM="https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 let SM=null;
 async function fieldNames(a,b){   // the airfield at the start and at the end, only when the flight began or ended at one
   const all=[]; for(const id of ["sport","cvfr"]){ try{ const d=await gisFetch(id); (d.p||d).features.forEach(f=>{ if(f.properties.t==="ARP") all.push([f.geometry.coordinates[1],f.geometry.coordinates[0],f.properties.n]); }); }catch(_){} }
@@ -11110,7 +11251,7 @@ const smFlags=(a,b,one)=>one?[[a,44,22,gfl("M21 6L4 12.5 21 19z")+chq(23)]]:[[a,
 const ends=segs=>{ const s=segs.filter(q=>q.length), l=s[s.length-1]; return [s[0][0],l[l.length-1]]; };
 const img=(src,cors)=>new Promise(res=>{ const i=new Image(); let done=false; const fin=v=>{ if(!done){ done=true; res(v); } }; if(cors){ i.crossOrigin="anonymous"; i.referrerPolicy="strict-origin-when-cross-origin"; } i.onload=()=>fin(i); i.onerror=()=>fin(null); setTimeout(()=>fin(null),6000); i.src=src; });
 async function smPicture(){   // drawn by the app itself, so it is the same on every phone
-  const m=SM, K=3, W=390, TOP=56, MH=616, cv=document.createElement("canvas"); cv.width=W*K; cv.height=800*K; const g=cv.getContext("2d"); g.scale(K,K);
+  const m=SM, K=3, W=390, TOP=56, MH=592, cv=document.createElement("canvas"); cv.width=W*K; cv.height=800*K; const g=cv.getContext("2d"); g.scale(K,K);
   const cs=getComputedStyle(document.documentElement), UI=cs.getPropertyValue("--font-ui").trim()||"sans-serif", MONO=cs.getPropertyValue("--font-mono").trim()||"monospace";
   try{ await document.fonts.ready; }catch(_){}
   const txt=(t,x,y,font,col,align,dir)=>{ g.font=font; g.fillStyle=col; g.textAlign=align||"center"; g.direction=dir||"rtl"; g.textBaseline="middle"; g.fillText(t,x,y); };
@@ -11136,12 +11277,12 @@ async function smPicture(){   // drawn by the app itself, so it is the same on e
   if(logo){ g.save(); g.beginPath(); g.roundRect?g.roundRect(14,9,38,38,10):g.rect(14,9,38,38); g.clip(); g.drawImage(logo,14,9,38,38); g.restore(); g.strokeStyle="#c8a04a"; g.lineWidth=1; g.beginPath(); g.roundRect?g.roundRect(14.5,9.5,37,37,10):g.rect(14.5,9.5,37,37); g.stroke(); }
   txt("AirNotam",62,21,"700 17px "+UI,"#f4ecdc","left","ltr"); txt(APPV,62,39,"400 11.5px "+MONO,"#d4b878","left","ltr"); txt("סיכום טיסה",W-14,29,"800 19px "+UI,"#fff","right");
   /* the figures */
-  let y=TOP+MH+2; txt(smSub(),W/2,y+14,"500 14px "+UI,"#6b6450"); y+=24;
-  smRows().forEach((row,ri)=>{ if(ri){ g.fillStyle="rgba(14,35,72,.14)"; g.fillRect(0,y,W,1); }
+  const y0=TOP+MH+2; txt(smSub(),W/2,y0+18,"500 14px "+UI,"#6b6450"); g.fillStyle="rgba(14,35,72,.14)"; g.fillRect(0,y0+87,W,1);
+  smRows().forEach((row,ri)=>{ const y=y0+(ri?94.7:30);
     row.forEach(([lab,val,unit],i)=>{ const cx=W-(i+.5)*W/3; txt(lab,cx,y+12,"500 14px "+UI,"#6b6450");
       g.font="700 26px "+MONO; const vw=g.measureText(val).width; g.font="700 14px "+MONO; const uw=unit?g.measureText(unit).width+3:0;
       txt(val,cx-(vw+uw)/2,y+35,"700 26px "+MONO,"#1c3d6e","left","ltr"); if(unit) txt(unit,cx-(vw+uw)/2+vw+3,y+39,"700 14px "+MONO,"#1c3d6e","left","ltr");
-      if(i){ g.fillStyle="rgba(14,35,72,.14)"; g.fillRect(cx+W/6,y+6,1,40); } }); y+=50; });
+      if(i){ g.fillStyle="rgba(14,35,72,.14)"; g.fillRect(cx+W/6,y+6,1,40); } }); });
   return new Promise(res=>{ try{ cv.toBlob(res,"image/png"); }catch(_){ res(null); } });
 }
 const smPrep=()=>{ const m=SM; m.blob=null; m.pic=smPicture().then(b=>{ m.blob=b; return b; }).catch(e=>{ alog("summary picture: "+(e&&(e.message||e))); return null; }); };
@@ -11157,13 +11298,15 @@ function smPaint(){
   el.querySelector(".sm-b").innerHTML=c(R[1][0])+c(R[1][1])+ldCell(SM.r.ld);
 }
 function smClose(){ const m=SM; if(!m) return; SM=null; try{ m.map&&m.map.remove(); }catch(_){} m.el.remove(); }
-async function summary(r){
+async function summary(r,from){
   let segs=[]; try{ segs=(SEGC[r.id]||(await op(["t"],"readonly",s=>s.get(r.id)))||[]).filter(s=>s.length); }catch(e){ bad(e); }
   if(!segs.length){ msg("אין מסלול בהקלטה הזו"); return; }
   smClose(); const a=altCalc(segs), el=document.createElement("div"); el.id="smPage"; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); el.setAttribute("aria-label","סיכום טיסה");
   const bt=(cls,lab,ic,t)=>'<button type="button" class="mb-b mb-n mb-m '+cls+'" data-a="'+cls+'" aria-label="'+lab+'">'+lin(ic)+'<span class="mb-t mb-t-l">'+t+'</span></button>';
-  el.innerHTML='<div class="sm-h"><span>סיכום טיסה</span><button type="button" data-a="x">✕ סגור</button></div><div class="sm-m"><div class="sm-map"></div>'
-    +bt("shp","שיתוף סיכום",'<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>',"שיתוף סיכום")+bt("gpx","שיתוף GPX",'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 17c6-1 1-9 8-10"/>',"שיתוף GPX")
+  const back=from==="map"?"חזרה למפה":"חזרה ל-FINDER";
+  el.innerHTML='<div class="sm-h"><span>סיכום טיסה</span></div><div class="sm-m"><div class="sm-map"></div>'
+    +bt("bk",back,'<path d="M5 12h14M13 6l6 6-6 6"/>',back)+bt("sh","שיתוף",'<path d="M12 15V4M8 8l4-4 4 4M6 11H5v9h14v-9h-1"/>',"שיתוף")
+    +'<div class="sm-menu" role="menu"><button type="button" role="menuitem" data-a="shp">'+lin(SMI)+'<span>סיכום טיסה</span></button><button type="button" role="menuitem" data-a="gpx">'+lin(I.rec)+'<span>הקלטת GPX</span></button></div>'
     +'</div><div class="sm-low"><div class="sm-sub"></div><div class="rc-v sm-a"></div><div class="rc-v sm-b"></div></div>';
   document.body.appendChild(el);
   SM={r,segs,el,hi:a.o.length?a.hi:null,from:"",to:""}; const m=SM; smPaint();
@@ -11173,13 +11316,15 @@ async function summary(r){
   map.fitBounds(L.latLngBounds([].concat(...ll)),{paddingTopLeft:[45,90],paddingBottomRight:[45,30],maxZoom:14,animate:false});
   const fl=L.layerGroup().addTo(map), flags=()=>{ fl.clearLayers(); const [s,f]=ends(segs); smFlags(s,f,onePole(q=>map.latLngToContainerPoint([q[0],q[1]]),s,f)).forEach(([q,w,x,cloth])=>fl.addLayer(L.marker([q[0],q[1]],{interactive:false,keyboard:false,icon:L.divIcon({className:"rec-flag",iconSize:[w,38],iconAnchor:[x,34],html:flagSvg(w,cloth,x)})}))); };
   flags(); map.on("zoomend",flags);
-  el.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(!b) return; const act=b.dataset.a;
-    if(act==="x") smClose(); else if(act==="shp") smShare(); else if(act==="gpx") share(m.r,m.segs,ptsOf(m.r));
+  const menu=el.querySelector(".sm-menu");
+  el.addEventListener("click",e=>{ if(menu.classList.contains("show")&&!e.target.closest(".sm-menu")){ e.preventDefault(); e.stopPropagation(); menu.classList.remove("show"); } },true);   // a tap outside only closes it
+  el.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(!b) return; const act=b.dataset.a; if(act!=="sh") menu.classList.remove("show");
+    if(act==="bk") smClose(); else if(act==="sh") menu.classList.toggle("show"); else if(act==="shp") smShare(); else if(act==="gpx") share(m.r,m.segs,ptsOf(m.r));
     else if(act==="lm"||act==="lp"){ m.r.ld=ldStep(m.r.ld,act==="lp"?1:-1); smPaint(); op(["r"],"readwrite",s=>s.put(m.r,m.r.id)).then(chg).catch(bad); smPrep(); } });
   alog("flight summary opened");
   const [s0,s1]=ends(segs); const names=await fieldNames(s0,s1); if(SM!==m) return; m.from=names[0]; m.to=names[1]; smPaint(); smPrep();
 }
-window.REC={SMI,summary:it=>summary(it.o),view:()=>VW,EYE,EYE0,list,setNote,del,layer,popPt,setShown,hideAll,close,open,isOpen:()=>!!VW,row,fld,I,lin,state:()=>S&&{...S,ms:el(),segs:SEG.map(s=>s.length)}};
+window.REC={SMI,PLI,plans,planSave,planSaved,setMany,summary:it=>summary(it.o),view:()=>VW,EYE,EYE0,list,setNote,del,layer,popPt,setShown,hideAll,close,open,isOpen:()=>!!VW,row,fld,I,lin,state:()=>S&&{...S,ms:el(),segs:SEG.map(s=>s.length)}};
 try{ PRIO_POP.push(["#recCard.show",true]); }catch(_){}
 /* ---- after a restart: the list, and a recording that was running goes on ---- */
 (async()=>{
@@ -11215,10 +11360,34 @@ try{ PRIO_POP.push(["#recCard.show",true]); }catch(_){}
 #vtLog .no{color:#b3261e;} #vtLog .skip{color:#8a8070;}
 .vt-glow{position:fixed;z-index:2001;pointer-events:none;box-sizing:border-box;border:6px solid #f2b705;box-shadow:0 0 18px 8px rgba(242,183,5,.85);}
 #vtRi{position:fixed;left:72px;right:72px;bottom:8px;z-index:2000;border:2.5px solid #1c3d6e;border-radius:16px;background:rgba(251,246,232,.97);color:#1c3d6e;text-align:center;padding:10px;direction:rtl;display:none;max-width:420px;margin:0 auto;}
+#vtBar .tr{border:2px solid currentColor;border-radius:12px;background:none;color:inherit;font:inherit;font-weight:700;font-size:14px;padding:6px 10px;flex:none;}
+#vtT{position:fixed;inset:0;z-index:2500;background:#f4ecdc;color:#1c3d6e;direction:rtl;display:none;flex-direction:column;}
+#vtT.show{display:flex;}
+#vtT .top{background:#1c3d6e;color:#fbf6e8;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:21px;font-weight:700;}
+#vtT .top button{border:1.5px solid #fbf6e8;border-radius:18px;background:none;color:inherit;font:inherit;font-size:14px;padding:5px 14px;}
+#vtT .body{flex:1;overflow:auto;padding:8px 12px 16px;}
+#vtT .sub{font-size:15px;line-height:1.5;padding:2px 4px;}
+#vtT .sec{font-weight:700;font-size:15px;color:#8a5a2b;padding:10px 4px 4px;}
+#vtT .cm{display:flex;width:100%;align-items:center;gap:10px;border:2px solid #1c3d6e;border-radius:14px;background:#fbf6e8;color:inherit;font:inherit;padding:8px 12px;margin-bottom:7px;text-align:right;}
+#vtT .cm .t{flex:1;} #vtT .cm b{display:block;font-size:17px;} #vtT .cm small{display:block;direction:ltr;text-align:right;font-size:14px;opacity:.8;}
+#vtT .d{display:flex;gap:4px;} #vtT .d i{width:11px;height:11px;border:2px solid #1c3d6e;border-radius:50%;display:block;box-sizing:border-box;} #vtT .d i.f{background:#1c3d6e;}
+#vtT .d.big{gap:10px;justify-content:center;} #vtT .d.big i{width:22px;height:22px;border-width:3px;}
+#vtT .ck{width:18px;color:#1f7a3f;font-weight:700;font-size:20px;}
+#vtT .mid{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:16px;}
+#vtT .phr{direction:ltr;font-size:29px;font-weight:700;line-height:1.3;}
+#vtT .mic{width:124px;height:124px;flex:none;border-radius:50%;border:4px solid #1c3d6e;background:#fbf6e8;color:#1c3d6e;display:flex;align-items:center;justify-content:center;padding:0;}
+#vtT .mic.live{box-shadow:0 0 0 10px rgba(242,183,5,.55);}
+#vtT .mic svg{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;}
+#vtT .hr{width:100%;box-sizing:border-box;border:2px solid #1c3d6e;border-radius:14px;background:#fbf6e8;padding:8px 12px;font-size:14px;}
+#vtT .hr div{direction:ltr;text-align:left;border-top:1px solid rgba(14,35,72,.15);line-height:1.9;}
+#vtT .warn{color:#b3261e;font-weight:700;font-size:14px;}
+#vtT .foot{display:flex;gap:10px;padding:12px;}
+#vtT .foot button{flex:1;border:2px solid #1c3d6e;border-radius:14px;background:#fbf6e8;color:#1c3d6e;font:inherit;font-weight:700;font-size:17px;padding:12px;}
+#vtT .foot button.n{background:#1c3d6e;color:#fbf6e8;}
 </style>
 <script>
 (function(){
-const VER="v0.01.001";
+const VER="v0.01.002";
 const $=id=>document.getElementById(id);
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null, want=false, paused=false, armed=0, ac=null, all=false, t0=null, fails=0;
@@ -11228,7 +11397,7 @@ const log=document.createElement("div"); log.id="vtLog";
 const ri=document.createElement("div"); ri.id="vtRi"; ri.innerHTML="<b>ROUTE INFO</b><br><small>תצוגת בדיקה, אין כרגע מסלול</small>";
 const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-function show(title,sub,cls){ bar.className=cls||""; bar.innerHTML=MIC+'<div class="tx"><b>'+title+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>'; place(); }
+function show(title,sub,cls){ bar.className=cls||""; bar.innerHTML=MIC+'<div class="tx"><b>'+title+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div><button type="button" class="tr">אימון</button>'; bar.querySelector(".tr").onclick=e=>{ e.stopPropagation(); enter(); }; place(); }
 function idle(){ if(!want) show("התחל להאזין","Tap once, then just talk"); else if(paused) show("פקודות קוליות כבויות","AirNotam voice on"); else show("מקשיב","AirNotam ..."); }
 function later(){ clearTimeout(t0); t0=setTimeout(idle,3500); }
 function place(){ const m=$("map"); const top=m? Math.max(0,m.getBoundingClientRect().top)+8 : 120; bar.style.top=top+"px"; log.style.top=(top+bar.offsetHeight+6)+"px"; }
@@ -11240,7 +11409,7 @@ function paintLog(){
 }
 function add(s,k,n){ const d=new Date(); LOG.unshift({t:d.toTimeString().slice(0,8),s,k,n:n||""}); LOG=LOG.slice(0,200); VT_STORE.set("vt_log",JSON.stringify(LOG)); paintLog(); }
 async function share(){
-  const text="AirNotam voice test "+VER+"\n"+navigator.userAgent+"\n"+LOG.slice().reverse().map(r=>r.t+" "+r.k+" "+r.s+(r.n?" ("+r.n+")":"")).join("\n");
+  const text="AirNotam voice test "+VER+"\n"+navigator.userAgent+"\n"+LOG.slice().reverse().map(r=>r.t+" "+r.k+" "+r.s+(r.n?" ("+r.n+")":"")).join("\n")+"\nTRAINED "+JSON.stringify(TR);
   try{ if(navigator.share){ await navigator.share({text}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
   try{ await navigator.clipboard.writeText(text); show("היומן הועתק",""); later(); }catch(_){}
 }
@@ -11297,17 +11466,62 @@ function run(c){
 const WAKE=/\b(?:air|ear|er|heir|hair)[ -]?(?:no|not|note|know|nod|net)(?:[ -]?(?:atom|a ?tam|tam|tom|tum|them|time|am|um|em|m|a))?\b/;
 const clean=s=>s.toLowerCase().replace(/[.,!?'"]/g," ").replace(/\s+/g," ").trim();
 function heard(alts){
-  const list=alts.map(clean), first=list[0];
+  const list=alts.map(clean).filter(Boolean), first=list[0]; if(!first) return;
+  if(scr.classList.contains("show")){ train(list); return; }
+  const ex=exact(list); if(ex){ armed=0; done(ex,first); return; }
   let cmd=null;
   for(const a of list){ const m=a.match(WAKE); if(m){ cmd=a.slice(m.index+m[0].length).trim(); break; } }
-  if(cmd===null){ if(Date.now()<armed) cmd=first; else { add(first,"skip","no AirNotam"); return; } }
+  if(cmd===null){ if(Date.now()<armed) cmd=first; else { const f=near(list); if(f){ done(f,first); return; } add(first,"skip","no AirNotam"); return; } }
   if(!cmd){ armed=Date.now()+6000; add(first,"skip","waiting for command"); show("כן?","AirNotam ..."); beep(true); later(); return; }
   armed=0;
   let r=null; for(const c of [cmd].concat(list.map(a=>a.replace(WAKE,"").trim()))){ try{ r=run(c); }catch(e){ r={skip:"error "+e.message}; } if(r) break; }
   if(r&&r.skip){ add(first,"skip",r.skip); return; }
-  if(!r){ add(first,"no"); show("לא הבנתי",first,"bad"); beep(false); later(); return; }
+  if(!r){ const f=near(list); if(f){ done(f,first); return; } add(first,"no"); show("לא הבנתי",first,"bad"); beep(false); later(); return; }
   add(first,"ok",r.n); show(r.he,first,"hit"); beep(true); glow(r.el); later();
 }
+const CMDS=[
+ ["מפות",[["map LSA","מפת LSA"],["map CVFR","מפת CVFR"],["map HEL","מפת HEL"],["base map","החלפת מפת רקע"],["map panel open","לוח המפות פתוח"],["map panel close","לוח המפות סגור"]]],
+ ["כלים",[["tools open","כלים פתוח"],["tools close","כלים סגור"],["direct","ישר ליעד"],["auto zoom","זום אוטומטי"],["rings on","טבעות מופעלות"],["rings off","טבעות כבויות"],["terrain","גובה קרקע"],["north","צפון למעלה"],["track up","כיוון טיסה למעלה"],["compass","מצפן"]]],
+ ["כללי",[["NOTAM on","NOTAM מוצגים"],["NOTAM off","NOTAM מוסתרים"],["center","מרכוז"],["route info on","מידע על המסלול פתוח"],["route info off","מידע על המסלול סגור"],["pattern on","הקפה מוצגת"],["pattern off","הקפה מוסתרת"],["star","כוכב"],["voice on","פקודות קוליות מופעלות"],["voice off","פקודות קוליות כבויות"]]],
+ ["שכבות",[["PRD","P/R/D"],["nature reserves","שמורות טבע"],["bubbles",'בועות אז"מ'],["training area","אזורי אימון"],["wind","רוח"],["CVFR routes","נתיבי CVFR"],["LSA routes","נתיבי LSA"],["landmarks","שטח וקרקע"]]]
+];
+const ALL=CMDS.flatMap(g=>g[1]), HE=Object.fromEntries(ALL), TAKES=4;
+let TR={}; try{ TR=JSON.parse(VT_STORE.get("vt_train")||"{}"); }catch(_){}
+const saveTR=()=>VT_STORE.set("vt_train",JSON.stringify(TR));
+const tk=id=>TR[id]||[];
+const scr=document.createElement("div"); scr.id="vtT";
+let cur=null, startedHere=false;
+function sim(a,b){ const m=a.length,n=b.length; if(!m||!n) return 0; let p=Array.from({length:n+1},(_,j)=>j); for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return 1-p[n]/Math.max(m,n); }
+const owners=t=>ALL.map(c=>c[0]).filter(id=>tk(id).some(k=>k.includes(t)));
+function exact(list){ for(const a of list){ const o=owners(a); if(o.length===1) return o[0]; } return null; }
+function near(list){ const s=ALL.map(c=>{ let best=0; for(const k of tk(c[0])) for(const t of k) if(t.length>=8) for(const a of list) best=Math.max(best,sim(a,t)); return [best,c[0]]; }).sort((x,y)=>y[0]-x[0]);
+  return s[0][0]>=.82&&s[0][0]-s[1][0]>=.08? s[0][1] : null; }
+function done(id,first){ let r=null; try{ r=run(clean(id)); }catch(e){ r={skip:"error "+e.message}; } if(r&&r.skip){ add(first,"skip",r.skip); return; } if(!r) return;
+  add(first,"ok",["trained: "+id,r.n].filter(Boolean).join(", ")); show(r.he,first,"hit"); beep(true); glow(r.el); later(); }
+function listScreen(){
+  cur=null; const n=ALL.filter(c=>tk(c[0]).length>=TAKES).length;
+  scr.innerHTML='<div class="top"><span>אימון קולי</span><button type="button" class="back">חזרה למפה</button></div><div class="body"><div class="sub">אלה הפקודות. הקש על פקודה ואמור אותה '+TAKES+' פעמים.<br>אומנו '+n+' מתוך '+ALL.length+'</div>'
+    +CMDS.map(g=>'<div class="sec">'+g[0]+'</div>'+g[1].map(([id,he])=>'<button type="button" class="cm" data-id="'+id+'"><span class="t"><b>'+he+'</b><small>AirNotam, '+id+'</small></span>'+dots(tk(id).length)+'<span class="ck">'+(tk(id).length>=TAKES?"✓":"")+'</span></button>').join("")).join("")+'</div>';
+  scr.querySelector(".back").onclick=leave;
+  scr.querySelectorAll(".cm").forEach(b=>b.onclick=()=>oneScreen(b.dataset.id));
+}
+function dots(k,big){ return '<span class="d'+(big?" big":"")+'">'+Array.from({length:TAKES},(_,i)=>'<i class="'+(i<k?"f":"")+'"></i>').join("")+'</span>'; }
+function oneScreen(id){
+  const top=scr.querySelector(".body"), y=cur===null&&top? top.scrollTop : scr._y||0; scr._y=y; cur=id;
+  const t=tk(id), k=t.length;
+  const clash=[...new Set(t.flat().flatMap(x=>owners(x)))].filter(o=>o!==id);
+  scr.innerHTML='<div class="top"><span>'+HE[id]+'</span><button type="button" class="back">לרשימה</button></div><div class="body"><div class="mid"><div>אמור:</div><div class="phr">AirNotam,<br>'+id+'</div><button type="button" class="mic'+(want&&k<TAKES?" live":"")+'" aria-label="הקלט">'+MIC+'</button>'+dots(k,true)
+    +'<div>'+(k>=TAKES?"האימון הושלם ✓":want?"פעם "+(k+1)+" מתוך "+TAKES:"הקש על המיקרופון ואמור")+'</div>'
+    +(clash.length?'<div class="warn">נשמע כמו פקודה אחרת: '+clash.map(o=>HE[o]).join(", ")+'</div>':'')
+    +'<div class="hr">כך הטלפון שמע אותך:'+t.map((a,i)=>'<div>'+(i+1)+'. '+esc(a[0])+'</div>').join("")+'</div></div></div><div class="foot"><button type="button" class="rs">מחק והתחל שוב</button><button type="button" class="n">לפקודה הבאה</button></div>';
+  scr.querySelector(".back").onclick=()=>{ listScreen(); scr.querySelector(".body").scrollTop=scr._y; };
+  scr.querySelector(".mic").onclick=()=>{ if(!want&&start()) startedHere=true; oneScreen(id); };
+  scr.querySelector(".rs").onclick=()=>{ delete TR[id]; saveTR(); oneScreen(id); };
+  scr.querySelector(".n").onclick=()=>{ const i=ALL.findIndex(c=>c[0]===id); if(i+1<ALL.length) oneScreen(ALL[i+1][0]); else listScreen(); };
+}
+function train(list){ if(!cur||tk(cur).length>=TAKES) return; (TR[cur]=tk(cur)).push(list); saveTR(); beep(true); oneScreen(cur); }
+function enter(){ startedHere=false; listScreen(); scr.classList.add("show"); }
+function leave(){ scr.classList.remove("show"); cur=null; if(startedHere&&want){ want=false; try{ rec.abort(); }catch(_){} } startedHere=false; idle(); }
 function listen(){
   rec=new SR(); rec.lang="en-US"; rec.continuous=true; rec.interimResults=false; rec.maxAlternatives=5;
   rec.onresult=e=>{ fails=0; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(!r.isFinal) continue; const a=[]; for(let j=0;j<r.length;j++) a.push(r[j].transcript); heard(a); } };
@@ -11318,17 +11532,17 @@ function listen(){
   rec.start();
 }
 async function awake(){ try{ await navigator.wakeLock.request("screen"); }catch(_){} }
-bar.onclick=()=>{
-  if(!SR){ show("הדפדפן לא תומך בקול","Try Safari or Chrome","bad"); return; }
-  if(want){ want=false; try{ rec.abort(); }catch(_){} add("stopped","skip"); idle(); return; }
+function start(){
+  if(!SR){ show("הדפדפן לא תומך בקול","Try Safari or Chrome","bad"); return false; }
   try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); }catch(_){}
   want=true; paused=false; fails=0; beep(true); awake(); add("started","skip");
-  try{ listen(); idle(); }catch(e){ want=false; show("תקלה בהאזנה",e.message,"bad"); }
-};
+  try{ listen(); idle(); return true; }catch(e){ want=false; show("תקלה בהאזנה",e.message,"bad"); return false; }
+}
+bar.onclick=()=>{ if(want){ want=false; try{ rec.abort(); }catch(_){} add("stopped","skip"); idle(); return; } start(); };
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&want) awake(); });
 window.VT={heard,ver:VER};
-document.body.append(bar,log,ri); paintLog(); idle();
-setInterval(()=>{ place(); const h=[...document.querySelectorAll("body *")].find(e=>!e.children.length&&/^v1\.13\.\d{3}$/.test(e.textContent.trim())); if(h) h.textContent="voice test "+VER; },1000);
+document.body.append(bar,log,ri,scr); paintLog(); idle();
+setInterval(place,1000);
 })();
 </script>
 </body>
